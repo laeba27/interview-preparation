@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python — Notes</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Basics</h2>
+  <nav>
+    <a href="#s1">1 · What Python Is</a>
+    <a href="#s2">2 · Variables &amp; Names</a>
+    <a href="#s3">3 · Data Types</a>
+    <a href="#s4">4 · Operators</a>
+    <a href="#s5">5 · Strings</a>
+    <a href="#s6">6 · Conditions &amp; Loops</a>
+  </nav>
+  <h2>Data Structures</h2>
+  <nav>
+    <a href="#s7">7 · Lists</a>
+    <a href="#s8">8 · Tuples</a>
+    <a href="#s9">9 · Dictionaries</a>
+    <a href="#s10">10 · Sets</a>
+    <a href="#s11">11 · Comprehensions</a>
+    <a href="#s12">12 · Shallow vs Deep Copy</a>
+  </nav>
+  <h2>Functions</h2>
+  <nav>
+    <a href="#s13">13 · Function Basics</a>
+    <a href="#s14">14 · *args &amp; **kwargs</a>
+    <a href="#s15">15 · Scope (LEGB)</a>
+    <a href="#s16">16 · Lambda, map, filter, sorted</a>
+    <a href="#s17">17 · Closures</a>
+    <a href="#s18">18 · Decorators</a>
+  </nav>
+  <h2>OOP</h2>
+  <nav>
+    <a href="#s19">19 · Classes &amp; Objects</a>
+    <a href="#s20">20 · Inheritance &amp; super()</a>
+    <a href="#s21">21 · Encapsulation &amp; @property</a>
+    <a href="#s22">22 · Instance, Class, Static Methods</a>
+    <a href="#s23">23 · Dunder (Magic) Methods</a>
+    <a href="#s24">24 · Dataclasses &amp; Abstract Classes</a>
+  </nav>
+  <h2>Advanced</h2>
+  <nav>
+    <a href="#s25">25 · Iterators &amp; Generators</a>
+    <a href="#s26">26 · Exceptions</a>
+    <a href="#s27">27 · Context Managers (with)</a>
+    <a href="#s28">28 · Modules, Packages, venv</a>
+    <a href="#s29">29 · Type Hints</a>
+    <a href="#s30">30 · Files &amp; JSON</a>
+  </nav>
+  <h2>Under the Hood</h2>
+  <nav>
+    <a href="#s31">31 · Memory &amp; Garbage Collection</a>
+    <a href="#s32">32 · The GIL &amp; Concurrency</a>
+    <a href="#s33">33 · async / await</a>
+    <a href="#s34">34 · Writing Pythonic Code</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#tricky">Tricky Outputs</a>
+    <a href="#rev">Quick Revision</a>
+    <a href="#road">Learning Path</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>Python</span></li><li><span aria-current="page">Notes</span></li></ol></nav>
+<header class="top">
+  <h1>Python — Notes</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="python-frameworks.html">Frameworks</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Python from zero to interview-ready, in simple words. Every topic has a plain explanation, an everyday example, and small code you can try.</p>
+
+<!-- ================= BASICS ================= -->
+<div class="part">Part 1 — Basics</div>
+
+<section id="s1">
+<h3>1. What Python Is</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Python</b> is a programming language that is easy to read. It looks almost like English. It is used for websites, data analysis, AI, automation scripts and testing.</p>
+<p class="analogy">Python is like an automatic car. You don't manage the gears (memory, types) yourself. You just drive. It is a little slower than a manual car (C, Java), but much easier.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Interpreted</b>: you don't compile it into an .exe first. You run the file and Python reads it line by line.</li>
+<li>Behind the scenes, Python first turns your code into <b>bytecode</b> (simple instructions, saved in <code>.pyc</code> files). Then the <b>Python Virtual Machine (PVM)</b> runs that bytecode.</li>
+<li><b>Dynamically typed</b>: you don't write the type. <code>x = 5</code> is enough. Python works out the type when the code runs.</li>
+<li><b>Strongly typed</b>: Python won't mix types silently. <code>"5" + 5</code> is an error, not <code>"55"</code>.</li>
+<li><b>Indentation matters</b>: spaces at the start of a line show which block the code belongs to. No curly braces.</li>
+<li><b>CPython</b> is the normal Python you download. It is written in C. Others exist (PyPy is faster), but interviews mean CPython.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 640 150" role="img" aria-label="Your code in app.py is compiled to bytecode, then the Python Virtual Machine runs the bytecode and produces output.">
+  <rect class="d-box-accent" x="20" y="40" width="150" height="62" rx="8"/>
+  <text class="d-accent-text" x="95" y="66" text-anchor="middle">app.py</text>
+  <text class="d-sub" x="95" y="86" text-anchor="middle">your code</text>
+
+  <rect class="d-box" x="245" y="40" width="150" height="62" rx="8"/>
+  <text class="d-label" x="320" y="66" text-anchor="middle">Bytecode</text>
+  <text class="d-sub" x="320" y="86" text-anchor="middle">.pyc file</text>
+
+  <rect class="d-fill-accent" x="470" y="40" width="150" height="62" rx="8"/>
+  <rect class="d-box-accent" x="470" y="40" width="150" height="62" rx="8"/>
+  <text class="d-accent-text" x="545" y="66" text-anchor="middle">PVM</text>
+  <text class="d-sub" x="545" y="86" text-anchor="middle">runs it, gives output</text>
+
+  <path class="d-line" d="M170 71 H239"/><path class="d-arrow" d="M245 71 l-9 -4.5 v9 z"/>
+  <text class="d-sub" x="207" y="62" text-anchor="middle">compile</text>
+  <path class="d-line-accent" d="M395 71 H464"/><path class="d-arrow-accent" d="M470 71 l-9 -4.5 v9 z"/>
+  <text class="d-sub" x="432" y="62" text-anchor="middle">execute</text>
+
+  <text class="d-sub" x="320" y="135" text-anchor="middle">Both steps happen automatically when you type: python app.py</text>
+</svg>
+<figcaption>What happens when you run a Python file.</figcaption>
+</figure>
+<pre><code># hello.py
+name = "Ada"
+if len(name) &gt; 2:
+    print(f"Hello, {name}!")   # indentation = this line is inside the if</code></pre>
+<div class="note"><b>Remember:</b> "Python is interpreted" is the short answer. The full answer: it is compiled to bytecode, then the PVM interprets the bytecode.</div>
+</section>
+
+<section id="s2">
+<h3>2. Variables &amp; Names</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>In Python, a variable is a <b>name tag</b> stuck on an object. The variable does not hold the value inside it. It only points to the value.</p>
+<p class="analogy">Think of a luggage tag. The tag "a" is tied to a suitcase. If you write <code>b = a</code>, you tie a second tag to the same suitcase. You did not get a second suitcase.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>a = [1, 2]</code> creates a list object and points the name <code>a</code> at it.</li>
+<li><code>b = a</code> does <b>not</b> copy. Both names point to the same list. Change it through <code>b</code> and <code>a</code> sees it too.</li>
+<li><b><code>==</code></b> asks "are the values equal?". <b><code>is</code></b> asks "is it the exact same object?".</li>
+<li><code>id(x)</code> gives the object's identity (its address in memory in CPython).</li>
+<li>Use <code>is</code> only for <code>None</code>: write <code>if x is None</code>.</li>
+<li>Naming style (PEP 8): <code>snake_case</code> for variables and functions, <code>PascalCase</code> for classes, <code>UPPER_CASE</code> for constants.</li>
+</ul>
+<pre><code>a = [1, 2]
+b = a           # same list, two names
+b.append(3)
+print(a)        # [1, 2, 3]  ← a changed too!
+
+x = [1, 2]
+y = [1, 2]
+print(x == y)   # True  (same values)
+print(x is y)   # False (two different lists)</code></pre>
+<div class="note"><b>Remember:</b> assignment never copies. It only adds another name to the same object.</div>
+</section>
+
+<section id="s3">
+<h3>3. Data Types</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Every value has a <b>type</b>. The type decides what you can do with it. You can add numbers, but you can't add a number to a list.</p>
+<p class="analogy">Some objects are like a printed book: you can't change the words (<b>immutable</b>). Others are like a whiteboard: you can erase and rewrite (<b>mutable</b>).</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Type</th><th>Example</th><th>Can change? (mutable)</th></tr>
+<tr><td><code>int</code></td><td><code>42</code> (no size limit)</td><td>No</td></tr>
+<tr><td><code>float</code></td><td><code>3.14</code></td><td>No</td></tr>
+<tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>No</td></tr>
+<tr><td><code>str</code></td><td><code>"hello"</code></td><td>No</td></tr>
+<tr><td><code>NoneType</code></td><td><code>None</code> (means "nothing")</td><td>No</td></tr>
+<tr><td><code>tuple</code></td><td><code>(1, 2)</code></td><td>No</td></tr>
+<tr><td><code>frozenset</code></td><td><code>frozenset({1, 2})</code></td><td>No</td></tr>
+<tr><td><code>list</code></td><td><code>[1, 2]</code></td><td>Yes</td></tr>
+<tr><td><code>dict</code></td><td><code>{"a": 1}</code></td><td>Yes</td></tr>
+<tr><td><code>set</code></td><td><code>{1, 2}</code></td><td>Yes</td></tr>
+</table>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>type(x)</code> tells you the type. <code>isinstance(x, int)</code> checks it (and also works with child classes).</li>
+<li><b>Type conversion</b>: <code>int("5")</code> → 5, <code>str(5)</code> → "5", <code>float("2.5")</code> → 2.5, <code>list("abc")</code> → ['a','b','c'].</li>
+<li><b>Falsy values</b> (treated as False in an <code>if</code>): <code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>set()</code>, <code>None</code>, <code>False</code>. Everything else is truthy.</li>
+<li>Floats are not exact: <code>0.1 + 0.2 == 0.3</code> is <b>False</b>. Use <code>round()</code> or the <code>decimal</code> module for money.</li>
+<li>Only immutable things can be dict keys or set items (they must be <b>hashable</b>).</li>
+</ul>
+<pre><code>x = 5
+x += 1          # int is immutable: this makes a NEW int 6, and moves the name x to it
+
+items = []
+if not items:   # empty list is falsy
+    print("nothing here")</code></pre>
+<div class="note"><b>Remember:</b> immutable = str, int, float, bool, tuple, None. Mutable = list, dict, set. This one fact explains many tricky interview questions.</div>
+</section>
+
+<section id="s4">
+<h3>4. Operators</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Operators are the symbols that do work: add, compare, combine conditions.</p>
+<p class="analogy">They are the buttons on a calculator. Most are the usual ones. Python adds a few special buttons, like <code>//</code> and <code>**</code>.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>/</code> always gives a float: <code>7 / 2</code> → <code>3.5</code>.</li>
+<li><code>//</code> is <b>floor division</b> (rounds down): <code>7 // 2</code> → <code>3</code>, and <code>-7 // 2</code> → <code>-4</code>.</li>
+<li><code>%</code> is the remainder: <code>7 % 2</code> → <code>1</code>. Use it to check even/odd.</li>
+<li><code>**</code> is power: <code>2 ** 10</code> → <code>1024</code>.</li>
+<li>Logic uses words: <code>and</code>, <code>or</code>, <code>not</code>.</li>
+<li><b>Short-circuit</b>: <code>and</code> stops at the first falsy value. <code>or</code> stops at the first truthy value. They return that value, not just True/False.</li>
+<li><code>in</code> checks membership: <code>"a" in "cat"</code> → True.</li>
+<li>Chained comparison: <code>1 &lt; x &lt; 10</code> works, like in maths.</li>
+<li><b>Walrus</b> <code>:=</code> assigns inside an expression (Python 3.8+).</li>
+</ul>
+<pre><code>name = "" or "Guest"       # "Guest"  (first truthy value)
+count = 0 and 100          # 0        (stops at first falsy)
+
+if (n := len("hello")) &gt; 3:
+    print(n)               # 5</code></pre>
+<div class="note"><b>Remember:</b> <code>x or default</code> is a common trick to give a fallback value.</div>
+</section>
+
+<section id="s5">
+<h3>5. Strings</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>string</b> is text. It is a sequence of characters, so you can loop over it and pick parts by position.</p>
+<p class="analogy">A string is like a row of letter beads on a fixed thread. You can look at any bead, or copy a part. But you can't swap a bead. You make a new thread instead.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Positions start at 0. Negative positions count from the end: <code>s[-1]</code> is the last character.</li>
+<li><b>Slicing</b>: <code>s[start:stop:step]</code>. Stop is not included. <code>s[::-1]</code> reverses.</li>
+<li>Strings are <b>immutable</b>. <code>s[0] = "H"</code> is an error. Methods return a new string.</li>
+<li><b>f-strings</b> are the modern way to insert values: <code>f"Hi {name}, you are {age}"</code>.</li>
+<li>Useful methods: <code>upper()</code>, <code>lower()</code>, <code>strip()</code>, <code>split()</code>, <code>join()</code>, <code>replace()</code>, <code>find()</code>, <code>startswith()</code>, <code>isdigit()</code>.</li>
+<li>To build a long string in a loop, collect pieces in a list and use <code>"".join(parts)</code>. It is faster than <code>+=</code> again and again.</li>
+</ul>
+<pre><code>s = "Python"
+print(s[0], s[-1])     # P n
+print(s[0:3])          # Pyt
+print(s[::-1])         # nohtyP
+
+words = "a,b,c".split(",")   # ['a', 'b', 'c']
+print("-".join(words))       # a-b-c
+
+price = 9.5
+print(f"Total: {price:.2f}") # Total: 9.50</code></pre>
+<div class="note"><b>Remember:</b> <code>split</code> turns a string into a list. <code>join</code> turns a list into a string.</div>
+</section>
+
+<section id="s6">
+<h3>6. Conditions &amp; Loops</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Conditions</b> choose which code runs. <b>Loops</b> repeat code.</p>
+<p class="analogy">A condition is a fork in the road: go left or right. A loop is a running track: go round until you are told to stop.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>if</code> / <code>elif</code> / <code>else</code>. There is also <code>match</code> (Python 3.10+), like a switch.</li>
+<li><code>for</code> loops go over any <b>iterable</b> (list, string, dict, range, file…).</li>
+<li><code>range(5)</code> gives 0 to 4. <code>range(1, 10, 2)</code> gives 1, 3, 5, 7, 9.</li>
+<li><code>while</code> repeats while a condition is true.</li>
+<li><code>break</code> leaves the loop. <code>continue</code> skips to the next round. <code>pass</code> does nothing (a placeholder).</li>
+<li><code>enumerate(items)</code> gives the position and the item together.</li>
+<li><code>zip(a, b)</code> walks two lists side by side.</li>
+<li><b>for–else</b>: the <code>else</code> runs only if the loop did <b>not</b> hit <code>break</code>. Handy for "search and not found".</li>
+<li>One-line if (ternary): <code>status = "adult" if age &gt;= 18 else "minor"</code>.</li>
+</ul>
+<pre><code>fruits = ["apple", "mango"]
+for i, f in enumerate(fruits):
+    print(i, f)                 # 0 apple / 1 mango
+
+names = ["Ada", "Bo"]
+ages = [30, 25]
+for n, a in zip(names, ages):
+    print(n, a)
+
+for n in [3, 5, 7]:
+    if n % 2 == 0:
+        print("found even")
+        break
+else:
+    print("no even number")     # runs, because no break happened</code></pre>
+<div class="note"><b>Remember:</b> don't write <code>for i in range(len(items))</code>. Use <code>enumerate</code>. It is the "Pythonic" way.</div>
+</section>
+
+<!-- ================= DATA STRUCTURES ================= -->
+<div class="part">Part 2 — Data Structures</div>
+
+<section id="s7">
+<h3>7. Lists</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>list</b> is an ordered collection you can change. It can hold anything, even mixed types.</p>
+<p class="analogy">A list is a shopping list on paper. Items have an order. You can add, cross out, or reorder items any time.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Create: <code>nums = [3, 1, 2]</code>. Read: <code>nums[0]</code>. Change: <code>nums[0] = 9</code>.</li>
+<li>Add: <code>append(x)</code> (one item at the end), <code>extend([..])</code> (many items), <code>insert(i, x)</code>.</li>
+<li>Remove: <code>pop()</code> (last item, returns it), <code>pop(i)</code>, <code>remove(x)</code> (first match), <code>del nums[i]</code>.</li>
+<li><code>nums.sort()</code> sorts <b>in place</b> and returns <code>None</code>. <code>sorted(nums)</code> returns a <b>new</b> list.</li>
+<li>Inside, a list is a <b>dynamic array</b>. Reading by index is fast, O(1). Adding at the end is fast. Inserting at the front is slow, O(n).</li>
+<li>Need fast adds at both ends? Use <code>collections.deque</code>.</li>
+</ul>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Operation</th><th>Speed</th></tr>
+<tr><td><code>nums[i]</code>, <code>append</code>, <code>pop()</code></td><td>O(1) — fast</td></tr>
+<tr><td><code>insert(0, x)</code>, <code>pop(0)</code>, <code>x in nums</code></td><td>O(n) — slower for big lists</td></tr>
+<tr><td><code>sort()</code></td><td>O(n log n)</td></tr>
+</table>
+</div>
+<pre><code>nums = [3, 1, 2]
+nums.append(5)        # [3, 1, 2, 5]
+nums.sort()           # [1, 2, 3, 5]
+print(nums[-1])       # 5
+print(nums[1:3])      # [2, 3]
+
+result = nums.sort()  # careful!
+print(result)         # None</code></pre>
+<div class="note"><b>Remember:</b> <code>append([4, 5])</code> adds ONE item (a list inside the list). <code>extend([4, 5])</code> adds TWO items.</div>
+</section>
+
+<section id="s8">
+<h3>8. Tuples</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>tuple</b> is like a list that cannot be changed after you create it.</p>
+<p class="analogy">A tuple is a date of birth: (day, month, year). Once it is set, it never changes. A list is a to-do list that changes every day.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Create with round brackets: <code>point = (3, 4)</code>. A one-item tuple needs a comma: <code>(5,)</code>.</li>
+<li>Immutable, so it is <b>hashable</b> (if its items are). You can use it as a dict key: <code>{(0, 0): "origin"}</code>.</li>
+<li>Slightly faster and smaller in memory than a list.</li>
+<li><b>Unpacking</b>: <code>x, y = point</code>. Swap two values: <code>a, b = b, a</code>.</li>
+<li>A function that "returns many values" really returns one tuple.</li>
+<li><code>namedtuple</code> gives tuples with names: <code>p.x</code> instead of <code>p[0]</code>.</li>
+</ul>
+<pre><code>def min_max(nums):
+    return min(nums), max(nums)    # returns a tuple
+
+low, high = min_max([4, 9, 1])     # unpacking
+print(low, high)                   # 1 9
+
+first, *rest = [1, 2, 3, 4]        # star collects the rest
+print(rest)                        # [2, 3, 4]</code></pre>
+<div class="note"><b>Remember:</b> list = items that change (many of the same kind). Tuple = a fixed record (a few related values).</div>
+</section>
+
+<section id="s9">
+<h3>9. Dictionaries</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>dict</b> stores <b>key → value</b> pairs. You find a value by its key, not by position.</p>
+<p class="analogy">A dict is a real dictionary. You look up the word (key) and get its meaning (value). You never read every page to find it.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Create: <code>user = {"name": "Ada", "age": 30}</code>. Read: <code>user["name"]</code>.</li>
+<li><code>user["email"]</code> raises <code>KeyError</code> if the key is missing. <code>user.get("email")</code> returns <code>None</code> instead. <code>get("email", "-")</code> gives a default.</li>
+<li>Loop: <code>for k, v in user.items()</code>. Also <code>.keys()</code> and <code>.values()</code>.</li>
+<li>Inside, it is a <b>hash table</b>. Get, set and delete are O(1) on average. Very fast.</li>
+<li>Keys must be <b>hashable</b> (immutable): str, int, tuple. Not lists.</li>
+<li>Since Python 3.7, dicts <b>keep insertion order</b>.</li>
+<li>Merge two dicts: <code>{**a, **b}</code> or <code>a | b</code> (3.9+).</li>
+<li>Helpers from <code>collections</code>: <code>defaultdict</code> (auto default value) and <code>Counter</code> (counts things).</li>
+</ul>
+<pre><code>from collections import Counter, defaultdict
+
+word = "banana"
+print(Counter(word))          # Counter({'a': 3, 'n': 2, 'b': 1})
+
+counts = {}
+for ch in word:
+    counts[ch] = counts.get(ch, 0) + 1   # classic counting pattern
+
+groups = defaultdict(list)
+groups["fruit"].append("apple")          # no KeyError, list made for you</code></pre>
+<div class="note"><b>Remember:</b> "count things" or "find quickly" in an interview → think dict first.</div>
+</section>
+
+<section id="s10">
+<h3>10. Sets</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>set</b> is a collection with <b>no duplicates</b> and <b>no order</b>.</p>
+<p class="analogy">A set is a guest list at the door. Each name appears once. The bouncer checks "is this name on the list?" instantly.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Create: <code>{1, 2, 3}</code> or <code>set(my_list)</code>. Empty set is <code>set()</code> — <code>{}</code> is an empty dict!</li>
+<li>Remove duplicates fast: <code>list(set(items))</code> (order is lost).</li>
+<li><code>x in my_set</code> is O(1). <code>x in my_list</code> is O(n). Big difference for big data.</li>
+<li>Maths: <code>a | b</code> union, <code>a &amp; b</code> common items, <code>a - b</code> difference, <code>a ^ b</code> in one but not both.</li>
+<li>Items must be hashable. <code>frozenset</code> is the immutable version.</li>
+</ul>
+<pre><code>a = {1, 2, 3}
+b = {2, 3, 4}
+print(a &amp; b)   # {2, 3}
+print(a | b)   # {1, 2, 3, 4}
+print(a - b)   # {1}
+
+seen = set()
+for n in [1, 2, 1, 3]:
+    if n in seen:
+        print("duplicate:", n)
+    seen.add(n)</code></pre>
+<div class="note"><b>Remember:</b> "have I seen this before?" → use a set.</div>
+</section>
+
+<section id="s11">
+<h3>11. Comprehensions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>comprehension</b> builds a new list, dict or set in one line, from a loop.</p>
+<p class="analogy">It is like telling a helper: "From this basket, give me every apple, peeled." One sentence instead of step-by-step instructions.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>List: <code>[expression for item in items if condition]</code>.</li>
+<li>Dict: <code>{k: v for k, v in pairs}</code>. Set: <code>{x for x in items}</code>.</li>
+<li>Generator: <code>(x * x for x in items)</code> — round brackets. It makes values one at a time and saves memory.</li>
+<li>Usually a bit faster than a normal loop with <code>append</code>.</li>
+<li>Keep them short. If it needs two lines to read, use a normal loop.</li>
+</ul>
+<pre><code>nums = [1, 2, 3, 4, 5]
+squares = [n * n for n in nums]              # [1, 4, 9, 16, 25]
+evens   = [n for n in nums if n % 2 == 0]    # [2, 4]
+labels  = ["even" if n % 2 == 0 else "odd" for n in nums]
+
+name_len = {name: len(name) for name in ["Ada", "Bob"]}   # {'Ada': 3, 'Bob': 3}
+total = sum(n * n for n in nums)             # generator, no list built</code></pre>
+<div class="note"><b>Remember:</b> filter <code>if</code> goes at the <b>end</b>. An if–else that changes the value goes at the <b>start</b>.</div>
+</section>
+
+<section id="s12">
+<h3>12. Shallow vs Deep Copy</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>shallow copy</b> makes a new outer box but keeps the same things inside. A <b>deep copy</b> copies everything, all the way down.</p>
+<p class="analogy">Shallow copy: you photocopy a list of house addresses. Both papers still point to the same houses. Deep copy: you build brand-new houses too.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>b = a</code> → no copy at all (same object).</li>
+<li><code>a.copy()</code>, <code>list(a)</code>, <code>a[:]</code>, <code>copy.copy(a)</code> → shallow copy.</li>
+<li><code>copy.deepcopy(a)</code> → deep copy.</li>
+<li>Shallow is fine if the items are immutable (numbers, strings). It matters when the list holds lists or dicts.</li>
+</ul>
+<pre><code>import copy
+
+grid = [[1, 2], [3, 4]]
+shallow = grid.copy()
+deep = copy.deepcopy(grid)
+
+grid[0].append(99)
+print(shallow)   # [[1, 2, 99], [3, 4]]  ← inner list is shared
+print(deep)      # [[1, 2], [3, 4]]      ← fully separate
+
+board = [[0] * 3] * 3      # trap: 3 names for the SAME inner list
+board[0][0] = 1
+print(board)               # [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
+board = [[0] * 3 for _ in range(3)]   # correct way</code></pre>
+<div class="note"><b>Remember:</b> nested data + you want to change the copy safely → <code>deepcopy</code>.</div>
+</section>
+
+<!-- ================= FUNCTIONS ================= -->
+<div class="part">Part 3 — Functions</div>
+
+<section id="s13">
+<h3>13. Function Basics</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>function</b> is a named block of code you can run again and again. You give it inputs (<b>arguments</b>) and it gives back an output (<b>return value</b>).</p>
+<p class="analogy">A function is a juicer. Put in fruit (arguments), get juice (return value). You don't care how the inside works each time.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Define with <code>def</code>. Without a <code>return</code>, a function returns <code>None</code>.</li>
+<li><b>Default values</b>: <code>def greet(name="Guest")</code>.</li>
+<li><b>Keyword arguments</b>: call with names, any order: <code>greet(name="Ada")</code>.</li>
+<li>Functions are <b>objects</b>. You can store them in variables, pass them to other functions, and return them.</li>
+<li>A <b>docstring</b> (first line in triple quotes) explains what the function does.</li>
+<li><b>Pass by object reference</b>: the function gets a reference to the same object. If it is mutable and you change it, the caller sees the change. If you reassign the name, the caller does not.</li>
+</ul>
+<pre><code>def add_item(item, basket=[]):   # BUG: mutable default
+    basket.append(item)
+    return basket
+
+print(add_item("a"))   # ['a']
+print(add_item("b"))   # ['a', 'b']  ← same list reused!
+
+def add_item(item, basket=None): # FIX
+    if basket is None:
+        basket = []
+    basket.append(item)
+    return basket</code></pre>
+<div class="note"><b>Remember:</b> the mutable default argument trap is one of the most asked Python questions. Default values are created <b>once</b>, when the function is defined, not on each call.</div>
+</section>
+
+<section id="s14">
+<h3>14. *args &amp; **kwargs</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><code>*args</code> collects any number of extra <b>positional</b> arguments into a tuple. <code>**kwargs</code> collects any number of extra <b>named</b> arguments into a dict.</p>
+<p class="analogy">It is like a bag at the end of a form: "Anything else? Put it here." One bag for loose items (args), one bag for labelled items (kwargs).</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>The names <code>args</code> and <code>kwargs</code> are just a habit. The <code>*</code> and <code>**</code> do the work.</li>
+<li>Order of parameters: normal, <code>*args</code>, keyword-only, <code>**kwargs</code>.</li>
+<li>A bare <code>*</code> makes everything after it <b>keyword-only</b>: <code>def f(a, *, b)</code> must be called as <code>f(1, b=2)</code>.</li>
+<li>A <code>/</code> makes everything before it <b>positional-only</b> (3.8+).</li>
+<li>The stars also <b>unpack</b> when calling: <code>f(*my_list)</code>, <code>f(**my_dict)</code>.</li>
+</ul>
+<pre><code>def show(*args, **kwargs):
+    print(args)     # a tuple
+    print(kwargs)   # a dict
+
+show(1, 2, name="Ada", age=30)
+# (1, 2)
+# {'name': 'Ada', 'age': 30}
+
+def total(*nums):
+    return sum(nums)
+
+values = [1, 2, 3]
+print(total(*values))   # 6  (list unpacked into separate arguments)</code></pre>
+<div class="note"><b>Remember:</b> one star = tuple of extra values. Two stars = dict of extra named values.</div>
+</section>
+
+<section id="s15">
+<h3>15. Scope (LEGB)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Scope</b> means "where can this name be seen?". Python looks for a name in four places, in this order: <b>L</b>ocal, <b>E</b>nclosing, <b>G</b>lobal, <b>B</b>uilt-in.</p>
+<p class="analogy">Looking for your keys: first your pocket (local), then your bag (enclosing), then your house (global), then the lost-and-found at the station (built-in).</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Local</b>: names made inside the current function.</li>
+<li><b>Enclosing</b>: names in an outer function (when functions are nested).</li>
+<li><b>Global</b>: names at the top level of the file (module).</li>
+<li><b>Built-in</b>: names Python gives you, like <code>len</code>, <code>print</code>, <code>list</code>.</li>
+<li>Assigning a name inside a function makes it local, unless you say <code>global x</code> or <code>nonlocal x</code>.</li>
+<li><code>nonlocal</code> = change a variable from the enclosing function.</li>
+<li>Don't name a variable <code>list</code> or <code>str</code>. It hides the built-in.</li>
+</ul>
+<pre><code>count = 0
+
+def bump():
+    global count     # without this line: UnboundLocalError
+    count += 1
+
+def outer():
+    n = 0
+    def inner():
+        nonlocal n   # change outer's n
+        n += 1
+    inner()
+    return n         # 1</code></pre>
+<div class="note"><b>Remember:</b> reading a global inside a function is fine. Changing it needs <code>global</code>. Better still, avoid globals and pass values in.</div>
+</section>
+
+<section id="s16">
+<h3>16. Lambda, map, filter, sorted</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>lambda</b> is a tiny function with no name, written in one line. It is often passed to other functions.</p>
+<p class="analogy">A lambda is a sticky note with one instruction, like "sort by price". You hand it over, it gets used, then it's thrown away.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>lambda x: x * 2</code> is the same as <code>def f(x): return x * 2</code>.</li>
+<li>Only one expression. No statements, no multiple lines.</li>
+<li><code>map(func, items)</code> applies the function to every item.</li>
+<li><code>filter(func, items)</code> keeps items where the function returns True.</li>
+<li><code>map</code> and <code>filter</code> return <b>lazy iterators</b>. Wrap in <code>list()</code> to see the values.</li>
+<li><code>sorted(items, key=...)</code> — the most common real use of lambda.</li>
+<li><code>functools.reduce</code> combines all items into one value.</li>
+</ul>
+<pre><code>nums = [1, 2, 3, 4]
+print(list(map(lambda n: n * 2, nums)))        # [2, 4, 6, 8]
+print(list(filter(lambda n: n % 2 == 0, nums)))  # [2, 4]
+
+people = [("Ada", 30), ("Bo", 25)]
+print(sorted(people, key=lambda p: p[1]))      # sort by age
+print(sorted(people, key=lambda p: -p[1]))     # oldest first
+
+words = ["pear", "fig", "banana"]
+print(max(words, key=len))                     # banana</code></pre>
+<div class="note"><b>Remember:</b> in modern Python, a comprehension is usually clearer than <code>map</code>/<code>filter</code>. But <code>key=lambda</code> in <code>sorted</code>, <code>min</code>, <code>max</code> is everywhere.</div>
+</section>
+
+<section id="s17">
+<h3>17. Closures</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>closure</b> is an inner function that <b>remembers</b> variables from the outer function, even after the outer function has finished.</p>
+<p class="analogy">It's like a backpack. When the inner function leaves home (is returned), it carries a backpack with the outer variables inside.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>You need: a nested function, it uses an outer variable, and the outer function returns it.</li>
+<li>Useful for "function factories" and to keep private state without a class.</li>
+<li>Closures are the base of <b>decorators</b> (next topic).</li>
+<li><b>Late binding trap</b>: a closure looks up the variable when it runs, not when it is made.</li>
+</ul>
+<pre><code>def make_multiplier(n):
+    def multiply(x):
+        return x * n      # remembers n
+    return multiply
+
+double = make_multiplier(2)
+triple = make_multiplier(3)
+print(double(5), triple(5))   # 10 15
+
+funcs = [lambda: i for i in range(3)]
+print([f() for f in funcs])   # [2, 2, 2]  ← late binding!
+funcs = [lambda i=i: i for i in range(3)]
+print([f() for f in funcs])   # [0, 1, 2]  ← fixed with a default</code></pre>
+<div class="note"><b>Remember:</b> closure = function + the variables it remembers from where it was born.</div>
+</section>
+
+<section id="s18">
+<h3>18. Decorators</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>decorator</b> is a function that takes another function and returns a new version with extra behaviour added. You don't change the original code.</p>
+<p class="analogy">A decorator is gift wrapping. The gift (your function) stays the same. The wrapping adds something around it — like logging, timing, or a login check.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>@my_decorator</code> above a function is short for <code>func = my_decorator(func)</code>.</li>
+<li>Inside, a wrapper function runs extra code before and/or after calling the real function.</li>
+<li>Use <code>*args, **kwargs</code> in the wrapper so it works for any function.</li>
+<li>Use <code>@functools.wraps(func)</code> so the new function keeps the original name and docstring.</li>
+<li>Real uses: logging, timing, caching (<code>@functools.lru_cache</code>), login checks in Flask/Django (<code>@login_required</code>), retries.</li>
+<li>Built-in decorators: <code>@property</code>, <code>@staticmethod</code>, <code>@classmethod</code>, <code>@dataclass</code>.</li>
+</ul>
+<pre><code>import functools, time
+
+def timer(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)     # call the real function
+        print(f"{func.__name__} took {time.time() - start:.3f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_add(a, b):
+    time.sleep(0.5)
+    return a + b
+
+slow_add(2, 3)   # slow_add took 0.500s
+
+@functools.lru_cache(maxsize=None)   # remembers old answers
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)</code></pre>
+<div class="note"><b>Remember:</b> decorator = closure that wraps a function. Be ready to write the <code>timer</code> example from memory.</div>
+</section>
+
+<!-- ================= OOP ================= -->
+<div class="part">Part 4 — Object-Oriented Programming</div>
+
+<section id="s19">
+<h3>19. Classes &amp; Objects</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>class</b> is a blueprint. An <b>object</b> (or <b>instance</b>) is a real thing built from that blueprint. Objects keep their own data (<b>attributes</b>) and actions (<b>methods</b>).</p>
+<p class="analogy">A class is a cookie cutter. Objects are the cookies. Same shape, but each cookie can have different toppings.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>__init__</code> runs when you create an object. It sets the starting data. (It is not the constructor itself — <code>__new__</code> creates the object, <code>__init__</code> fills it.)</li>
+<li><code>self</code> is the object itself. Python passes it automatically as the first argument of every method.</li>
+<li><b>Instance attribute</b> (<code>self.name</code>): belongs to one object.</li>
+<li><b>Class attribute</b> (written directly in the class): shared by all objects.</li>
+<li>Everything in Python is an object — even numbers, functions and classes.</li>
+</ul>
+<pre><code>class Dog:
+    species = "Canis familiaris"     # class attribute: shared
+
+    def __init__(self, name, age):
+        self.name = name             # instance attributes: per dog
+        self.age = age
+
+    def bark(self):
+        return f"{self.name} says woof"
+
+rex = Dog("Rex", 3)
+fido = Dog("Fido", 5)
+print(rex.bark())                    # Rex says woof
+print(rex.species, fido.species)     # same for both</code></pre>
+<div class="note"><b>Remember:</b> never put a mutable value (like a list) as a class attribute if each object needs its own. All objects would share the same list.</div>
+</section>
+
+<section id="s20">
+<h3>20. Inheritance &amp; super()</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Inheritance</b> lets a new class (child) reuse the code of an existing class (parent), and add or change parts.</p>
+<p class="analogy">A child inherits eye colour from a parent, but can learn new skills of their own. An <code>ElectricCar</code> is a <code>Car</code> that also charges.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>class Child(Parent):</code> — the child gets all parent methods.</li>
+<li><b>Overriding</b>: the child writes a method with the same name to change behaviour.</li>
+<li><code>super()</code> calls the parent's version, often in <code>__init__</code>.</li>
+<li><b>Polymorphism</b>: different classes have the same method name, so you can treat them the same way.</li>
+<li>Python allows <b>multiple inheritance</b>: <code>class C(A, B)</code>.</li>
+<li><b>MRO</b> (Method Resolution Order) decides which parent is checked first. See it with <code>C.__mro__</code>. Rule: child first, then parents left to right.</li>
+<li><b>Duck typing</b>: Python doesn't care about the class, only that the method exists. "If it walks like a duck and quacks like a duck…"</li>
+</ul>
+<pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return "..."
+
+class Cat(Animal):
+    def __init__(self, name, indoor):
+        super().__init__(name)       # let the parent set name
+        self.indoor = indoor
+    def speak(self):                 # override
+        return "Meow"
+
+for pet in [Animal("x"), Cat("Tom", True)]:
+    print(pet.speak())               # polymorphism: ... / Meow</code></pre>
+<div class="note"><b>Remember:</b> prefer <b>composition</b> ("has a") over deep inheritance ("is a"). A <code>Car</code> has an <code>Engine</code>; it is not an engine.</div>
+</section>
+
+<section id="s21">
+<h3>21. Encapsulation &amp; @property</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Encapsulation</b> means keeping an object's data safe and letting others change it only in controlled ways.</p>
+<p class="analogy">An ATM. You can't open the cash box. You use buttons (methods), and the machine checks every request.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Python has <b>no true private</b> variables. It uses naming rules instead.</li>
+<li><code>_balance</code> (one underscore): "internal, please don't touch". Just a polite sign.</li>
+<li><code>__balance</code> (two underscores): <b>name mangling</b>. Python renames it to <code>_Account__balance</code>, so a child class can't clash with it by accident.</li>
+<li><code>@property</code> lets a method look like a normal attribute. Add a <b>setter</b> to check values before saving.</li>
+<li><b>Abstraction</b> = hide the hard details, show a simple interface.</li>
+</ul>
+<pre><code>class Account:
+    def __init__(self, balance):
+        self._balance = balance
+
+    @property
+    def balance(self):              # read like an attribute
+        return self._balance
+
+    @balance.setter
+    def balance(self, value):       # runs on: acc.balance = ...
+        if value &lt; 0:
+            raise ValueError("balance can't be negative")
+        self._balance = value
+
+acc = Account(100)
+print(acc.balance)   # 100 (no brackets)
+acc.balance = -5     # ValueError</code></pre>
+<div class="note"><b>Remember:</b> "Python has no private" + "single underscore is a convention" + "double underscore is name mangling" — that is the full interview answer.</div>
+</section>
+
+<section id="s22">
+<h3>22. Instance, Class &amp; Static Methods</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>There are three kinds of methods. They differ in what they get as the first argument.</p>
+<p class="analogy">In a school: an <b>instance method</b> is about one student ("show my marks"). A <b>class method</b> is about the whole school ("how many students?"). A <b>static method</b> is a general helper on the notice board ("is this a valid date?").</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Type</th><th>First argument</th><th>Use it for</th></tr>
+<tr><td>Instance method</td><td><code>self</code> (the object)</td><td>Work with one object's data</td></tr>
+<tr><td><code>@classmethod</code></td><td><code>cls</code> (the class)</td><td>Other ways to create objects, class-wide data</td></tr>
+<tr><td><code>@staticmethod</code></td><td>nothing</td><td>A helper that belongs here but needs no object or class</td></tr>
+</table>
+</div>
+<pre><code>class Date:
+    def __init__(self, d, m, y):
+        self.d, self.m, self.y = d, m, y
+
+    def show(self):                       # instance method
+        return f"{self.d}/{self.m}/{self.y}"
+
+    @classmethod
+    def from_string(cls, text):           # another way to build a Date
+        d, m, y = map(int, text.split("-"))
+        return cls(d, m, y)
+
+    @staticmethod
+    def is_leap(year):                    # plain helper
+        return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+print(Date.from_string("22-10-2026").show())   # 22/10/2026
+print(Date.is_leap(2024))                      # True</code></pre>
+<div class="note"><b>Remember:</b> the classic use of <code>@classmethod</code> is an <b>alternative constructor</b>, like <code>from_string</code> or <code>from_json</code>.</div>
+</section>
+
+<section id="s23">
+<h3>23. Dunder (Magic) Methods</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Dunder</b> means "double underscore", like <code>__init__</code>. These special methods let your objects work with Python's built-in tools: <code>print</code>, <code>len</code>, <code>+</code>, <code>==</code>, <code>for</code> loops.</p>
+<p class="analogy">They are plugs that fit Python's sockets. Add the <code>__len__</code> plug, and <code>len()</code> works on your object.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Method</th><th>Runs when you write</th></tr>
+<tr><td><code>__init__</code></td><td><code>Thing()</code></td></tr>
+<tr><td><code>__str__</code></td><td><code>print(x)</code>, <code>str(x)</code> — friendly text for users</td></tr>
+<tr><td><code>__repr__</code></td><td>in the console, <code>repr(x)</code> — exact text for developers</td></tr>
+<tr><td><code>__len__</code></td><td><code>len(x)</code></td></tr>
+<tr><td><code>__eq__</code>, <code>__lt__</code></td><td><code>x == y</code>, <code>x &lt; y</code></td></tr>
+<tr><td><code>__add__</code></td><td><code>x + y</code></td></tr>
+<tr><td><code>__getitem__</code></td><td><code>x[0]</code></td></tr>
+<tr><td><code>__iter__</code>, <code>__next__</code></td><td><code>for item in x</code></td></tr>
+<tr><td><code>__contains__</code></td><td><code>item in x</code></td></tr>
+<tr><td><code>__call__</code></td><td><code>x()</code> — call the object like a function</td></tr>
+<tr><td><code>__enter__</code>, <code>__exit__</code></td><td><code>with x:</code></td></tr>
+<tr><td><code>__hash__</code></td><td>using x as a dict key or in a set</td></tr>
+</table>
+</div>
+<pre><code>class Money:
+    def __init__(self, amount):
+        self.amount = amount
+    def __add__(self, other):
+        return Money(self.amount + other.amount)
+    def __eq__(self, other):
+        return self.amount == other.amount
+    def __repr__(self):
+        return f"Money({self.amount})"
+
+print(Money(5) + Money(7))    # Money(12)
+print(Money(5) == Money(5))   # True</code></pre>
+<div class="note"><b>Remember:</b> <code>__str__</code> is for users, <code>__repr__</code> is for developers. If you write only one, write <code>__repr__</code>.</div>
+</section>
+
+<section id="s24">
+<h3>24. Dataclasses &amp; Abstract Classes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>dataclass</b> writes the boring code for you (<code>__init__</code>, <code>__repr__</code>, <code>__eq__</code>) for classes that mainly hold data. An <b>abstract class</b> is a template that says "every child must have these methods".</p>
+<p class="analogy">Dataclass = a form with ready-made boxes, you only list the fields. Abstract class = a job description: "anyone in this role must be able to do X and Y".</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>@dataclass</code> from the <code>dataclasses</code> module. List the fields with type hints.</li>
+<li><code>@dataclass(frozen=True)</code> makes it immutable (and hashable).</li>
+<li>Use <code>field(default_factory=list)</code> for list defaults — never <code>= []</code>.</li>
+<li>Abstract class: inherit from <code>ABC</code>, mark methods with <code>@abstractmethod</code>. You can't create an object of it directly.</li>
+<li>A child that forgets an abstract method also can't be created — Python raises <code>TypeError</code>.</li>
+</ul>
+<pre><code>from dataclasses import dataclass, field
+from abc import ABC, abstractmethod
+
+@dataclass
+class User:
+    name: str
+    age: int = 0
+    tags: list = field(default_factory=list)
+
+print(User("Ada", 30))   # User(name='Ada', age=30, tags=[])
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+    def area(self):
+        return self.side ** 2
+
+Shape()          # TypeError: can't instantiate abstract class
+Square(3).area() # 9</code></pre>
+<div class="note"><b>Remember:</b> for simple "data holder" classes in real projects, reach for <code>@dataclass</code> first.</div>
+</section>
+
+<!-- ================= ADVANCED ================= -->
+<div class="part">Part 5 — Advanced</div>
+
+<section id="s25">
+<h3>25. Iterators &amp; Generators</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <b>iterator</b> gives you items one at a time. A <b>generator</b> is the easy way to make one: a function that uses <code>yield</code> instead of <code>return</code>.</p>
+<p class="analogy">A list is a full box of chocolates — all made up front. A generator is a chocolate machine — it makes the next one only when you ask. Much less space needed.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Iterable</b>: something you can loop over (list, str, dict). It has <code>__iter__</code>.</li>
+<li><b>Iterator</b>: the object that remembers where you are. It has <code>__next__</code>. When finished, it raises <code>StopIteration</code>.</li>
+<li><code>iter(x)</code> gets an iterator; <code>next(it)</code> gets the next item. A <code>for</code> loop does this for you.</li>
+<li><code>yield</code> gives a value and <b>pauses</b> the function. The next call continues from the same spot.</li>
+<li>Generators are <b>lazy</b>: they use almost no memory, even for millions of items. Great for big files.</li>
+<li>A generator can be used <b>only once</b>. After it ends, it is empty.</li>
+<li><code>yield from other_gen</code> passes on all values from another generator.</li>
+</ul>
+<pre><code>def count_up(limit):
+    n = 1
+    while n &lt;= limit:
+        yield n          # pause here, hand back n
+        n += 1
+
+gen = count_up(3)
+print(next(gen))    # 1
+print(next(gen))    # 2
+print(list(gen))    # [3]   (what's left)
+print(list(gen))    # []    (used up)
+
+def read_big_file(path):
+    with open(path) as f:
+        for line in f:       # one line in memory at a time
+            yield line.strip()</code></pre>
+<div class="note"><b>Remember:</b> <code>return</code> ends a function. <code>yield</code> pauses it. Generators = memory saving.</div>
+</section>
+
+<section id="s26">
+<h3>26. Exceptions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <b>exception</b> is an error that happens while the program runs. You can <b>catch</b> it and handle it, instead of letting the program crash.</p>
+<p class="analogy">A safety net under a tightrope. If the walker slips (an error), the net catches them, and the show goes on.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>try</code>: code that might fail. <code>except</code>: what to do if it fails.</li>
+<li><code>else</code>: runs only if there was <b>no</b> error. <code>finally</code>: <b>always</b> runs (good for cleanup).</li>
+<li>Catch <b>specific</b> errors: <code>except ValueError</code>. A bare <code>except:</code> hides real bugs.</li>
+<li><code>raise</code> throws an error yourself. <code>raise</code> alone (inside except) re-throws the same one.</li>
+<li>Make your own error by inheriting from <code>Exception</code>.</li>
+<li>Common ones: <code>ValueError</code>, <code>TypeError</code>, <code>KeyError</code>, <code>IndexError</code>, <code>AttributeError</code>, <code>ZeroDivisionError</code>, <code>FileNotFoundError</code>.</li>
+<li><b>EAFP</b> ("easier to ask forgiveness than permission"): Python style is to just try and catch the error, instead of checking everything first.</li>
+</ul>
+<pre><code>class InsufficientFunds(Exception):
+    pass
+
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise InsufficientFunds(f"need {amount}, have {balance}")
+    return balance - amount
+
+try:
+    value = int(input("Amount: "))
+    withdraw(100, value)
+except ValueError:
+    print("Please type a number")
+except InsufficientFunds as e:
+    print("Error:", e)
+else:
+    print("Done")
+finally:
+    print("Thank you")       # always printed</code></pre>
+<div class="note"><b>Remember:</b> try → except → else → finally. Else = no error. Finally = always.</div>
+</section>
+
+<section id="s27">
+<h3>27. Context Managers (with)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The <code>with</code> statement sets something up, lets you use it, and then <b>always</b> cleans up after — even if an error happens.</p>
+<p class="analogy">A hotel key card. You check in (setup), use the room, and on check-out the card stops working automatically (cleanup). You can't forget.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Most common: <code>with open("file.txt") as f:</code> — the file closes by itself.</li>
+<li>Also used for database connections, locks, and temporary settings.</li>
+<li>A class becomes a context manager with <code>__enter__</code> (setup) and <code>__exit__</code> (cleanup).</li>
+<li>Easier way: <code>@contextlib.contextmanager</code> with a generator. Code before <code>yield</code> = setup, after = cleanup.</li>
+</ul>
+<pre><code>from contextlib import contextmanager
+import time
+
+@contextmanager
+def timer(label):
+    start = time.time()
+    try:
+        yield                     # the "with" block runs here
+    finally:
+        print(f"{label}: {time.time() - start:.2f}s")
+
+with timer("loading"):
+    time.sleep(1)                 # loading: 1.00s</code></pre>
+<div class="note"><b>Remember:</b> "<code>with</code> guarantees cleanup" — that's the one line to say in an interview.</div>
+</section>
+
+<section id="s28">
+<h3>28. Modules, Packages &amp; venv</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>module</b> is one <code>.py</code> file. A <b>package</b> is a folder of modules. <b>pip</b> installs packages other people wrote. A <b>virtual environment</b> keeps each project's packages separate.</p>
+<p class="analogy">Modules are chapters, a package is a book. A virtual environment is a separate bookshelf for each project, so books from one project don't mix with another.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>import math</code>, <code>from math import sqrt</code>, <code>import numpy as np</code>.</li>
+<li>Avoid <code>from x import *</code> — you can't tell where names came from.</li>
+<li>A module's code runs <b>once</b>, the first time it's imported. Later imports reuse it.</li>
+<li><code>if __name__ == "__main__":</code> — code inside runs only when you run the file directly, not when it is imported.</li>
+<li><code>__init__.py</code> marks a folder as a package (optional since 3.3, but still common).</li>
+<li>Create a venv: <code>python -m venv .venv</code>, then activate it: <code>source .venv/bin/activate</code>.</li>
+<li>Save your packages: <code>pip freeze &gt; requirements.txt</code>. Install them again: <code>pip install -r requirements.txt</code>.</li>
+<li>Newer tools: <code>poetry</code> and <code>uv</code> do the same job with lock files.</li>
+</ul>
+<pre><code># utils.py
+def add(a, b):
+    return a + b
+
+if __name__ == "__main__":
+    print(add(2, 3))     # runs only with: python utils.py
+
+# app.py
+from utils import add    # the test print above does NOT run
+print(add(10, 5))</code></pre>
+<div class="note"><b>Remember:</b> one venv per project. Never install project packages into the system Python.</div>
+</section>
+
+<section id="s29">
+<h3>29. Type Hints</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Type hints</b> are labels that say what type a value should be. Python does <b>not</b> check them when the code runs. Tools like <b>mypy</b> and your editor check them for you.</p>
+<p class="analogy">They are like labels on kitchen jars: "sugar", "salt". The jar won't stop you putting salt in the sugar jar, but the label helps everyone avoid mistakes.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Syntax: <code>def greet(name: str, times: int = 1) -&gt; str:</code></li>
+<li>Collections: <code>list[int]</code>, <code>dict[str, float]</code>, <code>tuple[int, int]</code> (3.9+).</li>
+<li>"Might be None": <code>str | None</code> (3.10+) or <code>Optional[str]</code>.</li>
+<li>"One of many": <code>int | str</code> or <code>Union[int, str]</code>.</li>
+<li><code>Any</code> turns checking off for that value.</li>
+<li>Frameworks use them for real work: <b>FastAPI</b> and <b>Pydantic</b> read hints to check request data.</li>
+</ul>
+<pre><code>def average(nums: list[float]) -&gt; float:
+    return sum(nums) / len(nums)
+
+def find_user(user_id: int) -&gt; dict | None:
+    ...
+
+average(["a", "b"])   # runs and fails at runtime; mypy warns BEFORE you run</code></pre>
+<div class="note"><b>Remember:</b> type hints are for humans and tools, not for Python at runtime.</div>
+</section>
+
+<section id="s30">
+<h3>30. Files &amp; JSON</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Python can read and write files easily. <b>JSON</b> is the common text format to save or send data (APIs use it everywhere).</p>
+<p class="analogy">A file is a notebook on a shelf. <code>open</code> takes it off the shelf. <code>with</code> makes sure it goes back. JSON is a standard way of writing, so any app can read your notebook.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Modes: <code>"r"</code> read, <code>"w"</code> write (erases old content!), <code>"a"</code> append, <code>"b"</code> binary (images).</li>
+<li><code>f.read()</code> all text, <code>f.readlines()</code> list of lines, <code>for line in f</code> one line at a time (best for big files).</li>
+<li><code>json.dumps(obj)</code> → Python to JSON text. <code>json.loads(text)</code> → JSON text to Python.</li>
+<li><code>json.dump(obj, f)</code> / <code>json.load(f)</code> — same, but with a file.</li>
+<li>Use <code>pathlib.Path</code> for file paths — cleaner than joining strings.</li>
+<li>For CSV, use the <code>csv</code> module or pandas.</li>
+</ul>
+<pre><code>import json
+from pathlib import Path
+
+data = {"name": "Ada", "skills": ["python", "sql"]}
+
+with open("user.json", "w") as f:
+    json.dump(data, f, indent=2)
+
+with open("user.json") as f:
+    loaded = json.load(f)
+print(loaded["skills"])          # ['python', 'sql']
+
+text = Path("user.json").read_text()   # quick one-liner</code></pre>
+<div class="note"><b>Remember:</b> <code>dumps</code>/<code>loads</code> with an <b>s</b> = <b>s</b>tring. Without s = file.</div>
+</section>
+
+<!-- ================= UNDER THE HOOD ================= -->
+<div class="part">Part 6 — Under the Hood</div>
+
+<section id="s31">
+<h3>31. Memory &amp; Garbage Collection</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Python cleans up memory for you. When nothing points to an object any more, Python deletes it. This is <b>garbage collection</b>.</p>
+<p class="analogy">Think of balloons held by strings. Each name is a string. When the last string is let go, the balloon floats away (memory is freed).</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Reference counting</b>: each object counts how many names point to it. At 0, it is freed straight away.</li>
+<li><code>sys.getrefcount(x)</code> shows the count (it's one higher, because the call itself adds one).</li>
+<li><b>Problem</b>: two objects pointing at each other (a cycle) never reach 0.</li>
+<li><b>Cycle collector</b> (the <code>gc</code> module) runs now and then to find and free such cycles. It groups objects into 3 generations — young objects are checked more often.</li>
+<li><code>del x</code> removes the <b>name</b>, not the object. The object goes only when its count is 0.</li>
+<li><b>Interning</b>: CPython reuses some objects to save memory — small ints from -5 to 256 and many short strings. That's why <code>is</code> sometimes "works" on numbers. Don't rely on it.</li>
+<li>Memory is managed in a private heap. Small objects come from Python's own fast allocator (pymalloc).</li>
+</ul>
+<pre><code>a = 256
+b = 256
+print(a is b)    # True  (cached small int)
+
+a = 1000
+b = 1000
+print(a is b)    # may be False — never use "is" for numbers</code></pre>
+<div class="note"><b>Remember:</b> Python's GC = reference counting (main) + cycle collector (backup).</div>
+</section>
+
+<section id="s32">
+<h3>32. The GIL &amp; Concurrency</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The <b>GIL</b> (Global Interpreter Lock) is a lock in CPython that lets only <b>one thread run Python code at a time</b>. So threads don't make CPU-heavy work faster.</p>
+<p class="analogy">One kitchen with one knife. Many cooks (threads) can be in the kitchen, but only the one holding the knife can chop. While one cook waits for the oven (waiting for I/O), they hand the knife to someone else.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>The GIL exists to keep reference counting safe and simple.</li>
+<li>The GIL is <b>released</b> while waiting for I/O (network, disk, sleep). So threads still help for I/O work.</li>
+<li><b>I/O-bound</b> work (API calls, downloads, DB queries) → <code>threading</code> or <code>asyncio</code>.</li>
+<li><b>CPU-bound</b> work (maths, image processing) → <code>multiprocessing</code>. Each process has its own Python and its own GIL, so it uses all CPU cores.</li>
+<li><code>concurrent.futures</code> gives one simple API for both: <code>ThreadPoolExecutor</code> and <code>ProcessPoolExecutor</code>.</li>
+<li>NumPy and similar libraries run heavy work in C and release the GIL, so they're fast anyway.</li>
+<li>News: Python 3.13 added an optional <b>free-threaded</b> build with no GIL, and 3.14 made it officially supported. The normal Python you install still has the GIL.</li>
+</ul>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Tool</th><th>Best for</th><th>How it works</th></tr>
+<tr><td><code>threading</code></td><td>I/O-bound</td><td>Many threads, one process, share memory, one GIL</td></tr>
+<tr><td><code>asyncio</code></td><td>Lots of I/O (1000s of connections)</td><td>One thread, tasks take turns at each <code>await</code></td></tr>
+<tr><td><code>multiprocessing</code></td><td>CPU-bound</td><td>Many processes, separate memory, true parallel work</td></tr>
+</table>
+</div>
+<pre><code>from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
+import requests
+
+urls = ["https://example.com"] * 10
+
+with ThreadPoolExecutor(max_workers=5) as pool:      # I/O → threads
+    pages = list(pool.map(requests.get, urls))
+
+def heavy(n):
+    return sum(i * i for i in range(n))
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor() as pool:              # CPU → processes
+        print(list(pool.map(heavy, [10**6] * 4)))</code></pre>
+<div class="note"><b>Remember:</b> waiting → threads or asyncio. Calculating → multiprocessing.</div>
+</section>
+
+<section id="s33">
+<h3>33. async / await</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>asyncio</b> runs many tasks in <b>one thread</b>. When a task has to wait (for a network reply), it steps aside with <code>await</code> and another task runs.</p>
+<p class="analogy">One waiter, many tables. The waiter takes an order, and while the kitchen cooks, serves other tables. They don't stand still waiting for one dish.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>async def</code> makes a <b>coroutine</b> function. Calling it does not run it — it gives a coroutine object.</li>
+<li><code>await</code> runs a coroutine and waits for its result, letting others run meanwhile.</li>
+<li><code>asyncio.run(main())</code> starts the <b>event loop</b>.</li>
+<li><code>asyncio.gather(a(), b())</code> runs many coroutines at the same time.</li>
+<li>Never call slow blocking code (like <code>time.sleep</code> or <code>requests.get</code>) inside async code — it freezes everything. Use <code>asyncio.sleep</code>, <code>httpx</code>, <code>aiohttp</code>.</li>
+<li><b>FastAPI</b> is built on this.</li>
+</ul>
+<pre><code>import asyncio
+
+async def fetch(name, seconds):
+    await asyncio.sleep(seconds)     # pretend network wait
+    return f"{name} done"
+
+async def main():
+    results = await asyncio.gather(
+        fetch("A", 2),
+        fetch("B", 2),
+        fetch("C", 2),
+    )
+    print(results)                   # all 3 finish in ~2s, not 6s
+
+asyncio.run(main())</code></pre>
+<div class="note"><b>Remember:</b> async is about <b>waiting well</b>, not about using more CPU.</div>
+</section>
+
+<section id="s34">
+<h3>34. Writing Pythonic Code</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Pythonic</b> code uses Python's own style and tools, so it is short and easy to read. Interviewers notice it.</p>
+<p class="analogy">It is like speaking a language like a local, not translating word by word from another language.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Instead of</th><th>Write</th></tr>
+<tr><td><code>for i in range(len(xs)): print(xs[i])</code></td><td><code>for x in xs: print(x)</code></td></tr>
+<tr><td><code>if len(xs) == 0:</code></td><td><code>if not xs:</code></td></tr>
+<tr><td><code>if x == None:</code></td><td><code>if x is None:</code></td></tr>
+<tr><td><code>temp = a; a = b; b = temp</code></td><td><code>a, b = b, a</code></td></tr>
+<tr><td>loop + append</td><td>list comprehension</td></tr>
+<tr><td><code>f = open(...); ...; f.close()</code></td><td><code>with open(...) as f:</code></td></tr>
+<tr><td><code>"Hi " + name + "!"</code></td><td><code>f"Hi {name}!"</code></td></tr>
+<tr><td><code>if key in d: v = d[key] else: v = 0</code></td><td><code>v = d.get(key, 0)</code></td></tr>
+<tr><td>manual counting dict</td><td><code>Counter(items)</code></td></tr>
+<tr><td><code>if x &gt; 0 and x &lt; 10</code></td><td><code>if 0 &lt; x &lt; 10</code></td></tr>
+<tr><td>loop to check any/all</td><td><code>any(...)</code>, <code>all(...)</code></td></tr>
+</table>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>PEP 8</b> is the style guide: 4 spaces, snake_case, lines under ~79–99 characters.</li>
+<li>Type <code>import this</code> in Python to read "The Zen of Python". Key line: "Readability counts."</li>
+<li>Tools: <b>black</b> or <b>ruff</b> to format, <b>ruff</b> / <b>flake8</b> to lint, <b>pytest</b> to test.</li>
+</ul>
+<div class="note"><b>Remember:</b> if your code looks like Java or C written in Python, there is usually a shorter, clearer way.</div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="tricky">
+<h3>Tricky Outputs</h3>
+<p>Interviewers love "what does this print?". Try each one before reading the answer.</p>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Code</th><th>Output</th><th>Why</th></tr>
+<tr><td><code>print(0.1 + 0.2 == 0.3)</code></td><td><code>False</code></td><td>Floats are not exact in binary.</td></tr>
+<tr><td><code>print(-7 // 2)</code></td><td><code>-4</code></td><td><code>//</code> rounds down, not toward zero.</td></tr>
+<tr><td><code>print([1, 2] * 2)</code></td><td><code>[1, 2, 1, 2]</code></td><td><code>*</code> repeats a list.</td></tr>
+<tr><td><code>print(bool("False"))</code></td><td><code>True</code></td><td>Any non-empty string is truthy.</td></tr>
+<tr><td><code>print(type({}))</code></td><td><code>&lt;class 'dict'&gt;</code></td><td><code>{}</code> is an empty dict, not a set.</td></tr>
+<tr><td><code>print([].sort())</code></td><td><code>None</code></td><td><code>sort()</code> works in place and returns None.</td></tr>
+<tr><td><code>print("a" * 0 or "x")</code></td><td><code>x</code></td><td><code>""</code> is falsy, so <code>or</code> returns the right side.</td></tr>
+<tr><td><code>t = (1, [2]); t[1].append(3); print(t)</code></td><td><code>(1, [2, 3])</code></td><td>The tuple can't change, but the list inside it can.</td></tr>
+<tr><td><code>print(True + True)</code></td><td><code>2</code></td><td><code>bool</code> is a child of <code>int</code>. True = 1.</td></tr>
+<tr><td><code>x = [1,2,3]; print(x[10:])</code></td><td><code>[]</code></td><td>Slicing never raises IndexError.</td></tr>
+<tr><td><code>print(round(2.5), round(3.5))</code></td><td><code>2 4</code></td><td>"Banker's rounding": .5 goes to the nearest even number.</td></tr>
+<tr><td><code>d = {1: "a", 1.0: "b"}; print(d)</code></td><td><code>{1: 'b'}</code></td><td><code>1 == 1.0</code> and same hash, so it's the same key.</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> also revise the mutable default argument (topic 13), late binding closures (17) and <code>[[0]*3]*3</code> (12).</div>
+</section>
+
+<section id="rev">
+<h3>Quick Revision</h3>
+<p>One-line answers to the questions asked most often. Say the simple answer first, then give an example.</p>
+<h4>Basics</h4>
+<ul>
+<li><b>Is Python compiled or interpreted?</b> Both: compiled to bytecode, then the PVM interprets it.</li>
+<li><b>List vs tuple?</b> List can change, tuple can't. Tuple is hashable and a bit faster.</li>
+<li><b>Mutable vs immutable?</b> Mutable can change in place (list, dict, set). Immutable can't (int, str, tuple).</li>
+<li><b><code>==</code> vs <code>is</code>?</b> Same value vs same object.</li>
+<li><b>What is <code>None</code>?</b> A special object that means "no value". Check with <code>is None</code>.</li>
+<li><b>Why are dict lookups fast?</b> Dicts are hash tables, so get/set is O(1) on average.</li>
+<li><b>Shallow vs deep copy?</b> Shallow copies the outer box only. Deep copies everything inside too.</li>
+<li><b>What is slicing?</b> Taking a part: <code>s[start:stop:step]</code>. Stop is not included.</li>
+</ul>
+<h4>Functions</h4>
+<ul>
+<li><b>*args vs **kwargs?</b> Extra positional args as a tuple vs extra named args as a dict.</li>
+<li><b>What is a lambda?</b> A one-line function with no name.</li>
+<li><b>What is a closure?</b> An inner function that remembers outer variables.</li>
+<li><b>What is a decorator?</b> A function that wraps another to add behaviour without changing it.</li>
+<li><b>Mutable default argument problem?</b> Defaults are made once, so a list default is shared between calls. Use <code>None</code>.</li>
+<li><b>Is Python pass-by-value or by-reference?</b> Neither — "pass by object reference".</li>
+<li><b>What is LEGB?</b> The order Python looks up names: Local, Enclosing, Global, Built-in.</li>
+</ul>
+<h4>OOP</h4>
+<ul>
+<li><b>What is <code>self</code>?</b> The current object, passed automatically to methods.</li>
+<li><b><code>__init__</code> vs <code>__new__</code>?</b> <code>__new__</code> creates the object, <code>__init__</code> sets it up.</li>
+<li><b>classmethod vs staticmethod?</b> classmethod gets the class (<code>cls</code>). staticmethod gets nothing.</li>
+<li><b>What is MRO?</b> The order Python checks parent classes in multiple inheritance.</li>
+<li><b>Does Python have private variables?</b> No. <code>_x</code> is a convention; <code>__x</code> triggers name mangling.</li>
+<li><b><code>__str__</code> vs <code>__repr__</code>?</b> Friendly text for users vs exact text for developers.</li>
+<li><b>What is duck typing?</b> Care about what an object can do, not what class it is.</li>
+</ul>
+<h4>Advanced</h4>
+<ul>
+<li><b>Iterator vs generator?</b> A generator is an easy way to write an iterator, using <code>yield</code>.</li>
+<li><b>Why use generators?</b> They make values one at a time, so they save memory.</li>
+<li><b>What does <code>with</code> do?</b> Runs setup and guarantees cleanup, even after errors.</li>
+<li><b>What is the GIL?</b> A lock that lets only one thread run Python code at a time in CPython.</li>
+<li><b>Threads vs processes in Python?</b> Threads for I/O work. Processes for CPU work.</li>
+<li><b>How does Python manage memory?</b> Reference counting plus a cycle-finding garbage collector.</li>
+<li><b>What is <code>if __name__ == "__main__"</code>?</b> Runs the code only when the file is run directly, not imported.</li>
+<li><b>What is a virtual environment?</b> A separate folder of packages for one project.</li>
+</ul>
+<div class="note"><b>Remember:</b> next, read the <a href="python-frameworks.html">frameworks notes</a> (Flask, Django, FastAPI). The full interview Q&amp;A page is coming soon.</div>
+</section>
+
+<section id="road">
+<h3>Learning Path</h3>
+<p>Go step by step. Write small programs at every step — reading alone is not enough.</p>
+<ol>
+<li><b>Basics</b> — variables, types, strings, if/else, loops (topics 1–6).</li>
+<li><b>Data structures</b> — list, tuple, dict, set, comprehensions (7–12). Solve 20 easy problems with them.</li>
+<li><b>Functions</b> — args, scope, lambda, closures, decorators (13–18).</li>
+<li><b>OOP</b> — classes, inheritance, dunder methods, dataclasses (19–24). Build a small bank or library system.</li>
+<li><b>Advanced</b> — generators, exceptions, <code>with</code>, modules, type hints, files (25–30).</li>
+<li><b>Under the hood</b> — memory, the GIL, asyncio (31–33). These are the "senior" questions.</li>
+<li><b>Tools</b> — venv, pip, pytest, git. Write tests for your small projects.</li>
+<li><b>Pick a framework</b> — Flask (simple) or FastAPI (modern APIs) for backend, Django for full websites, pandas for data. See the <a href="python-frameworks.html">frameworks notes</a>.</li>
+<li><b>Project</b> — a REST API with a database, login and tests. Put it on GitHub.</li>
+<li><b>Practise</b> — the "Tricky Outputs" and "Quick Revision" above until you can answer without looking.</li>
+</ol>
+<div class="note"><b>Remember:</b> in interviews, Python questions are mostly about mutability, functions (closures, decorators), OOP, generators and the GIL. Know those five areas very well.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

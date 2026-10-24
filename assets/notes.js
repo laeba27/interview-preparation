@@ -38,7 +38,7 @@
   /* [ toggles the sidebar — but not while typing in the filter box */
   document.addEventListener("keydown", (e) => {
     if (e.key !== "[" || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+    if (/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
     set(!body.classList.contains("nav-collapsed"));
   });
 })();
@@ -113,13 +113,14 @@
   const tabs = [...document.querySelectorAll(".tab")];
   if (!tabs.length) return;
   const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+  const NS = document.body.dataset.store || "cheat";              // each page keeps its own tab + ticks
   const show = (i) => {
     tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
     panels.forEach((p, j) => p && (p.hidden = i !== j));
     const key = tabs[i].id.replace("tab-", "");                  // sidebar shows only this level's topics
     document.querySelectorAll("aside [data-tab]").forEach(el =>
       el.classList.toggle("tab-off", el.dataset.tab !== key));
-    try { localStorage.setItem("cheat-tab", tabs[i].id); } catch (e) {}
+    try { localStorage.setItem(NS + "-tab", tabs[i].id); } catch (e) {}
   };
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => show(i));
@@ -131,12 +132,12 @@
     });
   });
   let saved = null;
-  try { saved = localStorage.getItem("cheat-tab"); } catch (e) {}
+  try { saved = localStorage.getItem(NS + "-tab"); } catch (e) {}
   show(Math.max(0, tabs.findIndex(t => t.id === saved)));
 
   /* "Solved" checkbox on every problem, remembered in this browser */
   let done = {};
-  try { done = JSON.parse(localStorage.getItem("cheat-solved") || "{}"); } catch (e) {}
+  try { done = JSON.parse(localStorage.getItem(NS + "-solved") || "{}"); } catch (e) {}
   const items = [...document.querySelectorAll("details.lc")];
   const refresh = () => panels.forEach(p => {
     if (!p) return;
@@ -161,10 +162,136 @@
       const on = btn.getAttribute("aria-pressed") !== "true";
       set(on);
       if (on) done[id] = true; else delete done[id];
-      try { localStorage.setItem("cheat-solved", JSON.stringify(done)); } catch (e) {}
+      try { localStorage.setItem(NS + "-solved", JSON.stringify(done)); } catch (e) {}
       refresh();
     });
     d.querySelector("summary").appendChild(btn);
   });
   refresh();
+
+  /* A link to a problem (sidebar or #hash) switches to its tab and opens it */
+  const reveal = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    const i = panels.findIndex(p => p && p.contains(el));
+    if (i >= 0 && panels[i].hidden) show(i);
+    if (el.matches("details.lc")) el.open = true;
+    el.scrollIntoView();
+  };
+  window.addEventListener("hashchange", reveal);
+  reveal();
+  window.addEventListener("beforeprint", () =>
+    document.querySelectorAll("details.lc, details.reveal").forEach(d => d.open = true));
+})();
+
+/* Roadmap pages: "Done" tick on every topic, progress per part, overall and in the sidebar */
+(function roadmap(){
+  const items = [...document.querySelectorAll("details.rm")];
+  if (!items.length) return;
+  const KEY = "roadmap-" + (document.body.dataset.roadmap || "page");
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+
+  const sections = [...document.querySelectorAll("section.rm-sec")];
+  const setBar = (el, n, all) => {
+    if (!el) return;
+    el.querySelector(".fill").style.width = all ? (100 * n / all) + "%" : "0";
+    el.querySelector(".count").textContent = n + " / " + all + " done";
+  };
+
+  /* map of all parts at the top, built from the sections themselves */
+  const map = document.getElementById("rmMap");
+  const tiles = sections.map((s, i) => {
+    if (!map) return null;
+    const a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.innerHTML = '<span class="rm-map-n"></span><span class="rm-map-t"></span><span class="rm-map-c"></span><span class="rm-map-bar"><i></i></span>';
+    a.querySelector(".rm-map-n").textContent = i + 1;
+    a.querySelector(".rm-map-t").textContent = (s.querySelector(".part")?.textContent || s.id).replace(/^Part \d+\s*[—-]\s*/, "");
+    map.appendChild(a);
+    return a;
+  });
+
+  const refresh = () => {
+    sections.forEach((s, i) => {
+      const all = s.querySelectorAll("details.rm").length;
+      const n = s.querySelectorAll("details.rm.done").length;
+      setBar(s.querySelector(".progress"), n, all);
+      const side = document.querySelector('aside a[href="#' + s.id + '"]');
+      if (side) {
+        side.classList.toggle("rm-complete", all > 0 && n === all);
+        const c = side.querySelector(".rm-n");
+        if (c) c.textContent = n + "/" + all;
+      }
+      const t = tiles[i];
+      if (t) {
+        t.classList.toggle("rm-complete", all > 0 && n === all);
+        t.querySelector(".rm-map-c").textContent = n + " / " + all;
+        t.querySelector(".rm-map-bar i").style.width = all ? (100 * n / all) + "%" : "0";
+      }
+    });
+    setBar(document.querySelector(".rm-total"), document.querySelectorAll("details.rm.done").length, items.length);
+  };
+
+  const buttons = items.map(d => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "solved";
+    btn.innerHTML = '<span class="box" aria-hidden="true"></span>Done';
+    btn.set = (on) => {
+      btn.setAttribute("aria-pressed", String(on));
+      d.classList.toggle("done", on);
+    };
+    btn.set(!!done[d.id]);
+    btn.addEventListener("click", e => {
+      e.preventDefault(); e.stopPropagation();                     // don't open/close the topic
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      btn.set(on);
+      if (on) done[d.id] = true; else delete done[d.id];
+      save();
+      refresh();
+    });
+    d.querySelector("summary").appendChild(btn);
+    return btn;
+  });
+  refresh();
+
+  /* open the topic a link points at, e.g. backend-roadmap.html#rm-2-3 */
+  const openHash = () => {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.matches("details.rm")) { el.open = true; el.scrollIntoView(); }
+  };
+  openHash();
+  window.addEventListener("hashchange", openHash);
+
+  const expand = document.getElementById("rmExpand");
+  if (expand) {
+    const label = () => expand.textContent = items.every(d => d.open) ? "Collapse all" : "Expand all";
+    expand.onclick = () => {
+      const open = !items.every(d => d.open);
+      items.forEach(d => d.open = open);
+      label();
+    };
+    items.forEach(d => d.addEventListener("toggle", label));
+  }
+
+  const hide = document.getElementById("rmHideDone");
+  if (hide) hide.onclick = () => {
+    const on = !document.body.classList.contains("rm-hide-done");
+    document.body.classList.toggle("rm-hide-done", on);
+    hide.setAttribute("aria-pressed", String(on));
+    hide.textContent = on ? "Show done" : "Hide done";
+  };
+
+  const reset = document.getElementById("rmReset");
+  if (reset) reset.onclick = () => {
+    if (!confirm("Clear every Done tick on this page?")) return;
+    done = {};
+    save();
+    buttons.forEach(b => b.set(false));
+    refresh();
+  };
+
+  window.addEventListener("beforeprint", () => items.forEach(d => d.open = true));
 })();

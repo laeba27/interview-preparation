@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Frameworks — Notes</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Start Here</h2>
+  <nav>
+    <a href="#s1">1 · What a Framework Is</a>
+    <a href="#s2">2 · WSGI vs ASGI</a>
+    <a href="#s3">3 · Flask vs Django vs FastAPI</a>
+  </nav>
+  <h2>Flask</h2>
+  <nav>
+    <a href="#s4">4 · Flask Basics</a>
+    <a href="#s5">5 · Routes &amp; Requests</a>
+    <a href="#s6">6 · Templates (Jinja2)</a>
+    <a href="#s7">7 · Blueprints &amp; App Factory</a>
+    <a href="#s8">8 · Contexts, g &amp; Sessions</a>
+    <a href="#s9">9 · Flask Extensions</a>
+  </nav>
+  <h2>Django</h2>
+  <nav>
+    <a href="#s10">10 · Django Basics &amp; MVT</a>
+    <a href="#s11">11 · Project vs App</a>
+    <a href="#s12">12 · Models &amp; the ORM</a>
+    <a href="#s13">13 · ORM Queries &amp; N+1</a>
+    <a href="#s14">14 · Migrations</a>
+    <a href="#s15">15 · URLs &amp; Views</a>
+    <a href="#s16">16 · Templates &amp; Forms</a>
+    <a href="#s17">17 · Admin &amp; Auth</a>
+    <a href="#s18">18 · Middleware &amp; Signals</a>
+    <a href="#s19">19 · Django REST Framework</a>
+  </nav>
+  <h2>FastAPI</h2>
+  <nav>
+    <a href="#s20">20 · FastAPI Basics</a>
+    <a href="#s21">21 · Path, Query &amp; Body</a>
+    <a href="#s22">22 · Pydantic Models</a>
+    <a href="#s23">23 · Dependency Injection</a>
+    <a href="#s24">24 · async in FastAPI</a>
+    <a href="#s25">25 · Auth, Errors &amp; Middleware</a>
+  </nav>
+  <h2>Shared Tools</h2>
+  <nav>
+    <a href="#s26">26 · SQLAlchemy</a>
+    <a href="#s27">27 · Testing with pytest</a>
+    <a href="#s28">28 · Background Jobs (Celery)</a>
+    <a href="#s29">29 · Deployment</a>
+  </nav>
+  <h2>Data Libraries</h2>
+  <nav>
+    <a href="#s30">30 · NumPy</a>
+    <a href="#s31">31 · pandas</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#compare">Big Comparison Table</a>
+    <a href="#rev">Quick Revision</a>
+    <a href="#road">Learning Path</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="python.html">Python</a></li><li><span aria-current="page">Frameworks</span></li></ol></nav>
+<header class="top">
+  <h1>Python Frameworks — Notes</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="python.html">Python Notes</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Flask, Django and FastAPI, plus the tools used with them, in simple words. Read the <a href="python.html">Python notes</a> first, especially decorators, classes, type hints and async.</p>
+
+<!-- ================= START HERE ================= -->
+<div class="part">Part 1 — Start Here</div>
+
+<section id="s1">
+<h3>1. What a Framework Is</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>framework</b> is ready-made code that does the common, boring parts of building an app. You fill in only your own logic.</p>
+<p class="analogy">Building a house from scratch means making your own bricks. A framework hands you the walls, doors and plumbing. You only decide the rooms and the paint.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>A <b>web framework</b> handles: reading the request, matching the URL to your function (<b>routing</b>), sending the response, and often database, login and security.</li>
+<li><b>Library vs framework</b>: you call a library (<code>requests.get(...)</code>). A framework calls <b>your</b> code (it runs your view when a URL is hit). This is called <b>inversion of control</b>.</li>
+<li><b>Micro framework</b> (Flask): small core, you add pieces you need.</li>
+<li><b>Full-stack / "batteries included"</b> (Django): almost everything is built in.</li>
+<li><b>API-first</b> (FastAPI): made for building JSON APIs fast, with checking and docs for free.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 640 170" role="img" aria-label="A browser sends a request to the web server, which passes it to the framework, which calls your view function; the response goes back the same way.">
+  <rect class="d-box" x="20" y="44" width="130" height="62" rx="8"/>
+  <text class="d-label" x="85" y="70" text-anchor="middle">Browser</text>
+  <text class="d-sub" x="85" y="90" text-anchor="middle">or mobile app</text>
+
+  <rect class="d-box" x="185" y="44" width="130" height="62" rx="8"/>
+  <text class="d-label" x="250" y="70" text-anchor="middle">Web server</text>
+  <text class="d-sub" x="250" y="90" text-anchor="middle">gunicorn / uvicorn</text>
+
+  <rect class="d-fill-accent" x="350" y="44" width="130" height="62" rx="8"/>
+  <rect class="d-box-accent" x="350" y="44" width="130" height="62" rx="8"/>
+  <text class="d-accent-text" x="415" y="70" text-anchor="middle">Framework</text>
+  <text class="d-sub" x="415" y="90" text-anchor="middle">routing, checks</text>
+
+  <rect class="d-box-accent" x="515" y="44" width="110" height="62" rx="8"/>
+  <text class="d-accent-text" x="570" y="70" text-anchor="middle">Your code</text>
+  <text class="d-sub" x="570" y="90" text-anchor="middle">view function</text>
+
+  <path class="d-line" d="M150 64 H179"/><path class="d-arrow" d="M185 64 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M315 64 H344"/><path class="d-arrow" d="M350 64 l-9 -4.5 v9 z"/>
+  <path class="d-line-accent" d="M480 64 H509"/><path class="d-arrow-accent" d="M515 64 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M515 88 H486"/><path class="d-arrow" d="M480 88 l9 -4.5 v9 z"/>
+  <path class="d-line" d="M350 88 H321"/><path class="d-arrow" d="M315 88 l9 -4.5 v9 z"/>
+  <path class="d-line" d="M185 88 H156"/><path class="d-arrow" d="M150 88 l9 -4.5 v9 z"/>
+
+  <text class="d-label" x="320" y="140" text-anchor="middle">Request goes right, response comes back left.</text>
+  <text class="d-sub" x="320" y="160" text-anchor="middle">You only write the last box. The framework does the rest.</text>
+</svg>
+<figcaption>Where a framework sits in a web request.</figcaption>
+</figure>
+<div class="note"><b>Remember:</b> library = you call it. Framework = it calls you.</div>
+</section>
+
+<section id="s2">
+<h3>2. WSGI vs ASGI</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>WSGI</b> and <b>ASGI</b> are standard "plugs" between a web server and a Python framework. WSGI is the old sync plug. ASGI is the new async plug.</p>
+<p class="analogy">Like a phone charger standard. Any charger (server) fits any phone (framework) that uses the same plug. ASGI is the newer plug that also supports fast charging (async, WebSockets).</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>WSGI</b> (Web Server Gateway Interface): one request per worker at a time. Sync. Used by Flask and classic Django. Server: <b>gunicorn</b>.</li>
+<li><b>ASGI</b> (Asynchronous Server Gateway Interface): supports <code>async</code>, WebSockets and long connections. Used by FastAPI and modern Django. Server: <b>uvicorn</b>.</li>
+<li>The built-in dev servers (<code>flask run</code>, <code>manage.py runserver</code>) are only for development. Never use them in production.</li>
+<li><b>Starlette</b> is the ASGI toolkit that FastAPI is built on.</li>
+</ul>
+<div style="overflow-x:auto">
+<table>
+<tr><th></th><th>WSGI</th><th>ASGI</th></tr>
+<tr><td>Style</td><td>Sync</td><td>Sync + async</td></tr>
+<tr><td>WebSockets</td><td>No</td><td>Yes</td></tr>
+<tr><td>Servers</td><td>gunicorn, uWSGI</td><td>uvicorn, hypercorn, daphne</td></tr>
+<tr><td>Frameworks</td><td>Flask, Django</td><td>FastAPI, Starlette, Django (asgi.py)</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> WSGI = sync standard. ASGI = async standard, adds WebSockets.</div>
+</section>
+
+<section id="s3">
+<h3>3. Flask vs Django vs FastAPI</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>All three build web apps. They differ in how much they give you and what they are best at.</p>
+<p class="analogy">Flask is a plain pizza base — add your own toppings. Django is a full set meal — everything included. FastAPI is a fast food counter made for one job: quick, well-checked API orders.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th></th><th>Flask</th><th>Django</th><th>FastAPI</th></tr>
+<tr><td>Type</td><td>Micro</td><td>Full-stack</td><td>API-first</td></tr>
+<tr><td>Best for</td><td>Small apps, learning, simple APIs</td><td>Big websites with admin, users, database</td><td>Fast, modern JSON APIs, ML model serving</td></tr>
+<tr><td>Database</td><td>Add SQLAlchemy</td><td>Built-in ORM</td><td>Add SQLAlchemy / SQLModel</td></tr>
+<tr><td>Admin panel</td><td>No (extension)</td><td>Yes, built in</td><td>No</td></tr>
+<tr><td>Data checking</td><td>Manual / extension</td><td>Forms, DRF serializers</td><td>Automatic with Pydantic</td></tr>
+<tr><td>API docs</td><td>Extension</td><td>Extension (DRF + spectacular)</td><td>Automatic (Swagger UI)</td></tr>
+<tr><td>Async</td><td>Limited</td><td>Partly</td><td>Fully</td></tr>
+<tr><td>Learning curve</td><td>Easy</td><td>Medium–steep</td><td>Easy–medium</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> the interview answer: "Django when I need a lot built in, FastAPI for high-performance APIs with type checking, Flask when I want something small and flexible."</div>
+</section>
+
+<!-- ================= FLASK ================= -->
+<div class="part">Part 2 — Flask</div>
+
+<section id="s4">
+<h3>4. Flask Basics</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Flask</b> is a small, simple web framework. A full app can fit in one file. You add extra pieces only when you need them.</p>
+<p class="analogy">Flask is a small toolbox with a hammer and screwdriver. Need a drill? Buy one and add it. Nothing you don't use is in the box.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Install: <code>pip install flask</code>.</li>
+<li><code>app = Flask(__name__)</code> creates the app.</li>
+<li><code>@app.route("/path")</code> is a <b>decorator</b> that links a URL to a function (the <b>view</b>).</li>
+<li>The view returns the response: text, HTML, or a dict (Flask turns a dict into JSON).</li>
+<li>Run: <code>flask --app app run --debug</code>. Debug mode reloads on save and shows errors in the browser.</li>
+<li>Flask is built on two libraries: <b>Werkzeug</b> (request/response, routing) and <b>Jinja2</b> (templates).</li>
+</ul>
+<pre><code># app.py
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello, Flask!"
+
+@app.route("/api/status")
+def status():
+    return {"ok": True}       # dict → JSON automatically</code></pre>
+<div class="note"><b>Remember:</b> never turn on debug mode in production. Its error page lets people run code on your server.</div>
+</section>
+
+<section id="s5">
+<h3>5. Routes &amp; Requests</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>route</b> says which function runs for which URL and HTTP method. The <b>request</b> object holds what the client sent.</p>
+<p class="analogy">Routes are a building's reception desk: "Room 5? Second floor, left." The request is the visitor's form: who they are and what they want.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Variables in the URL: <code>/users/&lt;int:user_id&gt;</code>. The converter (<code>int</code>, <code>string</code>, <code>path</code>, <code>uuid</code>) checks the type.</li>
+<li>Methods: <code>@app.route("/items", methods=["GET", "POST"])</code>, or the short forms <code>@app.get</code> and <code>@app.post</code>.</li>
+<li><code>request.args</code> = query string (<code>?page=2</code>). <code>request.get_json()</code> = JSON body. <code>request.form</code> = HTML form. <code>request.files</code> = uploads.</li>
+<li>Return a status code: <code>return {"error": "not found"}, 404</code>.</li>
+<li><code>jsonify()</code> builds a JSON response (needed for lists in older Flask).</li>
+<li><code>abort(404)</code> stops and sends an error. <code>redirect(url_for("home"))</code> sends the user elsewhere.</li>
+<li><code>url_for("func_name")</code> builds a URL from a function name, so links don't break if the path changes.</li>
+</ul>
+<pre><code>from flask import Flask, request, abort
+
+app = Flask(__name__)
+books = {1: {"title": "Dune"}}
+
+@app.get("/books/&lt;int:book_id&gt;")
+def get_book(book_id):
+    book = books.get(book_id)
+    if book is None:
+        abort(404)
+    return book
+
+@app.post("/books")
+def add_book():
+    data = request.get_json()
+    if not data or "title" not in data:
+        return {"error": "title is required"}, 400
+    new_id = max(books) + 1
+    books[new_id] = {"title": data["title"]}
+    return {"id": new_id}, 201
+
+# GET /books?page=2  →  request.args.get("page", 1, type=int)</code></pre>
+<div class="note"><b>Remember:</b> in Flask you check incoming data yourself (or with an extension like Marshmallow or Pydantic). FastAPI does this for you.</div>
+</section>
+
+<section id="s6">
+<h3>6. Templates (Jinja2)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>template</b> is an HTML file with gaps. Flask fills the gaps with your data and sends the finished page.</p>
+<p class="analogy">A wedding invitation with blanks: "Dear ____". The template is the card; Jinja2 writes in each guest's name.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Templates live in a <code>templates/</code> folder. Render with <code>render_template("page.html", name=name)</code>.</li>
+<li><code>{{ name }}</code> prints a value. <code>{% if %}</code> and <code>{% for %}</code> add logic.</li>
+<li><b>Template inheritance</b>: a <code>base.html</code> with <code>{% block content %}</code>; other pages use <code>{% extends "base.html" %}</code>.</li>
+<li>Jinja2 <b>auto-escapes</b> HTML, which protects against XSS attacks. Don't turn it off with <code>|safe</code> on user input.</li>
+<li>Static files (CSS, images) go in <code>static/</code>: <code>url_for('static', filename='style.css')</code>.</li>
+<li>Django's template language looks almost the same.</li>
+</ul>
+<pre><code>&lt;!-- templates/base.html --&gt;
+&lt;html&gt;&lt;body&gt;
+  {% block content %}{% endblock %}
+&lt;/body&gt;&lt;/html&gt;
+
+&lt;!-- templates/users.html --&gt;
+{% extends "base.html" %}
+{% block content %}
+  &lt;h1&gt;Hello {{ name }}&lt;/h1&gt;
+  {% for u in users %}
+    &lt;p&gt;{{ u.name }}{% if u.admin %} (admin){% endif %}&lt;/p&gt;
+  {% endfor %}
+{% endblock %}</code></pre>
+<div class="note"><b>Remember:</b> <code>{{ }}</code> shows a value, <code>{% %}</code> runs logic.</div>
+</section>
+
+<section id="s7">
+<h3>7. Blueprints &amp; the App Factory</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>blueprint</b> is a group of related routes in its own file. The <b>app factory</b> is a function that builds and returns the app. Both help big Flask apps stay tidy.</p>
+<p class="analogy">Blueprints are departments in a shop: clothes, food, toys. Each runs itself, and the factory is the manager who opens the shop and puts all departments in place.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>Blueprint("auth", __name__, url_prefix="/auth")</code> — all its routes start with <code>/auth</code>.</li>
+<li>Register it on the app: <code>app.register_blueprint(auth_bp)</code>.</li>
+<li><b>App factory</b>: <code>def create_app(config): ...; return app</code>. Lets you make one app for tests and another for production, with different settings.</li>
+<li>It also avoids <b>circular imports</b>, a common Flask problem in big projects.</li>
+<li>Config from environment variables: <code>app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]</code>.</li>
+</ul>
+<pre><code># myapp/auth.py
+from flask import Blueprint
+bp = Blueprint("auth", __name__, url_prefix="/auth")
+
+@bp.post("/login")
+def login():
+    return {"token": "..."}
+
+# myapp/__init__.py
+from flask import Flask
+
+def create_app(test_config=None):
+    app = Flask(__name__)
+    app.config.from_mapping(SECRET_KEY="dev")
+    if test_config:
+        app.config.update(test_config)
+    from . import auth
+    app.register_blueprint(auth.bp)
+    return app</code></pre>
+<div class="note"><b>Remember:</b> blueprints = Flask's way to split an app into modules (like Django apps).</div>
+</section>
+
+<section id="s8">
+<h3>8. Contexts, g &amp; Sessions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Flask lets you use <code>request</code> anywhere, without passing it around. It knows which request is "current" using <b>contexts</b>.</p>
+<p class="analogy">Each customer in a shop gets their own shopping basket. The cashier always looks at the basket of the customer in front of them, even though many customers are in the shop.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Request context</b>: holds <code>request</code> and <code>session</code> for the current request.</li>
+<li><b>Application context</b>: holds <code>current_app</code> and <code>g</code>.</li>
+<li><code>g</code> is a scratch pad for one request — for example, the logged-in user or a DB connection.</li>
+<li><code>session</code> stores small data between requests in a <b>signed cookie</b>. Needs <code>SECRET_KEY</code>. Users can read it (it's not encrypted), but can't change it.</li>
+<li>Error "Working outside of application context" = you used <code>current_app</code> outside a request. Fix: <code>with app.app_context():</code>.</li>
+<li>Hooks: <code>@app.before_request</code>, <code>@app.after_request</code>, <code>@app.teardown_appcontext</code>, <code>@app.errorhandler(404)</code>.</li>
+</ul>
+<pre><code>from flask import g, session
+
+@app.before_request
+def load_user():
+    g.user = session.get("user_id")    # available in every view this request
+
+@app.errorhandler(404)
+def not_found(e):
+    return {"error": "not found"}, 404</code></pre>
+<div class="note"><b>Remember:</b> <code>g</code> lives for one request. <code>session</code> lives across requests (in a cookie).</div>
+</section>
+
+<section id="s9">
+<h3>9. Flask Extensions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Flask is small on purpose. <b>Extensions</b> add the features Django has built in.</p>
+<p class="analogy">Like apps on a phone. The phone is simple; you install the apps you need.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Need</th><th>Extension</th></tr>
+<tr><td>Database ORM</td><td>Flask-SQLAlchemy</td></tr>
+<tr><td>Database migrations</td><td>Flask-Migrate (uses Alembic)</td></tr>
+<tr><td>Login sessions</td><td>Flask-Login</td></tr>
+<tr><td>JWT tokens</td><td>Flask-JWT-Extended</td></tr>
+<tr><td>Forms + CSRF</td><td>Flask-WTF</td></tr>
+<tr><td>Validation / serialization</td><td>Marshmallow</td></tr>
+<tr><td>CORS</td><td>Flask-CORS</td></tr>
+<tr><td>Caching</td><td>Flask-Caching</td></tr>
+<tr><td>Rate limiting</td><td>Flask-Limiter</td></tr>
+</table>
+</div>
+<pre><code>from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+
+def create_app():
+    app = Flask(__name__)
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///app.db"
+    db.init_app(app)          # the usual extension pattern
+    return app</code></pre>
+<div class="note"><b>Remember:</b> the extension pattern: make the object once (<code>db = SQLAlchemy()</code>), connect it inside the factory (<code>db.init_app(app)</code>).</div>
+</section>
+
+<!-- ================= DJANGO ================= -->
+<div class="part">Part 3 — Django</div>
+
+<section id="s10">
+<h3>10. Django Basics &amp; MVT</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Django</b> is a big, "batteries included" framework. It comes with a database ORM, admin panel, login system, forms and security, all built in. It follows the <b>MVT</b> pattern: Model, View, Template.</p>
+<p class="analogy">A restaurant. The <b>Model</b> is the pantry (data). The <b>View</b> is the chef (decides what to cook). The <b>Template</b> is the plate presentation (what the guest sees). The <b>URLconf</b> is the waiter who takes the order to the right chef.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Model</b>: a Python class that describes a database table.</li>
+<li><b>View</b>: a function or class that gets the request, uses models, and returns a response.</li>
+<li><b>Template</b>: HTML with gaps, filled with data.</li>
+<li>MVT is Django's name for MVC. Django's "View" is like MVC's "Controller", and the "Template" is like MVC's "View".</li>
+<li>Start a project: <code>django-admin startproject mysite</code>. Run: <code>python manage.py runserver</code>.</li>
+<li><code>manage.py</code> is the command tool for everything: migrations, shell, tests, creating users.</li>
+<li>Built-in security: protection from CSRF, XSS, SQL injection and clickjacking.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 640 190" role="img" aria-label="A request goes to urls.py, which picks a view. The view reads data through the model from the database, fills a template, and returns the response.">
+  <rect class="d-box" x="20" y="30" width="120" height="56" rx="8"/>
+  <text class="d-label" x="80" y="54" text-anchor="middle">Request</text>
+  <text class="d-sub" x="80" y="72" text-anchor="middle">GET /books/</text>
+
+  <rect class="d-box" x="175" y="30" width="120" height="56" rx="8"/>
+  <text class="d-label" x="235" y="54" text-anchor="middle">urls.py</text>
+  <text class="d-sub" x="235" y="72" text-anchor="middle">find the view</text>
+
+  <rect class="d-fill-accent" x="330" y="30" width="120" height="56" rx="8"/>
+  <rect class="d-box-accent" x="330" y="30" width="120" height="56" rx="8"/>
+  <text class="d-accent-text" x="390" y="54" text-anchor="middle">View</text>
+  <text class="d-sub" x="390" y="72" text-anchor="middle">views.py</text>
+
+  <rect class="d-box-accent" x="490" y="30" width="130" height="56" rx="8"/>
+  <text class="d-accent-text" x="555" y="54" text-anchor="middle">Model</text>
+  <text class="d-sub" x="555" y="72" text-anchor="middle">models.py → DB</text>
+
+  <rect class="d-box-accent" x="330" y="118" width="120" height="56" rx="8"/>
+  <text class="d-accent-text" x="390" y="142" text-anchor="middle">Template</text>
+  <text class="d-sub" x="390" y="160" text-anchor="middle">books.html</text>
+
+  <rect class="d-box" x="20" y="118" width="120" height="56" rx="8"/>
+  <text class="d-label" x="80" y="142" text-anchor="middle">Response</text>
+  <text class="d-sub" x="80" y="160" text-anchor="middle">HTML page</text>
+
+  <path class="d-line" d="M140 58 H169"/><path class="d-arrow" d="M175 58 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M295 58 H324"/><path class="d-arrow" d="M330 58 l-9 -4.5 v9 z"/>
+  <path class="d-line-accent" d="M450 50 H484"/><path class="d-arrow-accent" d="M490 50 l-9 -4.5 v9 z"/>
+  <path class="d-line-accent" d="M490 68 H456"/><path class="d-arrow-accent" d="M450 68 l9 -4.5 v9 z"/>
+  <text class="d-sub" x="470" y="100" text-anchor="middle">data</text>
+  <path class="d-line" d="M390 86 V112"/><path class="d-arrow" d="M390 118 l-4.5 -9 h9 z"/>
+  <path class="d-line" d="M330 146 H146"/><path class="d-arrow" d="M140 146 l9 -4.5 v9 z"/>
+  <text class="d-sub" x="238" y="138" text-anchor="middle">render</text>
+</svg>
+<figcaption>How one request flows through a Django app.</figcaption>
+</figure>
+<div class="note"><b>Remember:</b> URL → View → Model (data) → Template (HTML) → Response.</div>
+</section>
+
+<section id="s11">
+<h3>11. Project vs App</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A Django <b>project</b> is the whole website. An <b>app</b> is one feature inside it, like "blog", "users" or "payments". One project has many apps.</p>
+<p class="analogy">The project is a shopping mall. Each app is one shop inside. Shops can even be moved to another mall (reused in another project).</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Make an app: <code>python manage.py startapp blog</code>. Then add <code>"blog"</code> to <code>INSTALLED_APPS</code> in <code>settings.py</code>.</li>
+<li><code>settings.py</code>: all config — database, installed apps, middleware, secret key, DEBUG.</li>
+<li><code>urls.py</code> (project): the main URL list; it <code>include()</code>s each app's URLs.</li>
+<li><code>wsgi.py</code> / <code>asgi.py</code>: entry points for production servers.</li>
+<li>Each app has <code>models.py</code>, <code>views.py</code>, <code>admin.py</code>, <code>apps.py</code>, <code>tests.py</code>, <code>migrations/</code>.</li>
+</ul>
+<pre><code>mysite/                 ← project
+├── manage.py
+├── mysite/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+└── blog/               ← app
+    ├── models.py
+    ├── views.py
+    ├── urls.py         (you create this one)
+    ├── admin.py
+    ├── tests.py
+    └── migrations/</code></pre>
+<div class="note"><b>Remember:</b> project = the site and its settings. App = one feature you could reuse.</div>
+</section>
+
+<section id="s12">
+<h3>12. Models &amp; the ORM</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>model</b> is a Python class that maps to a database table. The <b>ORM</b> (Object-Relational Mapper) lets you read and write the database with Python, not SQL.</p>
+<p class="analogy">The ORM is a translator. You speak Python ("give me all books by Ada"), it speaks SQL to the database, then translates the answer back to Python objects.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Each class = a table. Each field = a column. Each object = a row. Django adds an <code>id</code> primary key for you.</li>
+<li>Common fields: <code>CharField</code>, <code>TextField</code>, <code>IntegerField</code>, <code>DecimalField</code>, <code>BooleanField</code>, <code>DateTimeField</code>, <code>EmailField</code>.</li>
+<li><b>Relationships</b>:
+  <ul>
+  <li><code>ForeignKey</code> = many-to-one (many books → one author).</li>
+  <li><code>ManyToManyField</code> = many-to-many (books ↔ tags).</li>
+  <li><code>OneToOneField</code> = one-to-one (user ↔ profile).</li>
+  </ul></li>
+<li><code>on_delete=models.CASCADE</code> = delete the books when the author is deleted. Others: <code>PROTECT</code>, <code>SET_NULL</code>.</li>
+<li><code>class Meta</code> sets ordering, table name, indexes, unique-together rules.</li>
+<li><code>__str__</code> decides how a row shows in the admin.</li>
+</ul>
+<pre><code># blog/models.py
+from django.db import models
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+class Book(models.Model):
+    title = models.CharField(max_length=200)
+    price = models.DecimalField(max_digits=6, decimal_places=2)
+    published = models.DateField(null=True, blank=True)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE,
+                               related_name="books")
+
+    class Meta:
+        ordering = ["title"]</code></pre>
+<div class="note"><b>Remember:</b> <code>null=True</code> is about the database (column can be NULL). <code>blank=True</code> is about forms (field can be left empty). A classic interview question.</div>
+</section>
+
+<section id="s13">
+<h3>13. ORM Queries &amp; the N+1 Problem</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>You query with <code>Model.objects</code>. A <b>QuerySet</b> is a list-like result that is <b>lazy</b>: no SQL runs until you actually use the data.</p>
+<p class="analogy">A QuerySet is a shopping list, not the shopping. You can keep adding lines ("only red", "sort by price"). Nobody goes to the shop until you say "bring it".</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>all()</code>, <code>filter(...)</code>, <code>exclude(...)</code>, <code>get(...)</code> (exactly one row, else error), <code>order_by()</code>, <code>first()</code>, <code>count()</code>, <code>exists()</code>.</li>
+<li><b>Field lookups</b> use double underscore: <code>price__lt=10</code>, <code>title__icontains="django"</code>, <code>author__name="Ada"</code> (follows the relationship).</li>
+<li><code>Q</code> objects for OR: <code>filter(Q(a=1) | Q(b=2))</code>. <code>F</code> objects to use another field's value: <code>update(stock=F("stock") - 1)</code>.</li>
+<li><code>annotate()</code> and <code>aggregate()</code> with <code>Count</code>, <code>Sum</code>, <code>Avg</code>.</li>
+<li><b>N+1 problem</b>: 1 query for the list, then 1 extra query per item for its related data. 100 books = 101 queries.</li>
+<li>Fix with <code>select_related</code> (ForeignKey / OneToOne → uses a SQL JOIN, 1 query) or <code>prefetch_related</code> (ManyToMany / reverse FK → 2 queries, joined in Python).</li>
+<li><code>only()</code> / <code>values()</code> fetch fewer columns. <code>bulk_create()</code> inserts many rows in one go.</li>
+</ul>
+<pre><code>from django.db.models import Count, Q
+
+Book.objects.filter(price__lt=20, author__name="Ada")
+Book.objects.filter(Q(price__lt=5) | Q(title__startswith="Free"))
+Author.objects.annotate(n=Count("books")).filter(n__gt=3)
+
+# N+1: one query per book to load its author
+for b in Book.objects.all():
+    print(b.author.name)
+
+# Fixed: one query with a JOIN
+for b in Book.objects.select_related("author"):
+    print(b.author.name)
+
+# Many-to-many / reverse: two queries total
+authors = Author.objects.prefetch_related("books")</code></pre>
+<div class="note"><b>Remember:</b> select_related = JOIN, for "one" side. prefetch_related = separate query, for "many" side.</div>
+</section>
+
+<section id="s14">
+<h3>14. Migrations</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>migration</b> is a file that records a change to your database structure (add a table, add a column). Django makes them from your models and applies them to the database.</p>
+<p class="analogy">Migrations are like save points in a game, or git commits for your database. Each one moves the database one step forward, and everyone on the team replays the same steps.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>python manage.py makemigrations</code> — compares models to the last migration and writes a new migration file.</li>
+<li><code>python manage.py migrate</code> — runs the migration files on the database.</li>
+<li><code>showmigrations</code> lists them. <code>sqlmigrate blog 0002</code> shows the SQL.</li>
+<li>Commit migration files to git. Never edit an applied migration — make a new one.</li>
+<li>Adding a required column to a table with rows? Give it a <code>default</code>, or allow <code>null</code>.</li>
+<li><b>Data migrations</b> (<code>RunPython</code>) change the data itself, not just the structure.</li>
+<li>Outside Django: <b>Alembic</b> does migrations for SQLAlchemy.</li>
+</ul>
+<pre><code># change model → make migration → apply
+python manage.py makemigrations blog
+python manage.py migrate</code></pre>
+<div class="note"><b>Remember:</b> makemigrations = write the plan. migrate = run the plan.</div>
+</section>
+
+<section id="s15">
+<h3>15. URLs &amp; Views</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>urls.py</b> maps URLs to views. A <b>view</b> takes a request and returns a response. Views can be functions (FBV) or classes (CBV).</p>
+<p class="analogy">urls.py is a phone directory: "for /books, call this person". The view is the person who answers and gives you what you asked for.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>path("books/&lt;int:pk&gt;/", views.book_detail, name="book-detail")</code>.</li>
+<li><code>name=</code> lets you build URLs by name: <code>reverse("book-detail", args=[1])</code> or <code>{% url 'book-detail' 1 %}</code> in templates.</li>
+<li><b>Function-based views</b>: simple and clear. Good for custom logic.</li>
+<li><b>Class-based views</b>: reuse common patterns. <b>Generic views</b> like <code>ListView</code>, <code>DetailView</code>, <code>CreateView</code> do CRUD in a few lines.</li>
+<li>Shortcuts: <code>render()</code>, <code>redirect()</code>, <code>get_object_or_404()</code>.</li>
+<li><code>JsonResponse</code> returns JSON (but for real APIs, use DRF).</li>
+</ul>
+<pre><code># blog/views.py
+from django.shortcuts import render, get_object_or_404
+from django.views.generic import ListView
+from .models import Book
+
+def book_detail(request, pk):                     # function-based
+    book = get_object_or_404(Book, pk=pk)
+    return render(request, "blog/detail.html", {"book": book})
+
+class BookList(ListView):                         # class-based, generic
+    model = Book
+    paginate_by = 20
+
+# blog/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.BookList.as_view(), name="book-list"),
+    path("&lt;int:pk&gt;/", views.book_detail, name="book-detail"),
+]
+
+# mysite/urls.py
+from django.urls import include, path
+urlpatterns = [path("books/", include("blog.urls"))]</code></pre>
+<div class="note"><b>Remember:</b> FBV = easy to read. CBV = less code for standard CRUD pages.</div>
+</section>
+
+<section id="s16">
+<h3>16. Templates &amp; Forms</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Django <b>templates</b> work like Jinja2: HTML with <code>{{ }}</code> and <code>{% %}</code>. Django <b>forms</b> build HTML forms, check the input, and show errors.</p>
+<p class="analogy">A form is a bank's paper form plus a clerk. The clerk checks every box ("date is wrong", "sign here") before accepting it.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Templates go in <code>app/templates/app/</code>. Use <code>{% extends %}</code> and <code>{% block %}</code> just like Jinja2.</li>
+<li><b>Filters</b> change values: <code>{{ name|upper }}</code>, <code>{{ date|date:"d M Y" }}</code>, <code>{{ text|truncatewords:20 }}</code>.</li>
+<li><code>forms.Form</code> = a form you define field by field. <code>forms.ModelForm</code> = a form made from a model automatically.</li>
+<li><code>form.is_valid()</code> runs all checks. Clean data is in <code>form.cleaned_data</code>.</li>
+<li>Every POST form needs <code>{% csrf_token %}</code> — Django's protection against CSRF attacks.</li>
+</ul>
+<pre><code># forms.py
+from django import forms
+from .models import Book
+
+class BookForm(forms.ModelForm):
+    class Meta:
+        model = Book
+        fields = ["title", "price", "author"]
+
+# views.py
+def add_book(request):
+    form = BookForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("book-list")
+    return render(request, "blog/add.html", {"form": form})
+
+&lt;!-- add.html --&gt;
+&lt;form method="post"&gt;
+  {% csrf_token %}
+  {{ form.as_p }}
+  &lt;button&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<div class="note"><b>Remember:</b> ModelForm = form from a model, with saving built in. Always add <code>{% csrf_token %}</code>.</div>
+</section>
+
+<section id="s17">
+<h3>17. Admin &amp; Auth</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Django gives you a ready-made <b>admin website</b> to add, edit and delete data, and a full <b>user login system</b>.</p>
+<p class="analogy">The admin is a free back office that comes with your shop. The auth system is the security desk: ID cards, passwords and who can enter which room.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Create an admin user: <code>python manage.py createsuperuser</code>. Visit <code>/admin/</code>.</li>
+<li>Show a model in admin: <code>admin.site.register(Book)</code>, or a <code>ModelAdmin</code> class to add search, filters and columns.</li>
+<li><b>Auth</b> includes: <code>User</code> model, password hashing (PBKDF2 by default), login/logout views, sessions, groups and permissions.</li>
+<li>Protect views: <code>@login_required</code> for functions, <code>LoginRequiredMixin</code> for classes.</li>
+<li>Permissions: <code>user.has_perm("blog.add_book")</code>, <code>@permission_required</code>.</li>
+<li>Best practice: start every new project with a <b>custom user model</b> (<code>AbstractUser</code>) — it is very hard to change later.</li>
+</ul>
+<pre><code># admin.py
+from django.contrib import admin
+from .models import Book
+
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = ["title", "author", "price"]
+    search_fields = ["title"]
+    list_filter = ["author"]
+
+# views.py
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def my_books(request):
+    ...
+
+# users/models.py — set AUTH_USER_MODEL = "users.User" in settings
+from django.contrib.auth.models import AbstractUser
+class User(AbstractUser):
+    phone = models.CharField(max_length=15, blank=True)</code></pre>
+<div class="note"><b>Remember:</b> the admin is Django's biggest selling point. Custom user model on day one.</div>
+</section>
+
+<section id="s18">
+<h3>18. Middleware &amp; Signals</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Middleware</b> is code that runs on <b>every</b> request and response. <b>Signals</b> let one part of the app react when something happens somewhere else (like "a user was saved").</p>
+<p class="analogy">Middleware is airport security: every passenger goes through the same checks, going in and coming out. A signal is a doorbell: when someone arrives, it rings, and whoever is listening reacts.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Middleware is listed in <code>MIDDLEWARE</code> in settings. <b>Order matters</b>: requests go top to bottom, responses go bottom to top.</li>
+<li>Built-in ones handle security headers, sessions, CSRF, auth (<code>request.user</code>).</li>
+<li>Custom middleware: logging, timing, adding headers, blocking IPs.</li>
+<li>Common signals: <code>pre_save</code>, <code>post_save</code>, <code>pre_delete</code>, <code>post_delete</code>.</li>
+<li>Use signals sparingly. They hide logic and make code hard to follow. Calling a function directly is often clearer.</li>
+</ul>
+<pre><code># middleware.py
+import time
+
+class TimingMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        start = time.time()                  # before the view
+        response = self.get_response(request)
+        response["X-Time"] = f"{time.time() - start:.3f}"   # after the view
+        return response
+
+# signals.py
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+@receiver(post_save, sender=User)
+def create_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(user=instance)</code></pre>
+<div class="note"><b>Remember:</b> middleware = for every request. Signal = react to an event.</div>
+</section>
+
+<section id="s19">
+<h3>19. Django REST Framework (DRF)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>DRF</b> is an add-on for building JSON APIs with Django. Its key parts are <b>serializers</b> (turn models into JSON and check input), <b>viewsets</b> (CRUD views) and <b>routers</b> (make the URLs).</p>
+<p class="analogy">A serializer is a customs officer. Going out, it packs your Python object into a JSON box. Coming in, it opens the JSON box and checks nothing illegal is inside.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Serializer</b>: model ↔ JSON, plus validation. <code>ModelSerializer</code> builds fields from the model.</li>
+<li><b>APIView</b>: a class view with <code>get</code>, <code>post</code> methods. <b>Generic views</b>: <code>ListCreateAPIView</code> etc.</li>
+<li><b>ViewSet</b> + <b>Router</b>: one class gives list, create, retrieve, update and delete, and the router makes all the URLs.</li>
+<li><b>Authentication</b>: session, token, or JWT (with <code>djangorestframework-simplejwt</code>).</li>
+<li><b>Permissions</b>: <code>IsAuthenticated</code>, <code>IsAdminUser</code>, or your own class.</li>
+<li>Also built in: pagination, filtering, throttling (rate limits), and a browsable API in the browser.</li>
+</ul>
+<pre><code># serializers.py
+from rest_framework import serializers
+
+class BookSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Book
+        fields = ["id", "title", "price", "author"]
+
+    def validate_price(self, value):
+        if value &lt;= 0:
+            raise serializers.ValidationError("price must be positive")
+        return value
+
+# views.py
+from rest_framework import viewsets, permissions
+
+class BookViewSet(viewsets.ModelViewSet):
+    queryset = Book.objects.select_related("author")
+    serializer_class = BookSerializer
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+
+# urls.py
+from rest_framework.routers import DefaultRouter
+router = DefaultRouter()
+router.register("books", BookViewSet)       # /books/ and /books/&lt;id&gt;/
+urlpatterns = router.urls</code></pre>
+<div class="note"><b>Remember:</b> serializer = JSON + validation. ViewSet = all CRUD actions. Router = URLs for free.</div>
+</section>
+
+<!-- ================= FASTAPI ================= -->
+<div class="part">Part 4 — FastAPI</div>
+
+<section id="s20">
+<h3>20. FastAPI Basics</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>FastAPI</b> is a modern framework for building APIs. It reads your <b>type hints</b> to check incoming data, convert it, and write API docs for you — automatically.</p>
+<p class="analogy">FastAPI is a smart receptionist. You tell it once "age must be a number". It checks every visitor, turns away the wrong ones with a clear reason, and keeps an up-to-date guide book (docs) for everyone.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Install: <code>pip install "fastapi[standard]"</code>. Run: <code>fastapi dev main.py</code> (or <code>uvicorn main:app --reload</code>).</li>
+<li>Built on <b>Starlette</b> (the web part, ASGI) and <b>Pydantic</b> (the data checking part).</li>
+<li><b>Fast</b>: one of the fastest Python frameworks, thanks to ASGI and async.</li>
+<li><b>Auto docs</b>: open <code>/docs</code> (Swagger UI) or <code>/redoc</code>. You can test the API in the browser.</li>
+<li>Bad input gets a clear <b>422</b> error explaining which field is wrong — no code needed from you.</li>
+<li>Popular for ML model serving and microservices.</li>
+</ul>
+<pre><code># main.py
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "Hello, FastAPI"}
+
+@app.get("/items/{item_id}")
+def read_item(item_id: int):        # "abc" → automatic 422 error
+    return {"item_id": item_id}</code></pre>
+<div class="note"><b>Remember:</b> FastAPI's three selling points: speed, automatic validation, automatic docs. All three come from type hints.</div>
+</section>
+
+<section id="s21">
+<h3>21. Path, Query &amp; Body Parameters</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>FastAPI works out where each input comes from by looking at your function's parameters.</p>
+<p class="analogy">Sending a parcel: the <b>path</b> is the street address (which item), the <b>query</b> is the delivery notes ("leave at door", optional), the <b>body</b> is the parcel itself (the main data).</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Name appears in the path <code>{item_id}</code> → <b>path parameter</b>.</li>
+<li>Simple type (int, str, bool) not in the path → <b>query parameter</b> (<code>?skip=0&amp;limit=10</code>). Give a default to make it optional.</li>
+<li>A <b>Pydantic model</b> type → read from the JSON <b>body</b>.</li>
+<li>Add extra rules with <code>Path()</code>, <code>Query()</code>, <code>Body()</code>: <code>Query(ge=1, le=100)</code>, <code>max_length=50</code>.</li>
+<li>Set the status code: <code>@app.post("/items", status_code=201)</code>.</li>
+<li><code>response_model=</code> controls what is sent back — great for hiding fields like passwords.</li>
+</ul>
+<pre><code>from fastapi import FastAPI, Query
+
+app = FastAPI()
+
+@app.get("/users/{user_id}/orders")
+def list_orders(
+    user_id: int,                                # path
+    status: str | None = None,                   # optional query
+    limit: int = Query(10, ge=1, le=100),        # query with rules
+):
+    return {"user": user_id, "status": status, "limit": limit}
+
+# GET /users/7/orders?status=paid&amp;limit=5</code></pre>
+<div class="note"><b>Remember:</b> in the path → path param. Simple type → query param. Pydantic model → body.</div>
+</section>
+
+<section id="s22">
+<h3>22. Pydantic Models</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Pydantic</b> checks data using type hints. You describe the shape of the data in a class. Pydantic checks it, converts it, and gives clear errors.</p>
+<p class="analogy">A Pydantic model is a mould. Pour data in; if it fits the shape, you get a clean object out. If not, you're told exactly which part didn't fit.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Inherit from <code>BaseModel</code> and list fields with types.</li>
+<li>It <b>converts</b> where it safely can: <code>"5"</code> → <code>5</code> for an int field.</li>
+<li><code>Field(...)</code> adds rules: <code>Field(min_length=3)</code>, <code>Field(gt=0)</code>.</li>
+<li>Special types: <code>EmailStr</code>, <code>HttpUrl</code>, <code>datetime</code>, <code>UUID</code>.</li>
+<li>Custom checks with <code>@field_validator</code>.</li>
+<li>Use <b>separate models</b> for input and output: <code>UserCreate</code> (has password) and <code>UserOut</code> (no password).</li>
+<li>Convert to a dict: <code>model.model_dump()</code> (Pydantic v2; old v1 used <code>.dict()</code>).</li>
+<li>Pydantic is also used on its own, e.g. for settings (<code>pydantic-settings</code>) and LLM output parsing.</li>
+</ul>
+<pre><code>from pydantic import BaseModel, Field, EmailStr
+
+class UserCreate(BaseModel):
+    name: str = Field(min_length=2)
+    email: EmailStr
+    password: str = Field(min_length=8)
+    age: int | None = None
+
+class UserOut(BaseModel):
+    id: int
+    name: str
+    email: EmailStr
+
+@app.post("/users", response_model=UserOut, status_code=201)
+def create_user(user: UserCreate):           # body is checked for you
+    saved = {"id": 1, **user.model_dump()}
+    return saved                             # password is filtered out by UserOut</code></pre>
+<div class="note"><b>Remember:</b> <code>response_model</code> is your safety net — it stops secret fields leaking out.</div>
+</section>
+
+<section id="s23">
+<h3>23. Dependency Injection</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Dependency injection</b> means a function says "I need X", and FastAPI gives it X. You write <code>Depends(get_db)</code>, and FastAPI runs <code>get_db</code> and passes the result in.</p>
+<p class="analogy">At a hotel, you don't fetch your own towels. You say "I need towels", and housekeeping brings them. FastAPI is housekeeping: it brings the DB session, the current user, or the settings.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Use it for shared things: database sessions, the logged-in user, pagination params, settings.</li>
+<li>Dependencies can depend on other dependencies (a chain).</li>
+<li>A dependency with <code>yield</code> does cleanup after the request — perfect for closing a DB session.</li>
+<li>In tests, swap a dependency with a fake: <code>app.dependency_overrides[get_db] = fake_db</code>.</li>
+<li>Can be applied to a whole router: <code>APIRouter(dependencies=[Depends(verify_token)])</code>.</li>
+</ul>
+<pre><code>from fastapi import Depends, HTTPException
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db             # given to the route
+    finally:
+        db.close()           # runs after the response
+
+def get_current_user(token: str = Depends(oauth2_scheme),
+                     db = Depends(get_db)):
+    user = find_user_by_token(db, token)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid token")
+    return user
+
+@app.get("/me")
+def me(user = Depends(get_current_user)):
+    return user</code></pre>
+<div class="note"><b>Remember:</b> <code>Depends</code> = "FastAPI, please give me this". It keeps routes short and makes testing easy.</div>
+</section>
+
+<section id="s24">
+<h3>24. async in FastAPI</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>In FastAPI, you can write routes with <code>async def</code> or plain <code>def</code>. Both work. Pick based on what the route waits for.</p>
+<p class="analogy">An async route is a waiter who serves other tables while the kitchen cooks. But if the waiter starts cooking themselves (blocking code), every table waits.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>async def</code> runs on the event loop. Use it when you <code>await</code> async libraries (<code>httpx</code>, async DB drivers).</li>
+<li>Plain <code>def</code> runs in a <b>thread pool</b>, so blocking code (like <code>requests</code> or a sync DB driver) won't freeze the server.</li>
+<li><b>Biggest mistake</b>: blocking code inside <code>async def</code> — e.g. <code>time.sleep()</code> or <code>requests.get()</code>. It blocks every other request.</li>
+<li>For CPU-heavy work (ML inference, image processing), use a worker process or a task queue.</li>
+<li><code>BackgroundTasks</code>: run small jobs after sending the response (like sending an email).</li>
+<li>WebSockets are supported: <code>@app.websocket("/ws")</code>.</li>
+</ul>
+<pre><code>import httpx
+from fastapi import BackgroundTasks
+
+@app.get("/weather")
+async def weather(city: str):
+    async with httpx.AsyncClient() as client:        # async library → async def
+        r = await client.get(f"https://api.example.com/{city}")
+    return r.json()
+
+@app.get("/report")
+def report():                                        # sync library → plain def
+    return slow_sync_db_query()
+
+@app.post("/signup")
+def signup(email: str, tasks: BackgroundTasks):
+    tasks.add_task(send_welcome_email, email)        # runs after response
+    return {"ok": True}</code></pre>
+<div class="note"><b>Remember:</b> async libraries → <code>async def</code>. Blocking libraries → plain <code>def</code>. Never mix blocking calls into <code>async def</code>.</div>
+</section>
+
+<section id="s25">
+<h3>25. Auth, Errors, Routers &amp; Middleware</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The real-app pieces: who is logged in, how to send errors, how to split routes across files, and code that runs on every request.</p>
+<p class="analogy">Same as any office: ID badges (auth), polite rejection letters (errors), departments (routers), and a front door everyone walks through (middleware).</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Errors</b>: <code>raise HTTPException(status_code=404, detail="Not found")</code>. Custom ones with <code>@app.exception_handler</code>.</li>
+<li><b>Routers</b>: <code>APIRouter(prefix="/users", tags=["users"])</code> — like Flask blueprints. Add with <code>app.include_router(router)</code>.</li>
+<li><b>Auth</b>: <code>OAuth2PasswordBearer</code> reads the <code>Bearer</code> token. Usually JWT (with PyJWT) + password hashing (with <code>pwdlib</code> / bcrypt).</li>
+<li><b>CORS</b>: <code>app.add_middleware(CORSMiddleware, allow_origins=[...])</code> so your React frontend can call it.</li>
+<li><b>Custom middleware</b>: <code>@app.middleware("http")</code>.</li>
+<li><b>Lifespan</b>: code that runs once at startup/shutdown (load an ML model, open a DB pool).</li>
+</ul>
+<pre><code>from contextlib import asynccontextmanager
+from fastapi import APIRouter, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.model = load_model()     # startup
+    yield
+    # shutdown code here
+
+app = FastAPI(lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"],
+                   allow_methods=["*"], allow_headers=["*"])
+
+router = APIRouter(prefix="/books", tags=["books"])
+
+@router.get("/{book_id}")
+def get_book(book_id: int):
+    if book_id not in BOOKS:
+        raise HTTPException(status_code=404, detail="Book not found")
+    return BOOKS[book_id]
+
+app.include_router(router)</code></pre>
+<div class="note"><b>Remember:</b> APIRouter in FastAPI = Blueprint in Flask = app urls in Django. Same idea, three names.</div>
+</section>
+
+<!-- ================= SHARED TOOLS ================= -->
+<div class="part">Part 5 — Shared Tools</div>
+
+<section id="s26">
+<h3>26. SQLAlchemy</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>SQLAlchemy</b> is the most popular database toolkit in Python. Flask and FastAPI don't have an ORM, so they usually use this one.</p>
+<p class="analogy">Like Django's ORM, but sold separately — it works with any framework, or with no framework at all.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Two layers: <b>Core</b> (write SQL-like code) and <b>ORM</b> (classes and objects).</li>
+<li><b>Engine</b> = the connection to the database (with a pool). <b>Session</b> = one unit of work; you add, change, then <code>commit()</code>.</li>
+<li>Modern style (2.0): <code>Mapped[...]</code> and <code>mapped_column()</code> for models, <code>select()</code> for queries.</li>
+<li>Relationships with <code>relationship()</code>. Avoid N+1 with <code>selectinload()</code> or <code>joinedload()</code>.</li>
+<li><b>Alembic</b> does migrations for SQLAlchemy.</li>
+<li><b>SQLModel</b> (by the FastAPI author) mixes SQLAlchemy and Pydantic into one class.</li>
+</ul>
+<pre><code>from sqlalchemy import create_engine, select, ForeignKey
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
+
+class Base(DeclarativeBase):
+    pass
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(unique=True)
+
+engine = create_engine("sqlite:///app.db")
+Base.metadata.create_all(engine)
+
+with Session(engine) as session:
+    session.add(User(email="ada@example.com"))
+    session.commit()
+    users = session.scalars(select(User).where(User.email.like("%@example.com"))).all()</code></pre>
+<div class="note"><b>Remember:</b> engine = connection, session = a unit of work, commit = save.</div>
+</section>
+
+<section id="s27">
+<h3>27. Testing with pytest</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>pytest</b> is the most used Python testing tool. You write small functions that start with <code>test_</code> and use plain <code>assert</code>.</p>
+<p class="analogy">Tests are a checklist a pilot runs before take-off. Every time you change code, you run the list and know nothing important broke.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Files named <code>test_*.py</code>, functions named <code>test_*</code>. Run with <code>pytest</code>.</li>
+<li><b>Fixtures</b> (<code>@pytest.fixture</code>) prepare things tests need, like a test client or a test DB. Shared fixtures go in <code>conftest.py</code>.</li>
+<li><code>@pytest.mark.parametrize</code> runs one test with many inputs.</li>
+<li><b>Mocking</b>: replace slow or external things (APIs, email) with fakes — <code>unittest.mock</code> or <code>monkeypatch</code>.</li>
+<li>Test clients: Flask <code>app.test_client()</code>, FastAPI <code>TestClient(app)</code>, Django <code>self.client</code> (or <code>pytest-django</code>).</li>
+<li>Coverage: <code>pytest --cov</code> (with <code>pytest-cov</code>).</li>
+</ul>
+<pre><code>import pytest
+from fastapi.testclient import TestClient
+from main import app
+
+@pytest.fixture
+def client():
+    return TestClient(app)
+
+def test_home(client):
+    r = client.get("/")
+    assert r.status_code == 200
+
+@pytest.mark.parametrize("item_id, code", [(1, 200), ("abc", 422)])
+def test_item(client, item_id, code):
+    assert client.get(f"/items/{item_id}").status_code == code</code></pre>
+<div class="note"><b>Remember:</b> fixture = setup you can reuse. parametrize = same test, many inputs.</div>
+</section>
+
+<section id="s28">
+<h3>28. Background Jobs (Celery)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Some jobs are slow: sending emails, making PDFs, resizing images. Don't make the user wait. Put the job in a <b>queue</b>, reply at once, and let a <b>worker</b> do it in the background.</p>
+<p class="analogy">A dry cleaner. You drop off clothes and get a ticket right away. The cleaning happens in the back. You don't stand at the counter for two hours.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Celery</b> is the classic task queue for Python. Lighter options: <b>RQ</b>, <b>Dramatiq</b>, <b>ARQ</b> (async).</li>
+<li>Needs a <b>broker</b> to hold the queue: <b>Redis</b> or <b>RabbitMQ</b>.</li>
+<li>Flow: app sends task → broker → worker picks it up → result stored (optional).</li>
+<li><b>Celery Beat</b> runs tasks on a schedule (like cron): "every night at 2am".</li>
+<li>Make tasks <b>idempotent</b> (safe to run twice) and set retries — workers can crash.</li>
+<li>Pass IDs to tasks, not whole objects (the data may change before the task runs).</li>
+</ul>
+<pre><code># tasks.py
+from celery import Celery
+
+celery = Celery("app", broker="redis://localhost:6379/0")
+
+@celery.task(bind=True, max_retries=3)
+def send_email(self, user_id):
+    try:
+        user = get_user(user_id)
+        email_service.send(user.email, "Welcome!")
+    except ConnectionError as e:
+        raise self.retry(exc=e, countdown=10)
+
+# in a view
+send_email.delay(user.id)       # returns immediately
+
+# run a worker:  celery -A tasks worker --loglevel=info</code></pre>
+<div class="note"><b>Remember:</b> FastAPI's <code>BackgroundTasks</code> is for tiny jobs in the same process. Celery is for real, reliable, retryable jobs.</div>
+</section>
+
+<section id="s29">
+<h3>29. Deployment</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Deployment</b> means putting your app on a real server so people can use it. In production, you use a proper app server, usually inside Docker, behind a reverse proxy.</p>
+<p class="analogy">Your laptop's dev server is a home kitchen. Production is a restaurant kitchen: stronger stoves (gunicorn/uvicorn workers), a front door manager (Nginx), and a standard container (Docker) so the kitchen works the same everywhere.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Flask / Django (WSGI)</b>: <code>gunicorn app:app --workers 4</code>.</li>
+<li><b>FastAPI / async Django (ASGI)</b>: <code>uvicorn main:app --workers 4</code>, or gunicorn with uvicorn workers.</li>
+<li><b>Nginx</b> in front: HTTPS, static files, load balancing.</li>
+<li>Rule of thumb for workers: about <code>2 × CPU cores + 1</code>.</li>
+<li>Secrets and settings from <b>environment variables</b>, never hard-coded. Turn <b>DEBUG off</b>.</li>
+<li>Django extras: <code>collectstatic</code>, set <code>ALLOWED_HOSTS</code>, run <code>migrate</code> on deploy, run <code>check --deploy</code>.</li>
+<li>Where: Render, Railway, Fly.io, Heroku, AWS (EC2, ECS, Lambda), GCP Cloud Run.</li>
+</ul>
+<pre><code># Dockerfile (FastAPI)
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+<div class="note"><b>Remember:</b> never use <code>runserver</code> or <code>flask run</code> in production. Use gunicorn or uvicorn.</div>
+</section>
+
+<!-- ================= DATA LIBRARIES ================= -->
+<div class="part">Part 6 — Data Libraries</div>
+
+<section id="s30">
+<h3>30. NumPy</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>NumPy</b> gives Python fast arrays of numbers. It does maths on whole arrays at once, written in C, so it's much faster than Python loops.</p>
+<p class="analogy">A Python loop is adding up a column of numbers one by one with a pen. NumPy is a calculator that adds the whole column in one press.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>The main object is <code>ndarray</code>: all items have the <b>same type</b>, stored side by side in memory.</li>
+<li><b>Vectorization</b>: <code>arr * 2</code> doubles every item, no loop needed.</li>
+<li><b>Broadcasting</b>: works with different shapes, e.g. adding a row to every row of a table.</li>
+<li><code>shape</code>, <code>reshape()</code>, <code>dtype</code>, slicing <code>a[1:, :2]</code>, boolean filters <code>a[a &gt; 5]</code>.</li>
+<li>Maths: <code>sum</code>, <code>mean</code>, <code>std</code>, <code>dot</code> / <code>@</code> (matrix multiply).</li>
+<li>NumPy is the base for pandas, scikit-learn, and many ML tools.</li>
+</ul>
+<pre><code>import numpy as np
+
+a = np.array([1, 2, 3, 4])
+print(a * 2)            # [2 4 6 8]
+print(a[a &gt; 2])         # [3 4]
+print(a.mean())         # 2.5
+
+m = np.arange(6).reshape(2, 3)   # [[0 1 2] [3 4 5]]
+print(m + np.array([10, 20, 30]))   # broadcasting: added to each row</code></pre>
+<div class="note"><b>Remember:</b> NumPy is fast because of vectorization (no Python loops) and same-type data in one block of memory.</div>
+</section>
+
+<section id="s31">
+<h3>31. pandas</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>pandas</b> works with tables of data in Python. A <b>DataFrame</b> is a table (rows and columns). A <b>Series</b> is one column.</p>
+<p class="analogy">pandas is Excel inside Python — but you can repeat every step automatically, and handle millions of rows.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Load: <code>pd.read_csv()</code>, <code>read_excel()</code>, <code>read_sql()</code>, <code>read_json()</code>.</li>
+<li>Look: <code>df.head()</code>, <code>df.info()</code>, <code>df.describe()</code>, <code>df.shape</code>.</li>
+<li>Pick: <code>df["col"]</code>, <code>df[["a", "b"]]</code>, <code>df.loc[rows, cols]</code> (by label), <code>df.iloc[0:5]</code> (by position).</li>
+<li>Filter: <code>df[df["age"] &gt; 30]</code>. Combine with <code>&amp;</code> and <code>|</code> (with brackets).</li>
+<li>Clean: <code>isna()</code>, <code>dropna()</code>, <code>fillna()</code>, <code>drop_duplicates()</code>, <code>astype()</code>.</li>
+<li>Summarise: <code>groupby("city")["sales"].sum()</code>, <code>value_counts()</code>, <code>pivot_table()</code>.</li>
+<li>Join tables: <code>pd.merge(a, b, on="id", how="left")</code> — like SQL JOIN.</li>
+<li>Avoid <code>for</code> loops over rows; use column operations (vectorization).</li>
+</ul>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("sales.csv")
+df = df.dropna(subset=["amount"])
+big = df[(df["amount"] &gt; 100) &amp; (df["city"] == "Delhi")]
+
+by_city = df.groupby("city")["amount"].agg(["sum", "mean"])
+df["with_tax"] = df["amount"] * 1.18        # new column, no loop</code></pre>
+<div class="note"><b>Remember:</b> <code>loc</code> = by <b>l</b>abel, <code>iloc</code> = by <b>i</b>nteger position. Asked in almost every data interview.</div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="compare">
+<h3>Big Comparison Table</h3>
+<p>The same idea has a different name in each framework. Learn one, and you can map it to the others.</p>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Idea</th><th>Flask</th><th>Django</th><th>FastAPI</th></tr>
+<tr><td>Link URL to code</td><td><code>@app.route</code></td><td><code>urls.py</code> + <code>path()</code></td><td><code>@app.get</code></td></tr>
+<tr><td>Split into modules</td><td>Blueprint</td><td>App + <code>include()</code></td><td>APIRouter</td></tr>
+<tr><td>Read input</td><td><code>request.get_json()</code></td><td><code>request.POST</code> / serializer</td><td>Function parameters</td></tr>
+<tr><td>Validate input</td><td>Marshmallow / manual</td><td>Forms / DRF serializers</td><td>Pydantic</td></tr>
+<tr><td>Database</td><td>Flask-SQLAlchemy</td><td>Django ORM</td><td>SQLAlchemy / SQLModel</td></tr>
+<tr><td>Migrations</td><td>Flask-Migrate (Alembic)</td><td><code>makemigrations</code> / <code>migrate</code></td><td>Alembic</td></tr>
+<tr><td>Run code on every request</td><td><code>before_request</code></td><td>Middleware</td><td>Middleware / Depends</td></tr>
+<tr><td>Shared setup (DB, user)</td><td><code>g</code></td><td><code>request.user</code></td><td><code>Depends()</code></td></tr>
+<tr><td>Templates</td><td>Jinja2</td><td>Django templates</td><td>Jinja2 (rarely used)</td></tr>
+<tr><td>Admin panel</td><td>Flask-Admin</td><td>Built in</td><td>—</td></tr>
+<tr><td>API docs</td><td>Extension</td><td>drf-spectacular</td><td>Built in (<code>/docs</code>)</td></tr>
+<tr><td>Server</td><td>gunicorn</td><td>gunicorn / uvicorn</td><td>uvicorn</td></tr>
+</table>
+</div>
+</section>
+
+<section id="rev">
+<h3>Quick Revision</h3>
+<p>One-line answers to the questions asked most often. Give the simple answer, then one example.</p>
+<h4>General</h4>
+<ul>
+<li><b>Framework vs library?</b> You call a library. A framework calls your code.</li>
+<li><b>WSGI vs ASGI?</b> WSGI is the sync standard. ASGI adds async and WebSockets.</li>
+<li><b>Which framework would you pick?</b> Django for full sites with admin, FastAPI for fast typed APIs, Flask for small flexible apps.</li>
+<li><b>Why not use the dev server in production?</b> It's single-process, slow, and not secure. Use gunicorn or uvicorn.</li>
+</ul>
+<h4>Flask</h4>
+<ul>
+<li><b>Why is Flask called a micro framework?</b> Small core; you add extensions for DB, auth, forms.</li>
+<li><b>What is a Blueprint?</b> A group of routes in its own module, registered on the app.</li>
+<li><b>Why an app factory?</b> Different configs for tests and production, and no circular imports.</li>
+<li><b>What is <code>g</code>?</b> Storage for one request, like the current user.</li>
+<li><b>How does Flask's session work?</b> Data in a signed cookie, so it can't be changed, but it can be read.</li>
+</ul>
+<h4>Django</h4>
+<ul>
+<li><b>What is MVT?</b> Model (data), View (logic), Template (HTML).</li>
+<li><b>Project vs app?</b> Project = the whole site. App = one reusable feature.</li>
+<li><b>null vs blank?</b> null = database allows NULL. blank = form allows empty.</li>
+<li><b>select_related vs prefetch_related?</b> JOIN for ForeignKey/one-to-one vs a second query for many-to-many/reverse.</li>
+<li><b>What is the N+1 problem?</b> One extra query per item in a list. Fix with select/prefetch_related.</li>
+<li><b>Are QuerySets lazy?</b> Yes. SQL runs only when you loop, slice, print or call list().</li>
+<li><b>makemigrations vs migrate?</b> Write the migration file vs apply it to the database.</li>
+<li><b>What is middleware?</b> Code that runs on every request and response, in order.</li>
+<li><b>How does Django stop CSRF?</b> A secret token in every POST form, checked by middleware.</li>
+<li><b>What is a serializer in DRF?</b> Turns models into JSON and checks incoming data.</li>
+</ul>
+<h4>FastAPI</h4>
+<ul>
+<li><b>Why is FastAPI fast?</b> ASGI + async (Starlette), and fast validation (Pydantic v2 core in Rust).</li>
+<li><b>How does validation work?</b> Type hints + Pydantic models; bad input → automatic 422.</li>
+<li><b>What is <code>Depends</code>?</b> Dependency injection: FastAPI runs a function and passes its result in.</li>
+<li><b><code>def</code> or <code>async def</code>?</b> async def for async libraries; plain def for blocking ones (runs in a thread pool).</li>
+<li><b>What is <code>response_model</code>?</b> The shape of the output; it filters out extra fields like passwords.</li>
+<li><b>Where are the docs?</b> <code>/docs</code> (Swagger) and <code>/redoc</code>, made automatically.</li>
+</ul>
+<h4>Tools</h4>
+<ul>
+<li><b>Why Celery?</b> To run slow jobs in the background, with retries and schedules.</li>
+<li><b>What is a pytest fixture?</b> Reusable setup injected into tests by name.</li>
+<li><b>SQLAlchemy session?</b> A unit of work: add changes, then commit or roll back.</li>
+<li><b>loc vs iloc?</b> By label vs by position.</li>
+<li><b>Why is NumPy fast?</b> Vectorized C code over same-type data in one memory block.</li>
+</ul>
+</section>
+
+<section id="road">
+<h3>Learning Path</h3>
+<p>Learn one framework well before touching the next. The ideas carry over.</p>
+<ol>
+<li><b>Python first</b> — be solid on decorators, classes, type hints and async from the <a href="python.html">Python notes</a>.</li>
+<li><b>HTTP basics</b> — methods, status codes, JSON, headers.</li>
+<li><b>Flask</b> (1 week) — build a small CRUD API with SQLite. You'll see every moving part clearly.</li>
+<li><b>Then pick your main one</b>:
+  <ul>
+  <li>Want web dev jobs with full sites → <b>Django + DRF</b>.</li>
+  <li>Want backend APIs, microservices or AI/ML → <b>FastAPI</b>.</li>
+  </ul></li>
+<li><b>Database</b> — Django ORM or SQLAlchemy, plus migrations. Learn to spot N+1.</li>
+<li><b>Auth</b> — JWT login, hashed passwords, permissions.</li>
+<li><b>Testing</b> — pytest with fixtures and a test client.</li>
+<li><b>Background jobs</b> — Celery + Redis for emails.</li>
+<li><b>Deploy</b> — Docker + gunicorn/uvicorn on Render or Railway.</li>
+<li><b>Data side (optional)</b> — NumPy and pandas if you're aiming at data or ML roles.</li>
+</ol>
+<div class="note"><b>Remember:</b> one finished, deployed project (with login, a database and tests) beats knowing three frameworks halfway.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

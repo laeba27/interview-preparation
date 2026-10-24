@@ -59,7 +59,7 @@ dialog.picker[open]{animation:pop .16s ease;}
 .opt.off b{color:var(--muted);}
 .opt.off .icon{color:var(--muted);background:var(--code-bg);}
 .opt:not(.off) .badge{display:none;}
-.opt[hidden]{display:none;}
+.opt[hidden],.options[hidden]{display:none;}
 @media (max-width:520px){.home{padding:34px 18px 70px}.home h1{font-size:26px}}
 </style>
 </head>
@@ -110,7 +110,7 @@ dialog.picker[open]{animation:pop .16s ease;}
       <h3>AI &amp; ML</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card" href="notes/backend.html" data-easy="notes/backend-easy.html" data-qa="interview-questions/backend.html">
+    <a class="card" href="notes/backend.html" data-easy="notes/backend-easy.html" data-qa="interview-questions/backend.html" data-roadmap="notes/backend-roadmap.html">
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="7" rx="1.8"/><rect x="3" y="13.5" width="18" height="7" rx="1.8"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></span>
       <h3>Backend Development</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -120,9 +120,19 @@ dialog.picker[open]{animation:pop .16s ease;}
       <h3>System Design</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card" href="notes/java.html" data-qa="interview-questions/java.html">
+    <a class="card" href="notes/fullstack-javascript-build.html" data-langs>
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span>
+      <h3>Full Stack Development</h3>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="card" href="notes/java.html" data-qa="interview-questions/java.html" data-problems="practice/java-problems.html">
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-1 1.2 1 2 0 3.2M12.5 3c-1 1.2 1 2 0 3.2"/></svg></span>
       <h3>Java</h3>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="card" href="notes/python.html" data-fw="notes/python-frameworks.html">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H9.5A2.5 2.5 0 0 0 7 5.5V8h5v1H5.5A2.5 2.5 0 0 0 3 11.5v2A2.5 2.5 0 0 0 5.5 16H7v-2.5A2.5 2.5 0 0 1 9.5 11h5A2.5 2.5 0 0 0 17 8.5v-3A2.5 2.5 0 0 0 14.5 3z"/><path transform="rotate(180 12 12)" d="M12 3H9.5A2.5 2.5 0 0 0 7 5.5V8h5v1H5.5A2.5 2.5 0 0 0 3 11.5v2A2.5 2.5 0 0 0 5.5 16H7v-2.5A2.5 2.5 0 0 1 9.5 11h5A2.5 2.5 0 0 0 17 8.5v-3A2.5 2.5 0 0 0 14.5 3z"/><path d="M9.5 5.5h.01M14.5 18.5h.01"/></svg></span>
+      <h3>Python</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <a class="card" href="notes/dsa.html" data-easy="notes/dsa-easy.html" data-qa="interview-questions/dsa.html" data-cheat="cheat-sheets/dsa-leetcode.html">
@@ -252,8 +262,26 @@ dialog.picker[open]{animation:pop .16s ease;}
     <h2 id="pickerTitle">Topic</h2>
     <button class="icon-btn" id="pickerClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <p class="picker-sub">What would you like to open?</p>
-  <div class="options">
+  <p class="picker-sub" id="pickerSub">What would you like to open?</p>
+  <div class="options" id="langOptions" hidden>
+    <a class="opt" href="notes/fullstack-javascript-build.html">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg></span>
+      <span class="txt"><b>JavaScript</b><small>Scratch to production: architecture, folders, middleware, security, Redis, testing, Docker, Kubernetes, scaling</small></span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="opt" href="notes/fullstack-python-build.html">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H9.5A2.5 2.5 0 0 0 7 5.5V8h5v1H5.5A2.5 2.5 0 0 0 3 11.5v2A2.5 2.5 0 0 0 5.5 16H7v-2.5A2.5 2.5 0 0 1 9.5 11h5A2.5 2.5 0 0 0 17 8.5v-3A2.5 2.5 0 0 0 14.5 3z"/><path transform="rotate(180 12 12)" d="M12 3H9.5A2.5 2.5 0 0 0 7 5.5V8h5v1H5.5A2.5 2.5 0 0 0 3 11.5v2A2.5 2.5 0 0 0 5.5 16H7v-2.5A2.5 2.5 0 0 1 9.5 11h5A2.5 2.5 0 0 0 17 8.5v-3A2.5 2.5 0 0 0 14.5 3z"/></svg></span>
+      <span class="txt"><b>Python</b><small>Scratch to production: FastAPI, SQLAlchemy, Celery, async done right, pytest, Docker, Kubernetes</small></span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="opt off" aria-disabled="true">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-1 1.2 1 2 0 3.2M12.5 3c-1 1.2 1 2 0 3.2"/></svg></span>
+      <span class="txt"><b>Java</b><small>Spring Boot, Postgres, Redis, Kafka, Docker</small></span>
+      <span class="badge">Soon</span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="options" id="mainOptions">
     <a class="opt" id="optNotes" href="#">
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8M8 11h6"/></svg></span>
       <span class="txt"><b>Notes</b><small>Concept-first notes, topic by topic</small></span>
@@ -268,6 +296,22 @@ dialog.picker[open]{animation:pop .16s ease;}
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></span>
       <span class="txt"><b>Interview Questions</b><small>Real questions with answers you can say out loud</small></span>
       <span class="badge">Soon</span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="opt" id="optFw" href="#" hidden>
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span>
+      <span class="txt"><b>Frameworks</b><small>The popular frameworks and libraries, explained simply</small></span>
+      <span class="badge">Soon</span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="opt" id="optProblems" href="#" hidden>
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6.5l-3 11"/></svg></span>
+      <span class="txt"><b>Problems</b><small>250 practice problems, level by level, with answers and explanations</small></span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="opt" id="optRoadmap" href="#" hidden>
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 5h11l-2 3.5L15 12H4"/><path d="M9 16.5l1.6 1.6L14 14.6"/></svg></span>
+      <span class="txt"><b>Roadmap &amp; Checklist</b><small>Every concept from basics to advanced, explained simply, with a tick-off list</small></span>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <a class="opt" id="optCheat" href="#" hidden>
@@ -289,12 +333,22 @@ dialog.picker[open]{animation:pop .16s ease;}
   const qa    = document.getElementById("optQa");
   const cheat = document.getElementById("optCheat");
   const easy  = document.getElementById("optEasy");
+  const road  = document.getElementById("optRoadmap");
+  const fw    = document.getElementById("optFw");
+  const probs = document.getElementById("optProblems");
+  const mainOpts = document.getElementById("mainOptions");
+  const langOpts = document.getElementById("langOptions");
+  const sub   = document.getElementById("pickerSub");
 
   document.querySelectorAll(".grid a.card").forEach(card => card.addEventListener("click", e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // let new-tab clicks through
     if ("direct" in card.dataset) return;                               // tools open straight away, no picker
     e.preventDefault();
     title.textContent = card.querySelector("h3").textContent;
+    const byLang = "langs" in card.dataset;                                // full stack: pick a language first
+    mainOpts.hidden = byLang;
+    langOpts.hidden = !byLang;
+    sub.textContent = byLang ? "Pick a language. Each guide builds one app from scratch to production." : "What would you like to open?";
     notes.href = card.getAttribute("href");
     qa.querySelector("b").textContent = card.dataset.qaLabel || "Interview Questions";
     const q = card.dataset.qa;
@@ -304,11 +358,22 @@ dialog.picker[open]{animation:pop .16s ease;}
     const ez = card.dataset.easy;                                          // simpler notes, where written
     easy.hidden = !ez;
     if (ez) easy.setAttribute("href", ez);
+    const r = card.dataset.roadmap;                                        // checklist roadmap, where written
+    road.hidden = !r;
+    if (r) road.setAttribute("href", r);
+    const pr = card.dataset.problems;                                      // practice problems, where written
+    probs.hidden = !pr;
+    if (pr) probs.setAttribute("href", pr);
+    const f = card.dataset.fw;                                             // frameworks; empty value = coming soon
+    fw.hidden = f === undefined;
+    fw.classList.toggle("off", !f);
+    fw.setAttribute("aria-disabled", String(!f));
+    f ? fw.setAttribute("href", f) : fw.removeAttribute("href");
     const c = card.dataset.cheat;                                          // only some topics have one
     cheat.hidden = !c;
     if (c) cheat.setAttribute("href", c);
     dlg.showModal();
-    notes.focus();
+    (byLang ? langOpts.querySelector(".opt:not(.off)") : notes).focus();
   }));
 
   document.getElementById("pickerClose").onclick = () => dlg.close();

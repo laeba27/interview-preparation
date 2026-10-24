@@ -13,7 +13,7 @@
   const API = "/api/annotations";
   const COLORS = ["yellow", "green", "blue", "pink"];
   const CONTEXT = 32;                                   // chars of prefix/suffix kept per highlight
-  const SKIP = "svg, script, style, textarea, input, button, .ann-ui";
+  const SKIP = "svg, script, style, textarea, input, button, .ann-ui, .code-tools, .code-editing";
 
   /* ---------- storage helpers ---------- */
   const ls = {

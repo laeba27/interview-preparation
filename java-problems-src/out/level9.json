@@ -1,0 +1,12 @@
+{
+ "216": "Search 9: 2\nSearch 7: 0\nSearch 5: -1\n",
+ "217": "Search 23: 5\nSearch 2: 0\nSearch 7: -1\n",
+ "218": "Insert 5: 2\nInsert 2: 1\nInsert 7: 4\nInsert 0: 0\n",
+ "219": "All 4s: [0, 2, 4]\nAll 7s: [3]\nAll 9s: []\n",
+ "220": "Search 12: 3\nSearch 3: 0\nSearch 10: -1\n",
+ "221": "First 2: 1\nFirst 5: 5\nFirst 4: -1\n",
+ "222": "Last 2: 3\nLast 1: 0\nLast 4: -1\n",
+ "223": "Count of 2: 3\nCount of 5: 1\nCount of 4: 0\n",
+ "224": "Search 0: 4\nSearch 6: 2\nSearch 3: -1\n",
+ "225": "floor(sqrt(40)) = 6\nfloor(sqrt(49)) = 7\nfloor(sqrt(2147395600)) = 46340\n"
+}
