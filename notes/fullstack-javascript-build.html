@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Stack JavaScript: Scratch to Production</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Start Here</h2>
+  <nav>
+    <a href="#s1">1 · The Journey to 100k Users</a>
+    <a href="#s2">2 · Principles</a>
+  </nav>
+  <h2>Plan</h2>
+  <nav>
+    <a href="#s3">3 · Requirements &amp; Load Math</a>
+    <a href="#s4">4 · Pick the Architecture</a>
+    <a href="#s5">5 · Stack &amp; Repo Layout</a>
+  </nav>
+  <h2>Backend</h2>
+  <nav>
+    <a href="#s6">6 · Project Setup &amp; Config</a>
+    <a href="#s7">7 · Backend Folder Structure</a>
+    <a href="#s8">8 · Routing</a>
+    <a href="#s9">9 · Middleware Pipeline</a>
+    <a href="#s10">10 · Database Layer</a>
+    <a href="#s11">11 · Auth &amp; Permissions</a>
+    <a href="#s12">12 · Validation &amp; Errors</a>
+    <a href="#s13">13 · Security Checklist</a>
+  </nav>
+  <h2>Frontend</h2>
+  <nav>
+    <a href="#s14">14 · Create the Frontend</a>
+    <a href="#s15">15 · Routing &amp; Protected Pages</a>
+    <a href="#s16">16 · Data, State &amp; Forms</a>
+    <a href="#s17">17 · Frontend for Production</a>
+  </nav>
+  <h2>Fast &amp; Reliable</h2>
+  <nav>
+    <a href="#s18">18 · Redis: Where &amp; How</a>
+    <a href="#s19">19 · Background Jobs &amp; Cron</a>
+    <a href="#s20">20 · Files, CDN &amp; Real-time</a>
+  </nav>
+  <h2>Testing</h2>
+  <nav>
+    <a href="#s21">21 · Testing Strategy</a>
+    <a href="#s22">22 · Load Testing</a>
+  </nav>
+  <h2>Ship</h2>
+  <nav>
+    <a href="#s23">23 · Docker</a>
+    <a href="#s24">24 · CI/CD</a>
+    <a href="#s25">25 · Where to Deploy</a>
+    <a href="#s26">26 · Kubernetes</a>
+  </nav>
+  <h2>Scale &amp; Operate</h2>
+  <nav>
+    <a href="#s27">27 · Scaling to Many Thousand Users</a>
+    <a href="#s28">28 · Observability</a>
+    <a href="#s29">29 · Reliability &amp; Safe Releases</a>
+    <a href="#s30">30 · Moving to Microservices</a>
+  </nav>
+  <h2>Put It Together</h2>
+  <nav>
+    <a href="#s31">31 · Final Architecture</a>
+    <a href="#s32">32 · Production Checklist</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#where">Where to Use What</a>
+    <a href="#rev">Interview Quick Answers</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>Full Stack Development</span></li><li><span aria-current="page">JavaScript</span></li></ol></nav>
+<header class="top">
+  <h1>Full Stack JavaScript: Scratch to Production</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<div class="lang-switch" aria-label="Language">
+  <span class="lang-label">Language</span>
+  <a class="on" href="fullstack-javascript-build.html" aria-current="page">JavaScript</a>
+  <a href="fullstack-python-build.html">Python</a>
+  <span class="soon">Java <small>Soon</small></span>
+</div>
+<p class="sub">We build one real product, <b>Notely</b> (a team notes SaaS), from an empty folder to a system that serves <b>50,000+ users</b>. The page assumes you already know JavaScript and the basics of React and Express. It focuses on the <b>flow</b>: what to build first, how to arrange the folders, which tool solves which problem, and why. Want a one-screen summary of each piece instead? See the <a href="fullstack-javascript.html">Full Stack overview</a>.</p>
+
+<!-- ================= START HERE ================= -->
+<div class="part">Part 0 — Start Here</div>
+
+<section id="s1">
+<h3>1. The Journey to 100k Users</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Nobody starts with Kubernetes and ten microservices. A production app <b>grows in stages</b>. Each stage adds a tool only when a real problem shows up. Knowing the stages tells you <b>what to build now</b> and <b>what to leave for later</b>.</p>
+<p class="analogy">It's like a food business. Day one is a food truck. When the queue gets long, you add a second cook. Later you open a restaurant with a proper kitchen, and only much later a chain with a central warehouse. You never buy the warehouse on day one.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Stage</th><th>Users</th><th>What it looks like</th><th>What you add</th></tr>
+<tr><td><b>0. Laptop</b></td><td>0</td><td>Web + API + Postgres + Redis running with Docker Compose</td><td>Folder structure, env config, tests, linting</td></tr>
+<tr><td><b>1. Launch</b></td><td>up to ~1k</td><td>Frontend on Vercel, one API container, managed Postgres</td><td>Logs, error tracking (Sentry), backups, HTTPS</td></tr>
+<tr><td><b>2. Growing</b></td><td>1k–20k</td><td>2+ API instances behind a load balancer, a worker process, Redis cache, CDN</td><td>CI/CD, staging environment, metrics, rate limits</td></tr>
+<tr><td><b>3. Busy</b></td><td>20k–200k</td><td>Autoscaling containers (ECS / Cloud Run / Kubernetes), read replica, PgBouncer</td><td>Tracing, SLOs and alerts, load tests, feature flags</td></tr>
+<tr><td><b>4. Large</b></td><td>200k+</td><td>Hot parts split into services, event bus (Kafka), partitioned tables</td><td>Platform team, service ownership, chaos testing</td></tr>
+</table>
+</div>
+<p>The user counts are rough. What really matters is <b>requests per second</b> and <b>data size</b> (topic 3), not the number of sign-ups.</p>
+<h4>The order we build things on this page</h4>
+<div class="flow">Plan → repo → backend skeleton → database → auth → frontend → Redis → jobs
+     → tests → Docker → CI/CD → deploy → observe → scale → (maybe) split into services</div>
+<div class="note"><b>Remember:</b> "Build the simplest thing that can work, measure it, then fix the <b>actual</b> bottleneck." Every tool later on this page is the answer to a specific pain.</div>
+</section>
+
+<section id="s2">
+<h3>2. Principles</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Tools change every few years. These principles don't. If your app follows them, adding servers, caches or Kubernetes later is easy. If it breaks them, scaling becomes a rewrite.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Principle</th><th>What it means in practice</th><th>What breaks if you ignore it</th></tr>
+<tr><td><b>Stateless servers</b></td><td>No sessions, uploads or important data kept in server memory or disk. Use Redis, Postgres, S3.</td><td>You can't run 2 copies: user logs in on server A, next request hits server B and is "logged out".</td></tr>
+<tr><td><b>Config in environment</b></td><td>URLs, passwords and keys come from env vars, never from code.</td><td>Secrets leak to git. You need a code change to switch databases.</td></tr>
+<tr><td><b>Separation of concerns</b></td><td>Route → controller → service → repository. One job per layer.</td><td>SQL inside route handlers. Nothing can be tested or reused.</td></tr>
+<tr><td><b>Validate at the edge</b></td><td>Check every input the moment it enters (Zod). Code deeper inside can trust it.</td><td>Bad data in the database, crashes, injection bugs.</td></tr>
+<tr><td><b>Fail fast</b></td><td>Crash at startup if a required env var is missing.</td><td>App "works" but breaks at 2 a.m. on the first email send.</td></tr>
+<tr><td><b>Build once, deploy many</b></td><td>The same Docker image goes to staging, then production.</td><td>"It worked in staging" bugs caused by different builds.</td></tr>
+<tr><td><b>Everything as code</b></td><td>Migrations, CI pipeline, Docker and k8s files live in git.</td><td>Nobody knows how production was set up.</td></tr>
+<tr><td><b>Idempotency</b></td><td>Doing the same request or job twice has the same effect as once.</td><td>Retries send two emails or charge a card twice.</td></tr>
+<tr><td><b>Least privilege</b></td><td>Each user, service and container gets only the access it needs.</td><td>One leaked key exposes everything.</td></tr>
+<tr><td><b>Observable from day one</b></td><td>Structured logs, request IDs, error tracking before launch.</td><td>Users report bugs you can't reproduce or find.</td></tr>
+<tr><td><b>YAGNI</b> ("you aren't gonna need it")</td><td>Add microservices, Kafka or Kubernetes only when a measured need appears.</td><td>Months spent on infrastructure instead of the product.</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> most of these come from the <b>Twelve-Factor App</b> rules. In interviews, "stateless + config in env + build once" covers half of them.</div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<div class="part">Part 1 — Plan Before You Code</div>
+
+<section id="s3">
+<h3>3. Requirements &amp; Load Math</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Before writing code, write down <b>what</b> the app must do and <b>how much</b> traffic and data it must handle. The numbers decide the architecture. Most "we need microservices" ideas die after ten minutes of maths.</p>
+</div>
+<h4>Functional requirements (what Notely does)</h4>
+<ul>
+<li>Sign up and log in with email/password or Google.</li>
+<li>Workspaces (orgs) with members and roles: owner, admin, editor, viewer.</li>
+<li>Create, edit, delete, search and share notes inside a workspace.</li>
+<li>Attach files (images, PDFs) to notes.</li>
+<li>Email when a note is shared with you, plus a daily digest.</li>
+<li>Live updates when a teammate edits a note.</li>
+</ul>
+<h4>Non-functional requirements (how well it does it)</h4>
+<ul>
+<li><b>Scale</b>: 50,000 users in year one, room to grow 10×.</li>
+<li><b>Speed</b>: API p95 latency under 300 ms (95% of requests faster than that).</li>
+<li><b>Availability</b>: 99.9% uptime, which allows about 43 minutes of downtime a month.</li>
+<li><b>Durability</b>: no data lost. Daily backups plus point-in-time restore.</li>
+<li><b>Security</b>: one workspace can never see another workspace's notes.</li>
+</ul>
+<h4>Back-of-the-envelope load math</h4>
+<div class="flow">50,000 registered users
+ × 20% use it each day            = 10,000 daily active users
+ × 10% online in the busiest hour = 1,000 at the same time
+ × 1 request every 10 seconds     = ~100 requests per second (RPS) at peak
+ × 3 safety margin                = plan for ~300 RPS
+
+Data: 10,000 new notes a day × 5 KB  = 50 MB a day ≈ 18 GB a year
+Files: 2,000 uploads a day × 1 MB    = 2 GB a day  → object storage (S3), not the DB</div>
+<p><b>What the numbers tell us:</b> one Node.js process can often handle a few hundred to a few thousand simple requests per second, and one Postgres server easily holds 18 GB. So Notely needs <b>one well-built app running as 2–3 copies</b>, a cache and a queue. It does <b>not</b> need microservices.</p>
+<h4>Entities and the API contract</h4>
+<div class="flow">User ──&lt; Membership &gt;── Org ──&lt; Note ──&lt; Attachment
+           (role)                    (org_id on every row)</div>
+<div class="table-wrap">
+<table>
+<tr><th>Method + path</th><th>What it does</th><th>Who can</th></tr>
+<tr><td><code>POST /api/v1/auth/signup</code></td><td>Create account and first workspace</td><td>Anyone</td></tr>
+<tr><td><code>POST /api/v1/auth/login</code> / <code>logout</code></td><td>Start or end a session</td><td>Anyone / logged in</td></tr>
+<tr><td><code>GET /api/v1/auth/me</code></td><td>Current user and their workspaces</td><td>Logged in</td></tr>
+<tr><td><code>GET /api/v1/orgs/:orgId/notes?cursor=&amp;q=</code></td><td>List or search notes, 20 per page</td><td>viewer+</td></tr>
+<tr><td><code>POST /api/v1/orgs/:orgId/notes</code></td><td>Create a note</td><td>editor+</td></tr>
+<tr><td><code>PATCH /api/v1/orgs/:orgId/notes/:noteId</code></td><td>Edit a note</td><td>editor+</td></tr>
+<tr><td><code>DELETE /api/v1/orgs/:orgId/notes/:noteId</code></td><td>Delete (soft delete)</td><td>admin+</td></tr>
+<tr><td><code>POST /api/v1/orgs/:orgId/notes/:noteId/share</code></td><td>Share and send email (background job)</td><td>editor+</td></tr>
+<tr><td><code>POST /api/v1/orgs/:orgId/uploads</code></td><td>Get a presigned upload URL</td><td>editor+</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> write the API contract <b>before</b> the code. Frontend and backend can then be built in parallel against the same list, and the list becomes your test plan.</div>
+</section>
+
+<section id="s4">
+<h3>4. Pick the Architecture</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Architecture means how the code is split and deployed. There are four common shapes. For almost every new product the right answer is a <b>modular monolith</b>: one codebase, one deploy, but with strict walls between features.</p>
+<p class="analogy">A modular monolith is one office building with separate, locked departments. Everyone shares the same address, lifts and electricity (one deploy, one database), but HR can't walk into Finance's files. If Finance ever needs its own building, it can move out without tearing the building down.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Shape</th><th>What it is</th><th>Good when</th><th>Pain</th></tr>
+<tr><td><b>Monolith</b> (unstructured)</td><td>One app, code mixed together</td><td>Prototypes, hackathons</td><td>Turns into "spaghetti". Hard to change safely.</td></tr>
+<tr><td><b>Modular monolith</b></td><td>One app, split into feature modules with clear interfaces</td><td><b>Most products, 1–30 developers</b></td><td>Needs discipline to keep the walls.</td></tr>
+<tr><td><b>Microservices</b></td><td>Many small apps, each with its own DB and deploy</td><td>Many teams, parts with very different scale needs</td><td>Network failures, distributed data, tracing, high ops cost.</td></tr>
+<tr><td><b>Serverless</b></td><td>Functions that run per request (Vercel, Lambda)</td><td>Spiky traffic, small APIs, glue code</td><td>Cold starts, DB connection limits, no long-running workers.</td></tr>
+</table>
+</div>
+<h4>Our choice for Notely</h4>
+<ul>
+<li><b>Modular monolith API</b> with modules <code>auth</code>, <code>orgs</code>, <code>notes</code>, <code>uploads</code>.</li>
+<li>The same codebase also starts as a <b>worker</b> process for background jobs. Same code, different entry file (<code>server.ts</code> vs <code>worker.ts</code>).</li>
+<li>A separate <b>Next.js</b> frontend.</li>
+</ul>
+<h4>Rules that keep the modules clean</h4>
+<ol>
+<li>Each module has one public file (<code>index.ts</code>). Other modules import only from it.</li>
+<li>A module never queries another module's tables directly. It calls that module's service.</li>
+<li>Shared helpers (logger, db, redis) live in <code>lib/</code> and contain no business rules.</li>
+<li>Cross-module side effects ("note shared → send email") go through a queue or an event, not a direct call deep inside.</li>
+</ol>
+<div class="lc-box key"><span class="lc-label">When to split into microservices</span><p>Only when you can name the reason: one module needs 50× more scale than the rest, separate teams keep blocking each other's releases, or a part needs a different language or a strict security boundary. Topic 30 shows how to split cleanly.</p></div>
+</section>
+
+<section id="s5">
+<h3>5. Stack &amp; Repo Layout</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Pick one popular, boring tool per job, then put frontend, backend and shared code in <b>one repository</b> (a <b>monorepo</b>). That way one pull request can change the API and the screen that uses it together, and both use the same types.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Job</th><th>Choice</th><th>Why this one</th></tr>
+<tr><td>Language</td><td><b>TypeScript</b></td><td>Catches bugs before running. Shares types between web and API.</td></tr>
+<tr><td>Frontend</td><td><b>Next.js</b> (App Router) + Tailwind</td><td>Routing, server rendering, image optimisation built in. Deploys to Vercel easily.</td></tr>
+<tr><td>Server data in UI</td><td><b>TanStack Query</b></td><td>Caching, loading/error states, refetching for free.</td></tr>
+<tr><td>API</td><td><b>Express 5</b></td><td>Most known, huge ecosystem. (NestJS if you want enforced structure.)</td></tr>
+<tr><td>Validation</td><td><b>Zod</b></td><td>One schema used by forms and by the API.</td></tr>
+<tr><td>Database</td><td><b>PostgreSQL</b> + <b>Drizzle ORM</b></td><td>Relational data, transactions, full-text search. Drizzle is typed and close to SQL. (Prisma is also fine.)</td></tr>
+<tr><td>Cache, sessions, rate limits</td><td><b>Redis</b> (ioredis)</td><td>In-memory, very fast, shared by all API copies.</td></tr>
+<tr><td>Background jobs</td><td><b>BullMQ</b></td><td>Retries, delays, cron schedules, built on Redis.</td></tr>
+<tr><td>Files</td><td><b>S3</b> / Cloudflare R2</td><td>Cheap, unlimited, served through a CDN.</td></tr>
+<tr><td>Tests</td><td><b>Vitest</b>, Supertest, <b>Playwright</b>, k6</td><td>Unit, API, browser and load tests.</td></tr>
+<tr><td>Packaging &amp; deploy</td><td><b>Docker</b>, GitHub Actions, Vercel + containers, later Kubernetes</td><td>Same image everywhere, automatic pipeline.</td></tr>
+<tr><td>Monorepo tool</td><td>npm workspaces + <b>Turborepo</b></td><td>Runs build/test only for what changed, caches results.</td></tr>
+</table>
+</div>
+<h4>Repository layout</h4>
+<pre><code>notely/
+├── apps/
+│   ├── web/                  Next.js frontend           (topic 14)
+│   └── api/                  Express API + worker       (topic 7)
+├── packages/
+│   └── shared/               Zod schemas + types used by web AND api
+├── infra/
+│   └── k8s/                  Kubernetes files, added later (topic 26)
+├── .github/workflows/ci.yml  pipeline                   (topic 24)
+├── docker-compose.yml        local Postgres + Redis     (topic 23)
+├── turbo.json                which tasks depend on which
+├── package.json              "workspaces": ["apps/*", "packages/*"]
+├── .env.example              every env var, with fake values (committed)
+└── .gitignore                .env, node_modules, dist, .next</code></pre>
+<h4>Create it</h4>
+<pre><code>mkdir notely &amp;&amp; cd notely &amp;&amp; git init
+npm init -y                       # then add "workspaces": ["apps/*", "packages/*"]
+npm i -D turbo typescript
+
+npx create-next-app@latest apps/web --ts --tailwind --eslint --app --src-dir
+mkdir -p apps/api/src packages/shared/src
+
+# turbo.json: build needs its dependencies built first
+{
+  "tasks": {
+    "build":     { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**"] },
+    "dev":       { "cache": false, "persistent": true },
+    "lint":      {},
+    "typecheck": {},
+    "test":      {}
+  }
+}</code></pre>
+<p>Now <code>npx turbo dev</code> starts web and API together, and <code>npx turbo test</code> runs every package's tests.</p>
+<div class="note"><b>Remember:</b> <code>packages/shared</code> is the glue. The <code>CreateNote</code> schema is written once there. The form uses it to show errors, and the API uses it to reject bad input.</div>
+</section>
+
+<!-- ================= BACKEND ================= -->
+<div class="part">Part 2 — Backend</div>
+
+<section id="s6">
+<h3>6. Project Setup &amp; Config</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Set up the API package once, properly: TypeScript, scripts for every task, and <b>validated config</b>. Validated config means the app checks all its env vars at startup and refuses to start if one is missing or wrong.</p>
+</div>
+<pre><code>cd apps/api
+npm init -y        # set "name": "api", "type": "module"
+
+npm i express helmet cors compression cookie-parser pino pino-http zod \
+      drizzle-orm pg ioredis bullmq argon2 express-rate-limit rate-limit-redis \
+      @notely/shared
+
+npm i -D typescript tsx tsup drizzle-kit vitest supertest \
+      @types/node @types/express @types/cors @types/compression \
+      @types/cookie-parser @types/pg @types/supertest</code></pre>
+<h4>package.json scripts: one command per job</h4>
+<pre><code>"scripts": {
+  "dev":         "tsx watch --env-file=.env src/server.ts",
+  "dev:worker":  "tsx watch --env-file=.env src/worker.ts",
+  "build":       "tsup src/server.ts src/worker.ts --format esm --target node24 --no-external @notely/shared",
+  "start":       "node dist/server.js",
+  "typecheck":   "tsc --noEmit",
+  "lint":        "eslint src",
+  "test":        "vitest run",
+  "db:generate": "drizzle-kit generate",
+  "db:migrate":  "drizzle-kit migrate"
+}</code></pre>
+<ul>
+<li><b>tsx</b> runs TypeScript directly in development and restarts on save.</li>
+<li><b>tsup</b> bundles the code into <code>dist/</code> for production. <code>--no-external @notely/shared</code> puts the shared package inside the bundle, so it doesn't need building separately.</li>
+<li><b>tsc --noEmit</b> only type-checks. CI runs it on every pull request.</li>
+</ul>
+<h4>Validated config: <code>src/config/env.ts</code></h4>
+<pre><code>import { z } from "zod";
+
+const Env = z.object({
+  NODE_ENV:     z.enum(["development", "test", "production"]).default("development"),
+  PORT:         z.coerce.number().default(4000),
+  LOG_LEVEL:    z.enum(["debug", "info", "warn", "error"]).default("info"),
+  DATABASE_URL: z.string().url(),
+  REDIS_URL:    z.string().url(),        // cache, sessions, rate limits
+  QUEUE_REDIS_URL: z.string().url(),     // BullMQ (can be the same server locally)
+  WEB_ORIGIN:   z.string().url(),        // e.g. https://notely.com
+  S3_BUCKET:    z.string().min(1),
+});
+
+const parsed = Env.safeParse(process.env);
+if (!parsed.success) {
+  console.error("Invalid environment variables:", parsed.error.issues);
+  process.exit(1);                       // fail fast: never start half-configured
+}
+export const env = parsed.data;          // typed: env.PORT is a number</code></pre>
+<p>The rest of the code imports <code>env</code> and never reads <code>process.env</code> directly. Commit a <code>.env.example</code> with every key and fake values. Keep the real <code>.env</code> out of git.</p>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p>Never commit <code>.env</code>. If a secret is ever pushed to git, deleting the file isn't enough. <b>Rotate the secret</b>, because it is still in the git history.</p></div>
+</section>
+
+<section id="s7">
+<h3>7. Backend Folder Structure</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Group code <b>by feature</b> (notes, auth, orgs), not by type (all controllers in one folder, all services in another). Everything about notes lives in <code>modules/notes/</code>. Changing, testing or deleting a feature then means touching one folder.</p>
+<p class="analogy">Feature folders are like a supermarket organised by meal: everything for pasta night on one shelf. Type folders are like a shop with all the tins in one aisle and all the boxes in another. That's fine for 10 items, painful for 10,000.</p>
+</div>
+<pre><code>apps/api/src/
+├── server.ts               starts the HTTP server + graceful shutdown (topic 29)
+├── worker.ts               starts BullMQ workers (topic 19)
+├── app.ts                  builds the Express app, no listen() → easy to test
+├── routes.ts               mounts every module under /api/v1
+├── config/
+│   └── env.ts              validated env vars
+├── lib/                    shared tools, NO business rules
+│   ├── db.ts               Postgres pool + Drizzle
+│   ├── redis.ts            ioredis client
+│   ├── queue.ts            BullMQ queues
+│   ├── logger.ts           pino
+│   ├── cache.ts            cache-aside helper (topic 18)
+│   └── errors.ts           AppError, NotFound, Forbidden…
+├── middleware/
+│   ├── auth.ts             requireAuth, requireMember(role)
+│   ├── validate.ts         Zod body validation
+│   ├── rate-limit.ts
+│   ├── check-origin.ts     CSRF protection
+│   └── error-handler.ts    last middleware: errors → JSON
+├── db/
+│   ├── schema.ts           all tables
+│   └── migrations/         generated SQL files, committed
+└── modules/
+    ├── auth/
+    │   ├── auth.routes.ts
+    │   ├── auth.controller.ts
+    │   ├── auth.service.ts
+    │   ├── session.ts
+    │   └── auth.test.ts
+    ├── orgs/
+    │   ├── index.ts        public API of the module
+    │   ├── orgs.repo.ts
+    │   └── ...
+    └── notes/
+        ├── index.ts
+        ├── notes.routes.ts      URL → controller
+        ├── notes.controller.ts  HTTP in/out only
+        ├── notes.service.ts     business rules
+        ├── notes.repo.ts        SQL via Drizzle
+        ├── notes.jobs.ts        background job handlers
+        └── notes.test.ts</code></pre>
+<h4>The dependency rule</h4>
+<div class="flow">routes  →  controller  →  service  →  repo  →  db
+(URL)      (req/res)       (rules)      (SQL)
+
+Arrows only point right. A service never imports req/res.
+A repo never knows about HTTP. Nothing imports a controller.</div>
+<div class="table-wrap">
+<table>
+<tr><th>Layer</th><th>Does</th><th>Never does</th></tr>
+<tr><td>Route</td><td>Maps method + path to middleware and a controller</td><td>Logic</td></tr>
+<tr><td>Controller</td><td>Reads params/body, calls a service, sends status + JSON</td><td>SQL, business rules</td></tr>
+<tr><td>Service</td><td>Business rules: "free plan = 100 notes", "send email on share"</td><td><code>req</code>, <code>res</code>, status codes</td></tr>
+<tr><td>Repo</td><td>Queries, always scoped by <code>org_id</code></td><td>Rules, HTTP</td></tr>
+</table>
+</div>
+<h4>Why <code>app.ts</code> and <code>server.ts</code> are separate</h4>
+<pre><code>// app.ts — builds the app, used by server.ts AND by tests
+export function createApp() {
+  const app = express();
+  // ...middleware and routes (topic 9)
+  return app;
+}
+
+// server.ts — the only file that opens a port
+import { createApp } from "./app";
+import { env } from "./config/env";
+import { logger } from "./lib/logger";
+
+const server = createApp().listen(env.PORT, () =&gt; logger.info(`API on :${env.PORT}`));</code></pre>
+<p>Tests import <code>createApp()</code> and call it with Supertest, without opening a real port (topic 21).</p>
+<div class="note"><b>Remember:</b> "feature folders + one-way dependencies" is what makes a monolith <b>modular</b>. Later, any module folder can be lifted out into its own service.</div>
+</section>
+
+<section id="s8">
+<h3>8. Routing</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Routing decides which code runs for which URL and method. Each module owns its own <b>Router</b>, and one file (<code>routes.ts</code>) mounts all of them under a version prefix like <code>/api/v1</code>.</p>
+</div>
+<pre><code>// src/routes.ts
+import { Router } from "express";
+import { authRoutes } from "./modules/auth/auth.routes";
+import { notesRoutes } from "./modules/notes/notes.routes";
+import { uploadsRoutes } from "./modules/uploads/uploads.routes";
+import { requireAuth } from "./middleware/auth";
+
+export const api = Router();
+api.use("/auth", authRoutes);
+api.use("/orgs/:orgId/notes", requireAuth, notesRoutes);
+api.use("/orgs/:orgId/uploads", requireAuth, uploadsRoutes);</code></pre>
+<pre><code>// src/modules/notes/notes.routes.ts
+import { Router } from "express";
+import { CreateNote, UpdateNote } from "@notely/shared";
+import { requireMember } from "../../middleware/auth";
+import { validate } from "../../middleware/validate";
+import * as c from "./notes.controller";
+
+export const notesRoutes = Router({ mergeParams: true });   // so :orgId from the parent is visible
+
+notesRoutes.get("/",              requireMember("viewer"), c.list);
+notesRoutes.post("/",             requireMember("editor"), validate(CreateNote), c.create);
+notesRoutes.get("/:noteId",       requireMember("viewer"), c.get);
+notesRoutes.patch("/:noteId",     requireMember("editor"), validate(UpdateNote), c.update);
+notesRoutes.delete("/:noteId",    requireMember("admin"),  c.remove);
+notesRoutes.post("/:noteId/share", requireMember("editor"), c.share);</code></pre>
+<pre><code>// src/modules/notes/notes.controller.ts — thin: HTTP in, HTTP out
+import type { Request, Response } from "express";
+import { ListNotesQuery } from "@notely/shared";
+import * as notes from "./notes.service";
+
+export async function list(req: Request, res: Response) {
+  const query = ListNotesQuery.parse(req.query);       // { cursor?, q?, limit }
+  res.json(await notes.list(req.params.orgId, query));
+}
+
+export async function create(req: Request, res: Response) {
+  const note = await notes.create(req.params.orgId, req.user!.id, req.body);
+  res.status(201).json(note);
+}
+
+export async function remove(req: Request, res: Response) {
+  await notes.softDelete(req.params.orgId, req.params.noteId);
+  res.status(204).end();
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Express 5</b> passes errors thrown in <code>async</code> handlers to the error middleware automatically. On Express 4 you needed a wrapper or <code>express-async-errors</code>.</li>
+<li><b>Nouns in URLs, verbs as methods</b>: <code>POST /notes</code>, not <code>/createNote</code>. A real action that isn't plain CRUD gets a sub-path: <code>POST /notes/:id/share</code>.</li>
+<li><b>Nest resources under their tenant</b>: <code>/orgs/:orgId/notes</code>. The permission middleware then always knows which workspace is being touched.</li>
+<li><b>Version the API</b> (<code>/api/v1</code>), so a breaking change can ship as <code>v2</code> while old clients keep working.</li>
+<li><b>Paginate every list</b> with a cursor (<code>?cursor=&lt;last id&gt;&amp;limit=20</code>). Cap <code>limit</code> at, say, 100. Never return all rows.</li>
+</ul>
+<div class="table-wrap">
+<table>
+<tr><th>Status</th><th>When</th></tr>
+<tr><td>200 / 201 / 204</td><td>OK / created / done, nothing to return</td></tr>
+<tr><td>400</td><td>Input failed validation</td></tr>
+<tr><td>401 / 403</td><td>Not logged in / logged in but not allowed</td></tr>
+<tr><td>404</td><td>Not found, or exists but isn't yours (don't reveal it)</td></tr>
+<tr><td>409</td><td>Conflict, e.g. email already registered</td></tr>
+<tr><td>429</td><td>Rate limit hit</td></tr>
+<tr><td>500 / 503</td><td>Our bug / temporarily unavailable (DB down, shutting down)</td></tr>
+</table>
+</div>
+</section>
+
+<section id="s9">
+<h3>9. Middleware Pipeline</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Middleware is a chain of small functions that every request passes through before it reaches the route, like checkpoints. Each one does one job and then calls <code>next()</code>, or stops the request. <b>The order is part of the design.</b></p>
+<p class="analogy">Airport flow: the door guard logs who entered, then security scans bags, then the gate checks your boarding pass. Put the boarding-pass check before security and the whole system breaks.</p>
+</div>
+<pre><code>// src/app.ts
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import compression from "compression";
+import cookieParser from "cookie-parser";
+import { pinoHttp } from "pino-http";
+import { randomUUID } from "node:crypto";
+import { env } from "./config/env";
+import { logger } from "./lib/logger";
+import { api } from "./routes";
+import { apiLimiter } from "./middleware/rate-limit";
+import { checkOrigin } from "./middleware/check-origin";
+import { errorHandler, notFound } from "./middleware/error-handler";
+import { readiness } from "./lib/health";
+
+export function createApp() {
+  const app = express();
+  app.set("trust proxy", 1);                         // 1. behind a load balancer: req.ip = real client IP
+
+  app.use(pinoHttp({                                  // 2. request ID + one log line per request
+    logger,
+    genReqId: (req, res) =&gt; {
+      const id = req.headers["x-request-id"] ?? randomUUID();
+      res.setHeader("x-request-id", id);
+      return id;
+    },
+  }));
+  app.use(helmet());                                  // 3. security headers
+  app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));   // 4. only our frontend
+  app.use(compression());                             // 5. gzip responses
+  app.use(express.json({ limit: "100kb" }));          // 6. parse JSON, reject huge bodies
+  app.use(cookieParser());                            // 7. read the session cookie
+
+  app.get("/healthz", (_req, res) =&gt; res.json({ ok: true }));   // 8. health: no auth, no limit
+  app.get("/readyz", readiness);
+
+  app.use("/api", apiLimiter);                        // 9. rate limit (Redis-backed)
+  app.use("/api", checkOrigin);                       // 10. CSRF check on writes
+  app.use("/api/v1", api);                            // 11. routes (auth runs per router)
+
+  app.use(notFound);                                  // 12. no route matched → 404
+  app.use(errorHandler);                              // 13. LAST: any error → clean JSON
+  return app;
+}</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>Position</th><th>Middleware</th><th>Why here</th></tr>
+<tr><td>First</td><td>Logger + request ID</td><td>Every request is logged, even ones rejected later. The ID ties together all logs for one request.</td></tr>
+<tr><td>Early</td><td>helmet, CORS, compression, body limits</td><td>Cheap checks, apply to everything.</td></tr>
+<tr><td>Before limits</td><td>Health checks</td><td>The load balancer pings these every few seconds. They must never be rate-limited or need a login.</td></tr>
+<tr><td>Before routes</td><td>Rate limit, CSRF</td><td>Reject abuse before doing real work.</td></tr>
+<tr><td>Per router</td><td>Auth, roles, validation</td><td>Different routes need different rules. Signup needs no login.</td></tr>
+<tr><td>Last</td><td>404, then the error handler</td><td>Catches whatever everything above threw. In Express it must have <b>4 arguments</b>.</td></tr>
+</table>
+</div>
+<h4>Writing your own middleware</h4>
+<pre><code>// Logs requests slower than 1 second — a simple custom middleware
+import type { RequestHandler } from "express";
+
+export const slowRequestLog: RequestHandler = (req, res, next) =&gt; {
+  const start = performance.now();
+  res.on("finish", () =&gt; {                     // runs after the response is sent
+    const ms = performance.now() - start;
+    if (ms &gt; 1000) req.log.warn({ ms, path: req.path }, "slow request");
+  });
+  next();                                      // never forget: otherwise the request hangs
+};</code></pre>
+<div class="note"><b>Remember:</b> a middleware does exactly one of three things: call <code>next()</code>, send a response, or throw an error. If it does none, the request hangs until it times out.</div>
+</section>
+
+<section id="s10">
+<h3>10. Database Layer</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The database is the only place where data is truly safe, so its design matters more than any other code. Four things decide whether it survives growth: <b>schema</b>, <b>migrations</b>, <b>indexes</b> and <b>connection limits</b>.</p>
+</div>
+<h4>Schema: <code>src/db/schema.ts</code></h4>
+<pre><code>import { pgTable, pgEnum, uuid, text, timestamp, primaryKey, index } from "drizzle-orm/pg-core";
+
+export const role = pgEnum("role", ["owner", "admin", "editor", "viewer"]);
+
+export const users = pgTable("users", {
+  id:           uuid("id").primaryKey().defaultRandom(),
+  email:        text("email").notNull().unique(),
+  name:         text("name").notNull(),
+  passwordHash: text("password_hash"),                 // null for Google-only accounts
+  createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const orgs = pgTable("orgs", {
+  id:   uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  plan: text("plan").notNull().default("free"),
+});
+
+export const memberships = pgTable("memberships", {
+  orgId:  uuid("org_id").notNull().references(() =&gt; orgs.id, { onDelete: "cascade" }),
+  userId: uuid("user_id").notNull().references(() =&gt; users.id, { onDelete: "cascade" }),
+  role:   role("role").notNull(),
+}, (t) =&gt; [primaryKey({ columns: [t.orgId, t.userId] })]);
+
+export const notes = pgTable("notes", {
+  id:        uuid("id").primaryKey().defaultRandom(),
+  orgId:     uuid("org_id").notNull().references(() =&gt; orgs.id, { onDelete: "cascade" }),
+  authorId:  uuid("author_id").notNull().references(() =&gt; users.id),
+  title:     text("title").notNull(),
+  body:      text("body").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),     // soft delete
+}, (t) =&gt; [
+  index("notes_org_created_idx").on(t.orgId, t.createdAt),       // the list query uses exactly this
+]);</code></pre>
+<h4>Connection: <code>src/lib/db.ts</code></h4>
+<pre><code>import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
+import { env } from "../config/env";
+
+export const pool = new Pool({
+  connectionString: env.DATABASE_URL,
+  max: 10,                                // connections per API instance
+  idleTimeoutMillis: 30_000,
+  statement_timeout: 5_000,               // kill any query running &gt; 5 s
+});
+export const db = drizzle(pool);</code></pre>
+<h4>Repository: every query scoped to the tenant</h4>
+<pre><code>// src/modules/notes/notes.repo.ts
+import { and, desc, eq, isNull, lt } from "drizzle-orm";
+import { db } from "../../lib/db";
+import { notes } from "../../db/schema";
+
+export async function listByOrg(orgId: string, { cursor, limit }: { cursor?: Date; limit: number }) {
+  return db.select({ id: notes.id, title: notes.title, updatedAt: notes.updatedAt })   // only needed columns
+    .from(notes)
+    .where(and(
+      eq(notes.orgId, orgId),               // tenant filter: in the repo, so nobody can forget it
+      isNull(notes.deletedAt),
+      cursor ? lt(notes.createdAt, cursor) : undefined,
+    ))
+    .orderBy(desc(notes.createdAt))
+    .limit(limit + 1);                      // one extra row tells us if there is a next page
+}
+
+export async function findById(orgId: string, noteId: string) {
+  const [row] = await db.select().from(notes)
+    .where(and(eq(notes.id, noteId), eq(notes.orgId, orgId), isNull(notes.deletedAt)));
+  return row ?? null;                       // id AND org_id: blocks reading other workspaces' notes
+}</code></pre>
+<h4>Transactions: all or nothing</h4>
+<pre><code>// signup: create the user, their workspace and owner membership together
+export async function createUserWithOrg(input: { email: string; name: string; passwordHash: string }) {
+  return db.transaction(async (tx) =&gt; {
+    const [user] = await tx.insert(users).values(input).returning();
+    const [org] = await tx.insert(orgs).values({ name: `${input.name}'s workspace` }).returning();
+    await tx.insert(memberships).values({ orgId: org.id, userId: user.id, role: "owner" });
+    return { user, org };                   // if any line throws, nothing is saved
+  });
+}</code></pre>
+<h4>Migrations workflow</h4>
+<div class="flow">1. Edit src/db/schema.ts
+2. npm run db:generate      → writes db/migrations/0007_add_tags.sql
+3. Read the SQL. Commit it with the code.
+4. CI/CD runs: npm run db:migrate   (BEFORE the new code starts)
+5. Never edit a migration that already ran anywhere. Write a new one.</div>
+<h4>Rules that matter at scale</h4>
+<ul>
+<li><b>Index what you filter and sort by.</b> <code>WHERE org_id = ? ORDER BY created_at</code> needs an index on <code>(org_id, created_at)</code>. Check slow queries with <code>EXPLAIN ANALYZE</code>.</li>
+<li><b>Avoid N+1 queries.</b> Don't load 20 notes and then run 20 more queries for their authors. Use one join, or one <code>WHERE id IN (...)</code>.</li>
+<li><b>Cursor pagination over OFFSET.</b> <code>OFFSET 100000</code> makes Postgres read and throw away 100,000 rows.</li>
+<li><b>Mind the connection count.</b> Postgres allows about 100 connections by default. 10 API copies × <code>max: 10</code> = 100, and you're out. At that point add <b>PgBouncer</b> (a connection pooler) in front of Postgres.</li>
+<li><b>Search</b>: start with Postgres full-text search (<code>tsvector</code> + a GIN index). Move to Elasticsearch, Meilisearch or Typesense only when that is too slow.</li>
+<li><b>Use a managed database</b> (Neon, Supabase, AWS RDS, Cloud SQL). Backups, patches and failover are their job.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p>Multi-tenant bugs are the worst kind: one customer sees another customer's data. Every tenant table has <code>org_id</code>, and every repo function takes <code>orgId</code> as its <b>first</b> argument. For extra safety, Postgres <b>Row-Level Security</b> can enforce this inside the database itself.</p></div>
+</section>
+
+<section id="s11">
+<h3>11. Auth &amp; Permissions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Authentication</b> answers "who is this?". <b>Authorization</b> answers "may they do this?". For a web-first app we use <b>server sessions</b>: a random ID in an <code>httpOnly</code> cookie, with the session data in Redis. Logging out (or banning someone) takes effect at once, and every API copy can read the session.</p>
+<p class="analogy">A session is a cloakroom ticket. The ticket itself is just a number. The real coat (who you are) stays behind the counter (Redis). Lose the ticket and the coat is useless to the finder once you report it, because the counter throws the ticket away.</p>
+</div>
+<h4>Sessions or JWT?</h4>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>Server session (our choice)</th><th>JWT access + refresh tokens</th></tr>
+<tr><td>Logout / ban</td><td>Instant: delete the Redis key</td><td>Only when the token expires, unless you keep a blocklist</td></tr>
+<tr><td>Each request</td><td>One fast Redis read</td><td>Verify a signature, no lookup</td></tr>
+<tr><td>Best for</td><td>Web apps on your own domain</td><td>Mobile apps, third-party APIs, service-to-service calls</td></tr>
+</table>
+</div>
+<h4>The flows</h4>
+<div class="flow">Signup : validate → hash password (argon2) → insert user+org (transaction) → create session → Set-Cookie
+Login  : rate-limit → find user → argon2.verify → NEW session id → Set-Cookie
+Request: cookie sid → Redis GET sess:&lt;sid&gt; → req.user → extend expiry (sliding)
+Logout : Redis DEL sess:&lt;sid&gt; → clear cookie</div>
+<pre><code>// src/modules/auth/session.ts
+import { randomBytes } from "node:crypto";
+import type { Response } from "express";
+import { redis } from "../../lib/redis";
+import { env } from "../../config/env";
+
+export const SESSION_TTL = 60 * 60 * 24 * 7;           // 7 days, in seconds
+
+export async function createSession(res: Response, userId: string) {
+  const sid = randomBytes(32).toString("base64url");   // 256 random bits: unguessable
+  await redis.set(`sess:${sid}`, JSON.stringify({ id: userId }), "EX", SESSION_TTL);
+  await redis.sadd(`user-sessions:${userId}`, sid);    // lets us "log out of all devices"
+  res.cookie("sid", sid, {
+    httpOnly: true,                                    // JavaScript can't read it → XSS can't steal it
+    secure: env.NODE_ENV === "production",             // HTTPS only
+    sameSite: "lax",                                   // not sent on cross-site POSTs → blocks CSRF
+    maxAge: SESSION_TTL * 1000,
+    path: "/",
+  });
+}</code></pre>
+<pre><code>// src/middleware/auth.ts
+import type { RequestHandler } from "express";
+import { redis } from "../lib/redis";
+import { SESSION_TTL } from "../modules/auth/session";
+import { findMembership, type Role } from "../modules/orgs";
+import { Unauthorized, Forbidden, NotFound } from "../lib/errors";
+
+export const requireAuth: RequestHandler = async (req, _res, next) =&gt; {
+  const sid = req.cookies.sid;
+  const raw = sid ? await redis.get(`sess:${sid}`) : null;
+  if (!raw) throw new Unauthorized();
+  req.user = JSON.parse(raw);
+  await redis.expire(`sess:${sid}`, SESSION_TTL);      // sliding expiry while active
+  next();
+};
+
+const RANK: Record&lt;Role, number&gt; = { viewer: 1, editor: 2, admin: 3, owner: 4 };
+
+export const requireMember = (min: Role): RequestHandler =&gt; async (req, _res, next) =&gt; {
+  const m = await findMembership(req.params.orgId, req.user!.id);
+  if (!m) throw new NotFound("Workspace");             // don't even confirm it exists
+  if (RANK[m.role] &lt; RANK[min]) throw new Forbidden();
+  req.member = m;
+  next();
+};
+
+// src/types/express.d.ts — teach TypeScript about req.user
+declare global {
+  namespace Express {
+    interface Request { user?: { id: string }; member?: { role: Role } }
+  }
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Hash passwords with <b>argon2</b> (or bcrypt). Never store or log a plain password.</li>
+<li>Create a <b>new session ID at login</b>. Reusing an old one allows "session fixation" attacks.</li>
+<li>Rate-limit login per IP <b>and</b> per email, so password guessing gets slow (topic 18).</li>
+<li><b>Password reset</b>: a random single-use token, stored hashed, valid for 30 minutes. Always reply "if that email exists, we sent a link", so attackers can't discover which emails are registered.</li>
+<li><b>Google login (OAuth)</b>: don't hand-roll it. Use a library (Arctic, Passport) or a managed service (Better Auth, Auth.js, Clerk, Auth0). After Google confirms the user, create the same kind of session.</li>
+<li><b>Authorization lives on the server</b>, on every request. Hiding a button in React protects nothing.</li>
+</ul>
+<div class="note"><b>Remember:</b> authenticate once in middleware (<code>req.user</code>), authorize per route (<code>requireMember("editor")</code>), and scope every query by <code>orgId</code>. Those three layers together stop most access bugs.</div>
+</section>
+
+<section id="s12">
+<h3>12. Validation &amp; Errors</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Every input is checked against a <b>Zod schema</b> as it enters. Every failure becomes one consistent JSON error shape. Code throws <b>named errors</b> (<code>NotFound</code>, <code>Forbidden</code>), and one error handler turns them into responses.</p>
+</div>
+<h4>Shared schemas: <code>packages/shared/src/notes.ts</code></h4>
+<pre><code>import { z } from "zod";
+
+export const CreateNote = z.object({
+  title: z.string().trim().min(1, "Title is required").max(200),
+  body:  z.string().max(50_000).default(""),
+});
+export const UpdateNote = CreateNote.partial();
+export const ListNotesQuery = z.object({
+  cursor: z.coerce.date().optional(),
+  q:      z.string().max(100).optional(),
+  limit:  z.coerce.number().int().min(1).max(100).default(20),
+});
+export type CreateNote = z.infer&lt;typeof CreateNote&gt;;   // the same type in web and api</code></pre>
+<pre><code>// src/middleware/validate.ts
+import type { RequestHandler } from "express";
+import type { ZodType } from "zod";
+
+export const validate = (schema: ZodType): RequestHandler =&gt; (req, _res, next) =&gt; {
+  req.body = schema.parse(req.body);   // throws ZodError → 400. Unknown keys are stripped.
+  next();
+};</code></pre>
+<p><code>z.object</code> <b>removes unknown keys</b>, so a user who sends <code>{"title":"x","role":"owner"}</code> can't sneak in extra fields. This blocks "mass assignment" bugs.</p>
+<h4>Error classes and the one error handler</h4>
+<pre><code>// src/lib/errors.ts
+export class AppError extends Error {
+  constructor(public status: number, public code: string, message: string) { super(message); }
+}
+export class BadRequest   extends AppError { constructor(msg: string) { super(400, "BAD_REQUEST", msg); } }
+export class NotFound     extends AppError { constructor(what = "Resource") { super(404, "NOT_FOUND", `${what} not found`); } }
+export class Unauthorized extends AppError { constructor() { super(401, "UNAUTHORIZED", "Please log in"); } }
+export class Forbidden    extends AppError { constructor() { super(403, "FORBIDDEN", "You don't have access"); } }
+export class Conflict     extends AppError { constructor(msg: string) { super(409, "CONFLICT", msg); } }
+export class TooMany      extends AppError { constructor() { super(429, "RATE_LIMITED", "Too many attempts, try later"); } }
+
+// src/middleware/error-handler.ts
+import type { ErrorRequestHandler, RequestHandler } from "express";
+import { ZodError } from "zod";
+import { AppError, NotFound } from "../lib/errors";
+
+export const notFound: RequestHandler = () =&gt; { throw new NotFound("Route"); };
+
+export const errorHandler: ErrorRequestHandler = (err, req, res, _next) =&gt; {
+  if (err instanceof ZodError) {
+    return res.status(400).json({ error: { code: "VALIDATION", message: "Invalid input", details: err.issues } });
+  }
+  if (err instanceof AppError) {                       // expected: we threw it on purpose
+    return res.status(err.status).json({ error: { code: err.code, message: err.message } });
+  }
+  req.log.error({ err }, "unhandled error");           // unexpected: a bug. Log it with the request ID
+  res.status(500).json({ error: { code: "INTERNAL", message: "Something went wrong" } });
+};</code></pre>
+<ul>
+<li><b>Expected errors</b> (not found, no access, bad input) get a clear message and a 4xx code. They aren't bugs.</li>
+<li><b>Unexpected errors</b> are bugs. Log the full error and stack trace on the server, send only a generic message to the client, and report it to Sentry (topic 28).</li>
+<li>Crash-level problems (<code>unhandledRejection</code>, <code>uncaughtException</code>): log them and <b>exit</b>. The platform (Docker or Kubernetes) restarts a clean process. A process in an unknown state is more dangerous than a restart.</li>
+</ul>
+<div class="note"><b>Remember:</b> the frontend reads <code>error.code</code> to decide what to show, and the person on call greps <code>x-request-id</code> to find the log line. Both only work if every error has the same shape.</div>
+</section>
+
+<section id="s13">
+<h3>13. Security Checklist</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Security isn't one feature. It's a list of known attacks, and for each one a standard defence. This table covers the <b>OWASP Top 10</b> style risks and how this stack handles them.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Risk</th><th>What the attack is</th><th>Defence in this stack</th></tr>
+<tr><td><b>Broken access control / IDOR</b></td><td>Changing <code>/notes/42</code> to <code>/notes/43</code> and reading someone else's note</td><td><code>requireMember</code> + every query filters by <code>org_id</code> + tests for it (topic 21)</td></tr>
+<tr><td><b>SQL injection</b></td><td>Input like <code>' OR 1=1 --</code> changes your query</td><td>Drizzle uses parameterised queries. Never build SQL by joining strings.</td></tr>
+<tr><td><b>XSS</b></td><td>Attacker's script runs in another user's browser</td><td>React escapes output by default. Avoid <code>dangerouslySetInnerHTML</code>, or clean HTML with DOMPurify first. Add a Content-Security-Policy header.</td></tr>
+<tr><td><b>CSRF</b></td><td>Another site makes the user's browser send a request with their cookie</td><td><code>SameSite=Lax</code> cookies + check the <code>Origin</code> header on writes (below)</td></tr>
+<tr><td><b>Brute force / credential stuffing</b></td><td>Trying millions of passwords or leaked password lists</td><td>Rate limits per IP and per email, argon2 hashing, optional 2FA</td></tr>
+<tr><td><b>Leaked secrets</b></td><td>API keys pushed to git or printed in logs</td><td>Env vars from a secret manager, <code>.env</code> in <code>.gitignore</code>, secret scanning (gitleaks) in CI, pino <code>redact</code></td></tr>
+<tr><td><b>Vulnerable packages</b></td><td>A dependency has a known security hole</td><td>Lockfile + <code>npm ci</code>, Dependabot or Renovate, <code>npm audit</code> in CI</td></tr>
+<tr><td><b>Sensitive data exposure</b></td><td>Password hashes or emails returned by the API</td><td>Select only the columns you need. HTTPS everywhere plus HSTS (helmet sets it).</td></tr>
+<tr><td><b>Mass assignment</b></td><td>Sending <code>"role":"owner"</code> in a body</td><td>Zod strips unknown keys</td></tr>
+<tr><td><b>SSRF</b></td><td>Making your server fetch internal URLs (e.g. cloud metadata)</td><td>If you fetch user-given URLs, use an allowlist and block private IP ranges</td></tr>
+<tr><td><b>Malicious uploads</b></td><td>Huge files, HTML or scripts disguised as images</td><td>Presigned uploads with type and size limits. Serve files from a separate domain or CDN.</td></tr>
+<tr><td><b>DoS</b></td><td>Flooding the API</td><td>Body size limits, rate limits, query timeouts, a capped page size, CDN/WAF in front</td></tr>
+<tr><td><b>Too much access</b></td><td>One stolen key opens everything</td><td>Least privilege: DB user is not a superuser, containers run as non-root, cloud roles scoped per service</td></tr>
+</table>
+</div>
+<pre><code>// src/middleware/check-origin.ts — CSRF defence for cookie-based auth
+import type { RequestHandler } from "express";
+import { env } from "../config/env";
+import { Forbidden } from "../lib/errors";
+
+const SAFE = new Set(["GET", "HEAD", "OPTIONS"]);
+
+export const checkOrigin: RequestHandler = (req, _res, next) =&gt; {
+  if (SAFE.has(req.method)) return next();             // reads don't change anything
+  if (req.get("origin") !== env.WEB_ORIGIN) throw new Forbidden();
+  next();
+};</code></pre>
+<div class="note"><b>Remember:</b> treat the frontend as hostile. Anyone can call your API with curl, skip your React checks and send any body. Every rule must live on the server.</div>
+</section>
+
+<!-- ================= FRONTEND ================= -->
+<div class="part">Part 3 — Frontend</div>
+
+<section id="s14">
+<h3>14. Create the Frontend</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The frontend is a <b>Next.js</b> app in <code>apps/web</code>. In the App Router, folders inside <code>app/</code> become URLs. Real code lives in <code>features/</code>, one folder per feature, mirroring the API modules. Route files stay thin: they just put feature components on the page.</p>
+</div>
+<pre><code>npx create-next-app@latest apps/web --ts --tailwind --eslint --app --src-dir
+cd apps/web
+npm i @tanstack/react-query react-hook-form @hookform/resolvers zod @notely/shared</code></pre>
+<h4>Folder structure</h4>
+<pre><code>apps/web/src/
+├── app/                              ROUTES: folder = URL
+│   ├── layout.tsx                    &lt;html&gt;, fonts, &lt;Providers&gt; (React Query)
+│   ├── not-found.tsx                 404 page
+│   ├── error.tsx                     crash screen for any route below
+│   ├── (marketing)/                  ( ) = group: organises folders, NOT in the URL
+│   │   ├── page.tsx                  /
+│   │   └── pricing/page.tsx          /pricing
+│   ├── (auth)/
+│   │   ├── login/page.tsx            /login
+│   │   └── signup/page.tsx           /signup
+│   └── (app)/                        logged-in area
+│       ├── layout.tsx                checks the session, draws sidebar + top bar
+│       └── w/[orgId]/                [ ] = dynamic segment
+│           ├── notes/page.tsx        /w/acme/notes
+│           ├── notes/loading.tsx     skeleton shown while loading
+│           ├── notes/[noteId]/page.tsx   /w/acme/notes/8f2c…
+│           └── settings/page.tsx     /w/acme/settings
+├── features/                         REAL CODE, one folder per feature
+│   ├── notes/
+│   │   ├── api.ts                    listNotes(), createNote() → calls the API
+│   │   ├── hooks.ts                  useNotes(), useCreateNote() (TanStack Query)
+│   │   ├── NoteList.tsx
+│   │   ├── NoteEditor.tsx
+│   │   └── NoteList.test.tsx
+│   └── auth/
+│       ├── api.ts
+│       └── LoginForm.tsx
+├── components/ui/                    dumb building blocks: Button, Input, Dialog, Toast
+├── lib/
+│   ├── api-client.ts                 the ONE fetch wrapper (topic 16)
+│   ├── get-me.ts                     server-side "who is logged in"
+│   └── query-client.ts
+└── proxy.ts                          runs before every matched route (topic 15)</code></pre>
+<h4>Rules that keep the frontend clean</h4>
+<ul>
+<li><b><code>app/</code> is only routing.</b> A <code>page.tsx</code> is usually 5–20 lines that render a feature component.</li>
+<li><b><code>components/ui/</code> knows nothing about Notely.</b> A Button doesn't know what a note is. That makes it reusable everywhere.</li>
+<li><b>Features don't import each other's insides.</b> If two features share something, move it to <code>components/</code> or <code>lib/</code>.</li>
+<li><b>All network calls go through <code>lib/api-client.ts</code></b>, so auth, errors and base URLs are handled in one place.</li>
+</ul>
+<h4>How the browser reaches the API: same domain</h4>
+<pre><code>// apps/web/next.config.ts — the browser calls /api/... on notely.com,
+// Next.js forwards it to the API service. One domain: no CORS, simple cookies.
+import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${process.env.API_INTERNAL_URL}/api/:path*` }];
+  },
+};
+export default config;</code></pre>
+<p>At larger scale, the load balancer or CDN does the same job: <code>notely.com/api/*</code> goes to the API, everything else goes to Next.js. The browser sees one site either way.</p>
+<div class="note"><b>Remember:</b> the frontend folder tree mirrors the backend one: <code>features/notes</code> ↔ <code>modules/notes</code>. A new teammate finds any feature in both places in seconds.</div>
+</section>
+
+<section id="s15">
+<h3>15. Routing &amp; Protected Pages</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Next.js routing is <b>file-based</b>: <code>app/(app)/w/[orgId]/notes/page.tsx</code> is the page for <code>/w/acme/notes</code>. Special files in a folder add behaviour: a shared layout, a loading state, an error screen. Protected pages are checked at <b>three levels</b>. Only the last one is real security.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>File</th><th>What it does</th></tr>
+<tr><td><code>page.tsx</code></td><td>The page itself. Without it the folder isn't a URL.</td></tr>
+<tr><td><code>layout.tsx</code></td><td>Wraps all pages below it and stays mounted while you navigate (sidebar, nav).</td></tr>
+<tr><td><code>loading.tsx</code></td><td>Shown instantly while the page's data loads.</td></tr>
+<tr><td><code>error.tsx</code></td><td>Shown if something below crashes, instead of a white screen.</td></tr>
+<tr><td><code>[param]</code> folder</td><td>Dynamic part of the URL, e.g. <code>params.noteId</code>.</td></tr>
+<tr><td><code>(group)</code> folder</td><td>Groups routes to share a layout, without changing the URL.</td></tr>
+</table>
+</div>
+<h4>The three levels of protection</h4>
+<div class="flow">1. proxy.ts         no "sid" cookie?  → redirect to /login      (fast, but only checks the cookie exists)
+2. (app)/layout.tsx  ask the API "who am I?" → no user → /login   (real session check, server-side)
+3. The API           requireAuth + requireMember on every call    (THE real security)</div>
+<pre><code>// apps/web/src/proxy.ts  (this file was called middleware.ts before Next.js 16)
+import { NextResponse, type NextRequest } from "next/server";
+
+export function proxy(req: NextRequest) {
+  if (!req.cookies.has("sid")) {
+    const login = new URL("/login", req.url);
+    login.searchParams.set("next", req.nextUrl.pathname);   // come back here after login
+    return NextResponse.redirect(login);
+  }
+  return NextResponse.next();
+}
+
+export const config = { matcher: ["/w/:path*"] };          // only the logged-in area</code></pre>
+<pre><code>// apps/web/src/lib/get-me.ts — runs on the server
+import { cookies } from "next/headers";
+
+export async function getMe() {
+  const res = await fetch(`${process.env.API_INTERNAL_URL}/api/v1/auth/me`, {
+    headers: { cookie: (await cookies()).toString() },     // forward the user's cookie
+    cache: "no-store",                                     // never cache who is logged in
+  });
+  return res.ok ? res.json() : null;
+}
+
+// apps/web/src/app/(app)/layout.tsx
+import { redirect } from "next/navigation";
+import { getMe } from "@/lib/get-me";
+import { AppShell } from "@/components/AppShell";
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const me = await getMe();
+  if (!me) redirect("/login");
+  return &lt;AppShell user={me}&gt;{children}&lt;/AppShell&gt;;
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Use <code>&lt;Link href="…"&gt;</code> for navigation. It prefetches pages and doesn't reload the browser.</li>
+<li>Put <b>filters, search and page numbers in the URL</b> (<code>?q=design&amp;tag=urgent</code>). Then links can be shared and the back button works.</li>
+<li>A route that gets the wrong <code>orgId</code> should show the 404 page, same as the API does.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p><code>proxy.ts</code> and hidden buttons are <b>user experience, not security</b>. If the API didn't check permissions, anyone could call it with curl. Always secure the API first.</p></div>
+</section>
+
+<section id="s16">
+<h3>16. Data, State &amp; Forms</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Most "state management" problems come from mixing different <b>kinds</b> of state. Put each kind in its proper home. Data that comes from the server belongs in <b>TanStack Query</b>, not in Redux or <code>useState</code>.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Kind of state</th><th>Example</th><th>Where it lives</th></tr>
+<tr><td>Server data</td><td>The list of notes, the current user</td><td><b>TanStack Query</b> (or a Server Component fetch)</td></tr>
+<tr><td>URL state</td><td>Search text, current page, selected tab</td><td><code>useSearchParams</code></td></tr>
+<tr><td>Form state</td><td>What the user is typing, field errors</td><td><b>react-hook-form</b> + Zod</td></tr>
+<tr><td>Local UI state</td><td>Is this dropdown open?</td><td><code>useState</code></td></tr>
+<tr><td>Global UI state</td><td>Theme, sidebar collapsed</td><td>Context or Zustand (small)</td></tr>
+</table>
+</div>
+<h4>One API client</h4>
+<pre><code>// apps/web/src/lib/api-client.ts
+export class ApiError extends Error {
+  constructor(public status: number, public code: string, message: string) { super(message); }
+}
+
+export async function api&lt;T&gt;(path: string, init: RequestInit = {}): Promise&lt;T&gt; {
+  const res = await fetch(`/api/v1${path}`, {
+    ...init,
+    credentials: "include",
+    headers: { "Content-Type": "application/json", ...init.headers },
+  });
+  if (res.status === 401 &amp;&amp; typeof window !== "undefined") {
+    window.location.href = `/login?next=${encodeURIComponent(location.pathname)}`;
+  }
+  const data = res.status === 204 ? null : await res.json();
+  if (!res.ok) throw new ApiError(res.status, data?.error?.code ?? "UNKNOWN", data?.error?.message ?? "Request failed");
+  return data as T;
+}</code></pre>
+<h4>Feature hooks with TanStack Query</h4>
+<pre><code>// apps/web/src/features/notes/hooks.ts
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import type { CreateNote } from "@notely/shared";
+import { api } from "@/lib/api-client";
+
+export const notesKey = (orgId: string) =&gt; ["orgs", orgId, "notes"] as const;
+
+export function useNotes(orgId: string) {
+  return useQuery({
+    queryKey: notesKey(orgId),
+    queryFn: () =&gt; api&lt;{ items: Note[]; nextCursor: string | null }&gt;(`/orgs/${orgId}/notes`),
+    staleTime: 30_000,                       // treat data as fresh for 30 s: fewer requests
+  });
+}
+
+export function useCreateNote(orgId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateNote) =&gt;
+      api&lt;Note&gt;(`/orgs/${orgId}/notes`, { method: "POST", body: JSON.stringify(input) }),
+    onSuccess: () =&gt; qc.invalidateQueries({ queryKey: notesKey(orgId) }),   // refetch the list
+  });
+}</code></pre>
+<h4>Forms that share the API's schema</h4>
+<pre><code>// apps/web/src/features/notes/NewNoteForm.tsx
+"use client";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CreateNote } from "@notely/shared";          // the SAME schema the API validates with
+import { useCreateNote } from "./hooks";
+
+export function NewNoteForm({ orgId }: { orgId: string }) {
+  const form = useForm&lt;CreateNote&gt;({ resolver: zodResolver(CreateNote) });
+  const create = useCreateNote(orgId);
+
+  return (
+    &lt;form onSubmit={form.handleSubmit((v) =&gt; create.mutate(v))}&gt;
+      &lt;input {...form.register("title")} placeholder="Title" /&gt;
+      {form.formState.errors.title &amp;&amp; &lt;p role="alert"&gt;{form.formState.errors.title.message}&lt;/p&gt;}
+      &lt;button disabled={create.isPending}&gt;{create.isPending ? "Saving…" : "Create"}&lt;/button&gt;
+      {create.error &amp;&amp; &lt;p role="alert"&gt;{create.error.message}&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}</code></pre>
+<h4>Server Components or Client Components?</h4>
+<ul>
+<li><b>Server Component</b> (the default): fetch on the server, send ready HTML, ship no extra JavaScript. Good for pages that mostly display data, and for SEO.</li>
+<li><b>Client Component</b> (<code>"use client"</code>): needed for anything interactive: clicks, typing, live updates, TanStack Query.</li>
+<li>A common pattern: the server page loads the first data, and an interactive client component takes over from there.</li>
+</ul>
+<div class="note"><b>Remember:</b> every screen has <b>four states</b>: loading, error, empty and success. Build all four, every time. An empty list with no message looks like a bug.</div>
+</section>
+
+<section id="s17">
+<h3>17. Frontend for Production</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A frontend is production-ready when it's <b>fast on a slow phone</b>, <b>doesn't white-screen</b> when something fails, tells you when users hit errors, and keeps no secrets in the browser.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Area</th><th>Do this</th></tr>
+<tr><td>Speed metrics</td><td>Watch <b>Core Web Vitals</b>: LCP (main content shows, under 2.5 s), INP (reacts to clicks, under 200 ms), CLS (layout doesn't jump, under 0.1).</td></tr>
+<tr><td>Bundle size</td><td>Load heavy parts on demand: <code>next/dynamic</code> for the rich-text editor and charts. Check the bundle with <code>@next/bundle-analyzer</code>.</td></tr>
+<tr><td>Images &amp; fonts</td><td><code>next/image</code> (resizes, lazy-loads, modern formats) and <code>next/font</code> (no layout jump).</td></tr>
+<tr><td>Caching</td><td>Built JS/CSS files have a hash in their names, so the CDN can cache them "forever". Never cache HTML or API responses that belong to one user.</td></tr>
+<tr><td>Errors</td><td><code>error.tsx</code> per section, plus <b>Sentry</b> for the browser with source maps uploaded at build time.</td></tr>
+<tr><td>Env vars</td><td>Only <code>NEXT_PUBLIC_*</code> vars reach the browser. Anything in them is public. Real secrets stay on the server.</td></tr>
+<tr><td>Accessibility</td><td>Labels on inputs, keyboard navigation, focus states, enough colour contrast. Lighthouse and axe catch the basics.</td></tr>
+<tr><td>SEO (public pages)</td><td>The <code>metadata</code> export per page, a sitemap, Open Graph images. The logged-in area doesn't need SEO.</td></tr>
+<tr><td>Security headers</td><td>Content-Security-Policy, <code>X-Frame-Options</code>/<code>frame-ancestors</code>, HSTS, set in <code>next.config.ts</code> <code>headers()</code>.</td></tr>
+</table>
+</div>
+<p><b>Where it runs:</b> Vercel is the easiest home for Next.js. It handles the build, CDN, HTTPS, preview links for every pull request and server rendering. The API and worker run elsewhere as containers (topic 25), because Vercel functions are short-lived and can't host a long-running job worker.</p>
+<div class="note"><b>Remember:</b> test on a cheap Android phone with "Fast 4G" throttling in DevTools. If it feels good there, it feels great everywhere.</div>
+</section>
+
+<!-- ================= FAST & RELIABLE ================= -->
+<div class="part">Part 4 — Fast &amp; Reliable</div>
+
+<section id="s18">
+<h3>18. Redis: Where &amp; How</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Redis</b> is an in-memory key–value store. It's extremely fast (well under a millisecond per operation) and <b>shared by all your API copies</b>. That second part is the real reason we need it: anything that must be "remembered across servers" goes there.</p>
+<p class="analogy">If Postgres is the warehouse, Redis is the counter by the shop door: small, very fast to reach, and holding only what's needed right now. If the counter is cleared, you can refill it from the warehouse.</p>
+</div>
+<h4>Where to use it, and where not</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Use</th><th>How</th><th>In Notely</th></tr>
+<tr><td><b>Cache</b></td><td><code>GET</code>/<code>SET</code> with a TTL (expiry)</td><td>First page of notes, workspace settings</td></tr>
+<tr><td><b>Sessions</b></td><td>Key per session with a TTL</td><td>Login sessions (topic 11)</td></tr>
+<tr><td><b>Rate limiting</b></td><td><code>INCR</code> + <code>EXPIRE</code> per IP or user</td><td>300 requests a minute per IP, 10 login attempts per 15 minutes</td></tr>
+<tr><td><b>Job queue</b></td><td>BullMQ stores jobs in Redis</td><td>Emails, thumbnails, digests (topic 19)</td></tr>
+<tr><td><b>Pub/Sub</b></td><td>Publish a message that every server receives</td><td>Socket.IO across many servers (topic 20)</td></tr>
+<tr><td><b>Locks</b></td><td><code>SET key val NX EX 30</code></td><td>Only one server runs the nightly cleanup</td></tr>
+<tr><td><b>Counters, leaderboards</b></td><td><code>INCR</code>, sorted sets</td><td>View counts, "most active notes"</td></tr>
+<tr><td><b>Idempotency keys</b></td><td>Store request key → response for 24 h</td><td>Safe retries of payments</td></tr>
+</table>
+</div>
+<p><b>Don't use Redis</b> as the only home for data you can't lose (keep that in Postgres), for big files, or for data you need to search and join in complex ways.</p>
+<h4>Cache-aside: the standard caching pattern</h4>
+<div class="flow">read : look in Redis → hit? return it
+                  → miss? read Postgres → save in Redis with a TTL → return it
+write: update Postgres → DELETE the cache key (the next read refills it)</div>
+<pre><code>// src/lib/redis.ts
+import { Redis } from "ioredis";
+import { env } from "../config/env";
+export const redis = new Redis(env.REDIS_URL);
+
+// src/lib/cache.ts
+export async function cached&lt;T&gt;(key: string, ttlSec: number, load: () =&gt; Promise&lt;T&gt;): Promise&lt;T&gt; {
+  const hit = await redis.get(key);
+  if (hit) return JSON.parse(hit) as T;
+  const value = await load();
+  const jitter = Math.floor(Math.random() * ttlSec * 0.1);   // spread expiries so keys don't expire together
+  await redis.set(key, JSON.stringify(value), "EX", ttlSec + jitter);
+  return value;
+}
+
+// src/modules/notes/notes.service.ts
+const firstPageKey = (orgId: string) =&gt; `notes:v1:org:${orgId}:first`;
+
+export async function list(orgId: string, q: ListNotesQuery) {
+  if (q.cursor || q.q) return toPage(await repo.listByOrg(orgId, q), q.limit);   // only cache the hot page
+  return cached(firstPageKey(orgId), 60, async () =&gt; toPage(await repo.listByOrg(orgId, q), q.limit));
+}
+
+export async function create(orgId: string, authorId: string, input: CreateNote) {
+  const note = await repo.insert({ ...input, orgId, authorId });
+  await redis.del(firstPageKey(orgId));                       // invalidate on write
+  return note;
+}</code></pre>
+<h4>Rate limiting backed by Redis</h4>
+<pre><code>// src/middleware/rate-limit.ts
+import { rateLimit } from "express-rate-limit";
+import { RedisStore } from "rate-limit-redis";
+import { redis } from "../lib/redis";
+
+export const apiLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 300,                                   // per IP per minute, counted across ALL servers
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  store: new RedisStore({
+    prefix: "rl:api:",
+    sendCommand: (command: string, ...args: string[]) =&gt; redis.call(command, ...args) as never,
+  }),
+});
+
+// in auth.service.ts: slow down password guessing per email
+const key = `login-fail:${email.toLowerCase()}`;
+const fails = await redis.incr(key);
+if (fails === 1) await redis.expire(key, 15 * 60);
+if (fails &gt; 10) throw new TooMany();
+// on a successful login: await redis.del(key)</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Name keys clearly</b>: <code>thing:version:scope:id</code>. Bumping <code>v1</code> → <code>v2</code> invalidates a whole cache family after a data-shape change.</li>
+<li><b>Always set a TTL</b> on cache keys. Then even a missed invalidation fixes itself.</li>
+<li><b>Cache stampede</b>: a hot key expires and 1,000 requests hit the DB together. Fixes: jitter (above), a short lock so only one request refills, or refresh early in the background.</li>
+<li><b>Use two Redis instances in production</b>: a <b>cache</b> one with <code>maxmemory-policy allkeys-lru</code> (evicts old keys when full) and a <b>queue/session</b> one with <code>noeviction</code>. BullMQ needs <code>noeviction</code>, or jobs can silently disappear.</li>
+<li>Cache only what's <b>read often and changes rarely</b>. Measure the hit rate. A cache with a 5% hit rate is just extra complexity.</li>
+</ul>
+<div class="note"><b>Remember:</b> "There are only two hard things in computer science: cache invalidation and naming things." Delete on write plus a TTL safety net covers most cases.</div>
+</section>
+
+<section id="s19">
+<h3>19. Background Jobs &amp; Cron</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Anything slow, or anything that talks to an outside service that can fail, shouldn't happen while the user waits. The API puts a <b>job</b> in a <b>queue</b> and answers at once. A separate <b>worker</b> process picks the job up, does it, and retries if it fails.</p>
+<p class="analogy">A restaurant takes your order and gives you a number (the job). You sit down. The kitchen (the worker) cooks it. If the kitchen burns a dish, it simply makes it again (retry). You never stand at the counter waiting.</p>
+</div>
+<h4>What goes in a job</h4>
+<p>Sending emails, image thumbnails, PDF/CSV exports, webhooks to other systems, AI calls, the daily digest, cleanup. In short: anything over about 1 second, anything that calls a third-party API, and anything that is OK to finish a few seconds later.</p>
+<div class="flow">POST /notes/:id/share
+   API: save share in DB → queue.add("note-shared") → 201 to the user   (≈ 30 ms)
+   Worker: picks the job → render email → call email provider
+           fails? → retry in 2 s, 4 s, 8 s, 16 s, 32 s → still failing? → "failed" list → alert</div>
+<pre><code>// src/lib/queue.ts
+import { Queue } from "bullmq";
+import { Redis } from "ioredis";
+import { env } from "../config/env";
+
+export const queueConnection = new Redis(env.QUEUE_REDIS_URL, { maxRetriesPerRequest: null });   // required by BullMQ
+
+export const emailQueue = new Queue("email", {
+  connection: queueConnection,
+  defaultJobOptions: {
+    attempts: 5,
+    backoff: { type: "exponential", delay: 2_000 },
+    removeOnComplete: 1_000,          // keep the last 1,000 finished jobs
+    removeOnFail: 5_000,
+  },
+});
+
+// in notes.service.ts → share()
+await emailQueue.add("note-shared", { shareId: share.id }, { jobId: `share-${share.id}` });
+//   jobId makes it idempotent: adding the same share twice creates ONE job</code></pre>
+<pre><code>// src/worker.ts — a separate process: node dist/worker.js
+import { Worker } from "bullmq";
+import { queueConnection, emailQueue } from "./lib/queue";
+import { logger } from "./lib/logger";
+import { sendNoteSharedEmail, sendDailyDigests } from "./modules/notes/notes.jobs";
+
+const worker = new Worker("email", async (job) =&gt; {
+  switch (job.name) {
+    case "note-shared":  return sendNoteSharedEmail(job.data.shareId);
+    case "daily-digest": return sendDailyDigests();
+    default: throw new Error(`Unknown job ${job.name}`);
+  }
+}, { connection: queueConnection, concurrency: 10 });   // 10 jobs at a time per worker process
+
+worker.on("failed", (job, err) =&gt; logger.error({ jobId: job?.id, name: job?.name, err }, "job failed"));
+
+// cron: every day at 08:00 India time. Runs ONCE, however many workers you have.
+await emailQueue.upsertJobScheduler("daily-digest",
+  { pattern: "0 8 * * *", tz: "Asia/Kolkata" },
+  { name: "daily-digest" });
+
+process.on("SIGTERM", async () =&gt; { await worker.close(); process.exit(0); });   // finish current jobs first</code></pre>
+<h4>Rules for jobs</h4>
+<ul>
+<li><b>Pass IDs, not whole objects</b>. The job loads fresh data when it runs. The note may have changed since.</li>
+<li><b>Make handlers idempotent</b>. A job can run twice (a worker crashed halfway). Check "already sent?" before sending, or use the provider's idempotency key.</li>
+<li><b>Don't use <code>setInterval</code> or node-cron inside the API</b> for scheduled work. With 3 API copies, it runs 3 times. A queue scheduler runs it once.</li>
+<li><b>Monitor the queue</b>: waiting count, failed count, job age. A growing "waiting" number means you need more workers. Bull Board gives you a simple dashboard.</li>
+<li><b>Scale workers separately</b> from the API. A big email blast needs more workers, not more API servers.</li>
+</ul>
+<div class="note"><b>Remember:</b> the user should wait for the <b>database write</b>, not for the email. "Save, enqueue, respond" is the pattern behind almost every fast app.</div>
+</section>
+
+<section id="s20">
+<h3>20. Files, CDN &amp; Real-time</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Files don't go through your API and aren't kept on its disk. The browser uploads them <b>straight to object storage</b> (S3 or R2) using a short-lived signed URL. A <b>CDN</b> serves them from servers close to the user. <b>Real-time</b> updates use WebSockets, with Redis linking all your servers together.</p>
+</div>
+<h4>Upload flow with presigned URLs</h4>
+<div class="flow">1. Browser → API:   POST /orgs/acme/uploads { name, type, size }
+2. API: check role + type + size limit → create a presigned PUT URL (valid 5 minutes)
+3. Browser → S3:    PUT the file directly to that URL     (your API never touches the bytes)
+4. Browser → API:   POST /notes/42/attachments { key }      → save the row
+5. Worker:          make a thumbnail, scan the file</div>
+<pre><code>// src/modules/uploads/uploads.service.ts
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { randomUUID } from "node:crypto";
+import { env } from "../../config/env";
+import { BadRequest } from "../../lib/errors";
+
+const s3 = new S3Client({});
+const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "application/pdf"]);
+
+export async function createUploadUrl(orgId: string, type: string, size: number) {
+  if (!ALLOWED.has(type) || size &gt; 10 * 1024 * 1024) throw new BadRequest("File type or size not allowed");
+  const key = `orgs/${orgId}/${randomUUID()}`;           // never use the user's file name as the key
+  const url = await getSignedUrl(s3,
+    new PutObjectCommand({ Bucket: env.S3_BUCKET, Key: key, ContentType: type }),
+    { expiresIn: 300 });
+  return { url, key };
+}</code></pre>
+<ul>
+<li><b>Private files</b> (attachments) are read through short-lived signed GET URLs, never a public bucket.</li>
+<li><b>Public files</b> (avatars, marketing images) and all built JS/CSS go through a <b>CDN</b> (Cloudflare, CloudFront). Users get them from a nearby city, and your servers do less work.</li>
+<li>To enforce the size limit strictly on S3's side, use a <b>presigned POST</b> with a <code>content-length-range</code> condition.</li>
+</ul>
+<h4>Real-time updates</h4>
+<pre><code>// Socket.IO with the Redis adapter: an event sent on server A reaches users on server B
+import { Server } from "socket.io";
+import { createAdapter } from "@socket.io/redis-adapter";
+
+const io = new Server(httpServer, { cors: { origin: env.WEB_ORIGIN, credentials: true } });
+io.adapter(createAdapter(redis.duplicate(), redis.duplicate()));   // pub + sub connections
+
+io.use(socketAuth);                                 // read the session cookie, same as requireAuth
+io.on("connection", (socket) =&gt; {
+  socket.on("join-note", async (noteId) =&gt; {
+    if (await canView(socket.data.user, noteId)) socket.join(`note:${noteId}`);
+  });
+});
+
+// after a note is saved, from ANY server:
+io.to(`note:${note.id}`).emit("note-updated", { id: note.id, updatedAt: note.updatedAt });</code></pre>
+<ul>
+<li>With many servers, a WebSocket stays on <b>one</b> server. The Redis adapter broadcasts events to all of them.</li>
+<li>Socket.IO's fallback (long-polling) needs <b>sticky sessions</b> at the load balancer. Or allow only the <code>websocket</code> transport.</li>
+<li>Need only server → browser updates (notifications, progress bars)? <b>Server-Sent Events</b> are simpler than WebSockets.</li>
+<li>For real multi-cursor collaborative editing, use a CRDT library (Yjs) or a managed service (Liveblocks) rather than building it yourself.</li>
+</ul>
+<div class="note"><b>Remember:</b> keep the API stateless. Files go to S3, sessions to Redis, sockets get the Redis adapter. Then any request can hit any server.</div>
+</section>
+
+<!-- ================= TESTING ================= -->
+<div class="part">Part 5 — Testing</div>
+
+<section id="s21">
+<h3>21. Testing Strategy</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Tests let you change code on Friday without fear. Use the <b>testing pyramid</b>: many small fast tests at the bottom, fewer slow end-to-end tests at the top. Spend most effort on the things that would really hurt: <b>permissions, money, data loss</b>.</p>
+<p class="analogy">Like checking a car: test each part on the bench (unit), test the engine with the gearbox (integration), then take one real drive around the block (end-to-end). You don't test every bolt by driving across the country.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Level</th><th>Tool</th><th>Tests what</th><th>How many / speed</th></tr>
+<tr><td><b>Static</b></td><td>TypeScript, ESLint</td><td>Typos, wrong types, unused code</td><td>Whole codebase, seconds</td></tr>
+<tr><td><b>Unit</b></td><td>Vitest</td><td>One function or service rule, with fakes for the DB</td><td>Hundreds, milliseconds each</td></tr>
+<tr><td><b>Integration / API</b></td><td>Vitest + Supertest + a real Postgres and Redis</td><td>Route → middleware → service → DB, for real</td><td>Dozens–hundreds, ~50 ms each</td></tr>
+<tr><td><b>Component</b></td><td>Vitest + Testing Library</td><td>A React component renders and reacts correctly</td><td>Dozens</td></tr>
+<tr><td><b>End-to-end</b></td><td>Playwright</td><td>A real browser clicking through the real app</td><td>5–20 critical journeys, seconds each</td></tr>
+<tr><td><b>Load</b></td><td>k6</td><td>Speed and errors under heavy traffic</td><td>Before big launches (topic 22)</td></tr>
+</table>
+</div>
+<h4>Unit test: a business rule</h4>
+<pre><code>// src/modules/notes/plan-limits.ts
+export const NOTE_LIMIT = { free: 100, pro: Infinity } as const;
+export function canCreateNote(plan: keyof typeof NOTE_LIMIT, current: number) {
+  return current &lt; NOTE_LIMIT[plan];
+}
+
+// src/modules/notes/plan-limits.test.ts
+import { describe, it, expect } from "vitest";
+import { canCreateNote } from "./plan-limits";
+
+describe("canCreateNote", () =&gt; {
+  it("allows the 100th note on free", () =&gt; expect(canCreateNote("free", 99)).toBe(true));
+  it("blocks the 101st note on free", () =&gt; expect(canCreateNote("free", 100)).toBe(false));
+  it("never blocks pro", () =&gt; expect(canCreateNote("pro", 1_000_000)).toBe(true));
+});</code></pre>
+<h4>Integration test: the most important test in a SaaS</h4>
+<pre><code>// src/modules/notes/notes.test.ts
+import request from "supertest";
+import { describe, it, expect } from "vitest";
+import { createApp } from "../../app";
+import { signupAgent } from "../../test/helpers";   // signs up, returns a Supertest agent that keeps cookies
+
+const app = createApp();
+
+describe("notes API", () =&gt; {
+  it("creates and lists a note", async () =&gt; {
+    const alice = await signupAgent(app, "alice@test.dev");
+    const created = await alice.post(`/api/v1/orgs/${alice.orgId}/notes`).send({ title: "Plan" }).expect(201);
+    const list = await alice.get(`/api/v1/orgs/${alice.orgId}/notes`).expect(200);
+    expect(list.body.items.map((n: any) =&gt; n.id)).toContain(created.body.id);
+  });
+
+  it("never shows one workspace's note to another workspace", async () =&gt; {
+    const alice = await signupAgent(app, "alice2@test.dev");
+    const bob = await signupAgent(app, "bob@test.dev");
+    const note = await alice.post(`/api/v1/orgs/${alice.orgId}/notes`).send({ title: "Secret" }).expect(201);
+
+    await bob.get(`/api/v1/orgs/${alice.orgId}/notes/${note.body.id}`).expect(404);   // not his workspace
+    await bob.get(`/api/v1/orgs/${bob.orgId}/notes/${note.body.id}`).expect(404);     // wrong org in URL
+  });
+
+  it("rejects bad input with a clear error", async () =&gt; {
+    const alice = await signupAgent(app, "alice3@test.dev");
+    const res = await alice.post(`/api/v1/orgs/${alice.orgId}/notes`).send({ title: "" }).expect(400);
+    expect(res.body.error.code).toBe("VALIDATION");
+  });
+
+  it("requires login", async () =&gt; {
+    await request(app).get("/api/v1/orgs/x/notes").expect(401);
+  });
+});</code></pre>
+<h4>A real test database</h4>
+<ul>
+<li>Run tests against <b>real Postgres and Redis</b>, not mocks. Mocked databases hide the bugs you most care about (wrong SQL, a missing index, a transaction mistake).</li>
+<li>Locally, <code>docker compose up -d postgres redis</code>. In CI, "service containers" (topic 24). Or use <b>Testcontainers</b>, which starts throwaway containers from inside the tests.</li>
+<li>Run migrations once before the test run (Vitest <code>globalSetup</code>), and truncate tables between test files.</li>
+</ul>
+<h4>End-to-end with Playwright: only the critical journeys</h4>
+<pre><code>// apps/web/e2e/notes.spec.ts
+import { test, expect } from "@playwright/test";
+
+test("a new user can sign up and create a note", async ({ page }) =&gt; {
+  await page.goto("/signup");
+  await page.getByLabel("Name").fill("Asha");
+  await page.getByLabel("Email").fill(`asha+${Date.now()}@test.dev`);
+  await page.getByLabel("Password").fill("correct horse battery staple");
+  await page.getByRole("button", { name: "Create account" }).click();
+
+  await expect(page).toHaveURL(/\/w\/.+\/notes/);
+  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByPlaceholder("Title").fill("First note");
+  await page.getByRole("button", { name: "Create" }).click();
+  await expect(page.getByText("First note")).toBeVisible();
+});</code></pre>
+<h4>What to test, and what to skip</h4>
+<ul>
+<li><b>Always</b>: permissions and tenant isolation, validation, business rules, money, anything that deletes data, every bug you fix (a test that fails without the fix).</li>
+<li><b>Skip</b>: library code (Express, React already test themselves), trivial getters, exact CSS.</li>
+<li><b>Coverage</b>: aim for about 70–80% on services and modules. 100% is usually wasted effort. "Every permission rule has a test" matters more than a number.</li>
+</ul>
+<div class="note"><b>Remember:</b> the IDOR test above ("Bob can't read Alice's note") is the one interviewers love. Mention it whenever you talk about testing a multi-tenant app.</div>
+</section>
+
+<section id="s22">
+<h3>22. Load Testing</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A load test pretends to be thousands of users at once, so you find the breaking point <b>before</b> real users do. You learn how many requests per second one instance can take, and what breaks first.</p>
+</div>
+<pre><code>// load/notes.js — run with:  k6 run load/notes.js
+import http from "k6/http";
+import { check, sleep } from "k6";
+
+export const options = {
+  stages: [
+    { duration: "2m", target: 200 },    // ramp up to 200 virtual users
+    { duration: "5m", target: 1000 },   // hold at 1,000 (our planned peak, topic 3)
+    { duration: "1m", target: 0 },
+  ],
+  thresholds: {
+    http_req_duration: ["p(95)&lt;300"],   // 95% of requests under 300 ms
+    http_req_failed: ["rate&lt;0.01"],     // under 1% errors
+  },
+};
+
+export default function () {
+  const res = http.get(`${__ENV.BASE_URL}/api/v1/orgs/${__ENV.ORG}/notes`, {
+    headers: { cookie: `sid=${__ENV.SID}` },
+  });
+  check(res, { "status 200": (r) =&gt; r.status === 200 });
+  sleep(Math.random() * 5 + 5);         // a real user waits 5–10 s between actions
+}</code></pre>
+<h4>Reading the results: what usually breaks first</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>DB CPU at 100%, slow queries</td><td>Missing index, N+1 queries</td><td><code>EXPLAIN ANALYZE</code>, add indexes, batch queries, cache</td></tr>
+<tr><td>Requests wait, DB CPU is low</td><td>Connection pool exhausted</td><td>Bigger pool, PgBouncer, shorter transactions</td></tr>
+<tr><td>Node CPU at 100% on one core</td><td>CPU work in requests (hashing, JSON of huge objects)</td><td>Move work to jobs or worker threads, add instances</td></tr>
+<tr><td>Memory keeps growing</td><td>Memory leak (an unbounded in-process cache, listeners never removed)</td><td>Heap snapshot, use Redis instead of an in-process cache</td></tr>
+<tr><td>Errors only at peak</td><td>Rate limits too low, timeouts too short</td><td>Tune the limits, check upstream timeouts</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> load test <b>staging</b>, which should be sized like production, never production itself without a plan. Fix the first bottleneck, re-run, find the next one.</div>
+</section>
+
+<!-- ================= SHIP ================= -->
+<div class="part">Part 6 — Ship It</div>
+
+<section id="s23">
+<h3>23. Docker</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Docker packs your app, the exact Node version and all its dependencies into one <b>image</b>. The same image runs on your laptop, in CI, in staging and in production. No more "works on my machine". A running image is called a <b>container</b>.</p>
+<p class="analogy">A shipping container: whatever is inside, every ship, crane and truck in the world handles it the same way. Kubernetes, ECS and Render are the ships.</p>
+</div>
+<h4>API image: <code>apps/api/Dockerfile</code> (multi-stage)</h4>
+<pre><code># Build from the repo root:  docker build -f apps/api/Dockerfile -t notely-api .
+FROM node:24-alpine AS base
+
+# 1. Keep only the api package and what it depends on
+FROM base AS prune
+WORKDIR /app
+RUN npm i -g turbo@^2
+COPY . .
+RUN turbo prune api --docker
+
+# 2. Install deps (cached until package.json files change), then build
+FROM base AS build
+WORKDIR /app
+COPY --from=prune /app/out/json/ .
+COPY --from=prune /app/out/package-lock.json ./package-lock.json
+RUN npm ci
+COPY --from=prune /app/out/full/ .
+RUN npx turbo run build --filter=api
+RUN npm prune --omit=dev                     # drop dev dependencies
+
+# 3. Small final image: only what's needed to run
+FROM base AS run
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/apps/api/dist ./apps/api/dist
+COPY --from=build --chown=node:node /app/apps/api/package.json ./apps/api/package.json
+USER node                                    # never run as root
+EXPOSE 4000
+CMD ["node", "apps/api/dist/server.js"]</code></pre>
+<pre><code># .dockerignore — keeps the build fast and secrets out of the image
+node_modules
+**/node_modules
+**/dist
+**/.next
+.git
+.env
+*.log</code></pre>
+<ul>
+<li><b>Multi-stage</b>: build tools stay in the build stage. The final image is small (fast to pull, less to attack).</li>
+<li><b>Layer caching</b>: copying <code>package.json</code> files before the source means <code>npm ci</code> only re-runs when dependencies change.</li>
+<li><b>One image, two programs</b>: the worker is the same image with a different command: <code>node apps/api/dist/worker.js</code>.</li>
+<li><b>No secrets in the image.</b> They come in as env vars when the container starts.</li>
+<li>Tag images with the <b>git commit SHA</b> (<code>notely-api:3f2c1ab</code>), never only <code>latest</code>. Then you always know what's running and can roll back.</li>
+</ul>
+<h4>Local development: <code>docker-compose.yml</code></h4>
+<pre><code>services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: notely
+      POSTGRES_PASSWORD: notely
+      POSTGRES_DB: notely
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notely"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8
+    ports: ["6379:6379"]
+
+  # Optional: run the API in Docker too, exactly as production will
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://notely:notely@postgres:5432/notely
+      REDIS_URL: redis://redis:6379
+      QUEUE_REDIS_URL: redis://redis:6379
+    ports: ["4000:4000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  worker:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["node", "apps/api/dist/worker.js"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://notely:notely@postgres:5432/notely
+      REDIS_URL: redis://redis:6379
+      QUEUE_REDIS_URL: redis://redis:6379
+    depends_on: [api]
+
+volumes:
+  pgdata:</code></pre>
+<div class="flow">Daily dev:   docker compose up -d postgres redis   →   npm run db:migrate -w api   →   npx turbo dev
+Prod-like:   docker compose up --build              (everything in containers)</div>
+<div class="note"><b>Remember:</b> inside Compose, services find each other <b>by name</b>: the API connects to <code>postgres:5432</code>, not <code>localhost</code>. Kubernetes works the same way with Service names.</div>
+</section>
+
+<section id="s24">
+<h3>24. CI/CD</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>CI</b> (Continuous Integration): every push is checked automatically with lint, types and tests. <b>CD</b> (Continuous Delivery): every change merged to <code>main</code> is built into an image and deployed automatically, first to staging, then to production. Nobody deploys from their laptop.</p>
+</div>
+<div class="flow">Pull request ─→ lint · typecheck · unit + API tests · build ─→ preview deploy (Vercel) ─→ review
+     │
+merge to main ─→ same checks ─→ build image notely-api:&lt;sha&gt; ─→ push to registry
+     │
+     ├─→ STAGING:    migrate DB → roll out image → smoke tests + E2E
+     └─→ PRODUCTION: (approve) migrate DB → roll out the SAME image → watch errors → auto-rollback if bad</div>
+<pre><code># .github/workflows/ci.yml
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:                                   # real Postgres + Redis for API tests
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: notely_test
+        ports: ["5432:5432"]
+        options: &gt;-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+      redis:
+        image: redis:8
+        ports: ["6379:6379"]
+    env:
+      DATABASE_URL: postgres://postgres:test@localhost:5432/notely_test
+      REDIS_URL: redis://localhost:6379
+      QUEUE_REDIS_URL: redis://localhost:6379
+      WEB_ORIGIN: http://localhost:3000
+      S3_BUCKET: test-bucket
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx turbo run lint typecheck
+      - run: npm run db:migrate -w api
+      - run: npx turbo run test
+      - run: npx turbo run build
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/api:${{ github.sha }}
+      - run: ./infra/deploy.sh staging ${{ github.sha }}   # runs migrations, then rolls out</code></pre>
+<h4>Environments</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Environment</th><th>Purpose</th><th>Data</th></tr>
+<tr><td>Local</td><td>Write code</td><td>Fake seed data</td></tr>
+<tr><td>Preview</td><td>One per pull request (Vercel does this for the web)</td><td>Shared test data</td></tr>
+<tr><td>Staging</td><td>A copy of production: final checks, load tests</td><td>Realistic fake data, never real customer data</td></tr>
+<tr><td>Production</td><td>Real users</td><td>Real data, backed up</td></tr>
+</table>
+</div>
+<ul>
+<li><b>Trunk-based development</b>: short-lived branches, small PRs, merge to <code>main</code> often. Unfinished features hide behind <b>feature flags</b>.</li>
+<li><b>Migrations run before</b> the new code starts, and must work with the <b>old</b> code too (topic 29).</li>
+<li><b>Secrets</b> live in GitHub Actions secrets or the cloud's secret manager. Never echo them in logs.</li>
+<li>Add <code>npm audit</code>, secret scanning and an image vulnerability scan (Trivy) as pipeline steps.</li>
+</ul>
+<div class="note"><b>Remember:</b> the image that passed staging is the <b>exact</b> image that goes to production. You promote it. You don't rebuild it.</div>
+</section>
+
+<section id="s25">
+<h3>25. Where to Deploy</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Pick the most <b>managed</b> option that fits your stage. Every server you run yourself is one more thing to patch at 3 a.m. Start simple and move to more control only when the bill or a limit forces you.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Piece</th><th>Start (0–20k users)</th><th>Grow (20k–200k)</th><th>Large / many teams</th></tr>
+<tr><td>Next.js web</td><td><b>Vercel</b></td><td>Vercel</td><td>Vercel, or containers behind a CDN</td></tr>
+<tr><td>API + worker containers</td><td><b>Render, Railway, Fly.io</b></td><td><b>AWS ECS Fargate, Google Cloud Run</b></td><td><b>Kubernetes</b> (EKS, GKE, AKS)</td></tr>
+<tr><td>Postgres</td><td>Neon, Supabase, Render PG</td><td>AWS RDS / Aurora, Cloud SQL + read replica</td><td>Same, plus partitioning / sharding</td></tr>
+<tr><td>Redis</td><td>Upstash, Redis Cloud</td><td>AWS ElastiCache, Memorystore</td><td>Clustered Redis / Valkey</td></tr>
+<tr><td>Files + CDN</td><td>Cloudflare R2 or S3 + Cloudflare</td><td>S3 + CloudFront</td><td>Same</td></tr>
+<tr><td>Email</td><td>Resend, Postmark, SES</td><td>Same</td><td>Same</td></tr>
+</table>
+</div>
+<h4>Can the whole thing run on Vercel?</h4>
+<ul>
+<li><b>Yes</b> for the Next.js frontend, and for simple API routes inside Next.js.</li>
+<li><b>No</b> for the BullMQ worker. Vercel functions run per request and stop, so they can't keep a process listening to a queue. Run the worker as a container elsewhere, or use a serverless queue (QStash, Inngest, Trigger.dev).</li>
+<li>Serverless functions open many short connections. You need a <b>pooled</b> Postgres URL (Neon's pooler, Supabase's pooler, or PgBouncer).</li>
+<li>Long-lived WebSockets don't fit serverless functions. Use a container, or a managed real-time service (Pusher, Ably, Liveblocks).</li>
+</ul>
+<h4>Recommended path for Notely</h4>
+<div class="flow">Launch:  Vercel (web)  +  Render/Railway (api ×2, worker ×1)  +  Neon or RDS  +  Upstash  +  R2
+Growth:  Vercel (web)  +  ECS Fargate or Cloud Run with autoscaling  +  RDS + replica  +  ElastiCache
+Large :  Kubernetes for many services, when a platform team exists to run it</div>
+<div class="note"><b>Remember:</b> moving between these is easy <b>because</b> the app is a stateless Docker image configured by env vars (topic 2). That's the payoff of the principles.</div>
+</section>
+
+<section id="s26">
+<h3>26. Kubernetes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Kubernetes</b> (k8s) runs containers across many machines for you. You describe the <b>desired state</b> in YAML ("3 copies of the API, each with half a CPU, reachable at api.notely.com"), and k8s keeps reality matching it. It restarts crashed containers, spreads them over machines, rolls out new versions with no downtime, and adds copies when traffic grows.</p>
+<p class="analogy">Kubernetes is a restaurant manager with a staffing plan: "always 3 cooks on the line". If a cook goes home sick, the manager calls in another. On a busy night the manager adds cooks, and sends them home when it's quiet. You only write the plan.</p>
+</div>
+<h4>Do you need it?</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Use Kubernetes when…</th><th>Skip it when…</th></tr>
+<tr><td>You run many services (10+) and want one standard way to deploy them</td><td>You have one API and one worker. ECS, Cloud Run or Render do the same with far less work.</td></tr>
+<tr><td>You need fine control: custom autoscaling, sidecars, GPU nodes, multi-cloud</td><td>Nobody on the team knows k8s, and there is no platform team</td></tr>
+<tr><td>There is a platform/DevOps team to own the cluster</td><td>You have under ~50k users and no special needs</td></tr>
+</table>
+</div>
+<h4>The objects you must know</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Object</th><th>What it is</th></tr>
+<tr><td><b>Cluster / Node</b></td><td>The group of machines / one machine in it</td></tr>
+<tr><td><b>Pod</b></td><td>The smallest unit: one running container (sometimes with helpers). Pods are temporary.</td></tr>
+<tr><td><b>Deployment</b></td><td>"Keep N identical pods of this image running." Handles rolling updates and rollbacks.</td></tr>
+<tr><td><b>Service</b></td><td>A stable name and IP in front of changing pods (<code>http://api</code>), with load balancing.</td></tr>
+<tr><td><b>Gateway / HTTPRoute</b></td><td>The way in from the internet: domain + path → Service. (Older clusters use <b>Ingress</b>.)</td></tr>
+<tr><td><b>ConfigMap / Secret</b></td><td>Env vars and config / passwords and keys, injected into pods</td></tr>
+<tr><td><b>HPA</b></td><td>Horizontal Pod Autoscaler: adds or removes pods based on CPU or other metrics</td></tr>
+<tr><td><b>Probes</b></td><td><b>Readiness</b>: "can I receive traffic?" <b>Liveness</b>: "am I stuck? restart me"</td></tr>
+<tr><td><b>Job / CronJob</b></td><td>Run once (a migration) / on a schedule</td></tr>
+<tr><td><b>Namespace</b></td><td>A folder for objects: <code>staging</code>, <code>production</code></td></tr>
+</table>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 300" role="img" aria-label="Internet traffic enters a Gateway, which routes to the api Service. The Service balances across three api pods. A Horizontal Pod Autoscaler watches the api Deployment. Two worker pods run separately. All pods connect to managed Postgres and Redis outside the cluster.">
+  <rect class="d-box" x="20" y="20" width="120" height="44" rx="8"/>
+  <text class="d-label" x="80" y="47" text-anchor="middle">Internet</text>
+  <path class="d-line" d="M140 42 H184"/><path class="d-arrow" d="M190 42 l-9 -4.5 v9 z"/>
+  <rect class="d-box-accent" x="190" y="20" width="150" height="44" rx="8"/>
+  <text class="d-accent-text" x="265" y="40" text-anchor="middle">Gateway</text>
+  <text class="d-sub" x="265" y="56" text-anchor="middle">api.notely.com, TLS</text>
+  <path class="d-line" d="M265 64 V88"/><path class="d-arrow" d="M265 94 l-4.5 -9 h9 z"/>
+  <rect class="d-box" x="190" y="94" width="150" height="40" rx="8"/>
+  <text class="d-label" x="265" y="119" text-anchor="middle">Service "api"</text>
+
+  <rect class="d-dash" x="150" y="146" width="230" height="82" rx="10" fill="none"/>
+  <text class="d-sub" x="265" y="220" text-anchor="middle">Deployment "api" (3–20 pods)</text>
+  <rect class="d-fill-accent" x="162" y="160" width="62" height="38" rx="6"/><rect class="d-box-accent" x="162" y="160" width="62" height="38" rx="6"/>
+  <text class="d-accent-text" x="193" y="184" text-anchor="middle">pod</text>
+  <rect class="d-fill-accent" x="234" y="160" width="62" height="38" rx="6"/><rect class="d-box-accent" x="234" y="160" width="62" height="38" rx="6"/>
+  <text class="d-accent-text" x="265" y="184" text-anchor="middle">pod</text>
+  <rect class="d-fill-accent" x="306" y="160" width="62" height="38" rx="6"/><rect class="d-box-accent" x="306" y="160" width="62" height="38" rx="6"/>
+  <text class="d-accent-text" x="337" y="184" text-anchor="middle">pod</text>
+  <path class="d-line" d="M265 134 V154"/><path class="d-arrow" d="M265 160 l-4.5 -9 h9 z"/>
+
+  <rect class="d-box" x="420" y="150" width="200" height="74" rx="10"/>
+  <text class="d-label" x="520" y="176" text-anchor="middle">Deployment "worker"</text>
+  <text class="d-sub" x="520" y="196" text-anchor="middle">2 pods, same image,</text>
+  <text class="d-sub" x="520" y="212" text-anchor="middle">command: worker.js</text>
+
+  <rect class="d-box" x="420" y="20" width="200" height="56" rx="8"/>
+  <text class="d-label" x="520" y="44" text-anchor="middle">HPA</text>
+  <text class="d-sub" x="520" y="62" text-anchor="middle">CPU > 70% → add api pods</text>
+  <path class="d-dash" d="M420 60 C 360 90, 380 126, 372 146"/>
+
+  <rect class="d-box" x="60" y="250" width="240" height="40" rx="8"/>
+  <text class="d-label" x="180" y="275" text-anchor="middle">Managed Postgres (outside k8s)</text>
+  <rect class="d-box" x="340" y="250" width="240" height="40" rx="8"/>
+  <text class="d-label" x="460" y="275" text-anchor="middle">Managed Redis (outside k8s)</text>
+  <path class="d-line" d="M230 228 L200 244"/><path class="d-arrow" d="M196 249 l3 -9.5 l6 7 z"/>
+  <path class="d-line" d="M330 228 L420 246"/><path class="d-arrow" d="M426 248 l-9.8 1.6 l2.2 -8.8 z"/>
+  <path class="d-line" d="M520 224 L480 244"/><path class="d-arrow" d="M475 248 l5 -8.6 l3.6 8.3 z"/>
+</svg>
+<figcaption>Traffic: Gateway → Service → any healthy pod. The HPA changes the pod count. Databases usually stay managed, outside the cluster.</figcaption>
+</figure>
+<h4>The YAML for the API</h4>
+<pre><code># infra/k8s/api.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: api }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }   # add a new pod before removing an old one
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      terminationGracePeriodSeconds: 30                  # time to finish requests on shutdown
+      containers:
+        - name: api
+          image: ghcr.io/acme/notely/api:3f2c1ab         # the git SHA, never :latest
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - configMapRef: { name: api-config }         # LOG_LEVEL, WEB_ORIGIN…
+            - secretRef: { name: api-secrets }           # DATABASE_URL, REDIS_URL…
+          readinessProbe:                                # only send traffic when DB + Redis are reachable
+            httpGet: { path: /readyz, port: 4000 }
+            periodSeconds: 5
+          livenessProbe:                                 # restart if the process is stuck
+            httpGet: { path: /healthz, port: 4000 }
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }       # what the scheduler reserves
+            limits: { memory: 512Mi }                    # killed if it uses more
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: { app: api }
+  ports:
+    - port: 80
+      targetPort: 4000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api }
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: api
+spec:
+  parentRefs:
+    - name: public-gateway                               # created once by the platform team
+  hostnames: ["api.notely.com"]
+  rules:
+    - matches:
+        - path: { type: PathPrefix, value: / }
+      backendRefs:
+        - name: api
+          port: 80</code></pre>
+<p>The worker is a second Deployment with the same image, <code>command: ["node", "apps/api/dist/worker.js"]</code>, no Service, and its own replica count. Migrations run as a <b>Job</b> before each rollout.</p>
+<h4>Daily commands</h4>
+<pre><code>kubectl apply -f infra/k8s/                  # make the cluster match the files
+kubectl get pods                             # what's running
+kubectl logs deploy/api -f                   # follow logs
+kubectl rollout status deploy/api            # watch a deploy finish
+kubectl rollout undo deploy/api              # roll back to the previous version
+kubectl set image deploy/api api=ghcr.io/acme/notely/api:9a8b7c6   # deploy a new image</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Readiness vs liveness</b>: readiness may check the DB and Redis (stop sending traffic if they're unreachable). Liveness must <b>not</b> check the DB, or a short DB blip restarts every pod at once.</li>
+<li><b>Always set resource requests</b>. Without them, the scheduler packs pods badly and the HPA can't work out CPU percentages.</li>
+<li><b>Don't commit plain Secrets.</b> Use External Secrets Operator (it syncs from AWS/GCP secret managers) or Sealed Secrets.</li>
+<li><b>Helm</b> or <b>Kustomize</b> handle "same YAML, different values" for staging and production. <b>Argo CD</b> (GitOps) applies whatever is in git automatically.</li>
+<li>The older <b>ingress-nginx</b> controller was retired in 2026. New clusters use the <b>Gateway API</b> shown above, or the cloud's own load-balancer controller.</li>
+<li>Use a <b>managed</b> cluster (EKS, GKE, AKS). Running the control plane yourself is a full-time job.</li>
+</ul>
+<div class="note"><b>Remember:</b> Kubernetes doesn't make a bad app scalable. It only runs many copies of it. Statelessness, graceful shutdown and health endpoints (topics 2, 29) must already be there.</div>
+</section>
+
+<!-- ================= SCALE & OPERATE ================= -->
+<div class="part">Part 7 — Scale &amp; Operate</div>
+
+<section id="s27">
+<h3>27. Scaling to Many Thousand Users</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Scaling means handling more load by fixing the <b>current bottleneck</b>, then the next one. Do the cheap fixes first. More servers is rarely the first answer. A missing index usually is.</p>
+<p class="analogy">A traffic jam. Adding lanes to a road (more servers) doesn't help if every car is stuck at one broken traffic light (one slow query). Fix the light first.</p>
+</div>
+<h4>The order to try things</h4>
+<ol>
+<li><b>Measure.</b> Load test (topic 22) and look at traces (topic 28). Find the slowest step, don't guess.</li>
+<li><b>Fix queries.</b> Indexes, no N+1, select fewer columns, cursor pagination. Often a 10–100× win for free.</li>
+<li><b>Cache hot reads</b> in Redis. Put static files and public pages on a <b>CDN</b>.</li>
+<li><b>Move slow work to queues</b> (topic 19). The request only does the minimum.</li>
+<li><b>Scale out the API</b>: more stateless copies behind a load balancer, with autoscaling on CPU or request rate.</li>
+<li><b>Scale the database</b>, in this order: a bigger machine → <b>PgBouncer</b> for connections → <b>read replicas</b> for heavy reads → <b>partition</b> huge tables (e.g. by month) → <b>sharding</b> by <code>org_id</code> (last resort, very costly).</li>
+<li><b>Split out a service</b> only for a part with truly different needs (topic 30).</li>
+</ol>
+<h4>Node.js specifics</h4>
+<ul>
+<li>One Node process uses <b>one CPU core</b> for your JavaScript. On a 4-core machine, run 4 containers (or 4 processes with PM2 or Node's <code>cluster</code>), not one.</li>
+<li><b>Never block the event loop</b>: no big synchronous loops, no <code>fs.readFileSync</code> in requests, no CPU-heavy work (image resizing, PDF rendering) in the API. Use jobs or <code>worker_threads</code>.</li>
+<li>Watch <b>event-loop lag</b>. If it's above ~100 ms, every request waits in line.</li>
+</ul>
+<h4>The stateless checklist (needed before running copies)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Thing</th><th>Not on the server</th><th>Instead</th></tr>
+<tr><td>Sessions</td><td>In-memory session store</td><td>Redis</td></tr>
+<tr><td>Uploaded files</td><td>Local disk</td><td>S3 / R2</td></tr>
+<tr><td>Cache</td><td>A JS <code>Map</code> that grows forever</td><td>Redis (a small per-process LRU only for tiny, rarely-changing data)</td></tr>
+<tr><td>Scheduled tasks</td><td><code>setInterval</code> / node-cron in each copy</td><td>BullMQ job scheduler, or a k8s CronJob</td></tr>
+<tr><td>WebSockets</td><td>Only reaching users on the same server</td><td>Socket.IO Redis adapter</td></tr>
+</table>
+</div>
+<h4>Read replicas: the catch</h4>
+<p>A replica is a few milliseconds to seconds <b>behind</b> the primary. If a user saves a note and the next page reads from a replica, the note may "disappear". Rule: send reads to the replica only where slightly old data is fine (search, analytics, digests). For "read your own writes" right after saving, read from the primary.</p>
+<h4>Rough capacity for Notely at 300 RPS peak</h4>
+<div class="flow">API:      3–6 containers × (0.5–1 CPU, 512 MB)     autoscale on 70% CPU
+Worker:   2 containers, concurrency 10              scale on queue length
+Postgres: 4 vCPU / 16 GB primary + 1 read replica   PgBouncer in front
+Redis:    1 small cache instance + 1 small queue instance
+CDN:      serves all static files and images        most bytes never reach your servers</div>
+<div class="note"><b>Remember:</b> "Stateless API + cache + queue + scale out + replicas" is the standard answer to "how would you scale this to 100k users?". Say it in that order, and mention that you'd measure first.</div>
+</section>
+
+<section id="s28">
+<h3>28. Observability</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Observability means you can tell <b>what is happening inside production</b> without logging into a server. It has four parts. <b>Logs</b> say what happened. <b>Metrics</b> say how much and how fast. <b>Traces</b> show where the time went in one request. <b>Error tracking</b> collects crashes with their stack traces.</p>
+<p class="analogy">A hospital patient: logs are the nurse's notes, metrics are the heart-rate monitor, a trace is the record of one test going through every department, and error tracking is the alarm that calls the doctor.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Pillar</th><th>Tool (JS)</th><th>Where it goes</th><th>Answers</th></tr>
+<tr><td><b>Logs</b></td><td>pino (JSON, one line per event)</td><td>Loki/Grafana, Datadog, CloudWatch</td><td>"What happened to request abc-123?"</td></tr>
+<tr><td><b>Metrics</b></td><td>prom-client or OpenTelemetry metrics</td><td>Prometheus + Grafana, Datadog</td><td>"Is the error rate up? Is p95 slower than yesterday?"</td></tr>
+<tr><td><b>Traces</b></td><td>OpenTelemetry auto-instrumentation</td><td>Tempo, Jaeger, Honeycomb, Datadog</td><td>"This request took 2 s. Which query?"</td></tr>
+<tr><td><b>Errors</b></td><td>Sentry (browser + Node)</td><td>Sentry</td><td>"Which release introduced this crash, and for how many users?"</td></tr>
+</table>
+</div>
+<pre><code>// src/lib/logger.ts
+import { pino } from "pino";
+import { env } from "../config/env";
+
+export const logger = pino({
+  level: env.LOG_LEVEL,
+  redact: ["req.headers.cookie", "req.headers.authorization", "*.password", "*.passwordHash"],
+});
+// in code: req.log.info({ noteId, orgId }, "note shared")   → JSON with the request ID attached</code></pre>
+<pre><code>// src/otel.ts — load BEFORE the app:  node --import ./apps/api/dist/otel.js apps/api/dist/server.js
+import { NodeSDK } from "@opentelemetry/sdk-node";
+import { getNodeAutoInstrumentations } from "@opentelemetry/auto-instrumentations-node";
+import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
+
+new NodeSDK({
+  serviceName: "notely-api",
+  traceExporter: new OTLPTraceExporter(),            // endpoint from OTEL_EXPORTER_OTLP_ENDPOINT
+  instrumentations: [getNodeAutoInstrumentations()], // HTTP, Express, pg, ioredis traced automatically
+}).start();</code></pre>
+<pre><code>// src/lib/health.ts — used by the load balancer and Kubernetes probes
+import type { RequestHandler } from "express";
+import { pool } from "./db";
+import { redis } from "./redis";
+
+let shuttingDown = false;
+export const markShuttingDown = () =&gt; { shuttingDown = true; };
+
+export const readiness: RequestHandler = async (_req, res) =&gt; {
+  if (shuttingDown) return res.status(503).json({ ready: false });
+  try {
+    await Promise.all([pool.query("select 1"), redis.ping()]);
+    res.json({ ready: true });
+  } catch {
+    res.status(503).json({ ready: false });
+  }
+};</code></pre>
+<h4>What to watch and alert on</h4>
+<ul>
+<li><b>RED metrics per route</b>: <b>R</b>ate (requests/s), <b>E</b>rrors (% of 5xx), <b>D</b>uration (p50, p95, p99).</li>
+<li><b>Saturation</b>: CPU, memory, DB connections in use, queue waiting count, event-loop lag.</li>
+<li><b>Business metrics</b>: sign-ups, notes created, emails sent. A silent drop here often catches bugs that monitoring misses.</li>
+<li><b>SLO</b> (Service Level Objective): e.g. "99.9% of requests succeed and p95 stays under 300 ms over 30 days". Alert when you're burning through that budget too fast, not on every CPU spike.</li>
+<li>Every alert links to a short <b>runbook</b>: what it means, what to check first, how to roll back.</li>
+</ul>
+<div class="note"><b>Remember:</b> the request ID is the thread that ties everything together. It's in the response header, every log line and the trace, so a single support ticket ("it failed at 10:42") leads you straight to the cause.</div>
+</section>
+
+<section id="s29">
+<h3>29. Reliability &amp; Safe Releases</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Things <b>will</b> fail: servers restart, networks drop, third-party APIs time out, deploys contain bugs. A reliable system expects this. It shuts down gracefully, uses timeouts and retries, changes the database without downtime, and can undo a bad release in minutes.</p>
+</div>
+<h4>Graceful shutdown: no dropped requests during deploys</h4>
+<pre><code>// src/server.ts
+import { createApp } from "./app";
+import { env } from "./config/env";
+import { logger } from "./lib/logger";
+import { pool } from "./lib/db";
+import { redis } from "./lib/redis";
+import { markShuttingDown } from "./lib/health";
+
+const server = createApp().listen(env.PORT, () =&gt; logger.info(`API on :${env.PORT}`));
+
+async function shutdown(signal: string) {
+  logger.info({ signal }, "shutting down");
+  markShuttingDown();                                // /readyz → 503: load balancer stops sending traffic
+  setTimeout(() =&gt; process.exit(1), 25_000).unref(); // hard stop before k8s kills us at 30 s
+  await new Promise((r) =&gt; setTimeout(r, 5_000));    // give the load balancer time to notice
+  server.close(async () =&gt; {                         // stop accepting, finish in-flight requests
+    await Promise.allSettled([pool.end(), redis.quit()]);
+    process.exit(0);
+  });
+}
+process.on("SIGTERM", () =&gt; shutdown("SIGTERM"));    // sent by Docker/k8s on every deploy
+process.on("SIGINT", () =&gt; shutdown("SIGINT"));
+process.on("unhandledRejection", (err) =&gt; { logger.fatal({ err }, "unhandled rejection"); process.exit(1); });</code></pre>
+<h4>Timeouts, retries, circuit breakers</h4>
+<ul>
+<li><b>Timeouts on every outgoing call</b>: <code>fetch(url, { signal: AbortSignal.timeout(5000) })</code>, a DB <code>statement_timeout</code>, Redis command timeouts. Without a timeout, one slow dependency ties up all your requests.</li>
+<li><b>Retry with exponential backoff + jitter</b> (wait 200 ms, 400 ms, 800 ms, with a random offset), and only for operations that are <b>safe to repeat</b>.</li>
+<li><b>Idempotency keys</b> for important POSTs: the client sends <code>Idempotency-Key: &lt;uuid&gt;</code>, and the server stores key → response in Redis for 24 h. A retry returns the saved response instead of charging twice.</li>
+<li><b>Circuit breaker</b> (the opossum library): after many failures to a third-party service, stop calling it for a while and return a fallback. Your app stays up while theirs is down.</li>
+</ul>
+<h4>Zero-downtime database changes: expand → migrate → contract</h4>
+<p>During a rolling deploy, old and new code run <b>at the same time</b> against the same database. So every migration must work with both. Example: renaming <code>title</code> to <code>name</code>:</p>
+<div class="flow">Release 1 (expand):   ADD COLUMN name (nullable). Code writes BOTH title and name.
+Backfill job:         UPDATE notes SET name = title WHERE name IS NULL   (in batches of 1,000)
+Release 2 (migrate):  code reads name, still writes both.
+Release 3 (contract): code stops using title.  Later migration: DROP COLUMN title.</div>
+<ul>
+<li>Never rename or drop a column in the same release as the code change.</li>
+<li>On big tables, create indexes with <code>CREATE INDEX CONCURRENTLY</code> so writes don't lock.</li>
+<li>Add <code>NOT NULL</code> columns in steps: add nullable → backfill → add the constraint.</li>
+</ul>
+<h4>Releasing safely</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Technique</th><th>How it works</th></tr>
+<tr><td><b>Rolling update</b></td><td>Replace pods one by one (k8s default). Simple, no extra cost.</td></tr>
+<tr><td><b>Blue/green</b></td><td>Run the new version beside the old, switch all traffic at once, switch back if bad.</td></tr>
+<tr><td><b>Canary</b></td><td>Send 5% of traffic to the new version, watch errors, then 25%, then 100%.</td></tr>
+<tr><td><b>Feature flags</b></td><td>Code is deployed but switched off. Turn it on for staff, then 10% of users, then everyone (GrowthBook, Unleash, LaunchDarkly). Deploy ≠ release.</td></tr>
+<tr><td><b>Rollback</b></td><td>Redeploy the previous image tag. That's why images are tagged by git SHA. Database problems are fixed forward with a new migration.</td></tr>
+</table>
+</div>
+<h4>Backups and disaster recovery</h4>
+<ul>
+<li>Turn on <b>point-in-time recovery</b> in your managed Postgres, so you can restore to any minute in the last 7–35 days.</li>
+<li><b>Test a restore</b> every quarter. A backup you've never restored is only a hope.</li>
+<li>Know your numbers. <b>RPO</b>: how much data you can afford to lose (e.g. 5 minutes). <b>RTO</b>: how fast you must be back up (e.g. 1 hour).</li>
+<li>Run across <b>multiple availability zones</b> (managed DBs offer a "Multi-AZ" standby), so one data centre failing doesn't take you down.</li>
+</ul>
+<div class="note"><b>Remember:</b> the goal isn't "never fail", it's "fail small and recover fast". Graceful shutdown, timeouts, expand/contract migrations and one-command rollback get you most of the way.</div>
+</section>
+
+<section id="s30">
+<h3>30. Moving to Microservices</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>When one module truly needs to live on its own, you <b>extract</b> it into a separate service with its own database and deploy. Because Notely is a modular monolith, this means moving one folder, not rewriting the app. You also take on the costs of a distributed system: network failures, data that is only "eventually" consistent, and harder debugging.</p>
+<p class="analogy">The office building from topic 4: Finance moves to its own building. It now needs its own reception, its own security, and a courier between buildings. It's worth it only if the department really outgrew the shared space.</p>
+</div>
+<h4>Good reasons to split</h4>
+<ul>
+<li>A part has <b>very different load</b>: e.g. search or AI processing needs 20× the CPU of everything else.</li>
+<li><b>Separate teams</b> keep blocking each other's releases.</li>
+<li>A part needs a <b>different tech</b> (Python for ML) or a <b>strict security boundary</b> (payments, PCI compliance).</li>
+</ul>
+<h4>The strangler fig pattern</h4>
+<div class="flow">1. The module already talks to others only through its index.ts (topic 4)
+2. Give it its own database schema; other modules stop reading its tables
+3. Deploy it as a separate service; the old index.ts now makes HTTP/gRPC calls to it
+4. Route traffic to the new service bit by bit (Gateway rules, feature flag)
+5. Delete the old in-process code. Repeat for the next module only if needed.</div>
+<h4>How services talk</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Need</th><th>Use</th><th>Example</th></tr>
+<tr><td>Ask and wait for an answer</td><td>REST or gRPC (with timeouts + retries)</td><td>Notes asks Billing "is this org on Pro?"</td></tr>
+<tr><td>"Something happened", others react later</td><td>Events on a broker</td><td>"NoteShared" → Email service and Analytics both react</td></tr>
+<tr><td>Simple jobs inside one app</td><td>BullMQ</td><td>What we've used so far</td></tr>
+<tr><td>Routing, many consumers, acknowledgements</td><td>RabbitMQ, SQS + SNS</td><td>Fan out an event to several services</td></tr>
+<tr><td>Huge event streams, replay, ordering</td><td>Kafka (or Redpanda)</td><td>Activity feeds, audit logs, analytics pipelines</td></tr>
+</table>
+</div>
+<h4>The outbox pattern: never lose an event</h4>
+<p>Problem: you save a note, then publish "NoteCreated". If the app crashes in between, the event is lost. If you publish first and the save fails, you've announced something that never happened. Fix: write the event into an <code>outbox</code> table <b>in the same transaction</b> as the data. A small relay process then publishes outbox rows and marks them sent.</p>
+<pre><code>await db.transaction(async (tx) =&gt; {
+  const [note] = await tx.insert(notes).values(input).returning();
+  await tx.insert(outbox).values({ type: "NoteCreated", payload: { noteId: note.id, orgId: note.orgId } });
+});
+// relay (worker): SELECT unsent rows → publish to the broker → mark sent.
+// Consumers must be idempotent: an event can arrive twice.</code></pre>
+<h4>What microservices add (the bill)</h4>
+<ul>
+<li><b>API gateway</b> in front: auth, rate limits, routing to services.</li>
+<li><b>Service-to-service auth</b>: short-lived JWTs or mTLS (a service mesh like Istio or Linkerd can provide mTLS).</li>
+<li><b>Distributed tracing</b> becomes mandatory (OpenTelemetry, topic 28).</li>
+<li><b>No cross-service transactions.</b> Multi-step flows use a <b>saga</b>: a series of local steps, each with a "compensating" undo step if a later one fails.</li>
+<li>A <b>pipeline, dashboards and on-call per service</b>.</li>
+</ul>
+<div class="note"><b>Remember:</b> "We started as a modular monolith and extracted a service when X needed Y." That sentence shows judgement. "We used microservices from day one" usually raises the question "why?".</div>
+</section>
+
+<!-- ================= PUT IT TOGETHER ================= -->
+<div class="part">Part 8 — Put It Together</div>
+
+<section id="s31">
+<h3>31. Final Architecture</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>This is Notely at around 100k users. Every box was added by a topic above, for a reason you can name.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 400" role="img" aria-label="Users reach Cloudflare for DNS, CDN and firewall. Page requests go to Next.js on Vercel; API requests go to a load balancer, then autoscaled API containers. The API uses a Redis cache, PgBouncer in front of a Postgres primary with a read replica, a Redis queue, and S3. Workers read the queue and send email. Logs, metrics and traces go to an observability stack and Sentry.">
+  <rect class="d-box-accent" x="250" y="12" width="140" height="40" rx="8"/>
+  <text class="d-accent-text" x="320" y="37" text-anchor="middle">Users</text>
+  <path class="d-line-accent" d="M320 52 V70"/><path class="d-arrow-accent" d="M320 76 l-4.5 -9 h9 z"/>
+  <rect class="d-box" x="200" y="76" width="240" height="44" rx="8"/>
+  <text class="d-label" x="320" y="96" text-anchor="middle">Cloudflare</text>
+  <text class="d-sub" x="320" y="112" text-anchor="middle">DNS · CDN · WAF · TLS</text>
+
+  <path class="d-line" d="M260 120 L170 146"/><path class="d-arrow" d="M164 148 l8.5 -5 l1.5 9 z"/>
+  <path class="d-line-accent" d="M380 120 L470 146"/><path class="d-arrow-accent" d="M476 148 l-9.8 1 l3 -8.6 z"/>
+  <rect class="d-box" x="40" y="148" width="200" height="44" rx="8"/>
+  <text class="d-label" x="140" y="168" text-anchor="middle">Next.js on Vercel</text>
+  <text class="d-sub" x="140" y="184" text-anchor="middle">pages, /api/* rewrite →</text>
+  <rect class="d-box" x="400" y="148" width="200" height="44" rx="8"/>
+  <text class="d-label" x="500" y="168" text-anchor="middle">Load balancer / Gateway</text>
+  <text class="d-sub" x="500" y="184" text-anchor="middle">health-checked</text>
+  <path class="d-dash" d="M240 170 H394"/>
+
+  <path class="d-line-accent" d="M500 192 V208"/><path class="d-arrow-accent" d="M500 214 l-4.5 -9 h9 z"/>
+  <rect class="d-fill-accent" x="380" y="214" width="240" height="48" rx="8"/>
+  <rect class="d-box-accent" x="380" y="214" width="240" height="48" rx="8"/>
+  <text class="d-accent-text" x="500" y="235" text-anchor="middle">API containers ×3–20</text>
+  <text class="d-sub" x="500" y="252" text-anchor="middle">stateless · autoscaled</text>
+
+  <rect class="d-box" x="40" y="214" width="200" height="48" rx="8"/>
+  <text class="d-label" x="140" y="235" text-anchor="middle">Workers ×2+</text>
+  <text class="d-sub" x="140" y="252" text-anchor="middle">emails · thumbnails · digest</text>
+
+  <rect class="d-box" x="40" y="290" width="130" height="44" rx="8"/>
+  <text class="d-label" x="105" y="310" text-anchor="middle">Redis queue</text>
+  <text class="d-sub" x="105" y="326" text-anchor="middle">BullMQ, noeviction</text>
+  <rect class="d-box" x="186" y="290" width="130" height="44" rx="8"/>
+  <text class="d-label" x="251" y="310" text-anchor="middle">Redis cache</text>
+  <text class="d-sub" x="251" y="326" text-anchor="middle">sessions · limits</text>
+  <rect class="d-box" x="332" y="290" width="150" height="44" rx="8"/>
+  <text class="d-label" x="407" y="310" text-anchor="middle">PgBouncer → Postgres</text>
+  <text class="d-sub" x="407" y="326" text-anchor="middle">primary + read replica</text>
+  <rect class="d-box" x="498" y="290" width="122" height="44" rx="8"/>
+  <text class="d-label" x="559" y="310" text-anchor="middle">S3 / R2</text>
+  <text class="d-sub" x="559" y="326" text-anchor="middle">files via CDN</text>
+
+  <path class="d-line" d="M400 262 L130 288"/><path class="d-arrow" d="M124 289 l9.2 -3.6 l0.8 9 z"/>
+  <path class="d-line" d="M430 262 L270 288"/><path class="d-arrow" d="M264 289 l8.8 -4.4 l1.6 8.9 z"/>
+  <path class="d-line" d="M480 262 L420 286"/><path class="d-arrow" d="M414 289 l7 -6.8 l2.8 8.6 z"/>
+  <path class="d-line" d="M560 262 V284"/><path class="d-arrow" d="M560 290 l-4.5 -9 h9 z"/>
+  <path class="d-line" d="M105 290 V268"/><path class="d-arrow" d="M105 262 l-4.5 9 h9 z"/>
+
+  <rect class="d-box" x="40" y="352" width="580" height="36" rx="8"/>
+  <text class="d-sub" x="330" y="375" text-anchor="middle">Observability: logs · metrics · OpenTelemetry traces · Sentry · alerts → on-call</text>
+</svg>
+<figcaption>Notely at ~100k users. Accent boxes mark the main request path.</figcaption>
+</figure>
+<h4>One request, end to end</h4>
+<div class="flow">User opens /w/acme/notes
+ → Cloudflare: cached JS/CSS from a nearby city; HTML request → Vercel
+ → Next.js layout: getMe() → API /auth/me (session found in Redis)
+ → Browser: useNotes() → GET notely.com/api/v1/orgs/acme/notes → rewrite → load balancer → any API pod
+ → Middleware: log + request ID → helmet → CORS → rate limit (Redis) → requireAuth (Redis) → requireMember (Postgres)
+ → Controller → service: cache hit in Redis? return : query via PgBouncer → Postgres, save to cache
+ → JSON back with x-request-id ; trace + metrics recorded ; React renders the list
+User clicks Share
+ → POST …/share → validate → save share → queue.add() → 201 in ~30 ms
+ → Worker picks the job → sends the email → retries if the provider fails</div>
+</section>
+
+<section id="s32">
+<h3>32. Production Checklist</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Go through this before launch, and again before each big traffic jump. Every line points back to a topic on this page.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Area</th><th>Ready when…</th></tr>
+<tr><td><b>Code</b></td><td>Feature folders · one-way dependencies · TypeScript strict · lint + typecheck in CI · env validated at startup</td></tr>
+<tr><td><b>API</b></td><td>Versioned routes · paginated lists with capped limits · one error shape · status codes correct · request IDs</td></tr>
+<tr><td><b>Security</b></td><td>argon2 passwords · httpOnly/Secure/SameSite cookies · CSRF origin check · helmet · CORS allowlist · rate limits · tenant scoping in every query · Zod on every input · secrets in a manager · dependency + secret scanning</td></tr>
+<tr><td><b>Data</b></td><td>Migrations in git, run by CI · indexes for every hot query · connection pool sized (PgBouncer if needed) · statement timeout · PITR backups + a tested restore</td></tr>
+<tr><td><b>Performance</b></td><td>Redis cache for hot reads · slow work in queues · CDN for static files · load test passed at 3× expected peak</td></tr>
+<tr><td><b>Frontend</b></td><td>Loading/error/empty states · error.tsx + Sentry · Core Web Vitals green · no secrets in <code>NEXT_PUBLIC_*</code></td></tr>
+<tr><td><b>Testing</b></td><td>Unit tests for rules · API tests incl. IDOR/permission tests · E2E for sign-up, create, share · all run on every PR</td></tr>
+<tr><td><b>Delivery</b></td><td>Docker image per commit SHA · non-root · staging = prod copy · same image promoted · one-command rollback</td></tr>
+<tr><td><b>Operations</b></td><td>/healthz + /readyz · graceful shutdown · structured logs with redaction · RED metrics · tracing · SLO alerts with runbooks</td></tr>
+<tr><td><b>Scale</b></td><td>Stateless API (sessions, files, cron, sockets all external) · autoscaling · ≥2 instances in ≥2 zones · Multi-AZ database</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> you don't need everything on day one. Launch needs <b>Code, API, Security, Data and basic Operations</b>. Add the rest as traffic grows, following topic 1.</div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="where">
+<h3>Where to Use What</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Problem</th><th>Reach for</th><th>Not when…</th></tr>
+<tr><td>Same data read again and again, slow query</td><td>Redis cache (cache-aside + TTL)</td><td>Data changes on every read, or must be 100% fresh</td></tr>
+<tr><td>Logins that work across many servers</td><td>Sessions in Redis</td><td>Mobile/third-party clients → JWT</td></tr>
+<tr><td>Too many requests, password guessing</td><td>Rate limiter in Redis</td><td>—</td></tr>
+<tr><td>Slow or flaky work (email, PDFs, AI)</td><td>BullMQ queue + worker</td><td>The user needs the result in the same response</td></tr>
+<tr><td>Run something every night</td><td>BullMQ job scheduler / k8s CronJob</td><td>Never <code>setInterval</code> in the API</td></tr>
+<tr><td>Live updates in the browser</td><td>Socket.IO + Redis adapter, or SSE</td><td>Polling every 30 s is good enough</td></tr>
+<tr><td>User uploads</td><td>S3/R2 with presigned URLs + CDN</td><td>Never the API's disk</td></tr>
+<tr><td>Same app everywhere, easy deploys</td><td>Docker</td><td>—</td></tr>
+<tr><td>Run many containers, autoscale, self-heal</td><td>ECS / Cloud Run → Kubernetes</td><td>One small app, no platform team → Render/Railway</td></tr>
+<tr><td>Too many DB connections</td><td>PgBouncer / a managed pooler</td><td>—</td></tr>
+<tr><td>Heavy reads on the DB</td><td>Indexes → cache → read replica</td><td>The user must see their own write immediately (read from primary)</td></tr>
+<tr><td>One part needs separate scale or team</td><td>Extract a microservice (strangler + outbox)</td><td>Small team, no measured need → stay a modular monolith</td></tr>
+<tr><td>"Something happened" for many listeners</td><td>Events: RabbitMQ / SNS+SQS / Kafka</td><td>One consumer, one app → BullMQ</td></tr>
+<tr><td>Find why production is slow</td><td>OpenTelemetry traces + RED metrics</td><td>—</td></tr>
+<tr><td>Ship risky features safely</td><td>Feature flags + canary</td><td>—</td></tr>
+</table>
+</div>
+</section>
+
+<section id="rev">
+<h3>Interview Quick Answers</h3>
+<h4>Architecture</h4>
+<ul>
+<li><b>Monolith or microservices for a new product?</b> A modular monolith: feature modules with clear interfaces, one deploy. Extract a service when a measured need appears.</li>
+<li><b>How do you structure a Node backend?</b> Feature folders. Routes → controller → service → repo, dependencies pointing one way. <code>app.ts</code> separate from <code>server.ts</code> for testing.</li>
+<li><b>What does "stateless" mean, and why does it matter?</b> No user data kept in a server's memory or disk. It lets you run any number of copies behind a load balancer.</li>
+</ul>
+<h4>Backend</h4>
+<ul>
+<li><b>Why does middleware order matter?</b> Each step depends on the ones before it: logging first, health checks before rate limits, auth before routes, the error handler last.</li>
+<li><b>Sessions or JWT?</b> Sessions in Redis for web apps (instant logout). JWT for mobile, third parties and service-to-service.</li>
+<li><b>How do you stop one customer seeing another's data?</b> A membership check per request, <code>org_id</code> in every query, 404 for other tenants' IDs, and tests that prove it.</li>
+<li><b>How do you handle errors?</b> Named error classes, one error middleware, one JSON shape, generic 500 messages, full details in logs and Sentry.</li>
+</ul>
+<h4>Data &amp; performance</h4>
+<ul>
+<li><b>Where does Redis fit?</b> Cache, sessions, rate limits, queues, pub/sub, locks. Never the only copy of important data.</li>
+<li><b>How do you invalidate a cache?</b> Delete the key on write, plus a TTL as a safety net. Versioned keys for big changes.</li>
+<li><b>Why a queue?</b> The user waits only for the DB write. Slow or flaky work happens in a worker with retries.</li>
+<li><b>How do you change a DB schema with zero downtime?</b> Expand → backfill → switch reads → contract, each in a separate release.</li>
+</ul>
+<h4>Shipping &amp; scale</h4>
+<ul>
+<li><b>What's in your CI/CD?</b> Lint, typecheck, tests on real Postgres/Redis, build an image tagged by SHA, migrate, deploy to staging, promote the same image to production.</li>
+<li><b>When would you use Kubernetes?</b> Many services, a platform team, needs beyond what ECS/Cloud Run offer. Otherwise a managed container platform.</li>
+<li><b>Readiness vs liveness probe?</b> Readiness: "send me traffic?" (may check the DB). Liveness: "restart me?" (must not check the DB).</li>
+<li><b>How would you scale to 100k users?</b> Measure, fix queries, cache, queue slow work, scale out the stateless API, PgBouncer and read replicas, CDN. Split services last.</li>
+<li><b>How do you know production is healthy?</b> RED metrics, traces, structured logs with request IDs, Sentry, SLO-based alerts.</li>
+</ul>
+<div class="note"><b>Next:</b> the <a href="fullstack-javascript.html">Full Stack overview</a> (incl. AI features and MCP), <a href="node-express.html">Node.js &amp; Express</a>, <a href="databases.html">Databases</a>, <a href="system-design.html">System Design</a>.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Stack Python: Scratch to Production</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Start Here</h2>
+  <nav>
+    <a href="#s1">1 · The Journey to 100k Users</a>
+    <a href="#s2">2 · Principles</a>
+  </nav>
+  <h2>Plan</h2>
+  <nav>
+    <a href="#s3">3 · Requirements &amp; Load Math</a>
+    <a href="#s4">4 · Architecture &amp; Framework</a>
+    <a href="#s5">5 · Stack &amp; Repo Layout</a>
+  </nav>
+  <h2>Backend</h2>
+  <nav>
+    <a href="#s6">6 · Project Setup &amp; Config</a>
+    <a href="#s7">7 · Backend Folder Structure</a>
+    <a href="#s8">8 · Routing</a>
+    <a href="#s9">9 · Middleware &amp; Dependencies</a>
+    <a href="#s10">10 · Database Layer</a>
+    <a href="#s11">11 · Auth &amp; Permissions</a>
+    <a href="#s12">12 · Validation &amp; Errors</a>
+    <a href="#s13">13 · Async Done Right</a>
+    <a href="#s14">14 · Security Checklist</a>
+  </nav>
+  <h2>Frontend</h2>
+  <nav>
+    <a href="#s15">15 · Create the Frontend</a>
+    <a href="#s16">16 · Routing, Auth &amp; Data</a>
+    <a href="#s17">17 · Frontend for Production</a>
+  </nav>
+  <h2>Fast &amp; Reliable</h2>
+  <nav>
+    <a href="#s18">18 · Redis: Where &amp; How</a>
+    <a href="#s19">19 · Celery Jobs &amp; Cron</a>
+    <a href="#s20">20 · Files, CDN &amp; Real-time</a>
+  </nav>
+  <h2>Testing</h2>
+  <nav>
+    <a href="#s21">21 · Testing with pytest</a>
+    <a href="#s22">22 · Load Testing with Locust</a>
+  </nav>
+  <h2>Ship</h2>
+  <nav>
+    <a href="#s23">23 · Docker</a>
+    <a href="#s24">24 · CI/CD</a>
+    <a href="#s25">25 · Where to Deploy</a>
+    <a href="#s26">26 · Kubernetes</a>
+  </nav>
+  <h2>Scale &amp; Operate</h2>
+  <nav>
+    <a href="#s27">27 · Scaling to Many Thousand Users</a>
+    <a href="#s28">28 · Observability</a>
+    <a href="#s29">29 · Reliability &amp; Safe Releases</a>
+    <a href="#s30">30 · Moving to Microservices</a>
+  </nav>
+  <h2>Put It Together</h2>
+  <nav>
+    <a href="#s31">31 · Final Architecture</a>
+    <a href="#s32">32 · Production Checklist</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#where">Where to Use What</a>
+    <a href="#rev">Interview Quick Answers</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>Full Stack Development</span></li><li><span aria-current="page">Python</span></li></ol></nav>
+<header class="top">
+  <h1>Full Stack Python: Scratch to Production</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<div class="lang-switch" aria-label="Language">
+  <span class="lang-label">Language</span>
+  <a href="fullstack-javascript-build.html">JavaScript</a>
+  <a class="on" href="fullstack-python-build.html" aria-current="page">Python</a>
+  <span class="soon">Java <small>Soon</small></span>
+</div>
+<p class="sub">We build one real product, <b>Notely</b> (a team notes SaaS), with a <b>Python backend</b> (FastAPI, SQLAlchemy, Celery) and a Next.js frontend, from an empty folder to a system that serves <b>50,000+ users</b>. The page assumes you already know Python and the basics of HTTP and React. It focuses on the <b>flow</b>: what to build first, how to arrange the folders, which tool solves which problem, and the Python-specific traps (async, the GIL, sync libraries) that bite in production. It's the same app as the <a href="fullstack-javascript-build.html">JavaScript guide</a>, so you can compare the two side by side.</p>
+
+<!-- ================= START HERE ================= -->
+<div class="part">Part 0 — Start Here</div>
+
+<section id="s1">
+<h3>1. The Journey to 100k Users</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Nobody starts with Kubernetes and ten microservices. A production app <b>grows in stages</b>. Each stage adds a tool only when a real problem shows up. Knowing the stages tells you <b>what to build now</b> and <b>what to leave for later</b>.</p>
+<p class="analogy">It's like a food business. Day one is a food truck. When the queue gets long, you add a second cook. Later you open a restaurant with a proper kitchen, and only much later a chain with a central warehouse. You never buy the warehouse on day one.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Stage</th><th>Users</th><th>What it looks like</th><th>What you add</th></tr>
+<tr><td><b>0. Laptop</b></td><td>0</td><td>Web + API + Postgres + Redis running with Docker Compose</td><td>Folder structure, env config, tests, linting</td></tr>
+<tr><td><b>1. Launch</b></td><td>up to ~1k</td><td>Frontend on Vercel, one API container, managed Postgres</td><td>Logs, error tracking (Sentry), backups, HTTPS</td></tr>
+<tr><td><b>2. Growing</b></td><td>1k–20k</td><td>2+ API instances behind a load balancer, a worker process, Redis cache, CDN</td><td>CI/CD, staging environment, metrics, rate limits</td></tr>
+<tr><td><b>3. Busy</b></td><td>20k–200k</td><td>Autoscaling containers (ECS / Cloud Run / Kubernetes), read replica, PgBouncer</td><td>Tracing, SLOs and alerts, load tests, feature flags</td></tr>
+<tr><td><b>4. Large</b></td><td>200k+</td><td>Hot parts split into services, event bus (Kafka), partitioned tables</td><td>Platform team, service ownership, chaos testing</td></tr>
+</table>
+</div>
+<p>The user counts are rough. What really matters is <b>requests per second</b> and <b>data size</b> (topic 3), not the number of sign-ups.</p>
+<h4>The order we build things on this page</h4>
+<div class="flow">Plan → repo → backend skeleton → database → auth → frontend → Redis → jobs
+     → tests → Docker → CI/CD → deploy → observe → scale → (maybe) split into services</div>
+<div class="note"><b>Remember:</b> "Build the simplest thing that can work, measure it, then fix the <b>actual</b> bottleneck." Every tool later on this page is the answer to a specific pain.</div>
+</section>
+
+<section id="s2">
+<h3>2. Principles</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Tools change every few years. These principles don't. If your app follows them, adding servers, caches or Kubernetes later is easy. If it breaks them, scaling becomes a rewrite.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Principle</th><th>What it means in practice</th><th>What breaks if you ignore it</th></tr>
+<tr><td><b>Stateless servers</b></td><td>No sessions, uploads or important data kept in server memory or disk. Use Redis, Postgres, S3.</td><td>You can't run 2 copies: user logs in on server A, next request hits server B and is "logged out".</td></tr>
+<tr><td><b>Config in environment</b></td><td>URLs, passwords and keys come from env vars, never from code.</td><td>Secrets leak to git. You need a code change to switch databases.</td></tr>
+<tr><td><b>Separation of concerns</b></td><td>Router → service → repository. One job per layer.</td><td>SQL inside route handlers. Nothing can be tested or reused.</td></tr>
+<tr><td><b>Validate at the edge</b></td><td>Check every input the moment it enters (Pydantic). Code deeper inside can trust it.</td><td>Bad data in the database, crashes, injection bugs.</td></tr>
+<tr><td><b>Fail fast</b></td><td>Crash at startup if a required env var is missing.</td><td>App "works" but breaks at 2 a.m. on the first email send.</td></tr>
+<tr><td><b>Build once, deploy many</b></td><td>The same Docker image goes to staging, then production.</td><td>"It worked in staging" bugs caused by different builds.</td></tr>
+<tr><td><b>Everything as code</b></td><td>Migrations, CI pipeline, Docker and k8s files live in git.</td><td>Nobody knows how production was set up.</td></tr>
+<tr><td><b>Idempotency</b></td><td>Doing the same request or job twice has the same effect as once.</td><td>Retries send two emails or charge a card twice.</td></tr>
+<tr><td><b>Least privilege</b></td><td>Each user, service and container gets only the access it needs.</td><td>One leaked key exposes everything.</td></tr>
+<tr><td><b>Observable from day one</b></td><td>Structured logs, request IDs, error tracking before launch.</td><td>Users report bugs you can't reproduce or find.</td></tr>
+<tr><td><b>YAGNI</b> ("you aren't gonna need it")</td><td>Add microservices, Kafka or Kubernetes only when a measured need appears.</td><td>Months spent on infrastructure instead of the product.</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> most of these come from the <b>Twelve-Factor App</b> rules. In interviews, "stateless + config in env + build once" covers half of them.</div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<div class="part">Part 1 — Plan Before You Code</div>
+
+<section id="s3">
+<h3>3. Requirements &amp; Load Math</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Before writing code, write down <b>what</b> the app must do and <b>how much</b> traffic and data it must handle. The numbers decide the architecture. Most "we need microservices" ideas die after ten minutes of maths.</p>
+</div>
+<h4>Functional requirements (what Notely does)</h4>
+<ul>
+<li>Sign up and log in with email/password or Google.</li>
+<li>Workspaces (orgs) with members and roles: owner, admin, editor, viewer.</li>
+<li>Create, edit, delete, search and share notes inside a workspace.</li>
+<li>Attach files (images, PDFs) to notes.</li>
+<li>Email when a note is shared with you, plus a daily digest.</li>
+<li>Live updates when a teammate edits a note.</li>
+</ul>
+<h4>Non-functional requirements (how well it does it)</h4>
+<ul>
+<li><b>Scale</b>: 50,000 users in year one, room to grow 10×.</li>
+<li><b>Speed</b>: API p95 latency under 300 ms (95% of requests faster than that).</li>
+<li><b>Availability</b>: 99.9% uptime, which allows about 43 minutes of downtime a month.</li>
+<li><b>Durability</b>: no data lost. Daily backups plus point-in-time restore.</li>
+<li><b>Security</b>: one workspace can never see another workspace's notes.</li>
+</ul>
+<h4>Back-of-the-envelope load math</h4>
+<div class="flow">50,000 registered users
+ × 20% use it each day            = 10,000 daily active users
+ × 10% online in the busiest hour = 1,000 at the same time
+ × 1 request every 10 seconds     = ~100 requests per second (RPS) at peak
+ × 3 safety margin                = plan for ~300 RPS
+
+Data: 10,000 new notes a day × 5 KB  = 50 MB a day ≈ 18 GB a year
+Files: 2,000 uploads a day × 1 MB    = 2 GB a day  → object storage (S3), not the DB</div>
+<p><b>What the numbers tell us:</b> one FastAPI process (uvicorn) can often handle a few hundred to a couple of thousand simple requests per second, and one Postgres server easily holds 18 GB. So Notely needs <b>one well-built app running as a handful of processes</b>, a cache and a queue. It does <b>not</b> need microservices.</p>
+<h4>Entities and the API contract</h4>
+<div class="flow">User ──&lt; Membership &gt;── Org ──&lt; Note ──&lt; Attachment
+           (role)                    (org_id on every row)</div>
+<div class="table-wrap">
+<table>
+<tr><th>Method + path</th><th>What it does</th><th>Who can</th></tr>
+<tr><td><code>POST /api/v1/auth/signup</code></td><td>Create account and first workspace</td><td>Anyone</td></tr>
+<tr><td><code>POST /api/v1/auth/login</code> / <code>logout</code></td><td>Start or end a session</td><td>Anyone / logged in</td></tr>
+<tr><td><code>GET /api/v1/auth/me</code></td><td>Current user and their workspaces</td><td>Logged in</td></tr>
+<tr><td><code>GET /api/v1/orgs/{org_id}/notes?cursor=&amp;q=</code></td><td>List or search notes, 20 per page</td><td>viewer+</td></tr>
+<tr><td><code>POST /api/v1/orgs/{org_id}/notes</code></td><td>Create a note</td><td>editor+</td></tr>
+<tr><td><code>PATCH /api/v1/orgs/{org_id}/notes/{note_id}</code></td><td>Edit a note</td><td>editor+</td></tr>
+<tr><td><code>DELETE /api/v1/orgs/{org_id}/notes/{note_id}</code></td><td>Delete (soft delete)</td><td>admin+</td></tr>
+<tr><td><code>POST /api/v1/orgs/{org_id}/notes/{note_id}/share</code></td><td>Share and send email (background job)</td><td>editor+</td></tr>
+<tr><td><code>POST /api/v1/orgs/{org_id}/uploads</code></td><td>Get a presigned upload URL</td><td>editor+</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> write the API contract <b>before</b> the code. Frontend and backend can then be built in parallel against the same list, and the list becomes your test plan.</div>
+</section>
+
+<section id="s4">
+<h3>4. Architecture &amp; Framework</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Two decisions come first: the <b>shape</b> of the system and the <b>Python framework</b>. For almost every new product the shape should be a <b>modular monolith</b>: one codebase, one deploy, but with strict walls between features. The framework depends on what you're building.</p>
+<p class="analogy">A modular monolith is one office building with separate, locked departments. Everyone shares the address, lifts and electricity (one deploy, one database), but HR can't walk into Finance's files. If Finance ever needs its own building, it can move out without tearing the building down.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Shape</th><th>What it is</th><th>Good when</th><th>Pain</th></tr>
+<tr><td><b>Monolith</b> (unstructured)</td><td>One app, code mixed together</td><td>Prototypes</td><td>Turns into "spaghetti". Hard to change safely.</td></tr>
+<tr><td><b>Modular monolith</b></td><td>One app, split into feature modules with clear interfaces</td><td><b>Most products, 1–30 developers</b></td><td>Needs discipline to keep the walls.</td></tr>
+<tr><td><b>Microservices</b></td><td>Many small apps, each with its own DB and deploy</td><td>Many teams, parts with very different scale needs</td><td>Network failures, distributed data, high ops cost.</td></tr>
+<tr><td><b>Serverless</b></td><td>Functions per request (AWS Lambda, Vercel Python functions)</td><td>Spiky traffic, small APIs</td><td>Cold starts, DB connection limits, no long-running workers.</td></tr>
+</table>
+</div>
+<h4>Which Python framework?</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Framework</th><th>Style</th><th>Pick it when</th></tr>
+<tr><td><b>FastAPI</b> (our choice)</td><td>API-first, async, type hints drive validation and auto-generated OpenAPI docs</td><td>JSON API for a React/mobile frontend, high concurrency, AI/ML features</td></tr>
+<tr><td><b>Django</b> (+ Django REST Framework or Django Ninja)</td><td>"Batteries included": ORM, migrations, admin panel, auth, forms</td><td>Lots of CRUD, you want a free admin panel, server-rendered pages (with HTMX)</td></tr>
+<tr><td><b>Flask</b></td><td>Small and minimal, you add everything yourself</td><td>Small services, legacy codebases</td></tr>
+<tr><td><b>Litestar</b></td><td>Like FastAPI, more built in</td><td>Teams that want FastAPI-style APIs with stricter structure</td></tr>
+</table>
+</div>
+<h4>Our choice for Notely</h4>
+<ul>
+<li>A <b>FastAPI modular monolith</b> with modules <code>auth</code>, <code>orgs</code>, <code>notes</code>, <code>uploads</code>.</li>
+<li>The same codebase also runs as <b>Celery workers</b> (background jobs) and one <b>Celery beat</b> (scheduler). Same code, three different start commands.</li>
+<li>A separate <b>Next.js</b> frontend. Its TypeScript types are <b>generated</b> from FastAPI's OpenAPI schema (topic 15).</li>
+</ul>
+<h4>Rules that keep the modules clean</h4>
+<ol>
+<li>Each module exposes a small public surface (its <code>service.py</code> functions). Other modules call only those.</li>
+<li>A module never queries another module's tables directly.</li>
+<li>Shared tools (db, redis, logging, config) live in <code>app/core/</code> and contain no business rules.</li>
+<li>Cross-module side effects ("note shared → send email") go through a Celery task or an event, not a direct call deep inside.</li>
+</ol>
+<div class="lc-box key"><span class="lc-label">When to split into microservices</span><p>Only when you can name the reason: one module needs 50× more scale than the rest, separate teams keep blocking each other's releases, or a part needs a strict security boundary. Topic 30 shows how to split cleanly.</p></div>
+</section>
+
+<section id="s5">
+<h3>5. Stack &amp; Repo Layout</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Pick one popular, well-supported tool per job. Keep the frontend and the Python API in <b>one repository</b> (a <b>monorepo</b>), so one pull request can change an endpoint and the screen that uses it together.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Job</th><th>Choice</th><th>Why this one</th></tr>
+<tr><td>Python tooling</td><td><b>uv</b></td><td>One fast tool for Python versions, virtualenvs, dependencies and the lockfile</td></tr>
+<tr><td>Lint + format</td><td><b>Ruff</b></td><td>Replaces flake8, isort, black, bandit. Very fast.</td></tr>
+<tr><td>Type checking</td><td><b>mypy</b> (or pyright)</td><td>Catches bugs before running. FastAPI and SQLAlchemy 2 are fully typed.</td></tr>
+<tr><td>API</td><td><b>FastAPI</b> on <b>uvicorn</b></td><td>Async, fast, validation and docs from type hints</td></tr>
+<tr><td>Validation &amp; settings</td><td><b>Pydantic v2</b>, pydantic-settings</td><td>One model checks input, shapes output and loads config</td></tr>
+<tr><td>Database</td><td><b>PostgreSQL</b> + <b>SQLAlchemy 2</b> + <b>Alembic</b></td><td>The standard Python ORM and its migration tool</td></tr>
+<tr><td>DB driver</td><td><b>psycopg 3</b></td><td>One driver that works for both async (API) and sync (Celery) code</td></tr>
+<tr><td>Cache, sessions, rate limits</td><td><b>Redis</b> (redis-py, asyncio)</td><td>Shared by all API copies</td></tr>
+<tr><td>Background jobs</td><td><b>Celery</b> + Redis broker</td><td>The most widely used Python task queue: retries, schedules (beat)</td></tr>
+<tr><td>Passwords</td><td><b>argon2-cffi</b></td><td>The recommended password hash</td></tr>
+<tr><td>Logs</td><td><b>structlog</b></td><td>JSON logs with the request ID attached</td></tr>
+<tr><td>Tests</td><td><b>pytest</b>, httpx, Playwright, <b>Locust</b></td><td>Unit, API, browser and load tests, all scripted in Python except the browser ones</td></tr>
+<tr><td>Frontend</td><td><b>Next.js</b> + TanStack Query + openapi-typescript</td><td>The usual React stack, with types generated from the API</td></tr>
+<tr><td>Packaging &amp; deploy</td><td><b>Docker</b>, GitHub Actions, Vercel + containers, later Kubernetes</td><td>Same image everywhere, automatic pipeline</td></tr>
+</table>
+</div>
+<h4>Repository layout</h4>
+<pre><code>notely/
+├── apps/
+│   ├── web/                  Next.js frontend (TypeScript)    (topic 15)
+│   └── api/                  FastAPI + Celery (Python)        (topic 7)
+│       ├── pyproject.toml    dependencies + tool config
+│       ├── uv.lock           exact versions (committed)
+│       ├── alembic.ini
+│       ├── migrations/       Alembic migration files
+│       ├── app/              the code
+│       └── tests/
+├── infra/k8s/                Kubernetes files, added later    (topic 26)
+├── .github/workflows/ci.yml  pipeline                         (topic 24)
+├── docker-compose.yml        local Postgres + Redis           (topic 23)
+├── Makefile                  make dev · make test · make types
+└── .env.example              every env var with fake values (committed)</code></pre>
+<pre><code># Makefile — one short command per everyday job
+dev:
+	docker compose up -d postgres redis
+	cd apps/api &amp;&amp; uv run alembic upgrade head
+	(cd apps/api &amp;&amp; uv run fastapi dev app/main.py) &amp; (cd apps/web &amp;&amp; npm run dev)
+
+test:
+	cd apps/api &amp;&amp; uv run pytest
+	cd apps/web &amp;&amp; npm test
+
+types:   # regenerate frontend types after changing an endpoint
+	cd apps/web &amp;&amp; npx openapi-typescript http://localhost:8000/openapi.json -o src/lib/api-types.ts</code></pre>
+<div class="note"><b>Remember:</b> in a JavaScript stack you share Zod schemas. In a Python stack, the <b>OpenAPI schema</b> that FastAPI generates is the contract. The frontend generates its types from it, so a renamed field breaks the TypeScript build instead of breaking production.</div>
+</section>
+
+<!-- ================= BACKEND ================= -->
+<div class="part">Part 2 — Backend</div>
+
+<section id="s6">
+<h3>6. Project Setup &amp; Config</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Set up the API project once, properly: <b>uv</b> for dependencies, <b>Ruff</b> and <b>mypy</b> for code quality, and <b>validated settings</b>. Validated settings means the app checks all its env vars at startup and refuses to start if one is missing or wrong.</p>
+</div>
+<pre><code>cd apps/api
+uv init --app --python 3.13
+
+uv add "fastapi[standard]" "sqlalchemy[asyncio]" "psycopg[binary]" alembic \
+       pydantic-settings "redis&gt;=5" celery argon2-cffi structlog \
+       asgi-correlation-id boto3 sentry-sdk
+
+uv add --dev pytest pytest-asyncio pytest-cov ruff mypy testcontainers locust
+
+uv run fastapi dev app/main.py        # dev server with auto-reload on :8000
+                                      # open http://localhost:8000/docs → interactive API docs</code></pre>
+<ul>
+<li><b>uv</b> creates <code>.venv/</code>, installs packages and writes <code>uv.lock</code> with exact versions. Commit the lockfile, so CI and Docker install exactly the same versions.</li>
+<li><code>uv run &lt;cmd&gt;</code> runs any command inside the project's virtualenv. No manual "activate" needed.</li>
+</ul>
+<h4>Tool config in <code>pyproject.toml</code></h4>
+<pre><code>[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/F basics · I imports · B bugbear · UP modern syntax · S security (bandit) · ASYNC blocking calls in async code
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"   # one event loop for the whole run:
+asyncio_default_test_loop_scope = "session"      # the shared DB pool and Redis client keep working</code></pre>
+<h4>Validated settings: <code>app/core/config.py</code></h4>
+<pre><code>from typing import Literal
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    env: Literal["development", "test", "production"] = "development"
+    log_level: str = "INFO"
+    database_url: str          # postgresql+psycopg://user:pass@host:5432/notely
+    redis_url: str             # cache, sessions, rate limits
+    queue_redis_url: str       # Celery broker (can be the same server locally)
+    web_origin: str            # https://notely.com
+    s3_bucket: str
+    sentry_dsn: str | None = None
+
+
+settings = Settings()          # missing or invalid var → ValidationError at startup → fail fast</code></pre>
+<p>Field names map to env vars without regard to case (<code>database_url</code> ← <code>DATABASE_URL</code>). The rest of the code imports <code>settings</code> and never calls <code>os.environ</code> directly.</p>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p>Never commit <code>.env</code>. If a secret is ever pushed to git, deleting the file isn't enough. <b>Rotate the secret</b>, because it is still in the git history.</p></div>
+</section>
+
+<section id="s7">
+<h3>7. Backend Folder Structure</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Group code <b>by feature</b> (notes, auth, orgs), not by type (all models in one file, all routes in another). Everything about notes lives in <code>app/modules/notes/</code>. Changing, testing or deleting a feature then means touching one folder.</p>
+<p class="analogy">Feature folders are like a supermarket organised by meal: everything for pasta night on one shelf. Type folders are like a shop with all the tins in one aisle. Fine for 10 items, painful for 10,000.</p>
+</div>
+<pre><code>apps/api/
+├── app/
+│   ├── main.py                 create_app(): middleware, routers, lifespan
+│   ├── api.py                  mounts every module router under /api/v1
+│   ├── deps.py                 shared dependencies: DbDep, CurrentUser, require_member
+│   ├── worker.py               the Celery app + beat schedule (topic 19)
+│   ├── core/                   shared tools, NO business rules
+│   │   ├── config.py           settings
+│   │   ├── db.py               async engine + session, sync session for Celery
+│   │   ├── redis.py
+│   │   ├── logging.py          structlog setup
+│   │   ├── errors.py           AppError, NotFound, Forbidden + handlers
+│   │   ├── security.py         password hashing
+│   │   ├── cache.py            cache-aside helper (topic 18)
+│   │   └── health.py           /healthz, /readyz
+│   ├── middleware/
+│   │   ├── security_headers.py
+│   │   └── check_origin.py     CSRF protection
+│   ├── models/
+│   │   └── base.py             DeclarativeBase that every model extends
+│   └── modules/
+│       ├── auth/
+│       │   ├── router.py       URL → function
+│       │   ├── schemas.py      Pydantic in/out models
+│       │   ├── service.py      signup, login, logout rules
+│       │   └── session.py      Redis sessions
+│       ├── orgs/
+│       │   ├── models.py  repo.py  service.py
+│       └── notes/
+│           ├── router.py       HTTP in/out only
+│           ├── schemas.py      NoteCreate, NoteUpdate, NoteOut, NotePage
+│           ├── service.py      business rules
+│           ├── repo.py         SQLAlchemy queries
+│           ├── models.py       Note table
+│           └── tasks.py        Celery tasks for notes
+├── migrations/                 Alembic: env.py + versions/
+└── tests/
+    ├── conftest.py             fixtures: app, clients, clean DB
+    ├── test_notes.py
+    └── test_auth.py</code></pre>
+<h4>The dependency rule</h4>
+<div class="flow">router  →  service  →  repo  →  db
+(HTTP)       (rules)      (SQL)
+
+Arrows only point right. A service never sees Request/Response.
+A repo never raises HTTP errors. Nothing imports a router except api.py.</div>
+<div class="table-wrap">
+<table>
+<tr><th>Layer</th><th>Does</th><th>Never does</th></tr>
+<tr><td><code>router.py</code></td><td>Declares path, method, input/output schemas and dependencies (auth, roles). Calls one service function.</td><td>SQL, business rules</td></tr>
+<tr><td><code>schemas.py</code></td><td>Pydantic models: what comes in, what goes out</td><td>Talk to the DB</td></tr>
+<tr><td><code>service.py</code></td><td>Business rules: "free plan = 100 notes", "send email on share", commit the transaction</td><td>Know about HTTP status codes or <code>Request</code></td></tr>
+<tr><td><code>repo.py</code></td><td>Queries, always scoped by <code>org_id</code></td><td>Rules, HTTP</td></tr>
+<tr><td><code>models.py</code></td><td>SQLAlchemy table classes</td><td>Logic</td></tr>
+</table>
+</div>
+<p>In FastAPI the router function plays the "controller" role, and <b>dependencies</b> (topic 9) do the work that controllers and middleware do in Express.</p>
+<div class="note"><b>Remember:</b> "feature folders + one-way dependencies" is what makes a monolith <b>modular</b>. Later, any module folder can be lifted out into its own service.</div>
+</section>
+
+<section id="s8">
+<h3>8. Routing</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Each module owns an <b>APIRouter</b>. One file (<code>api.py</code>) includes all of them under <code>/api/v1</code>. In FastAPI, a route's <b>type hints are the contract</b>: path params, query params, the body model, the response model and the dependencies are all declared in the function signature. FastAPI validates them and documents them automatically.</p>
+</div>
+<pre><code># app/api.py
+from fastapi import APIRouter
+from app.core.ratelimit import rate_limit
+from app.modules.auth.router import router as auth_router
+from app.modules.notes.router import router as notes_router
+from app.modules.uploads.router import router as uploads_router
+
+api_router = APIRouter(dependencies=[rate_limit(300, 60, "api")])   # applies to every route below
+api_router.include_router(auth_router)
+api_router.include_router(notes_router)
+api_router.include_router(uploads_router)</code></pre>
+<pre><code># app/modules/notes/router.py
+from datetime import datetime
+from typing import Annotated
+from uuid import UUID
+from fastapi import APIRouter, Query, Response
+from app.deps import DbDep, CurrentUser, Viewer, Editor, Admin
+from . import service
+from .schemas import NoteCreate, NoteUpdate, NoteOut, NotePage
+
+router = APIRouter(prefix="/orgs/{org_id}/notes", tags=["notes"])
+
+
+@router.get("", response_model=NotePage)
+async def list_notes(
+    org_id: UUID, db: DbDep, _: Viewer,
+    cursor: datetime | None = None,
+    q: Annotated[str | None, Query(max_length=100)] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+):
+    return await service.list_notes(db, org_id, cursor=cursor, q=q, limit=limit)
+
+
+@router.post("", response_model=NoteOut, status_code=201)
+async def create_note(org_id: UUID, body: NoteCreate, db: DbDep, user: CurrentUser, _: Editor):
+    return await service.create_note(db, org_id, user.id, body)
+
+
+@router.patch("/{note_id}", response_model=NoteOut)
+async def update_note(org_id: UUID, note_id: UUID, body: NoteUpdate, db: DbDep, _: Editor):
+    return await service.update_note(db, org_id, note_id, body)
+
+
+@router.delete("/{note_id}", status_code=204)
+async def delete_note(org_id: UUID, note_id: UUID, db: DbDep, _: Admin) -&gt; Response:
+    await service.soft_delete(db, org_id, note_id)
+    return Response(status_code=204)</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><code>org_id: UUID</code> in the path means a non-UUID like <code>/orgs/abc/notes</code> is rejected with 422 before your code runs.</li>
+<li><b><code>response_model</code> filters the output.</b> Even if the service returns a full DB object, only the fields in <code>NoteOut</code> are sent. This is how you never leak <code>password_hash</code>.</li>
+<li><code>_: Viewer</code> is a dependency that checks membership (topic 11). The <code>_</code> name means "I need the check, not the value".</li>
+<li><b>Nouns in URLs, verbs as methods</b>: <code>POST /notes</code>, not <code>/create_note</code>. A non-CRUD action gets a sub-path: <code>POST /notes/{note_id}/share</code>.</li>
+<li><b>Nest resources under their tenant</b> (<code>/orgs/{org_id}/notes</code>), <b>version</b> the API (<code>/api/v1</code>), and <b>paginate every list</b> with a cursor and a capped <code>limit</code>.</li>
+<li>Free docs: <code>/docs</code> (Swagger UI) and <code>/openapi.json</code>. Turn the docs UI off in production if the API is private.</li>
+</ul>
+<div class="table-wrap">
+<table>
+<tr><th>Status</th><th>When</th></tr>
+<tr><td>200 / 201 / 204</td><td>OK / created / done, nothing to return</td></tr>
+<tr><td>422</td><td>Input failed validation (FastAPI's default. Some teams change it to 400.)</td></tr>
+<tr><td>401 / 403</td><td>Not logged in / logged in but not allowed</td></tr>
+<tr><td>404</td><td>Not found, or exists but isn't yours</td></tr>
+<tr><td>409 / 429</td><td>Conflict (email taken) / rate limit hit</td></tr>
+<tr><td>500 / 503</td><td>Our bug / temporarily unavailable</td></tr>
+</table>
+</div>
+</section>
+
+<section id="s9">
+<h3>9. Middleware &amp; Dependencies</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>FastAPI gives you <b>two</b> tools for "code that runs around your route". <b>Middleware</b> wraps <b>every</b> request: logging, request IDs, CORS, compression, security headers. <b>Dependencies</b> (<code>Depends</code>) run only for the routes that ask for them: the DB session, the current user, role checks, rate limits. In FastAPI, most of what Express does with middleware is done with dependencies.</p>
+<p class="analogy">Middleware is the building's front door: everybody passes the guard. Dependencies are the key cards for each room: only the rooms that need a card check it.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Use middleware for</th><th>Use a dependency for</th></tr>
+<tr><td>Request ID, access logs, timing</td><td>A DB session per request</td></tr>
+<tr><td>CORS, gzip, security headers, trusted hosts</td><td>The current user (<code>CurrentUser</code>)</td></tr>
+<tr><td>CSRF origin check on all writes</td><td>Role checks (<code>Editor</code>, <code>Admin</code>)</td></tr>
+<tr><td>Things that must run even for 404s</td><td>Rate limits that differ per route, pagination params</td></tr>
+</table>
+</div>
+<h4>The app: <code>app/main.py</code></h4>
+<pre><code>from contextlib import asynccontextmanager
+from asgi_correlation_id import CorrelationIdMiddleware
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+
+from app.api import api_router
+from app.core.config import settings
+from app.core.db import engine
+from app.core.errors import register_error_handlers
+from app.core.health import health_router
+from app.core.redis import redis
+from app.middleware.check_origin import CheckOriginMiddleware
+from app.middleware.security_headers import SecurityHeadersMiddleware
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield                                # the app runs while we're paused here
+    await engine.dispose()               # shutdown: close DB connections
+    await redis.aclose()
+
+
+def create_app() -&gt; FastAPI:
+    app = FastAPI(title="Notely API", lifespan=lifespan,
+                  docs_url=None if settings.env == "production" else "/docs")
+
+    # Starlette runs the LAST added middleware FIRST, so add them inside-out:
+    app.add_middleware(CheckOriginMiddleware)                        # 5. CSRF check on writes
+    app.add_middleware(GZipMiddleware, minimum_size=1000)            # 4. compress big responses
+    app.add_middleware(SecurityHeadersMiddleware)                    # 3. security headers
+    app.add_middleware(CORSMiddleware, allow_origins=[settings.web_origin],
+                       allow_credentials=True, allow_methods=["*"], allow_headers=["*"])   # 2. CORS
+    app.add_middleware(CorrelationIdMiddleware)                      # 1. OUTERMOST: X-Request-ID
+
+    register_error_handlers(app)                                     # errors → one JSON shape
+    app.include_router(health_router)                                # /healthz, /readyz: no auth, no limit
+    app.include_router(api_router, prefix="/api/v1")
+    return app
+
+
+app = create_app()</code></pre>
+<div class="flow">Request →  request-id → CORS → security headers → gzip → CSRF check
+        →  route dependencies: DB session → rate limit → current user → role check
+        →  your route function → service → repo
+Response ← travels back out through the same middleware, in reverse order</div>
+<h4>Writing a middleware</h4>
+<pre><code># app/middleware/check_origin.py — CSRF defence for cookie-based auth
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from starlette.middleware.base import BaseHTTPMiddleware
+from app.core.config import settings
+
+SAFE = {"GET", "HEAD", "OPTIONS"}
+
+
+class CheckOriginMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        if (request.method not in SAFE
+                and request.url.path.startswith("/api/")
+                and request.headers.get("origin") != settings.web_origin):
+            # return a response: exceptions raised in middleware skip your exception handlers
+            return JSONResponse({"error": {"code": "FORBIDDEN", "message": "Bad origin"}}, status_code=403)
+        return await call_next(request)</code></pre>
+<h4>Writing dependencies: <code>app/deps.py</code></h4>
+<pre><code>from typing import Annotated
+from fastapi import Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.db import get_db
+from app.modules.auth.session import current_user, SessionUser
+from app.modules.orgs.service import require_member, Membership
+
+# Type aliases: write the Depends(...) once, reuse everywhere
+DbDep       = Annotated[AsyncSession, Depends(get_db)]
+CurrentUser = Annotated[SessionUser, Depends(current_user)]
+Viewer      = Annotated[Membership, Depends(require_member("viewer"))]
+Editor      = Annotated[Membership, Depends(require_member("editor"))]
+Admin       = Annotated[Membership, Depends(require_member("admin"))]</code></pre>
+<ul>
+<li>Dependencies can depend on other dependencies. <code>require_member</code> uses <code>current_user</code> and <code>get_db</code>, and FastAPI runs each one <b>once per request</b>, even if several need it.</li>
+<li>A dependency that <code>yield</code>s (like <code>get_db</code>) runs its cleanup <b>after</b> the response. That's how the DB session is always closed.</li>
+<li><code>BaseHTTPMiddleware</code> is easy to write but adds a little overhead. For very hot paths, write a "pure ASGI" middleware.</li>
+</ul>
+<div class="note"><b>Remember:</b> the order of <code>add_middleware</code> calls is reversed at runtime. The one you add <b>last</b> runs <b>first</b>. Request ID goes last in code so it wraps everything.</div>
+</section>
+
+<section id="s10">
+<h3>10. Database Layer</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The database is the only place where data is truly safe, so its design matters more than any other code. We use <b>SQLAlchemy 2</b> (typed models, async sessions) with <b>Alembic</b> for migrations. Four things decide whether it survives growth: <b>schema</b>, <b>migrations</b>, <b>indexes</b> and <b>connection limits</b>.</p>
+</div>
+<h4>Engine and session: <code>app/core/db.py</code></h4>
+<pre><code>from collections.abc import AsyncIterator
+from sqlalchemy import create_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import sessionmaker
+from app.core.config import settings
+
+engine = create_async_engine(
+    settings.database_url,
+    pool_size=10, max_overflow=5,          # connections per API process
+    pool_pre_ping=True,                    # drop dead connections after a DB restart
+    connect_args={"options": "-c statement_timeout=5000"},   # kill any query running &gt; 5 s
+)
+SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
+
+
+async def get_db() -&gt; AsyncIterator[AsyncSession]:
+    async with SessionLocal() as session:  # one session per request
+        yield session                      # closed (and rolled back if not committed) afterwards
+
+
+# Celery tasks are normal (sync) functions → a sync engine, same psycopg driver
+sync_engine = create_engine(settings.database_url, pool_size=5, pool_pre_ping=True)
+SyncSession = sessionmaker(sync_engine)</code></pre>
+<h4>Models: <code>app/modules/notes/models.py</code></h4>
+<pre><code>import uuid
+from datetime import datetime
+from sqlalchemy import DateTime, ForeignKey, Index, String, Text, func
+from sqlalchemy.orm import Mapped, mapped_column
+from app.models.base import Base          # class Base(DeclarativeBase): pass
+
+
+class Note(Base):
+    __tablename__ = "notes"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    org_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("orgs.id", ondelete="CASCADE"))
+    author_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    title: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(),
+                                                 onupdate=func.now())
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))   # soft delete
+
+    __table_args__ = (Index("notes_org_created_idx", "org_id", "created_at"),)    # the list query</code></pre>
+<p><code>Mapped[datetime | None]</code> makes the column nullable. <code>Mapped[str]</code> makes it NOT NULL. The type hint <b>is</b> the schema.</p>
+<h4>Repository: every query scoped to the tenant</h4>
+<pre><code># app/modules/notes/repo.py
+from datetime import datetime
+from uuid import UUID
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from .models import Note
+
+
+async def list_by_org(db: AsyncSession, org_id: UUID, *, cursor: datetime | None, limit: int):
+    stmt = (
+        select(Note.id, Note.title, Note.updated_at, Note.created_at)     # only needed columns
+        .where(Note.org_id == org_id, Note.deleted_at.is_(None))         # tenant filter, always
+        .order_by(Note.created_at.desc())
+        .limit(limit + 1)                                                # +1 → is there a next page?
+    )
+    if cursor:
+        stmt = stmt.where(Note.created_at &lt; cursor)
+    return (await db.execute(stmt)).all()
+
+
+async def get(db: AsyncSession, org_id: UUID, note_id: UUID) -&gt; Note | None:
+    stmt = select(Note).where(Note.id == note_id, Note.org_id == org_id, Note.deleted_at.is_(None))
+    return await db.scalar(stmt)          # id AND org_id: blocks reading other workspaces' notes</code></pre>
+<h4>Transactions: commit once, at the end</h4>
+<pre><code># app/modules/auth/service.py — signup creates 3 rows together
+async def signup(db: AsyncSession, data: SignupIn) -&gt; tuple[User, Org]:
+    if await users_repo.by_email(db, data.email):
+        raise Conflict("Email already registered")
+    password_hash = await hash_password(data.password)          # runs in a thread (topic 13)
+    user = User(id=uuid4(), email=data.email.lower(), name=data.name, password_hash=password_hash)
+    org = Org(id=uuid4(), name=f"{data.name}'s workspace")
+    db.add_all([user, org, Membership(org_id=org.id, user_id=user.id, role="owner")])
+    await db.commit()             # all three rows, or none: any error before this saves nothing
+    return user, org</code></pre>
+<p>We set <code>id=uuid4()</code> ourselves because SQLAlchemy only fills <code>default=</code> values at flush time. Setting the ID up front means we can use it straight away (for the membership row, or an outbox event).</p>
+<h4>Migrations with Alembic</h4>
+<div class="flow">Once:     uv run alembic init -t async migrations      (then point env.py at Base.metadata)
+1. Change a model in models.py
+2. uv run alembic revision --autogenerate -m "add tags"  → migrations/versions/xxxx_add_tags.py
+3. READ the generated file. Autogenerate misses some things (renames, some constraints).
+4. Commit it with the code.
+5. CI/CD runs: uv run alembic upgrade head   (BEFORE the new code starts)
+6. Never edit a migration that already ran anywhere. Write a new one.</div>
+<h4>Rules that matter at scale</h4>
+<ul>
+<li><b>Index what you filter and sort by.</b> Check slow queries with <code>EXPLAIN ANALYZE</code>.</li>
+<li><b>N+1 queries</b>: in async SQLAlchemy, touching a relationship that wasn't loaded raises an error (<code>MissingGreenlet</code>) instead of quietly running a query. Load related rows up front: <code>select(Note).options(selectinload(Note.author))</code>.</li>
+<li><b>Cursor pagination over OFFSET.</b> <code>OFFSET 100000</code> reads and throws away 100,000 rows.</li>
+<li><b>Mind the connection count.</b> Each API process holds up to <code>pool_size + max_overflow</code> = 15 connections. 8 processes × 15 = 120, which is already over Postgres's default 100. Add <b>PgBouncer</b> before you hit this.</li>
+<li><b>Search</b>: start with Postgres full-text search (<code>tsvector</code> + a GIN index). Move to a search engine only when needed.</li>
+<li><b>Use a managed database</b> (RDS, Cloud SQL, Neon, Supabase).</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p>Every tenant table has <code>org_id</code>, and every repo function takes <code>org_id</code>. A query that forgets it is a data leak between customers. For extra safety, Postgres <b>Row-Level Security</b> can enforce this inside the database itself.</p></div>
+</section>
+
+<section id="s11">
+<h3>11. Auth &amp; Permissions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Authentication</b> answers "who is this?". <b>Authorization</b> answers "may they do this?". For a web-first app we use <b>server sessions</b>: a random ID in an <code>httpOnly</code> cookie, with the session data in Redis. Logout takes effect at once, and every API process can read the session. In FastAPI, both checks are <b>dependencies</b>.</p>
+<p class="analogy">A session is a cloakroom ticket. The ticket is just a number. Your coat (who you are) stays behind the counter (Redis). Report the ticket lost and the counter throws it away, so a thief who finds it gets nothing.</p>
+</div>
+<h4>Sessions or JWT?</h4>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>Server session (our choice)</th><th>JWT access + refresh tokens</th></tr>
+<tr><td>Logout / ban</td><td>Instant: delete the Redis key</td><td>Only when the token expires, unless you keep a blocklist</td></tr>
+<tr><td>Each request</td><td>One fast Redis read</td><td>Verify a signature (PyJWT), no lookup</td></tr>
+<tr><td>Best for</td><td>Web apps on your own domain</td><td>Mobile apps, third-party APIs, service-to-service calls</td></tr>
+</table>
+</div>
+<div class="flow">Signup : validate → hash (argon2, in a thread) → insert user+org (one commit) → create session → Set-Cookie
+Login  : rate-limit → find user → verify hash → NEW session id → Set-Cookie
+Request: cookie sid → Redis GET sess:&lt;sid&gt; → SessionUser → extend expiry (sliding)
+Logout : Redis DEL sess:&lt;sid&gt; → delete cookie</div>
+<pre><code># app/modules/auth/session.py
+import secrets
+from typing import Annotated
+from uuid import UUID
+from fastapi import Cookie, Response
+from pydantic import BaseModel
+from app.core.config import settings
+from app.core.errors import Unauthorized
+from app.core.redis import redis
+
+SESSION_TTL = 60 * 60 * 24 * 7          # 7 days
+
+
+class SessionUser(BaseModel):
+    id: UUID
+
+
+async def create_session(response: Response, user_id: UUID) -&gt; None:
+    sid = secrets.token_urlsafe(32)                       # 256 random bits: unguessable
+    await redis.set(f"sess:{sid}", SessionUser(id=user_id).model_dump_json(), ex=SESSION_TTL)
+    await redis.sadd(f"user-sessions:{user_id}", sid)     # for "log out of all devices"
+    response.set_cookie(
+        "sid", sid,
+        httponly=True,                                    # JS can't read it → XSS can't steal it
+        secure=settings.env == "production",              # HTTPS only
+        samesite="lax",                                   # not sent on cross-site POSTs → CSRF help
+        max_age=SESSION_TTL, path="/",
+    )
+
+
+async def current_user(sid: Annotated[str | None, Cookie()] = None) -&gt; SessionUser:
+    raw = await redis.get(f"sess:{sid}") if sid else None
+    if raw is None:
+        raise Unauthorized()
+    await redis.expire(f"sess:{sid}", SESSION_TTL)        # sliding expiry while active
+    return SessionUser.model_validate_json(raw)</code></pre>
+<pre><code># app/modules/orgs/service.py — role check as a dependency factory
+from typing import Annotated, Literal
+from uuid import UUID
+from fastapi import Depends
+from app.core.db import get_db
+from app.core.errors import Forbidden, NotFound
+from app.modules.auth.session import SessionUser, current_user
+from . import repo
+from .models import Membership
+
+Role = Literal["viewer", "editor", "admin", "owner"]
+RANK: dict[str, int] = {"viewer": 1, "editor": 2, "admin": 3, "owner": 4}
+
+
+def require_member(min_role: Role):
+    async def dependency(
+        org_id: UUID,                                         # read from the URL path
+        user: Annotated[SessionUser, Depends(current_user)],
+        db=Depends(get_db),
+    ) -&gt; Membership:
+        m = await repo.find_membership(db, org_id, user.id)
+        if m is None:
+            raise NotFound("Workspace")                       # don't confirm it exists
+        if RANK[m.role] &lt; RANK[min_role]:
+            raise Forbidden()
+        return m
+    return dependency</code></pre>
+<pre><code># app/modules/auth/router.py
+@router.post("/signup", response_model=SignupOut, status_code=201,
+             dependencies=[rate_limit(5, 60 * 60, "signup")])
+async def signup(body: SignupIn, response: Response, db: DbDep):
+    user, org = await service.signup(db, body)
+    await create_session(response, user.id)                  # cookie added to the 201 response
+    return SignupOut(user_id=user.id, org_id=org.id)</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Hash with <b>argon2</b> (<code>argon2-cffi</code>). Hashing is deliberately slow, so run it in a thread (topic 13).</li>
+<li>Create a <b>new session ID at every login</b> to prevent session fixation.</li>
+<li>Limit login attempts per IP <b>and</b> per email (topic 18).</li>
+<li><b>Password reset</b>: <code>secrets.token_urlsafe()</code>, store only its hash, valid for 30 minutes, single use. Always reply "if that email exists, we sent a link".</li>
+<li><b>Google login</b>: use Authlib (OAuth client) or a managed provider (Auth0, Clerk). After Google confirms the user, create the same kind of session.</li>
+<li><b>Django instead?</b> It ships sessions, password hashing (argon2 is supported), CSRF protection and permissions built in. That's a big reason teams pick it.</li>
+</ul>
+<div class="note"><b>Remember:</b> authenticate once (<code>CurrentUser</code>), authorize per route (<code>Editor</code>, <code>Admin</code>), and scope every query by <code>org_id</code>. Those three layers stop most access bugs.</div>
+</section>
+
+<section id="s12">
+<h3>12. Validation &amp; Errors</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Pydantic</b> models describe what comes in and what goes out. FastAPI checks every request against them before your code runs. Code raises <b>named errors</b> (<code>NotFound</code>, <code>Forbidden</code>), and registered handlers turn every error into one consistent JSON shape.</p>
+</div>
+<h4>Schemas: <code>app/modules/notes/schemas.py</code></h4>
+<pre><code>from datetime import datetime
+from typing import Annotated
+from uuid import UUID
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
+class NoteCreate(BaseModel):                 # what the client may send
+    title: Title
+    body: Annotated[str, Field(max_length=50_000)] = ""
+
+
+class NoteUpdate(BaseModel):                 # PATCH: every field optional
+    title: Title | None = None
+    body: Annotated[str | None, Field(max_length=50_000)] = None
+
+
+class NoteOut(BaseModel):                    # what the client gets back
+    model_config = ConfigDict(from_attributes=True)    # can be built from a SQLAlchemy object
+    id: UUID
+    title: str
+    body: str
+    updated_at: datetime
+
+
+class NotePage(BaseModel):
+    items: list[NoteOut]
+    next_cursor: datetime | None</code></pre>
+<ul>
+<li>Pydantic <b>ignores unknown keys</b> by default, so <code>{"title": "x", "role": "owner"}</code> can't sneak extra fields in (mass assignment). Use <code>model_config = ConfigDict(extra="forbid")</code> to reject them loudly instead.</li>
+<li>For PATCH, apply only what was sent: <code>body.model_dump(exclude_unset=True)</code>.</li>
+<li>Separate <b>In</b> and <b>Out</b> models. Never return a model that has <code>password_hash</code> on it.</li>
+</ul>
+<h4>Error classes and handlers: <code>app/core/errors.py</code></h4>
+<pre><code>import structlog
+from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+log = structlog.get_logger()
+
+
+class AppError(Exception):
+    def __init__(self, status: int, code: str, message: str) -&gt; None:
+        self.status, self.code, self.message = status, code, message
+
+
+class NotFound(AppError):
+    def __init__(self, what: str = "Resource") -&gt; None:
+        super().__init__(404, "NOT_FOUND", f"{what} not found")
+
+class Unauthorized(AppError):
+    def __init__(self, message: str = "Please log in") -&gt; None:
+        super().__init__(401, "UNAUTHORIZED", message)
+
+class Forbidden(AppError):
+    def __init__(self) -&gt; None:
+        super().__init__(403, "FORBIDDEN", "You don't have access")
+
+class Conflict(AppError):
+    def __init__(self, message: str) -&gt; None:
+        super().__init__(409, "CONFLICT", message)
+
+class TooMany(AppError):
+    def __init__(self) -&gt; None:
+        super().__init__(429, "RATE_LIMITED", "Too many attempts, try later")
+
+
+def error_body(code: str, message: str, details=None) -&gt; dict:
+    return {"error": {"code": code, "message": message, **({"details": details} if details else {})}}
+
+
+def register_error_handlers(app: FastAPI) -&gt; None:
+    @app.exception_handler(AppError)                     # expected: we raised it on purpose
+    async def app_error(request: Request, exc: AppError):
+        return JSONResponse(error_body(exc.code, exc.message), status_code=exc.status)
+
+    @app.exception_handler(RequestValidationError)       # bad input
+    async def validation_error(request: Request, exc: RequestValidationError):
+        details = jsonable_encoder(exc.errors())
+        return JSONResponse(error_body("VALIDATION", "Invalid input", details), status_code=422)
+
+    @app.exception_handler(Exception)                    # unexpected: a bug
+    async def unhandled(request: Request, exc: Exception):
+        log.exception("unhandled error")                 # full traceback + request ID in the logs
+        return JSONResponse(error_body("INTERNAL", "Something went wrong"), status_code=500)</code></pre>
+<ul>
+<li><b>Expected errors</b> (not found, no access, bad input) get a clear message and a 4xx code. They aren't bugs.</li>
+<li><b>Unexpected errors</b> are bugs: full traceback in the logs and in Sentry, a generic message to the client. Never send tracebacks to users.</li>
+<li>Prefer your own <code>AppError</code> classes over FastAPI's <code>HTTPException</code> inside services. Services shouldn't know about HTTP, and your error shape stays the same everywhere.</li>
+</ul>
+<div class="note"><b>Remember:</b> the frontend reads <code>error.code</code> to decide what to show, and the person on call searches the logs for the <code>X-Request-ID</code>. Both only work if every error has the same shape.</div>
+</section>
+
+<section id="s13">
+<h3>13. Async Done Right</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <code>async def</code> endpoint runs on <b>one event loop</b> per process. While it <code>await</code>s (the DB, Redis, an HTTP call), the loop serves other requests. That's why one process can handle hundreds of requests at once. But if any code <b>blocks</b> (a sync library, <code>time.sleep</code>, heavy CPU work), the whole loop freezes and <b>every</b> request in that process waits. This is the number-one Python production bug.</p>
+<p class="analogy">The event loop is a single waiter. While the kitchen cooks (an <code>await</code>), the waiter serves other tables. If the waiter stops to peel potatoes (blocking code), every table in the restaurant waits, however fast the kitchen is.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Situation</th><th>Do this</th></tr>
+<tr><td>I/O with an async library (SQLAlchemy async, redis.asyncio, httpx.AsyncClient)</td><td><code>async def</code> + <code>await</code></td></tr>
+<tr><td>I/O with a sync-only library (boto3, requests, many SDKs)</td><td>Write the route as plain <code>def</code> (FastAPI runs it in a thread pool), or <code>await asyncio.to_thread(fn, ...)</code></td></tr>
+<tr><td>Short CPU work (password hashing, ~50 ms)</td><td><code>await asyncio.to_thread(...)</code></td></tr>
+<tr><td>Long CPU work (PDFs, images, pandas, ML inference)</td><td>A <b>Celery task</b>. The GIL means threads don't run Python CPU work in parallel.</td></tr>
+<tr><td>Several independent I/O calls</td><td><code>await asyncio.gather(a(), b())</code>: run them at the same time</td></tr>
+<tr><td>A call that might hang</td><td><code>async with asyncio.timeout(5): ...</code> or the client's own timeout</td></tr>
+</table>
+</div>
+<pre><code># ❌ blocks the event loop: every other request in this process freezes
+@router.get("/weather")
+async def weather():
+    r = requests.get("https://api.example.com/weather")   # sync HTTP inside async def
+    time.sleep(1)                                           # sync sleep inside async def
+    return r.json()
+
+# ✅ async all the way
+http = httpx.AsyncClient(timeout=5.0)                       # create once, reuse (connection pool)
+
+@router.get("/weather")
+async def weather():
+    r = await http.get("https://api.example.com/weather")
+    await asyncio.sleep(1)
+    return r.json()
+
+# ✅ password hashing: CPU work moved to a thread
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
+ph = PasswordHasher()
+
+async def hash_password(password: str) -&gt; str:
+    return await asyncio.to_thread(ph.hash, password)
+
+async def verify_password(hash_: str, password: str) -&gt; bool:
+    try:
+        return await asyncio.to_thread(ph.verify, hash_, password)
+    except VerifyMismatchError:
+        return False</code></pre>
+<h4>Processes, workers and the GIL</h4>
+<ul>
+<li>One Python process runs your Python code on <b>one CPU core</b> at a time (the GIL). To use 4 cores, run <b>4 processes</b>: 4 containers with one uvicorn each (Kubernetes/ECS style), or <code>uvicorn --workers 4</code> on a plain VM.</li>
+<li>Free-threaded Python builds (no GIL) exist in 3.13+, but most production apps still use the normal build. Plan around processes.</li>
+<li>Ruff's <code>ASYNC</code> rules flag many blocking calls inside <code>async def</code> automatically. Turn them on (topic 6).</li>
+</ul>
+<div class="note"><b>Remember:</b> "async def + async libraries, or plain def + sync libraries, never sync libraries inside async def." One sentence that prevents most FastAPI performance incidents.</div>
+</section>
+
+<section id="s14">
+<h3>14. Security Checklist</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Security is a list of known attacks, and for each one a standard defence. This table covers the <b>OWASP Top 10</b> style risks and how the Python stack handles them.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Risk</th><th>What the attack is</th><th>Defence in this stack</th></tr>
+<tr><td><b>Broken access control / IDOR</b></td><td>Changing a note ID in the URL to read someone else's note</td><td><code>require_member</code> + every query filters by <code>org_id</code> + tests for it (topic 21)</td></tr>
+<tr><td><b>SQL injection</b></td><td>Input that changes your query</td><td>SQLAlchemy binds parameters. Never build SQL with f-strings. If you must use <code>text()</code>, use <code>:name</code> parameters.</td></tr>
+<tr><td><b>XSS</b></td><td>Attacker's script runs in another user's browser</td><td>React escapes output. If you render HTML server-side, Jinja2 autoescape stays on. Sanitise rich text with <code>nh3</code>. Add a Content-Security-Policy header.</td></tr>
+<tr><td><b>CSRF</b></td><td>Another site sends a request with the user's cookie</td><td><code>SameSite=Lax</code> cookies + <code>CheckOriginMiddleware</code> on writes</td></tr>
+<tr><td><b>Brute force</b></td><td>Trying many passwords</td><td>Redis rate limits per IP and per email, argon2, optional 2FA (pyotp)</td></tr>
+<tr><td><b>Leaked secrets</b></td><td>Keys in git or in logs</td><td>pydantic-settings from env, a secret manager in production, gitleaks in CI, never log request bodies with passwords</td></tr>
+<tr><td><b>Vulnerable packages</b></td><td>A dependency has a known hole</td><td><code>uv.lock</code>, Dependabot/Renovate, <code>pip-audit</code> in CI</td></tr>
+<tr><td><b>Unsafe code patterns</b></td><td><code>pickle.loads</code>, <code>yaml.load</code>, <code>eval</code>, <code>subprocess(shell=True)</code> on user input</td><td>Ruff's <code>S</code> (bandit) rules catch these. Use JSON and <code>yaml.safe_load</code>.</td></tr>
+<tr><td><b>Data exposure</b></td><td>Hashes or private fields in responses</td><td><code>response_model</code> with separate Out schemas, HTTPS + HSTS</td></tr>
+<tr><td><b>Mass assignment</b></td><td>Sending <code>"role": "owner"</code></td><td>Pydantic ignores (or with <code>extra="forbid"</code>, rejects) unknown fields</td></tr>
+<tr><td><b>SSRF</b></td><td>Making your server fetch internal URLs</td><td>Allowlist hosts, block private IP ranges when fetching user-given URLs</td></tr>
+<tr><td><b>DoS</b></td><td>Flooding the API, huge bodies</td><td>Rate limits, <code>max_length</code> on fields, capped page sizes, request-size limit at the proxy/load balancer, statement timeouts</td></tr>
+<tr><td><b>Too much access</b></td><td>One stolen key opens everything</td><td>Non-superuser DB role, non-root container, scoped cloud roles</td></tr>
+</table>
+</div>
+<pre><code># app/middleware/security_headers.py
+from starlette.middleware.base import BaseHTTPMiddleware
+
+HEADERS = {
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
+
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        response = await call_next(request)
+        for key, value in HEADERS.items():
+            response.headers[key] = value
+        return response</code></pre>
+<div class="note"><b>Remember:</b> treat the frontend as hostile. Anyone can call your API with curl and skip every React check. Every rule must live on the server.</div>
+</section>
+
+<!-- ================= FRONTEND ================= -->
+<div class="part">Part 3 — Frontend</div>
+
+<section id="s15">
+<h3>15. Create the Frontend</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A Python backend usually still gets a <b>JavaScript frontend</b>, because browsers run JavaScript. We use Next.js in <code>apps/web</code>. The Python-specific part is the glue: the frontend <b>generates its TypeScript types from FastAPI's OpenAPI schema</b>, so both sides always agree on field names and types.</p>
+</div>
+<pre><code>npx create-next-app@latest apps/web --ts --tailwind --eslint --app --src-dir
+cd apps/web
+npm i @tanstack/react-query openapi-fetch react-hook-form @hookform/resolvers zod
+npm i -D openapi-typescript</code></pre>
+<h4>Folder structure</h4>
+<pre><code>apps/web/src/
+├── app/                              ROUTES: folder = URL
+│   ├── layout.tsx                    &lt;html&gt;, fonts, &lt;Providers&gt; (React Query)
+│   ├── error.tsx  not-found.tsx
+│   ├── (marketing)/                  ( ) = group: organises folders, NOT in the URL
+│   │   ├── page.tsx                  /
+│   │   └── pricing/page.tsx          /pricing
+│   ├── (auth)/
+│   │   ├── login/page.tsx            /login
+│   │   └── signup/page.tsx           /signup
+│   └── (app)/                        logged-in area
+│       ├── layout.tsx                checks the session, draws the sidebar
+│       └── w/[orgId]/                [ ] = dynamic segment
+│           ├── notes/page.tsx        /w/acme/notes
+│           ├── notes/loading.tsx     skeleton while loading
+│           └── notes/[noteId]/page.tsx
+├── features/                         REAL CODE, one folder per feature (mirrors app/modules/)
+│   ├── notes/
+│   │   ├── hooks.ts                  useNotes(), useCreateNote()
+│   │   ├── NoteList.tsx
+│   │   └── NewNoteForm.tsx
+│   └── auth/
+├── components/ui/                    dumb building blocks: Button, Input, Dialog
+├── lib/
+│   ├── api-types.ts                  GENERATED from /openapi.json, never edit by hand
+│   ├── api.ts                        the typed API client
+│   └── get-me.ts                     server-side "who is logged in"
+└── proxy.ts                          runs before matched routes (was middleware.ts before Next 16)</code></pre>
+<h4>Generate types from the Python API</h4>
+<pre><code># run whenever an endpoint changes (it's `make types` in the Makefile)
+npx openapi-typescript http://localhost:8000/openapi.json -o src/lib/api-types.ts</code></pre>
+<pre><code>// apps/web/src/lib/api.ts — a fully typed client: paths, params and bodies all checked
+import createClient from "openapi-fetch";
+import type { paths } from "./api-types";
+
+export const api = createClient&lt;paths&gt;({ baseUrl: "/", credentials: "include" });
+
+// usage — typos in the path or wrong param types fail the TypeScript build:
+const { data, error } = await api.GET("/api/v1/orgs/{org_id}/notes", {
+  params: { path: { org_id: orgId }, query: { limit: 20 } },
+});</code></pre>
+<p>In CI, regenerate the types and fail the build if <code>api-types.ts</code> changed but wasn't committed. Then the frontend can never silently drift from the backend.</p>
+<h4>Same domain for web and API</h4>
+<pre><code>// apps/web/next.config.ts — the browser calls notely.com/api/..., Next.js forwards to FastAPI
+import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${process.env.API_INTERNAL_URL}/api/:path*` }];
+  },
+};
+export default config;</code></pre>
+<p>One domain means no CORS problems and simple cookies. At larger scale the load balancer does the same: <code>/api/*</code> goes to FastAPI, everything else to Next.js.</p>
+<div class="lc-box key"><span class="lc-label">No React? The Django + HTMX option</span><p>For admin-heavy or internal apps, many Python teams skip the separate frontend. <b>Django templates + HTMX</b> render HTML on the server, and HTMX swaps parts of the page without full reloads. That's one codebase, one deploy and no API layer. Choose it when SEO and rich client interactivity matter less than development speed.</p></div>
+</section>
+
+<section id="s16">
+<h3>16. Routing, Auth &amp; Data</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Next.js routing is <b>file-based</b>: <code>app/(app)/w/[orgId]/notes/page.tsx</code> is <code>/w/acme/notes</code>. Protected pages are checked at three levels. Only the last one, FastAPI's dependencies, is real security. Data from the API lives in <b>TanStack Query</b>.</p>
+</div>
+<div class="flow">1. proxy.ts          no "sid" cookie? → redirect to /login                 (fast, only checks the cookie exists)
+2. (app)/layout.tsx  server-side GET /api/v1/auth/me → no user → /login   (real session check)
+3. FastAPI           CurrentUser + Editor/Admin dependencies on every call (THE real security)</div>
+<pre><code>// apps/web/src/proxy.ts
+import { NextResponse, type NextRequest } from "next/server";
+
+export function proxy(req: NextRequest) {
+  if (!req.cookies.has("sid")) {
+    const login = new URL("/login", req.url);
+    login.searchParams.set("next", req.nextUrl.pathname);
+    return NextResponse.redirect(login);
+  }
+  return NextResponse.next();
+}
+export const config = { matcher: ["/w/:path*"] };
+
+// apps/web/src/app/(app)/layout.tsx
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const res = await fetch(`${process.env.API_INTERNAL_URL}/api/v1/auth/me`, {
+    headers: { cookie: (await cookies()).toString() },     // forward the user's cookie to FastAPI
+    cache: "no-store",
+  });
+  if (!res.ok) redirect("/login");
+  const me = await res.json();
+  return &lt;AppShell user={me}&gt;{children}&lt;/AppShell&gt;;
+}</code></pre>
+<h4>Data hooks with TanStack Query + the typed client</h4>
+<pre><code>// apps/web/src/features/notes/hooks.ts
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { api } from "@/lib/api";
+import type { components } from "@/lib/api-types";
+
+type NoteCreate = components["schemas"]["NoteCreate"];      // the Pydantic model, as a TS type
+const notesKey = (orgId: string) =&gt; ["orgs", orgId, "notes"] as const;
+
+export function useNotes(orgId: string) {
+  return useQuery({
+    queryKey: notesKey(orgId),
+    queryFn: async () =&gt; {
+      const { data, error } = await api.GET("/api/v1/orgs/{org_id}/notes", {
+        params: { path: { org_id: orgId } },
+      });
+      if (error) throw error;
+      return data;                                          // typed as NotePage
+    },
+    staleTime: 30_000,
+  });
+}
+
+export function useCreateNote(orgId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (body: NoteCreate) =&gt; {
+      const { data, error } = await api.POST("/api/v1/orgs/{org_id}/notes", {
+        params: { path: { org_id: orgId } }, body,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () =&gt; qc.invalidateQueries({ queryKey: notesKey(orgId) }),
+  });
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Forms: <b>react-hook-form</b> with a small Zod schema for instant feedback (required, max length). The <b>Pydantic</b> model on the server is the real rule. Show the server's 422 <code>details</code> next to the right field.</li>
+<li>State homes: server data → TanStack Query. Filters/search → the URL. Form input → react-hook-form. "Is this menu open" → <code>useState</code>.</li>
+<li>Every screen has four states: <b>loading, error, empty, success</b>.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p><code>proxy.ts</code> and hidden buttons are <b>user experience, not security</b>. If a FastAPI route forgets its role dependency, anyone can call it with curl.</p></div>
+</section>
+
+<section id="s17">
+<h3>17. Frontend for Production</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A frontend is production-ready when it's <b>fast on a slow phone</b>, <b>never white-screens</b>, reports its errors to you, and keeps no secrets in the browser. None of this changes because the backend is Python.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Area</th><th>Do this</th></tr>
+<tr><td>Speed</td><td>Watch <b>Core Web Vitals</b>: LCP under 2.5 s, INP under 200 ms, CLS under 0.1. Load heavy parts (rich-text editor, charts) with <code>next/dynamic</code>.</td></tr>
+<tr><td>Images &amp; fonts</td><td><code>next/image</code> and <code>next/font</code></td></tr>
+<tr><td>Caching</td><td>Hashed JS/CSS files are cached "forever" on the CDN. Never cache user-specific HTML or API responses.</td></tr>
+<tr><td>Errors</td><td><code>error.tsx</code> per section + Sentry in the browser, with source maps</td></tr>
+<tr><td>Env vars</td><td>Only <code>NEXT_PUBLIC_*</code> reaches the browser, so anything in them is public</td></tr>
+<tr><td>Accessibility</td><td>Labels, keyboard navigation, focus states, contrast. Check with Lighthouse/axe.</td></tr>
+<tr><td>Contract</td><td><code>api-types.ts</code> regenerated in CI, so the build fails on API drift</td></tr>
+</table>
+</div>
+<p><b>Where it runs:</b> Vercel is the easiest home for Next.js. The FastAPI API and Celery workers run as containers elsewhere (topic 25). Vercel can run small Python functions, but not a long-running Celery worker.</p>
+<div class="note"><b>Remember:</b> test on a cheap phone with "Fast 4G" throttling in DevTools. If it feels good there, it feels great everywhere.</div>
+</section>
+
+<!-- ================= FAST & RELIABLE ================= -->
+<div class="part">Part 4 — Fast &amp; Reliable</div>
+
+<section id="s18">
+<h3>18. Redis: Where &amp; How</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Redis</b> is an in-memory key–value store: extremely fast and <b>shared by all your API processes</b>. Anything that must be "remembered across processes" goes there. That matters even more in Python than in Node, because you always run several processes to use several cores.</p>
+<p class="analogy">If Postgres is the warehouse, Redis is the counter by the shop door: small, very fast to reach, holding only what's needed right now. If the counter is cleared, you refill it from the warehouse.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Use</th><th>How</th><th>In Notely</th></tr>
+<tr><td><b>Cache</b></td><td><code>GET</code>/<code>SET</code> with a TTL</td><td>First page of notes, workspace settings</td></tr>
+<tr><td><b>Sessions</b></td><td>Key per session with a TTL</td><td>Login sessions (topic 11)</td></tr>
+<tr><td><b>Rate limiting</b></td><td><code>INCR</code> + <code>EXPIRE</code></td><td>300 requests a minute per IP, 10 login attempts per 15 minutes</td></tr>
+<tr><td><b>Task broker</b></td><td>Celery puts tasks in Redis lists</td><td>Emails, thumbnails, digests (topic 19)</td></tr>
+<tr><td><b>Pub/Sub</b></td><td>Publish a message every process receives</td><td>WebSocket broadcast across processes (topic 20)</td></tr>
+<tr><td><b>Locks</b></td><td><code>SET key val NX EX 30</code></td><td>Only one process runs a cleanup</td></tr>
+<tr><td><b>Idempotency keys</b></td><td>Key → saved response for 24 h</td><td>Safe retries of payments</td></tr>
+</table>
+</div>
+<p><b>Don't use Redis</b> as the only home for data you can't lose, for big files, or for data you need to query in complex ways.</p>
+<h4>Cache-aside</h4>
+<div class="flow">read : Redis hit? → return it.  Miss? → read Postgres → save in Redis with a TTL → return it
+write: update Postgres → DELETE the cache key (the next read refills it)</div>
+<pre><code># app/core/redis.py
+from redis.asyncio import Redis
+from app.core.config import settings
+
+redis = Redis.from_url(settings.redis_url, decode_responses=True)
+
+
+# app/core/cache.py
+import random
+from collections.abc import Awaitable, Callable
+from pydantic import TypeAdapter
+
+
+async def cached[T](key: str, ttl: int, adapter: TypeAdapter[T], load: Callable[[], Awaitable[T]]) -&gt; T:
+    if (hit := await redis.get(key)) is not None:
+        return adapter.validate_json(hit)
+    value = await load()
+    jitter = random.randint(0, ttl // 10)                    # spread expiries: no stampede
+    await redis.set(key, adapter.dump_json(value), ex=ttl + jitter)
+    return value
+
+
+# app/modules/notes/service.py
+PAGE = TypeAdapter(NotePage)
+def first_page_key(org_id) -&gt; str:
+    return f"notes:v1:org:{org_id}:first"
+
+
+async def list_notes(db, org_id, *, cursor, q, limit) -&gt; NotePage:
+    if cursor or q:                                          # only the hot first page is cached
+        return to_page(await repo.list_by_org(db, org_id, cursor=cursor, limit=limit), limit)
+    return await cached(first_page_key(org_id), 60, PAGE,
+                        lambda: load_page(db, org_id, limit))
+
+
+async def create_note(db, org_id, author_id, data: NoteCreate) -&gt; Note:
+    note = Note(id=uuid4(), org_id=org_id, author_id=author_id, **data.model_dump())
+    db.add(note)
+    await db.commit()
+    await db.refresh(note)                                   # load server defaults (timestamps)
+    await redis.delete(first_page_key(org_id))               # invalidate on write
+    return note</code></pre>
+<p>The <code>def cached[T](...)</code> syntax is Python 3.12+ generics. Pydantic's <code>TypeAdapter</code> turns models into JSON and back, safely and fast.</p>
+<h4>Rate limiting as a dependency</h4>
+<pre><code># app/core/ratelimit.py — fixed-window limiter, shared across all processes
+import time
+from fastapi import Depends, Request
+from app.core.errors import TooMany
+from app.core.redis import redis
+
+
+def rate_limit(limit: int, window_sec: int, scope: str):
+    async def check(request: Request) -&gt; None:
+        ip = request.client.host if request.client else "unknown"   # real IP needs --proxy-headers
+        key = f"rl:{scope}:{ip}:{int(time.time() // window_sec)}"
+        count = await redis.incr(key)
+        if count == 1:
+            await redis.expire(key, window_sec)
+        if count &gt; limit:
+            raise TooMany()
+    return Depends(check)
+
+# login: also count failures per email (in auth/service.py)
+fails_key = f"login-fail:{email.lower()}"
+if int(await redis.get(fails_key) or 0) &gt;= 10:
+    raise TooMany()
+# … on a wrong password: await redis.incr(fails_key); await redis.expire(fails_key, 900)
+# … on success:          await redis.delete(fails_key)</code></pre>
+<p>Want a library instead? <b>slowapi</b> (a port of Flask-Limiter) does the same with a Redis backend and decorators.</p>
+<h4>Key points</h4>
+<ul>
+<li><b>Name keys clearly</b>: <code>thing:version:scope:id</code>. Bump <code>v1</code> → <code>v2</code> after changing a cached model's shape.</li>
+<li><b>Always set a TTL</b> on cache keys. Then a missed invalidation fixes itself.</li>
+<li><b>Two Redis instances in production</b>: a <b>cache</b> one with <code>allkeys-lru</code> eviction, and a <b>broker/session</b> one with <code>noeviction</code>. You don't want Celery tasks or logins evicted to make room for cache.</li>
+<li>Cache only what's <b>read often and changes rarely</b>, and watch the hit rate.</li>
+</ul>
+<div class="note"><b>Remember:</b> delete on write plus a TTL safety net covers most caching needs. Don't use <code>functools.lru_cache</code> for shared data: each process has its own copy, and they drift apart.</div>
+</section>
+
+<section id="s19">
+<h3>19. Celery Jobs &amp; Cron</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Slow or flaky work (emails, PDFs, image processing, AI calls, webhooks) shouldn't happen while the user waits. The API sends a <b>task</b> to a <b>broker</b> (Redis), answers at once, and a <b>Celery worker</b> process runs the task, retrying if it fails. <b>Celery beat</b> is a scheduler that sends tasks on a timetable (cron).</p>
+<p class="analogy">A restaurant takes your order and gives you a number (the task). The kitchen (the worker) cooks it. If a dish burns, they simply make it again (retry). Beat is the clock on the wall that says "start the soup at 8 every morning".</p>
+</div>
+<div class="flow">POST /notes/{id}/share
+  API:    save share → COMMIT → send_share_email.delay(share_id) → 201   (≈ 30 ms)
+  Worker: picks the task → render email → call the email provider
+          fails? → retry after ~2 s, 4 s, 8 s… (with jitter) → still failing after 5? → log + alert
+  Beat:   every day 08:00 → notes.daily_digest</div>
+<pre><code># app/worker.py — start with:  celery -A app.worker worker --concurrency=8 --loglevel=INFO
+from celery import Celery
+from celery.schedules import crontab
+from app.core.config import settings
+
+celery_app = Celery("notely", broker=settings.queue_redis_url)
+celery_app.conf.update(
+    task_acks_late=True,                 # confirm AFTER the task finishes → a crash means it re-runs
+    task_reject_on_worker_lost=True,
+    worker_prefetch_multiplier=1,        # don't hoard tasks; fair spread across workers
+    task_time_limit=300,                 # hard kill a stuck task after 5 minutes
+    timezone="Asia/Kolkata",
+    beat_schedule={
+        "daily-digest": {"task": "notes.daily_digest", "schedule": crontab(hour=8, minute=0)},
+    },
+)
+celery_app.autodiscover_tasks(["app.modules.notes"])    # loads app/modules/notes/tasks.py</code></pre>
+<pre><code># app/modules/notes/tasks.py
+from datetime import UTC, datetime
+from uuid import UUID
+from celery import shared_task
+from app.core.db import SyncSession
+from app.core.email import EmailProviderError, send_email
+from .models import Share
+
+
+@shared_task(name="notes.send_share_email",
+             autoretry_for=(EmailProviderError,), retry_backoff=2, retry_backoff_max=300,
+             retry_jitter=True, max_retries=5)
+def send_share_email(share_id: str) -&gt; None:
+    with SyncSession() as db:                         # Celery tasks are sync → sync session
+        share = db.get(Share, UUID(share_id))
+        if share is None or share.email_sent_at:      # idempotent: a re-run sends nothing twice
+            return
+        send_email(to=share.recipient_email, template="note_shared", data={"note_id": str(share.note_id)})
+        share.email_sent_at = datetime.now(UTC)
+        db.commit()
+
+
+# in notes/service.py → share()
+db.add(share)
+await db.commit()                                     # commit FIRST…
+send_share_email.delay(str(share.id))                 # …then enqueue: the worker can find the row</code></pre>
+<h4>Rules for tasks</h4>
+<ul>
+<li><b>Enqueue after commit.</b> If you enqueue first, a fast worker may look for a row that doesn't exist yet. If the commit then fails, the email goes out for something that never happened.</li>
+<li><b>Pass IDs, not objects.</b> Arguments are serialized to JSON. The task loads fresh data when it runs.</li>
+<li><b>Make tasks idempotent.</b> With <code>acks_late</code>, a task can run twice after a crash. Check "already done?" first.</li>
+<li><b>Run exactly one beat process.</b> Two beats send every scheduled task twice. Many workers are fine, one scheduler.</li>
+<li><b>Scale workers separately</b> from the API, and use separate queues for slow and fast work (<code>-Q emails</code>, <code>-Q reports</code>), so a big export doesn't delay password-reset emails.</li>
+<li><b>Monitor</b> queue length and failures. <b>Flower</b> is Celery's web dashboard.</li>
+<li><code>FastAPI.BackgroundTasks</code> runs work after the response <b>in the same process</b>. It's fine for trivial things, but it's lost if the process restarts. It isn't a queue.</li>
+<li>Async-native alternatives: <b>arq</b>, <b>Taskiq</b>, <b>Dramatiq</b>. Celery is the most common and the one interviewers expect.</li>
+</ul>
+<div class="note"><b>Remember:</b> the user waits for the <b>database commit</b>, not for the email. "Save, commit, enqueue, respond" is the pattern behind almost every fast app.</div>
+</section>
+
+<section id="s20">
+<h3>20. Files, CDN &amp; Real-time</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Files don't go through your API and aren't kept on its disk. The browser uploads them <b>straight to object storage</b> (S3 or R2) using a short-lived signed URL. A <b>CDN</b> serves them from servers close to the user. <b>Real-time</b> updates use WebSockets, with Redis linking all your processes together.</p>
+</div>
+<div class="flow">1. Browser → API:  POST /orgs/acme/uploads {name, type, size}
+2. API: check role + type + size → presigned POST (valid 5 min, size enforced by S3)
+3. Browser → S3:   upload directly                   (FastAPI never touches the bytes)
+4. Browser → API:  POST /notes/42/attachments {key}  → save the row
+5. Celery:         thumbnail + virus scan</div>
+<pre><code># app/modules/uploads/service.py
+import uuid
+import boto3
+from app.core.config import settings
+from app.core.errors import AppError
+
+s3 = boto3.client("s3")
+ALLOWED = {"image/png", "image/jpeg", "image/webp", "application/pdf"}
+MAX_BYTES = 10 * 1024 * 1024
+
+
+def create_upload(org_id: uuid.UUID, content_type: str) -&gt; dict:
+    if content_type not in ALLOWED:
+        raise AppError(400, "BAD_FILE_TYPE", "File type not allowed")
+    key = f"orgs/{org_id}/{uuid.uuid4()}"           # never use the user's file name as the key
+    return s3.generate_presigned_post(               # signing is local: no network call
+        Bucket=settings.s3_bucket, Key=key,
+        Fields={"Content-Type": content_type},
+        Conditions=[{"Content-Type": content_type}, ["content-length-range", 1, MAX_BYTES]],
+        ExpiresIn=300,
+    )                                                # → {"url": ..., "fields": {...}} for the browser</code></pre>
+<ul>
+<li><b>Private files</b> are read through short-lived signed GET URLs (<code>generate_presigned_url("get_object", ...)</code>), never from a public bucket.</li>
+<li><b>Public files</b> and all frontend assets go through a <b>CDN</b> (Cloudflare, CloudFront).</li>
+</ul>
+<h4>Real-time</h4>
+<pre><code># python-socketio as an ASGI app, with Redis so every process can reach every user
+import socketio
+
+mgr = socketio.AsyncRedisManager(settings.redis_url)
+sio = socketio.AsyncServer(async_mode="asgi", client_manager=mgr,
+                           cors_allowed_origins=[settings.web_origin])
+asgi_app = socketio.ASGIApp(sio, other_asgi_app=app)   # serve this with uvicorn instead of `app`
+
+
+@sio.event
+async def connect(sid, environ, auth):
+    user = await user_from_cookie(environ.get("HTTP_COOKIE", ""))   # same session as the REST API
+    if user is None:
+        raise socketio.exceptions.ConnectionRefusedError("unauthorized")
+    await sio.save_session(sid, {"user_id": str(user.id)})
+
+
+# after a note is saved, from ANY process (even a Celery worker, via a write-only manager):
+await sio.emit("note-updated", {"id": str(note.id)}, room=f"note:{note.id}")</code></pre>
+<ul>
+<li>FastAPI also supports raw <code>@app.websocket(...)</code> endpoints. Then you broadcast across processes yourself with Redis pub/sub.</li>
+<li>Only server → browser updates (notifications, progress)? <b>Server-Sent Events</b> (a <code>StreamingResponse</code>, or the <code>sse-starlette</code> package) are simpler.</li>
+<li>Socket.IO's polling fallback needs <b>sticky sessions</b> at the load balancer, or allow only the websocket transport.</li>
+</ul>
+<div class="note"><b>Remember:</b> keep every API process stateless. Files go to S3, sessions and pub/sub to Redis, schedules to Celery beat. Then any request can hit any process.</div>
+</section>
+
+<!-- ================= TESTING ================= -->
+<div class="part">Part 5 — Testing</div>
+
+<section id="s21">
+<h3>21. Testing with pytest</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Tests let you change code on Friday without fear. Use the <b>testing pyramid</b>: many small fast tests, fewer slow end-to-end ones. Spend most effort on what would really hurt: <b>permissions, money, data loss</b>. In Python, <b>pytest</b> runs all of it, and <b>fixtures</b> provide the set-up (app, clients, clean database).</p>
+<p class="analogy">Like checking a car: test each part on the bench (unit), the engine with the gearbox (integration), then one real drive around the block (end-to-end).</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Level</th><th>Tool</th><th>Tests what</th><th>How many</th></tr>
+<tr><td><b>Static</b></td><td>Ruff, mypy</td><td>Typos, wrong types, unsafe patterns, blocking calls in async code</td><td>Whole codebase, seconds</td></tr>
+<tr><td><b>Unit</b></td><td>pytest</td><td>One pure function or rule</td><td>Hundreds</td></tr>
+<tr><td><b>Integration / API</b></td><td>pytest + httpx <code>AsyncClient</code> + real Postgres and Redis</td><td>Route → dependencies → service → DB, for real</td><td>Dozens–hundreds</td></tr>
+<tr><td><b>Task</b></td><td>pytest, calling the task function directly</td><td>Celery task logic and idempotency</td><td>One per task</td></tr>
+<tr><td><b>End-to-end</b></td><td>Playwright</td><td>A real browser through the real app</td><td>5–20 critical journeys</td></tr>
+<tr><td><b>Load</b></td><td>Locust</td><td>Speed and errors under heavy traffic</td><td>Before big launches (topic 22)</td></tr>
+</table>
+</div>
+<h4>Unit test: a business rule</h4>
+<pre><code># app/modules/notes/limits.py
+NOTE_LIMIT = {"free": 100, "pro": None}
+
+def can_create_note(plan: str, current: int) -&gt; bool:
+    limit = NOTE_LIMIT[plan]
+    return limit is None or current &lt; limit
+
+
+# tests/test_limits.py
+import pytest
+from app.modules.notes.limits import can_create_note
+
+@pytest.mark.parametrize("plan,count,expected", [
+    ("free", 99, True),          # the 100th note is allowed
+    ("free", 100, False),        # the 101st is blocked
+    ("pro", 1_000_000, True),    # pro is unlimited
+])
+def test_can_create_note(plan, count, expected):
+    assert can_create_note(plan, count) is expected</code></pre>
+<h4>Fixtures: <code>tests/conftest.py</code></h4>
+<pre><code>import pytest
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import text
+from app.core.config import settings
+from app.core.db import engine
+from app.main import create_app
+
+
+@pytest.fixture(scope="session")
+def app():
+    return create_app()
+
+
+@pytest.fixture
+async def make_user(app):
+    """Signs up a new user; returns (client with their cookie, their org_id)."""
+    clients: list[AsyncClient] = []
+
+    async def _make(email: str) -&gt; tuple[AsyncClient, str]:
+        client = AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver",
+                             headers={"origin": settings.web_origin})       # passes the CSRF check
+        clients.append(client)
+        r = await client.post("/api/v1/auth/signup",
+                              json={"email": email, "name": "Test", "password": "correct horse battery"})
+        assert r.status_code == 201, r.text
+        return client, r.json()["org_id"]
+
+    yield _make
+    for c in clients:
+        await c.aclose()
+
+
+@pytest.fixture(autouse=True)
+async def clean_db():
+    yield
+    async with engine.begin() as conn:                   # wipe data after every test
+        await conn.execute(text("TRUNCATE users, orgs, memberships, notes CASCADE"))</code></pre>
+<h4>Integration tests: the most important tests in a SaaS</h4>
+<pre><code># tests/test_notes.py
+from httpx import ASGITransport, AsyncClient
+
+
+async def test_create_and_list(make_user):
+    alice, org = await make_user("alice@test.dev")
+    created = await alice.post(f"/api/v1/orgs/{org}/notes", json={"title": "Plan"})
+    assert created.status_code == 201
+    listed = await alice.get(f"/api/v1/orgs/{org}/notes")
+    assert created.json()["id"] in [n["id"] for n in listed.json()["items"]]
+
+
+async def test_other_workspace_cannot_read_note(make_user):
+    alice, alice_org = await make_user("alice@test.dev")
+    bob, bob_org = await make_user("bob@test.dev")
+    note = (await alice.post(f"/api/v1/orgs/{alice_org}/notes", json={"title": "Secret"})).json()
+
+    assert (await bob.get(f"/api/v1/orgs/{alice_org}/notes/{note['id']}")).status_code == 404
+    assert (await bob.get(f"/api/v1/orgs/{bob_org}/notes/{note['id']}")).status_code == 404
+
+
+async def test_bad_input_gets_clear_error(make_user):
+    alice, org = await make_user("alice@test.dev")
+    r = await alice.post(f"/api/v1/orgs/{org}/notes", json={"title": ""})
+    assert r.status_code == 422
+    assert r.json()["error"]["code"] == "VALIDATION"
+
+
+async def test_requires_login(app):
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as anon:
+        r = await anon.get("/api/v1/orgs/00000000-0000-0000-0000-000000000000/notes")
+        assert r.status_code == 401</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Test against <b>real Postgres and Redis</b>: <code>docker compose up -d postgres redis</code> locally, service containers in CI, or <b>testcontainers</b> (<code>PostgresContainer("postgres:17")</code>) started from a fixture.</li>
+<li>Run <code>alembic upgrade head</code> once before the test session, so tests use the same schema as production.</li>
+<li><code>app.dependency_overrides[get_email_client] = lambda: FakeEmail()</code> swaps a dependency for a fake in tests. That's a big reason to use dependencies for external services.</li>
+<li>Test Celery tasks by <b>calling the function directly</b> (<code>send_share_email("…")</code>), including a second call to prove it's idempotent.</li>
+<li>Coverage: <code>pytest --cov=app --cov-fail-under=75</code>. "Every permission rule has a test" matters more than the number.</li>
+</ul>
+<div class="note"><b>Remember:</b> the "Bob can't read Alice's note" test is the one interviewers love. Mention it whenever you talk about testing a multi-tenant app.</div>
+</section>
+
+<section id="s22">
+<h3>22. Load Testing with Locust</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A load test pretends to be thousands of users at once, so you find the breaking point <b>before</b> real users do. <b>Locust</b> lets you write user behaviour as plain Python classes.</p>
+</div>
+<pre><code># load/locustfile.py
+import os
+from locust import HttpUser, between, task
+
+ORG = os.environ["ORG_ID"]
+
+
+class NotelyUser(HttpUser):
+    wait_time = between(5, 10)                         # a real user pauses 5–10 s between actions
+
+    def on_start(self):
+        self.client.headers["origin"] = os.environ["WEB_ORIGIN"]
+        self.client.post("/api/v1/auth/login",
+                         json={"email": os.environ["EMAIL"], "password": os.environ["PASSWORD"]})
+
+    @task(5)                                           # reading is 5× more common than writing
+    def list_notes(self):
+        self.client.get(f"/api/v1/orgs/{ORG}/notes", name="/orgs/:id/notes")
+
+    @task(1)
+    def create_note(self):
+        self.client.post(f"/api/v1/orgs/{ORG}/notes", json={"title": "load test"}, name="/orgs/:id/notes POST")</code></pre>
+<pre><code># 1,000 users, adding 20 per second, for 8 minutes, no web UI
+uv run locust -f load/locustfile.py --host https://staging.notely.com \
+  -u 1000 -r 20 --run-time 8m --headless</code></pre>
+<h4>What usually breaks first in a Python API</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>Latency jumps for <b>all</b> routes at once</td><td>Blocking call inside <code>async def</code> (topic 13)</td><td>Async library, <code>to_thread</code>, or plain <code>def</code></td></tr>
+<tr><td>CPU at 100% on one core per process</td><td>CPU work in requests (JSON of huge lists, hashing, pandas)</td><td>Move to Celery, more processes, smaller responses</td></tr>
+<tr><td>"QueuePool limit reached" / timeouts waiting for a connection</td><td>DB pool too small, or long transactions</td><td>Tune <code>pool_size</code>, keep transactions short, PgBouncer</td></tr>
+<tr><td>DB CPU at 100%</td><td>Missing indexes, N+1</td><td><code>EXPLAIN ANALYZE</code>, indexes, <code>selectinload</code>, cache</td></tr>
+<tr><td>Memory grows until the container is killed</td><td>Unbounded in-process caches, huge query results</td><td>Redis, pagination, <code>yield_per</code> for big exports</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> load test <b>staging</b>, sized like production. Fix the first bottleneck, re-run, find the next.</div>
+</section>
+
+<!-- ================= SHIP ================= -->
+<div class="part">Part 6 — Ship It</div>
+
+<section id="s23">
+<h3>23. Docker</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Docker packs your app, the exact Python version and all its dependencies into one <b>image</b>. The same image runs on your laptop, in CI and in production. With Python this matters a lot: no more "wrong Python version" or "missing system library" surprises.</p>
+<p class="analogy">A shipping container: whatever is inside, every ship, crane and truck handles it the same way. Kubernetes, ECS and Render are the ships.</p>
+</div>
+<h4>API image: <code>apps/api/Dockerfile</code> (multi-stage, with uv)</h4>
+<pre><code># Build from the repo root:  docker build -f apps/api/Dockerfile -t notely-api .
+FROM python:3.13-slim AS build
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/     # pin a uv version in real projects
+WORKDIR /app
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+
+# 1. Dependencies first: this layer is cached until pyproject/uv.lock change
+COPY apps/api/pyproject.toml apps/api/uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+
+# 2. Then the code
+COPY apps/api/ .
+RUN uv sync --locked --no-dev
+
+# 3. Small final image: no uv, no build tools
+FROM python:3.13-slim AS run
+ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
+WORKDIR /app
+RUN useradd --create-home app
+COPY --from=build --chown=app:app /app /app
+USER app                                                  # never run as root
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", \
+     "--proxy-headers", "--forwarded-allow-ips", "*"]</code></pre>
+<pre><code># .dockerignore
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+.git
+.env</code></pre>
+<ul>
+<li><b>One image, three programs</b>. API: <code>uvicorn app.main:app</code>. Worker: <code>celery -A app.worker worker</code>. Scheduler: <code>celery -A app.worker beat</code>.</li>
+<li><code>--proxy-headers</code> trusts <code>X-Forwarded-For</code> from the load balancer, so <code>request.client.host</code> is the real user IP (needed for rate limits). Narrow <code>--forwarded-allow-ips</code> to your load balancer's range if you can.</li>
+<li><code>PYTHONUNBUFFERED=1</code> makes logs appear immediately instead of sitting in a buffer.</li>
+<li><b>One uvicorn process per container</b> when Kubernetes/ECS scale the containers. On a single VM, use <code>--workers 4</code> instead.</li>
+<li>Tag images with the <b>git commit SHA</b>, never only <code>latest</code>.</li>
+</ul>
+<h4>Local development: <code>docker-compose.yml</code></h4>
+<pre><code>x-api-env: &amp;api-env                         # shared settings for api, worker and beat
+  DATABASE_URL: postgresql+psycopg://notely:notely@postgres:5432/notely
+  REDIS_URL: redis://redis:6379/0
+  QUEUE_REDIS_URL: redis://redis:6379/1
+  WEB_ORIGIN: http://localhost:3000
+  S3_BUCKET: notely-dev
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: notely
+      POSTGRES_PASSWORD: notely
+      POSTGRES_DB: notely
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notely"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8
+    ports: ["6379:6379"]
+
+  # Optional: run everything in containers, exactly like production
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment: *api-env
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  worker:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["celery", "-A", "app.worker", "worker", "--concurrency=4", "--loglevel=INFO"]
+    environment: *api-env
+    depends_on: [api]
+
+  beat:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["celery", "-A", "app.worker", "beat", "--loglevel=INFO"]
+    environment: *api-env
+    depends_on: [api]
+
+volumes:
+  pgdata:</code></pre>
+<div class="flow">Daily dev:   make dev          (Postgres + Redis in Docker, API with reload, Next.js dev server)
+Prod-like:   docker compose up --build</div>
+<div class="note"><b>Remember:</b> inside Compose, services find each other <b>by name</b> (<code>postgres:5432</code>, <code>redis:6379</code>), not <code>localhost</code>. Kubernetes works the same way with Service names.</div>
+</section>
+
+<section id="s24">
+<h3>24. CI/CD</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>CI</b> checks every push automatically: lint, types, tests. <b>CD</b> builds every change merged to <code>main</code> into an image and deploys it, first to staging, then to production. Nobody deploys from their laptop.</p>
+</div>
+<div class="flow">Pull request ─→ ruff · mypy · pytest (real Postgres/Redis) · web lint+build · types up to date? ─→ preview (Vercel)
+merge to main ─→ same checks ─→ build image api:&lt;sha&gt; ─→ push to registry
+     ├─→ STAGING:    alembic upgrade head → roll out → smoke tests + E2E
+     └─→ PRODUCTION: (approve) alembic upgrade head → roll out the SAME image → watch errors → roll back if bad</div>
+<pre><code># .github/workflows/ci.yml
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: notely_test
+        ports: ["5432:5432"]
+        options: &gt;-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+      redis:
+        image: redis:8
+        ports: ["6379:6379"]
+    env:
+      ENV: test
+      DATABASE_URL: postgresql+psycopg://postgres:test@localhost:5432/notely_test
+      REDIS_URL: redis://localhost:6379/0
+      QUEUE_REDIS_URL: redis://localhost:6379/1
+      WEB_ORIGIN: http://localhost:3000
+      S3_BUCKET: test-bucket
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked                 # installs Python too, from requires-python
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy app
+      - run: uv run alembic upgrade head
+      - run: uv run pytest --cov=app --cov-fail-under=75
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  deploy:
+    needs: [api, web]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/api:${{ github.sha }}
+      - run: ./infra/deploy.sh staging ${{ github.sha }}   # migration Job, then rollout</code></pre>
+<ul>
+<li><b>Environments</b>: local → preview (per PR) → staging (copy of production, fake data) → production.</li>
+<li><b>Trunk-based</b>: short-lived branches, small PRs, unfinished work behind <b>feature flags</b>.</li>
+<li><b>Migrations run before</b> the new code starts and must work with the <b>old</b> code too (topic 29).</li>
+<li>Add <code>pip-audit</code>, secret scanning (gitleaks) and an image scan (Trivy) as steps.</li>
+</ul>
+<div class="note"><b>Remember:</b> the image that passed staging is the <b>exact</b> image that goes to production. You promote it. You don't rebuild it.</div>
+</section>
+
+<section id="s25">
+<h3>25. Where to Deploy</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Pick the most <b>managed</b> option that fits your stage. Every server you run yourself is one more thing to patch at 3 a.m. Move to more control only when the bill or a limit forces you.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Piece</th><th>Start (0–20k users)</th><th>Grow (20k–200k)</th><th>Large / many teams</th></tr>
+<tr><td>Next.js web</td><td><b>Vercel</b></td><td>Vercel</td><td>Vercel, or containers behind a CDN</td></tr>
+<tr><td>FastAPI + Celery containers</td><td><b>Render, Railway, Fly.io</b></td><td><b>AWS ECS Fargate, Google Cloud Run</b> (API) + ECS/GKE for workers</td><td><b>Kubernetes</b> (EKS, GKE, AKS)</td></tr>
+<tr><td>Postgres</td><td>Neon, Supabase, Render PG</td><td>AWS RDS / Aurora, Cloud SQL + read replica</td><td>Same, plus partitioning</td></tr>
+<tr><td>Redis</td><td>Upstash, Redis Cloud</td><td>ElastiCache, Memorystore</td><td>Clustered Redis / Valkey</td></tr>
+<tr><td>Files + CDN</td><td>R2 or S3 + Cloudflare</td><td>S3 + CloudFront</td><td>Same</td></tr>
+</table>
+</div>
+<h4>Python on serverless (Vercel, Lambda)?</h4>
+<ul>
+<li>FastAPI <b>can</b> run as a serverless function (Vercel's Python runtime, or AWS Lambda with an adapter such as Mangum). That's fine for small APIs.</li>
+<li>Celery workers and beat <b>cannot</b>. They are long-running processes, so they need a container host.</li>
+<li>Serverless functions open many short DB connections, so use a <b>pooled</b> Postgres URL.</li>
+<li>Heavy Python packages (pandas, ML libraries) make cold starts slow and can exceed function size limits.</li>
+</ul>
+<div class="flow">Launch:  Vercel (web) + Render/Railway (api ×2, worker ×1, beat ×1) + Neon/RDS + Upstash + R2
+Growth:  Vercel (web) + ECS Fargate / Cloud Run with autoscaling + RDS + replica + ElastiCache
+Large :  Kubernetes for many services, when a platform team exists to run it</div>
+<div class="note"><b>Remember:</b> moving between these is easy <b>because</b> the app is a stateless Docker image configured by env vars (topic 2).</div>
+</section>
+
+<section id="s26">
+<h3>26. Kubernetes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Kubernetes</b> (k8s) runs containers across many machines for you. You describe the <b>desired state</b> in YAML ("4 copies of the API, 3 Celery workers, exactly 1 beat"), and k8s keeps reality matching it. It restarts crashed containers, rolls out new versions with no downtime, and adds copies when traffic grows.</p>
+<p class="analogy">Kubernetes is a restaurant manager with a staffing plan: "always 4 cooks on the line, 3 dishwashers, 1 person on the clock". If a cook goes home sick, the manager calls in another. You only write the plan.</p>
+</div>
+<h4>Do you need it?</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Use Kubernetes when…</th><th>Skip it when…</th></tr>
+<tr><td>You run many services (10+) and want one standard way to deploy them</td><td>You have one API and one worker. ECS, Cloud Run or Render do the same with far less work.</td></tr>
+<tr><td>You need fine control: custom autoscaling, sidecars, GPU nodes, multi-cloud</td><td>Nobody on the team knows k8s, and there is no platform team</td></tr>
+<tr><td>There is a platform/DevOps team to own the cluster</td><td>You have under ~50k users and no special needs</td></tr>
+</table>
+</div>
+<h4>The objects you must know</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Object</th><th>What it is</th></tr>
+<tr><td><b>Cluster / Node</b></td><td>The group of machines / one machine in it</td></tr>
+<tr><td><b>Pod</b></td><td>The smallest unit: one running container (sometimes with helpers). Pods are temporary.</td></tr>
+<tr><td><b>Deployment</b></td><td>"Keep N identical pods of this image running." Handles rolling updates and rollbacks.</td></tr>
+<tr><td><b>Service</b></td><td>A stable name and IP in front of changing pods (<code>http://api</code>), with load balancing.</td></tr>
+<tr><td><b>Gateway / HTTPRoute</b></td><td>The way in from the internet: domain + path → Service. (Older clusters use <b>Ingress</b>.)</td></tr>
+<tr><td><b>ConfigMap / Secret</b></td><td>Env vars and config / passwords and keys, injected into pods</td></tr>
+<tr><td><b>HPA</b></td><td>Horizontal Pod Autoscaler: adds or removes pods based on CPU or other metrics</td></tr>
+<tr><td><b>Probes</b></td><td><b>Readiness</b>: "can I receive traffic?" <b>Liveness</b>: "am I stuck? restart me"</td></tr>
+<tr><td><b>Job / CronJob</b></td><td>Run once (a migration) / on a schedule</td></tr>
+<tr><td><b>Namespace</b></td><td>A folder for objects: <code>staging</code>, <code>production</code></td></tr>
+</table>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 300" role="img" aria-label="Internet traffic enters a Gateway, which routes to the api Service. The Service balances across three api pods. A Horizontal Pod Autoscaler watches the api Deployment. Two worker pods run separately. All pods connect to managed Postgres and Redis outside the cluster.">
+  <rect class="d-box" x="20" y="20" width="120" height="44" rx="8"/>
+  <text class="d-label" x="80" y="47" text-anchor="middle">Internet</text>
+  <path class="d-line" d="M140 42 H184"/><path class="d-arrow" d="M190 42 l-9 -4.5 v9 z"/>
+  <rect class="d-box-accent" x="190" y="20" width="150" height="44" rx="8"/>
+  <text class="d-accent-text" x="265" y="40" text-anchor="middle">Gateway</text>
+  <text class="d-sub" x="265" y="56" text-anchor="middle">api.notely.com, TLS</text>
+  <path class="d-line" d="M265 64 V88"/><path class="d-arrow" d="M265 94 l-4.5 -9 h9 z"/>
+  <rect class="d-box" x="190" y="94" width="150" height="40" rx="8"/>
+  <text class="d-label" x="265" y="119" text-anchor="middle">Service "api"</text>
+
+  <rect class="d-dash" x="150" y="146" width="230" height="82" rx="10" fill="none"/>
+  <text class="d-sub" x="265" y="220" text-anchor="middle">Deployment "api" (3–20 pods)</text>
+  <rect class="d-fill-accent" x="162" y="160" width="62" height="38" rx="6"/><rect class="d-box-accent" x="162" y="160" width="62" height="38" rx="6"/>
+  <text class="d-accent-text" x="193" y="184" text-anchor="middle">pod</text>
+  <rect class="d-fill-accent" x="234" y="160" width="62" height="38" rx="6"/><rect class="d-box-accent" x="234" y="160" width="62" height="38" rx="6"/>
+  <text class="d-accent-text" x="265" y="184" text-anchor="middle">pod</text>
+  <rect class="d-fill-accent" x="306" y="160" width="62" height="38" rx="6"/><rect class="d-box-accent" x="306" y="160" width="62" height="38" rx="6"/>
+  <text class="d-accent-text" x="337" y="184" text-anchor="middle">pod</text>
+  <path class="d-line" d="M265 134 V154"/><path class="d-arrow" d="M265 160 l-4.5 -9 h9 z"/>
+
+  <rect class="d-box" x="420" y="150" width="200" height="74" rx="10"/>
+  <text class="d-label" x="520" y="176" text-anchor="middle">Deployment "worker"</text>
+  <text class="d-sub" x="520" y="196" text-anchor="middle">3 pods, same image,</text>
+  <text class="d-sub" x="520" y="212" text-anchor="middle">celery worker + 1 beat</text>
+
+  <rect class="d-box" x="420" y="20" width="200" height="56" rx="8"/>
+  <text class="d-label" x="520" y="44" text-anchor="middle">HPA</text>
+  <text class="d-sub" x="520" y="62" text-anchor="middle">CPU > 70% → add api pods</text>
+  <path class="d-dash" d="M420 60 C 360 90, 380 126, 372 146"/>
+
+  <rect class="d-box" x="60" y="250" width="240" height="40" rx="8"/>
+  <text class="d-label" x="180" y="275" text-anchor="middle">Managed Postgres (outside k8s)</text>
+  <rect class="d-box" x="340" y="250" width="240" height="40" rx="8"/>
+  <text class="d-label" x="460" y="275" text-anchor="middle">Managed Redis (outside k8s)</text>
+  <path class="d-line" d="M230 228 L200 244"/><path class="d-arrow" d="M196 249 l3 -9.5 l6 7 z"/>
+  <path class="d-line" d="M330 228 L420 246"/><path class="d-arrow" d="M426 248 l-9.8 1.6 l2.2 -8.8 z"/>
+  <path class="d-line" d="M520 224 L480 244"/><path class="d-arrow" d="M475 248 l5 -8.6 l3.6 8.3 z"/>
+</svg>
+<figcaption>Traffic: Gateway → Service → any healthy pod. The HPA changes the pod count. Databases usually stay managed, outside the cluster.</figcaption>
+</figure>
+
+<h4>The YAML for the Python app</h4>
+<pre><code># infra/k8s/api.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 4
+  selector:
+    matchLabels: { app: api }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: ghcr.io/acme/notely/api:3f2c1ab          # git SHA, never :latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: { name: api-config }
+            - secretRef: { name: api-secrets }
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8000 }       # checks DB + Redis
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 }      # process only, never the DB
+            periodSeconds: 10
+            failureThreshold: 3
+          lifecycle:
+            preStop:                                     # keep serving for 5 s while the
+              exec: { command: ["sleep", "5"] }          # load balancer stops sending traffic
+          resources:
+            requests: { cpu: 500m, memory: 384Mi }       # one uvicorn ≈ one core at most
+            limits: { memory: 768Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: worker }
+  template:
+    metadata:
+      labels: { app: worker }
+    spec:
+      terminationGracePeriodSeconds: 120                 # let running tasks finish
+      containers:
+        - name: worker
+          image: ghcr.io/acme/notely/api:3f2c1ab         # SAME image
+          command: ["celery", "-A", "app.worker", "worker", "--concurrency=8", "--loglevel=INFO"]
+          envFrom:
+            - configMapRef: { name: api-config }
+            - secretRef: { name: api-secrets }
+          resources:
+            requests: { cpu: 500m, memory: 512Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beat
+spec:
+  replicas: 1                                            # EXACTLY one scheduler
+  strategy:
+    type: Recreate                                       # stop the old one before starting the new
+  selector:
+    matchLabels: { app: beat }
+  template:
+    metadata:
+      labels: { app: beat }
+    spec:
+      containers:
+        - name: beat
+          image: ghcr.io/acme/notely/api:3f2c1ab
+          command: ["celery", "-A", "app.worker", "beat", "--loglevel=INFO"]
+          envFrom:
+            - configMapRef: { name: api-config }
+            - secretRef: { name: api-secrets }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: { app: api }
+  ports:
+    - port: 80
+      targetPort: 8000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api }
+  minReplicas: 4
+  maxReplicas: 24
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: api
+spec:
+  parentRefs:
+    - name: public-gateway
+  hostnames: ["api.notely.com"]
+  rules:
+    - matches:
+        - path: { type: PathPrefix, value: / }
+      backendRefs:
+        - name: api
+          port: 80</code></pre>
+<pre><code># infra/k8s/migrate-job.yaml — run before each rollout (CI applies it, waits for success)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate-3f2c1ab
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: ghcr.io/acme/notely/api:3f2c1ab
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - secretRef: { name: api-secrets }</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Readiness vs liveness</b>: readiness may check the DB and Redis. Liveness must <b>not</b>, or a short DB blip restarts every pod at once.</li>
+<li><b>preStop sleep</b>: when a pod is told to stop, the load balancer may still send it requests for a few seconds. The short sleep keeps serving them. Then uvicorn finishes in-flight requests and runs your lifespan shutdown.</li>
+<li><b>Scale Celery workers</b> on queue length rather than CPU. <b>KEDA</b> can autoscale a Deployment from Redis list length.</li>
+<li><b>Don't commit plain Secrets.</b> Use External Secrets Operator or Sealed Secrets. Use Helm or Kustomize for staging vs production values, and Argo CD for GitOps.</li>
+<li>Use a <b>managed</b> cluster (EKS, GKE, AKS).</li>
+</ul>
+<div class="note"><b>Remember:</b> Kubernetes doesn't make a bad app scalable. It only runs many copies of it. Statelessness, graceful shutdown and health endpoints must already be there.</div>
+</section>
+
+<!-- ================= SCALE & OPERATE ================= -->
+<div class="part">Part 7 — Scale &amp; Operate</div>
+
+<section id="s27">
+<h3>27. Scaling to Many Thousand Users</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Scaling means fixing the <b>current bottleneck</b>, then the next one. Cheap fixes first. In Python apps the first bottleneck is usually a slow query or a blocking call, not "Python is slow".</p>
+<p class="analogy">A traffic jam. Adding lanes (more servers) doesn't help if every car is stuck at one broken traffic light (one slow query). Fix the light first.</p>
+</div>
+<h4>The order to try things</h4>
+<ol>
+<li><b>Measure.</b> Load test (topic 22), read traces (topic 28). Find the slowest step.</li>
+<li><b>Fix queries.</b> Indexes, <code>selectinload</code> instead of N+1, fewer columns, cursor pagination.</li>
+<li><b>Fix async mistakes.</b> No blocking calls in <code>async def</code> (topic 13).</li>
+<li><b>Cache hot reads</b> in Redis, and put static files on a <b>CDN</b>.</li>
+<li><b>Move slow work to Celery</b>, with separate queues for slow and urgent tasks.</li>
+<li><b>Scale out</b>: more API containers (one uvicorn each) behind the load balancer, autoscaled on CPU. Scale workers on queue length.</li>
+<li><b>Scale the database</b>: bigger machine → <b>PgBouncer</b> → <b>read replicas</b> → <b>partition</b> huge tables → sharding by <code>org_id</code> (last resort).</li>
+<li><b>Split out a service</b> only for a part with truly different needs (topic 30).</li>
+</ol>
+<h4>Python specifics</h4>
+<ul>
+<li><b>Processes, not threads, give you more CPU.</b> Count capacity in processes: 8 API pods = 8 event loops.</li>
+<li><b>Connection math</b>: each process has its own DB pool. 20 pods × (10 + 5) = 300 possible connections, so PgBouncer is essential at that size. Set <code>pool_size</code> small (5–10) per process.</li>
+<li><b>PgBouncer in transaction mode + prepared statements</b>: psycopg 3 automatically prepares statements it runs often. Use PgBouncer 1.21+ with <code>max_prepared_statements</code> set, or set <code>prepare_threshold=None</code> in the connection args.</li>
+<li><b>Fast JSON</b>: FastAPI with <code>response_model</code> serializes through Pydantic's Rust core, which is fast. Avoid returning giant lists. Paginate.</li>
+<li><b>Big exports</b>: stream rows (<code>yield_per</code>, <code>StreamingResponse</code>) or generate the file in Celery and email a link.</li>
+</ul>
+<h4>The stateless checklist</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Thing</th><th>Not in the process</th><th>Instead</th></tr>
+<tr><td>Sessions</td><td>In-memory dict</td><td>Redis</td></tr>
+<tr><td>Uploaded files</td><td>Local disk / <code>/tmp</code></td><td>S3 / R2</td></tr>
+<tr><td>Cache</td><td><code>functools.lru_cache</code> for shared data</td><td>Redis</td></tr>
+<tr><td>Scheduled tasks</td><td>APScheduler inside each API process</td><td>Celery beat (one), or a k8s CronJob</td></tr>
+<tr><td>WebSockets</td><td>Only reaching users on the same process</td><td>Redis manager / pub/sub</td></tr>
+</table>
+</div>
+<h4>Rough capacity for Notely at 300 RPS peak</h4>
+<div class="flow">API:      4–12 pods × (0.5–1 CPU, 512 MB), one uvicorn each   autoscale on 70% CPU
+Workers:  3 pods × concurrency 8                               scale on queue length
+Beat:     exactly 1 pod
+Postgres: 4 vCPU / 16 GB primary + 1 read replica, PgBouncer in front
+Redis:    1 small cache instance + 1 small broker/session instance
+CDN:      serves all static files and images</div>
+<div class="note"><b>Remember:</b> "Stateless API + cache + queue + scale out processes + PgBouncer + replicas" is the standard answer to "how would you scale this?". Add "and I'd make sure nothing blocks the event loop" for a Python interview.</div>
+</section>
+
+<section id="s28">
+<h3>28. Observability</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Observability means you can tell <b>what is happening inside production</b> without logging into a server. It has four parts. <b>Logs</b> say what happened. <b>Metrics</b> say how much and how fast. <b>Traces</b> show where the time went in one request. <b>Error tracking</b> collects crashes with their tracebacks.</p>
+<p class="analogy">A hospital patient: logs are the nurse's notes, metrics are the heart-rate monitor, a trace is the record of one test going through every department, and error tracking is the alarm that calls the doctor.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Pillar</th><th>Python tool</th><th>Answers</th></tr>
+<tr><td><b>Logs</b></td><td>structlog (JSON) + asgi-correlation-id</td><td>"What happened to request abc-123?"</td></tr>
+<tr><td><b>Metrics</b></td><td>prometheus-fastapi-instrumentator, Celery events / Flower</td><td>"Is p95 slower than yesterday? Is the queue growing?"</td></tr>
+<tr><td><b>Traces</b></td><td>OpenTelemetry (FastAPI, SQLAlchemy, Redis, Celery, httpx instrumentations)</td><td>"This request took 2 s. Which query?"</td></tr>
+<tr><td><b>Errors</b></td><td>sentry-sdk (auto-detects FastAPI, Celery, SQLAlchemy)</td><td>"Which release broke this, for how many users?"</td></tr>
+</table>
+</div>
+<pre><code># app/core/logging.py — JSON logs, request ID on every line
+import logging
+import structlog
+from asgi_correlation_id import correlation_id
+from app.core.config import settings
+
+
+def add_request_id(_, __, event: dict) -&gt; dict:
+    event["request_id"] = correlation_id.get()
+    return event
+
+
+structlog.configure(
+    processors=[
+        structlog.contextvars.merge_contextvars,
+        add_request_id,
+        structlog.processors.add_log_level,
+        structlog.processors.TimeStamper(fmt="iso"),
+        structlog.processors.dict_tracebacks,
+        structlog.processors.JSONRenderer(),
+    ],
+    wrapper_class=structlog.make_filtering_bound_logger(logging.getLevelName(settings.log_level)),
+)
+# usage:  log.info("note shared", note_id=str(note.id), org_id=str(org_id))</code></pre>
+<pre><code># app/main.py additions
+import sentry_sdk
+from prometheus_fastapi_instrumentator import Instrumentator
+
+if settings.sentry_dsn:
+    sentry_sdk.init(dsn=settings.sentry_dsn, environment=settings.env, traces_sample_rate=0.1)
+
+Instrumentator().instrument(app).expose(app, include_in_schema=False)   # GET /metrics for Prometheus
+
+# Traces without code changes:
+#   uv add opentelemetry-distro opentelemetry-exporter-otlp &amp;&amp; uv run opentelemetry-bootstrap -a install
+#   opentelemetry-instrument uvicorn app.main:app ...   (endpoint from OTEL_EXPORTER_OTLP_ENDPOINT)</code></pre>
+<pre><code># app/core/health.py — for the load balancer and Kubernetes probes
+from fastapi import APIRouter
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from app.core.db import engine
+from app.core.redis import redis
+
+health_router = APIRouter(include_in_schema=False)
+
+
+@health_router.get("/healthz")                 # liveness: "is the process alive?"
+async def healthz():
+    return {"ok": True}
+
+
+@health_router.get("/readyz")                  # readiness: "can I serve traffic?"
+async def readyz():
+    try:
+        async with engine.connect() as conn:
+            await conn.execute(text("select 1"))
+        await redis.ping()
+    except Exception:
+        return JSONResponse({"ready": False}, status_code=503)
+    return {"ready": True}</code></pre>
+<h4>What to watch and alert on</h4>
+<ul>
+<li><b>RED per route</b>: Rate, Errors (% 5xx), Duration (p50/p95/p99).</li>
+<li><b>Saturation</b>: CPU per pod, memory, DB pool usage, PgBouncer waiting clients, Celery queue length and task age.</li>
+<li><b>Business metrics</b>: sign-ups, notes created, emails sent. A silent drop often catches what other monitoring misses.</li>
+<li><b>SLO-based alerts</b>: "99.9% success, p95 under 300 ms over 30 days". Alert when the error budget burns too fast, with a <b>runbook</b> link on every alert.</li>
+</ul>
+<div class="note"><b>Remember:</b> the request ID ties everything together. It's in the response header, every log line, the trace and the Sentry event.</div>
+</section>
+
+<section id="s29">
+<h3>29. Reliability &amp; Safe Releases</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Things <b>will</b> fail: pods restart, networks drop, third-party APIs time out, deploys contain bugs. A reliable system shuts down gracefully, uses timeouts and retries, changes the database without downtime, and can undo a bad release in minutes.</p>
+</div>
+<h4>Graceful shutdown</h4>
+<div class="flow">k8s sends SIGTERM  →  preStop sleep 5 s (load balancer stops routing here)
+  → uvicorn stops accepting, finishes in-flight requests  (--timeout-graceful-shutdown 20)
+  → FastAPI lifespan shutdown: engine.dispose(), redis.aclose()
+  → exit 0   (k8s would force-kill at terminationGracePeriodSeconds = 30)
+Celery worker on SIGTERM: "warm shutdown", finishes current tasks, takes no new ones.
+With acks_late, a task killed mid-way is re-delivered → it must be idempotent.</div>
+<h4>Timeouts, retries, circuit breakers</h4>
+<pre><code>import httpx
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential_jitter
+
+http = httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=2.0))   # ALWAYS a timeout
+
+
+@retry(stop=stop_after_attempt(3),
+       wait=wait_exponential_jitter(initial=0.2, max=2),            # 0.2 s, 0.4 s… + random jitter
+       retry=retry_if_exception_type((httpx.TransportError, httpx.TimeoutException)))
+async def fetch_exchange_rate(currency: str) -&gt; float:              # safe to repeat: it's a read
+    r = await http.get(f"https://rates.example.com/{currency}")
+    r.raise_for_status()
+    return r.json()["rate"]</code></pre>
+<ul>
+<li><b>Timeouts everywhere</b>: httpx timeouts, the DB <code>statement_timeout</code>, Celery <code>task_time_limit</code>. httpx's default is 5 s, but <code>requests</code> has <b>no timeout</b> by default.</li>
+<li><b>Retry only operations that are safe to repeat.</b> For important POSTs, accept an <code>Idempotency-Key</code> header and store key → response in Redis for 24 h.</li>
+<li><b>Circuit breaker</b> (e.g. <code>pybreaker</code>, <code>purgatory</code>): after repeated failures, stop calling a flaky dependency for a while and return a fallback.</li>
+</ul>
+<h4>Zero-downtime database changes: expand → migrate → contract</h4>
+<p>During a rolling deploy, old and new code run <b>at the same time</b> against one database, so every migration must work with both. Renaming <code>title</code> to <code>name</code>:</p>
+<div class="flow">Release 1 (expand):   add column name (nullable). Code writes BOTH title and name.
+Backfill (Celery):    UPDATE notes SET name = title WHERE name IS NULL   in batches of 1,000
+Release 2 (migrate):  code reads name, still writes both.
+Release 3 (contract): code stops using title.  Later migration: drop column title.</div>
+<pre><code># An Alembic migration that adds an index without locking writes
+from alembic import op
+
+def upgrade() -&gt; None:
+    with op.get_context().autocommit_block():          # CONCURRENTLY can't run inside a transaction
+        op.create_index("notes_title_idx", "notes", ["title"], postgresql_concurrently=True)
+
+def downgrade() -&gt; None:
+    with op.get_context().autocommit_block():
+        op.drop_index("notes_title_idx", table_name="notes", postgresql_concurrently=True)</code></pre>
+<h4>Releasing safely</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Technique</th><th>How it works</th></tr>
+<tr><td><b>Rolling update</b></td><td>Replace pods one by one (k8s default). Simple, no extra cost.</td></tr>
+<tr><td><b>Blue/green</b></td><td>Run the new version beside the old, switch all traffic at once, switch back if bad.</td></tr>
+<tr><td><b>Canary</b></td><td>Send 5% of traffic to the new version, watch errors, then 25%, then 100%.</td></tr>
+<tr><td><b>Feature flags</b></td><td>Code is deployed but switched off. Turn it on for staff, then 10% of users, then everyone (GrowthBook, Unleash, LaunchDarkly). Deploy ≠ release.</td></tr>
+<tr><td><b>Rollback</b></td><td>Redeploy the previous image tag. That's why images are tagged by git SHA. Database problems are fixed forward with a new migration.</td></tr>
+</table>
+</div>
+
+<h4>Backups and disaster recovery</h4>
+<ul>
+<li>Turn on <b>point-in-time recovery</b> in managed Postgres, and <b>test a restore</b> every quarter.</li>
+<li>Know your <b>RPO</b> (how much data you can lose) and <b>RTO</b> (how fast you must recover).</li>
+<li>Run the DB <b>Multi-AZ</b> and spread pods across zones.</li>
+</ul>
+<div class="note"><b>Remember:</b> the goal isn't "never fail", it's "fail small and recover fast". Graceful shutdown, timeouts, idempotent tasks, expand/contract migrations and one-command rollback get you most of the way.</div>
+</section>
+
+<section id="s30">
+<h3>30. Moving to Microservices</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>When one module truly needs to live on its own, you <b>extract</b> it into a separate service with its own database and deploy. Because Notely is a modular monolith, this means moving one folder, not rewriting the app. You also take on the costs of a distributed system: network failures, eventual consistency, harder debugging.</p>
+<p class="analogy">The office building from topic 4: Finance moves to its own building. It now needs its own reception and a courier between buildings. It's worth it only if the department really outgrew the shared space.</p>
+</div>
+<h4>Good reasons to split</h4>
+<ul>
+<li>A part has <b>very different load</b>, e.g. ML inference needs GPUs and 20× the CPU.</li>
+<li><b>Separate teams</b> keep blocking each other's releases.</li>
+<li>A part needs a <b>strict security boundary</b> (payments) or a different runtime.</li>
+</ul>
+<div class="flow">Strangler fig:
+1. The module already talks to others only through its service functions (topic 4)
+2. Give it its own database schema; others stop reading its tables
+3. Deploy it as a separate FastAPI service; the old service functions now call it over HTTP/gRPC
+4. Shift traffic bit by bit (gateway rules, feature flag)
+5. Delete the old in-process code</div>
+<div class="table-wrap">
+<table>
+<tr><th>Need</th><th>Use</th><th>Python tools</th></tr>
+<tr><td>Ask and wait</td><td>REST or gRPC, with timeouts + retries</td><td>httpx, grpcio</td></tr>
+<tr><td>Background jobs inside one app</td><td>Task queue</td><td>Celery (what we use)</td></tr>
+<tr><td>"Something happened", many services react</td><td>Events on a broker</td><td>RabbitMQ / SQS+SNS / Kafka with <b>FastStream</b>, aiokafka, aio-pika</td></tr>
+<tr><td>Huge streams, replay, ordering</td><td>Kafka (or Redpanda)</td><td>FastStream, confluent-kafka</td></tr>
+</table>
+</div>
+<h4>The outbox pattern: never lose an event</h4>
+<p>If you save a note and then publish "NoteCreated", a crash in between loses the event. Publish first and a failed save announces something that never happened. Fix: write the event into an <code>outbox</code> table <b>in the same transaction</b>. A small relay (a Celery beat task) publishes unsent rows and marks them sent.</p>
+<pre><code>note = Note(id=uuid4(), org_id=org_id, author_id=user_id, **data.model_dump())
+db.add(note)
+db.add(Outbox(type="NoteCreated", payload={"note_id": str(note.id), "org_id": str(org_id)}))
+await db.commit()                     # both rows or neither
+
+# relay (Celery beat, every few seconds):
+#   SELECT … FROM outbox WHERE sent_at IS NULL ORDER BY id LIMIT 100 FOR UPDATE SKIP LOCKED
+#   publish each → set sent_at.   Consumers must be idempotent: events can arrive twice.</code></pre>
+<h4>What microservices add (the bill)</h4>
+<ul>
+<li>An <b>API gateway</b>, service-to-service auth (short-lived JWTs or mTLS), and <b>distributed tracing</b> (OpenTelemetry) becoming mandatory.</li>
+<li><b>No cross-service transactions.</b> Multi-step flows use a <b>saga</b>: local steps, each with a compensating undo.</li>
+<li>A pipeline, dashboards and on-call <b>per service</b>.</li>
+</ul>
+<div class="note"><b>Remember:</b> "We started as a FastAPI modular monolith and extracted the ML service when it needed GPUs and its own scaling." That sentence shows judgement.</div>
+</section>
+
+<!-- ================= PUT IT TOGETHER ================= -->
+<div class="part">Part 8 — Put It Together</div>
+
+<section id="s31">
+<h3>31. Final Architecture</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>This is Notely on Python at around 100k users. Every box was added by a topic above, for a reason you can name.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 400" role="img" aria-label="Users reach Cloudflare for DNS, CDN and firewall. Page requests go to Next.js on Vercel; API requests go to a load balancer, then autoscaled API containers. The API uses a Redis cache, PgBouncer in front of a Postgres primary with a read replica, a Redis queue, and S3. Workers read the queue and send email. Logs, metrics and traces go to an observability stack and Sentry.">
+  <rect class="d-box-accent" x="250" y="12" width="140" height="40" rx="8"/>
+  <text class="d-accent-text" x="320" y="37" text-anchor="middle">Users</text>
+  <path class="d-line-accent" d="M320 52 V70"/><path class="d-arrow-accent" d="M320 76 l-4.5 -9 h9 z"/>
+  <rect class="d-box" x="200" y="76" width="240" height="44" rx="8"/>
+  <text class="d-label" x="320" y="96" text-anchor="middle">Cloudflare</text>
+  <text class="d-sub" x="320" y="112" text-anchor="middle">DNS · CDN · WAF · TLS</text>
+
+  <path class="d-line" d="M260 120 L170 146"/><path class="d-arrow" d="M164 148 l8.5 -5 l1.5 9 z"/>
+  <path class="d-line-accent" d="M380 120 L470 146"/><path class="d-arrow-accent" d="M476 148 l-9.8 1 l3 -8.6 z"/>
+  <rect class="d-box" x="40" y="148" width="200" height="44" rx="8"/>
+  <text class="d-label" x="140" y="168" text-anchor="middle">Next.js on Vercel</text>
+  <text class="d-sub" x="140" y="184" text-anchor="middle">pages, /api/* rewrite →</text>
+  <rect class="d-box" x="400" y="148" width="200" height="44" rx="8"/>
+  <text class="d-label" x="500" y="168" text-anchor="middle">Load balancer / Gateway</text>
+  <text class="d-sub" x="500" y="184" text-anchor="middle">health-checked</text>
+  <path class="d-dash" d="M240 170 H394"/>
+
+  <path class="d-line-accent" d="M500 192 V208"/><path class="d-arrow-accent" d="M500 214 l-4.5 -9 h9 z"/>
+  <rect class="d-fill-accent" x="380" y="214" width="240" height="48" rx="8"/>
+  <rect class="d-box-accent" x="380" y="214" width="240" height="48" rx="8"/>
+  <text class="d-accent-text" x="500" y="235" text-anchor="middle">FastAPI pods ×4–24</text>
+  <text class="d-sub" x="500" y="252" text-anchor="middle">1 uvicorn each · autoscaled</text>
+
+  <rect class="d-box" x="40" y="214" width="200" height="48" rx="8"/>
+  <text class="d-label" x="140" y="235" text-anchor="middle">Celery workers ×3 + beat</text>
+  <text class="d-sub" x="140" y="252" text-anchor="middle">emails · thumbnails · digest</text>
+
+  <rect class="d-box" x="40" y="290" width="130" height="44" rx="8"/>
+  <text class="d-label" x="105" y="310" text-anchor="middle">Redis queue</text>
+  <text class="d-sub" x="105" y="326" text-anchor="middle">Celery broker</text>
+  <rect class="d-box" x="186" y="290" width="130" height="44" rx="8"/>
+  <text class="d-label" x="251" y="310" text-anchor="middle">Redis cache</text>
+  <text class="d-sub" x="251" y="326" text-anchor="middle">sessions · limits</text>
+  <rect class="d-box" x="332" y="290" width="150" height="44" rx="8"/>
+  <text class="d-label" x="407" y="310" text-anchor="middle">PgBouncer → Postgres</text>
+  <text class="d-sub" x="407" y="326" text-anchor="middle">primary + read replica</text>
+  <rect class="d-box" x="498" y="290" width="122" height="44" rx="8"/>
+  <text class="d-label" x="559" y="310" text-anchor="middle">S3 / R2</text>
+  <text class="d-sub" x="559" y="326" text-anchor="middle">files via CDN</text>
+
+  <path class="d-line" d="M400 262 L130 288"/><path class="d-arrow" d="M124 289 l9.2 -3.6 l0.8 9 z"/>
+  <path class="d-line" d="M430 262 L270 288"/><path class="d-arrow" d="M264 289 l8.8 -4.4 l1.6 8.9 z"/>
+  <path class="d-line" d="M480 262 L420 286"/><path class="d-arrow" d="M414 289 l7 -6.8 l2.8 8.6 z"/>
+  <path class="d-line" d="M560 262 V284"/><path class="d-arrow" d="M560 290 l-4.5 -9 h9 z"/>
+  <path class="d-line" d="M105 290 V268"/><path class="d-arrow" d="M105 262 l-4.5 9 h9 z"/>
+
+  <rect class="d-box" x="40" y="352" width="580" height="36" rx="8"/>
+  <text class="d-sub" x="330" y="375" text-anchor="middle">Observability: logs · metrics · OpenTelemetry traces · Sentry · alerts → on-call</text>
+</svg>
+<figcaption>Notely on Python at ~100k users. Accent boxes mark the main request path.</figcaption>
+</figure>
+<h4>One request, end to end</h4>
+<div class="flow">User opens /w/acme/notes
+ → Cloudflare: cached JS/CSS from a nearby city; HTML → Vercel (Next.js)
+ → Next.js layout: server-side GET /api/v1/auth/me with the user's cookie → FastAPI
+ → Browser: useNotes() → GET notely.com/api/v1/orgs/acme/notes → rewrite → load balancer → any uvicorn pod
+ → Middleware: request ID → CORS → security headers → gzip → CSRF check
+ → Dependencies: DB session → rate limit (Redis) → CurrentUser (Redis) → Viewer (Postgres)
+ → Route → service: Redis hit? return : SQLAlchemy via PgBouncer → Postgres, cache it
+ → NotePage serialized by Pydantic → JSON with X-Request-ID ; trace + metrics recorded
+User clicks Share
+ → POST …/share → Pydantic validates → save + COMMIT → send_share_email.delay() → 201 in ~30 ms
+ → Celery worker picks it up → sends the email → retries with backoff if the provider fails</div>
+</section>
+
+<section id="s32">
+<h3>32. Production Checklist</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Go through this before launch, and again before each big traffic jump.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Area</th><th>Ready when…</th></tr>
+<tr><td><b>Code</b></td><td>Feature folders · one-way dependencies · Ruff (incl. S + ASYNC rules) · mypy strict · settings validated at startup · <code>uv.lock</code> committed</td></tr>
+<tr><td><b>API</b></td><td>Versioned routers · <code>response_model</code> on every route · capped pagination · one error shape · request IDs · docs UI off if private</td></tr>
+<tr><td><b>Async</b></td><td>No sync I/O inside <code>async def</code> · CPU work in threads or Celery · timeouts on every outgoing call</td></tr>
+<tr><td><b>Security</b></td><td>argon2 · httpOnly/Secure/SameSite cookies · origin check · security headers · CORS allowlist · rate limits · <code>org_id</code> in every query · secrets in a manager · pip-audit + gitleaks</td></tr>
+<tr><td><b>Data</b></td><td>Alembic migrations reviewed and run by CI · indexes for hot queries · small pools + PgBouncer · statement timeout · PITR + a tested restore</td></tr>
+<tr><td><b>Jobs</b></td><td>Enqueue after commit · idempotent tasks · <code>acks_late</code> · retries with backoff · separate queues · exactly one beat · Flower/queue alerts</td></tr>
+<tr><td><b>Frontend</b></td><td>Types generated from OpenAPI and checked in CI · loading/error/empty states · Sentry · Core Web Vitals green</td></tr>
+<tr><td><b>Testing</b></td><td>Unit + API tests on real Postgres/Redis · IDOR tests · task idempotency tests · E2E for sign-up, create, share · load test at 3× peak</td></tr>
+<tr><td><b>Delivery</b></td><td>Image per SHA · non-root · same image promoted · migration Job before rollout · one-command rollback</td></tr>
+<tr><td><b>Operations</b></td><td>/healthz + /readyz · preStop + graceful shutdown · JSON logs · metrics · traces · SLO alerts with runbooks</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> launch needs <b>Code, API, Async, Security, Data</b> and basic <b>Operations</b>. Add the rest as traffic grows (topic 1).</div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="where">
+<h3>Where to Use What</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Problem</th><th>Reach for</th><th>Not when…</th></tr>
+<tr><td>JSON API for React/mobile</td><td>FastAPI</td><td>Mostly CRUD + admin + server pages → Django</td></tr>
+<tr><td>Check input / shape output</td><td>Pydantic models + <code>response_model</code></td><td>—</td></tr>
+<tr><td>Per-route checks (auth, roles, DB session)</td><td>FastAPI dependencies</td><td>Must run for every request → middleware</td></tr>
+<tr><td>Same slow read again and again</td><td>Redis cache-aside + TTL</td><td>Must be 100% fresh every time</td></tr>
+<tr><td>Logins across many processes</td><td>Sessions in Redis</td><td>Mobile/third-party → JWT</td></tr>
+<tr><td>Slow or flaky work</td><td>Celery task</td><td>User needs the result in the same response</td></tr>
+<tr><td>Tiny after-response work</td><td><code>BackgroundTasks</code></td><td>It matters if it's lost → Celery</td></tr>
+<tr><td>Run something every night</td><td>Celery beat (exactly one) / k8s CronJob</td><td>Never a scheduler inside each API process</td></tr>
+<tr><td>Sync library in an async app</td><td><code>def</code> route or <code>asyncio.to_thread</code></td><td>Never call it directly in <code>async def</code></td></tr>
+<tr><td>CPU-heavy work (PDF, ML)</td><td>Celery workers (separate queue)</td><td>Never inside the request</td></tr>
+<tr><td>User uploads</td><td>S3 presigned POST + CDN</td><td>Never the API's disk</td></tr>
+<tr><td>Too many DB connections</td><td>Small pools + PgBouncer</td><td>—</td></tr>
+<tr><td>Many containers, autoscale, self-heal</td><td>ECS / Cloud Run → Kubernetes</td><td>One small app, no platform team</td></tr>
+<tr><td>One part needs its own scale or team</td><td>Extract a service (strangler + outbox)</td><td>No measured need → modular monolith</td></tr>
+<tr><td>Find why production is slow</td><td>OpenTelemetry traces + RED metrics</td><td>—</td></tr>
+</table>
+</div>
+</section>
+
+<section id="rev">
+<h3>Interview Quick Answers</h3>
+<h4>Architecture</h4>
+<ul>
+<li><b>FastAPI or Django?</b> FastAPI for API-first, async, typed JSON services. Django for batteries-included apps with an admin, auth and server-rendered pages.</li>
+<li><b>How do you structure a FastAPI project?</b> Feature modules (router, schemas, service, repo, models, tasks), shared <code>core/</code>, dependencies in <code>deps.py</code>, <code>create_app()</code> factory for tests.</li>
+<li><b>Middleware vs dependencies?</b> Middleware wraps every request (request ID, CORS, headers). Dependencies run per route (DB session, current user, roles) and are easy to override in tests.</li>
+</ul>
+<h4>Python-specific</h4>
+<ul>
+<li><b>What happens if you call <code>requests.get</code> inside <code>async def</code>?</b> It blocks the event loop, and every request in that process stalls. Use httpx async, a <code>def</code> route, or <code>to_thread</code>.</li>
+<li><b>How do you use all CPU cores?</b> Multiple processes: one uvicorn per container scaled by the orchestrator, or <code>--workers</code> on a VM. The GIL stops threads from running Python CPU work in parallel.</li>
+<li><b>Why does N+1 raise an error in async SQLAlchemy?</b> Lazy loading needs implicit I/O, which async doesn't allow. Use <code>selectinload</code>/<code>joinedload</code>.</li>
+<li><b>Celery task ran twice. Why, and what do you do?</b> <code>acks_late</code> plus a worker crash or timeout means re-delivery. Make tasks idempotent and enqueue after commit.</li>
+</ul>
+<h4>Data, shipping &amp; scale</h4>
+<ul>
+<li><b>How do you stop one customer seeing another's data?</b> A membership dependency, <code>org_id</code> in every query, 404 for other tenants, tests that prove it.</li>
+<li><b>Zero-downtime migration?</b> Expand → backfill → switch reads → contract, across separate releases. <code>CREATE INDEX CONCURRENTLY</code> in an autocommit block.</li>
+<li><b>What's in your CI/CD?</b> Ruff, mypy, pytest on real Postgres/Redis, a types-up-to-date check, a SHA-tagged image, a migration Job, staging, then the same image promoted to production.</li>
+<li><b>How would you scale to 100k users?</b> Measure; fix queries and blocking calls; cache; Celery for slow work; more API processes behind a load balancer; PgBouncer and read replicas; CDN. Split services last.</li>
+</ul>
+<div class="note"><b>Next:</b> the same app in <a href="fullstack-javascript-build.html">JavaScript</a>, the <a href="python.html">Python notes</a>, <a href="python-frameworks.html">Python Frameworks</a>, <a href="databases.html">Databases</a>, <a href="system-design.html">System Design</a>.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

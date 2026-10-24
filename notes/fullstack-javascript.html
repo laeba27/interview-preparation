@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Stack with JavaScript</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Big Picture</h2>
+  <nav>
+    <a href="#s1">1 · What Full Stack Means</a>
+    <a href="#s2">2 · The JavaScript Stack</a>
+    <a href="#s3">3 · One Request, End to End</a>
+  </nav>
+  <h2>Architecture</h2>
+  <nav>
+    <a href="#s4">4 · MVC &amp; Layers</a>
+    <a href="#s5">5 · Monolith vs Microservices</a>
+    <a href="#s6">6 · How Services Talk</a>
+  </nav>
+  <h2>Frontend</h2>
+  <nav>
+    <a href="#s7">7 · The Frontend Layer</a>
+    <a href="#s8">8 · Talking to the Backend</a>
+  </nav>
+  <h2>Backend</h2>
+  <nav>
+    <a href="#s9">9 · The Backend Layer</a>
+    <a href="#s10">10 · Middleware</a>
+    <a href="#s11">11 · Auth</a>
+    <a href="#s12">12 · Validation, Errors &amp; APIs</a>
+  </nav>
+  <h2>Data</h2>
+  <nav>
+    <a href="#s13">13 · Databases</a>
+    <a href="#s14">14 · Redis &amp; Caching</a>
+    <a href="#s15">15 · Files &amp; CDN</a>
+  </nav>
+  <h2>Background Work</h2>
+  <nav>
+    <a href="#s16">16 · Queues &amp; Workers</a>
+    <a href="#s17">17 · Cron Jobs</a>
+    <a href="#s18">18 · Real-time</a>
+  </nav>
+  <h2>AI Layer</h2>
+  <nav>
+    <a href="#s19">19 · Adding AI to Your App</a>
+    <a href="#s20">20 · MCP (Model Context Protocol)</a>
+  </nav>
+  <h2>Shipping</h2>
+  <nav>
+    <a href="#s21">21 · Docker &amp; Compose</a>
+    <a href="#s22">22 · Deployment &amp; CI/CD</a>
+    <a href="#s23">23 · Scaling</a>
+    <a href="#s24">24 · Monitoring &amp; Security</a>
+  </nav>
+  <h2>Put It Together</h2>
+  <nav>
+    <a href="#s25">25 · Design a Notes SaaS</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#glossary">Glossary</a>
+    <a href="#rev">Quick Revision</a>
+    <a href="#road">Learning Path</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>Full Stack Development</span></li><li><span aria-current="page">JavaScript</span></li></ol></nav>
+<header class="top">
+  <h1>Full Stack — JavaScript</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<div class="lang-switch" aria-label="Language">
+  <span class="lang-label">Language</span>
+  <a class="on" href="fullstack-javascript.html" aria-current="page">JavaScript</a>
+  <span class="soon">Python <small>Soon</small></span>
+  <span class="soon">Java <small>Soon</small></span>
+</div>
+<p class="sub">How a full-stack app is built, seen from the system-design level. This page doesn't teach each tool in depth. It shows what each piece is, why it exists, where it sits, and how the pieces connect, all in JavaScript and TypeScript. To build a real app step by step, from an empty folder to Docker, Kubernetes and 100k users, follow <a href="fullstack-javascript-build.html">Full Stack JavaScript: Scratch to Production</a>.</p>
+
+<!-- ================= BIG PICTURE ================= -->
+<div class="part">Part 1 — The Big Picture</div>
+
+<section id="s1">
+<h3>1. What Full Stack Means</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>full-stack</b> developer can build every layer of an app: the screens users see (<b>frontend</b>), the server logic (<b>backend</b>), where data is kept (<b>database</b>), and how it all runs online (<b>infrastructure</b>).</p>
+<p class="analogy">Think of a restaurant. The dining room is the frontend. The kitchen is the backend. The fridge and pantry are the database. The small shelf of ready-made dishes near the counter is the cache. The delivery van that runs at night is a background job. A full-stack developer understands the whole restaurant, not just one room.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 330" role="img" aria-label="The browser talks to a CDN and a load balancer. The load balancer sends requests to API servers. The API servers use Redis as a cache, PostgreSQL as the database, and a queue that feeds background workers. File storage sits beside them.">
+  <rect class="d-box-accent" x="20" y="20" width="140" height="56" rx="8"/>
+  <text class="d-accent-text" x="90" y="44" text-anchor="middle">Browser / App</text>
+  <text class="d-sub" x="90" y="62" text-anchor="middle">React, Next.js</text>
+
+  <rect class="d-box" x="250" y="20" width="140" height="56" rx="8"/>
+  <text class="d-label" x="320" y="44" text-anchor="middle">CDN</text>
+  <text class="d-sub" x="320" y="62" text-anchor="middle">static files, images</text>
+
+  <rect class="d-box" x="250" y="104" width="140" height="56" rx="8"/>
+  <text class="d-label" x="320" y="128" text-anchor="middle">Load balancer</text>
+  <text class="d-sub" x="320" y="146" text-anchor="middle">Nginx / cloud LB</text>
+
+  <rect class="d-fill-accent" x="230" y="188" width="180" height="56" rx="8"/>
+  <rect class="d-box-accent" x="230" y="188" width="180" height="56" rx="8"/>
+  <text class="d-accent-text" x="320" y="212" text-anchor="middle">API servers (Node)</text>
+  <text class="d-sub" x="320" y="230" text-anchor="middle">middleware → routes → logic</text>
+
+  <rect class="d-box" x="20" y="262" width="130" height="52" rx="8"/>
+  <text class="d-label" x="85" y="284" text-anchor="middle">Redis</text>
+  <text class="d-sub" x="85" y="302" text-anchor="middle">cache, sessions</text>
+
+  <rect class="d-box" x="170" y="262" width="130" height="52" rx="8"/>
+  <text class="d-label" x="235" y="284" text-anchor="middle">PostgreSQL</text>
+  <text class="d-sub" x="235" y="302" text-anchor="middle">main data</text>
+
+  <rect class="d-box" x="340" y="262" width="130" height="52" rx="8"/>
+  <text class="d-label" x="405" y="284" text-anchor="middle">Queue</text>
+  <text class="d-sub" x="405" y="302" text-anchor="middle">BullMQ jobs</text>
+
+  <rect class="d-box" x="490" y="262" width="130" height="52" rx="8"/>
+  <text class="d-label" x="555" y="284" text-anchor="middle">Workers + cron</text>
+  <text class="d-sub" x="555" y="302" text-anchor="middle">emails, reports</text>
+
+  <rect class="d-box" x="490" y="188" width="130" height="56" rx="8"/>
+  <text class="d-label" x="555" y="212" text-anchor="middle">File storage</text>
+  <text class="d-sub" x="555" y="230" text-anchor="middle">S3 / R2</text>
+
+  <path class="d-line" d="M160 40 H244"/><path class="d-arrow" d="M250 40 l-9 -4.5 v9 z"/>
+  <path class="d-line-accent" d="M110 76 V132 H244"/><path class="d-arrow-accent" d="M250 132 l-9 -4.5 v9 z"/>
+  <path class="d-line-accent" d="M320 160 V182"/><path class="d-arrow-accent" d="M320 188 l-4.5 -9 h9 z"/>
+  <path class="d-line" d="M260 244 L110 258"/><path class="d-arrow" d="M104 260 l9.5 -3.2 l-1 8.9 z"/>
+  <path class="d-line" d="M290 244 L240 256"/><path class="d-arrow" d="M235 258 l8 -5 l2 8.5 z"/>
+  <path class="d-line" d="M350 244 L395 256"/><path class="d-arrow" d="M400 258 l-9.5 1.5 l3.6 -8.2 z"/>
+  <path class="d-line" d="M470 288 H484"/><path class="d-arrow" d="M490 288 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M410 216 H484"/><path class="d-arrow" d="M490 216 l-9 -4.5 v9 z"/>
+</svg>
+<figcaption>A typical full-stack system. Every part of this page explains one box or one arrow in this picture.</figcaption>
+</figure>
+<h4>Key points</h4>
+<ul>
+<li><b>Frontend</b>: what runs in the browser or phone: pages, buttons, forms.</li>
+<li><b>Backend</b>: what runs on your server: business rules, security, talking to the database.</li>
+<li><b>Data layer</b>: database (permanent), cache (fast copy), file storage (images, PDFs).</li>
+<li><b>Background layer</b>: queues, workers and cron jobs for work that shouldn't make the user wait.</li>
+<li><b>Infrastructure</b>: Docker, servers, load balancers, CDN, CI/CD, monitoring.</li>
+<li>Why JavaScript is popular for full stack: <b>one language everywhere</b>, so you can share types and validation code between frontend and backend.</li>
+</ul>
+<div class="note"><b>Remember:</b> full stack is less about knowing every tool and more about knowing <b>which box does which job</b>, and how data moves between them.</div>
+</section>
+
+<section id="s2">
+<h3>2. The JavaScript Stack</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>For each layer there are a few popular JavaScript choices. A "stack" is just one choice per layer that works well together.</p>
+<p class="analogy">Like picking a meal combo: one main, one side, one drink. MERN and Next.js are popular "combos" that people already know work well together.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Layer</th><th>Common choice</th><th>Other options</th></tr>
+<tr><td>Language</td><td><b>TypeScript</b> (JavaScript with types)</td><td>Plain JavaScript</td></tr>
+<tr><td>Frontend</td><td><b>React</b> with <b>Next.js</b></td><td>Vue/Nuxt, Svelte/SvelteKit, Angular</td></tr>
+<tr><td>Styling</td><td>Tailwind CSS</td><td>CSS Modules, styled-components</td></tr>
+<tr><td>Backend</td><td><b>Node.js</b> + <b>Express</b> or <b>NestJS</b></td><td>Next.js route handlers, Fastify, Hono</td></tr>
+<tr><td>Database</td><td><b>PostgreSQL</b> with <b>Prisma</b> or Drizzle</td><td>MongoDB with Mongoose, MySQL</td></tr>
+<tr><td>Cache</td><td><b>Redis</b></td><td>Valkey, in-memory LRU</td></tr>
+<tr><td>Queue / jobs</td><td><b>BullMQ</b> (uses Redis)</td><td>RabbitMQ, AWS SQS</td></tr>
+<tr><td>Auth</td><td>JWT or sessions, <b>Auth.js</b> (NextAuth)</td><td>Clerk, Auth0, Firebase Auth</td></tr>
+<tr><td>Validation</td><td><b>Zod</b></td><td>Joi, Yup</td></tr>
+<tr><td>Real-time</td><td>Socket.IO / WebSockets</td><td>Server-Sent Events</td></tr>
+<tr><td>Deploy</td><td><b>Docker</b>, Vercel, Render</td><td>AWS, GCP, Fly.io, Railway</td></tr>
+</table>
+</div>
+<h4>Popular combos</h4>
+<ul>
+<li><b>MERN</b> = MongoDB + Express + React + Node. The classic beginner stack.</li>
+<li><b>PERN</b> = the same, but PostgreSQL instead of MongoDB.</li>
+<li><b>Next.js full stack</b> = one Next.js app does both pages and API (route handlers / server actions). Great for small and medium apps.</li>
+<li><b>Next.js + separate API</b> = Next.js for the frontend, NestJS or Express for a separate backend. Better when the backend is big or used by mobile apps too.</li>
+</ul>
+<div class="note"><b>Remember:</b> pick boring, popular tools. In interviews, explain <b>why</b> you chose them ("Postgres because my data has relations", "Redis because the dashboard query is slow").</div>
+</section>
+
+<section id="s3">
+<h3>3. One Request, End to End</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Follow one click from the user's browser all the way to the database and back. If you can explain this journey, you understand full stack.</p>
+<p class="analogy">Like a parcel: you hand it in at the counter, it is checked, sorted, delivered, and a receipt comes back to you.</p>
+</div>
+<p>Example: the user opens <b>"My Notes"</b>.</p>
+<ol>
+<li><b>Browser</b>: React runs <code>fetch("/api/notes")</code> and sends the login cookie with it.</li>
+<li><b>DNS + CDN</b>: the domain is turned into an IP address. Static files (JS, CSS, images) come from the CDN, close to the user.</li>
+<li><b>Load balancer</b>: picks one of several API servers that is free.</li>
+<li><b>Middleware</b>: logging → CORS → rate limit → auth check ("who is this?").</li>
+<li><b>Route → controller</b>: <code>GET /api/notes</code> is matched to the right function.</li>
+<li><b>Service</b>: business rules, e.g. "only return this user's notes".</li>
+<li><b>Cache check</b>: is the list already in Redis? If yes, return it (fast). If not, continue.</li>
+<li><b>Database</b>: run the query in PostgreSQL, save the result in Redis for next time.</li>
+<li><b>Response</b>: the JSON goes back through the middleware to the browser.</li>
+<li><b>Browser</b>: React updates the screen with the notes.</li>
+</ol>
+<div class="note"><b>Remember:</b> in a system design interview, draw this flow first. Then add boxes (cache, queue, CDN) only when you can say what problem each one solves.</div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<div class="part">Part 2 — Architecture</div>
+
+<section id="s4">
+<h3>4. MVC &amp; Layered Architecture</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>MVC</b> (Model–View–Controller) is a way to split code into three jobs: <b>Model</b> = the data, <b>View</b> = what the user sees, <b>Controller</b> = the go-between that takes a request, asks the model, and picks the view.</p>
+<p class="analogy">In a restaurant, the waiter (controller) takes your order, the kitchen and pantry (model) prepare the food, and the plate on your table (view) is what you actually see.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Classic MVC (server-rendered pages): Express + a template engine, Rails, Django, Spring MVC.</li>
+<li>In modern JS apps, React <b>is</b> the View, and the backend returns JSON. So backends use a <b>layered</b> version of MVC:</li>
+</ul>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Layer</th><th>Job</th><th>Knows about</th></tr>
+<tr><td><b>Routes</b></td><td>Map URL + method to a controller</td><td>HTTP</td></tr>
+<tr><td><b>Controller</b></td><td>Read the request, call a service, send the response</td><td>HTTP, not SQL</td></tr>
+<tr><td><b>Service</b></td><td>Business rules ("a free user can have 50 notes")</td><td>Neither HTTP nor SQL</td></tr>
+<tr><td><b>Repository / Model</b></td><td>Talk to the database (Prisma, Mongoose)</td><td>SQL / DB, not HTTP</td></tr>
+</table>
+</div>
+<pre><code>src/
+├── routes/        notes.routes.ts      // GET /notes → notesController.list
+├── controllers/   notes.controller.ts  // req/res only
+├── services/      notes.service.ts     // rules and logic
+├── repositories/  notes.repo.ts        // prisma.note.findMany(...)
+├── middleware/    auth.ts, errors.ts
+└── app.ts</code></pre>
+<pre><code>// controller: thin, only HTTP
+export async function listNotes(req, res) {
+  const notes = await notesService.listForUser(req.user.id);
+  res.json(notes);
+}
+
+// service: rules, no req/res
+export async function listForUser(userId) {
+  return notesRepo.findByOwner(userId);
+}</code></pre>
+<div class="note"><b>Remember:</b> each layer has one job. Then you can test the service without HTTP, and swap the database without touching controllers. NestJS forces this structure for you.</div>
+</section>
+
+<section id="s5">
+<h3>5. Monolith vs Microservices</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>monolith</b> is one app that does everything, deployed as one unit. <b>Microservices</b> split the app into many small apps (users, payments, notifications), each deployed on its own and talking over the network.</p>
+<p class="analogy">A monolith is one big restaurant kitchen where everyone works together. Microservices are a food court: each stall cooks one thing, has its own staff, and can open or close without the others.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 220" role="img" aria-label="On the left, a monolith: one box containing users, notes, billing and email modules sharing one database. On the right, microservices: an API gateway sending requests to separate user, notes and billing services, each with its own database, plus a message queue between them.">
+  <text class="d-label" x="150" y="20" text-anchor="middle">Monolith</text>
+  <rect class="d-box-accent" x="30" y="32" width="240" height="110" rx="10"/>
+  <rect class="d-box" x="46" y="48" width="98" height="34" rx="6"/><text class="d-sub" x="95" y="70" text-anchor="middle">users</text>
+  <rect class="d-box" x="156" y="48" width="98" height="34" rx="6"/><text class="d-sub" x="205" y="70" text-anchor="middle">notes</text>
+  <rect class="d-box" x="46" y="94" width="98" height="34" rx="6"/><text class="d-sub" x="95" y="116" text-anchor="middle">billing</text>
+  <rect class="d-box" x="156" y="94" width="98" height="34" rx="6"/><text class="d-sub" x="205" y="116" text-anchor="middle">email</text>
+  <path class="d-line" d="M150 142 V164"/><path class="d-arrow" d="M150 170 l-4.5 -9 h9 z"/>
+  <rect class="d-box" x="95" y="170" width="110" height="36" rx="6"/><text class="d-label" x="150" y="193" text-anchor="middle">one DB</text>
+
+  <text class="d-label" x="480" y="20" text-anchor="middle">Microservices</text>
+  <rect class="d-fill-accent" x="400" y="30" width="160" height="34" rx="6"/>
+  <rect class="d-box-accent" x="400" y="30" width="160" height="34" rx="6"/>
+  <text class="d-accent-text" x="480" y="52" text-anchor="middle">API gateway</text>
+  <rect class="d-box" x="330" y="96" width="90" height="34" rx="6"/><text class="d-sub" x="375" y="118" text-anchor="middle">users svc</text>
+  <rect class="d-box" x="435" y="96" width="90" height="34" rx="6"/><text class="d-sub" x="480" y="118" text-anchor="middle">notes svc</text>
+  <rect class="d-box" x="540" y="96" width="90" height="34" rx="6"/><text class="d-sub" x="585" y="118" text-anchor="middle">billing svc</text>
+  <path class="d-line" d="M440 64 L385 90"/><path class="d-arrow" d="M378 94 l6 -8 l3 8.5 z"/>
+  <path class="d-line" d="M480 64 V90"/><path class="d-arrow" d="M480 96 l-4.5 -9 h9 z"/>
+  <path class="d-line" d="M520 64 L575 90"/><path class="d-arrow" d="M582 94 l-9 -0.5 l3 -8.5 z"/>
+  <rect class="d-box" x="345" y="146" width="60" height="26" rx="5"/><text class="d-sub" x="375" y="164" text-anchor="middle">DB</text>
+  <rect class="d-box" x="450" y="146" width="60" height="26" rx="5"/><text class="d-sub" x="480" y="164" text-anchor="middle">DB</text>
+  <rect class="d-box" x="555" y="146" width="60" height="26" rx="5"/><text class="d-sub" x="585" y="164" text-anchor="middle">DB</text>
+  <path class="d-dash" d="M375 130 V146 M480 130 V146 M585 130 V146"/>
+  <rect class="d-box" x="400" y="184" width="160" height="28" rx="6"/><text class="d-sub" x="480" y="203" text-anchor="middle">message queue / events</text>
+</svg>
+<figcaption>Left: one app, one database. Right: small services, each with its own database, joined by a gateway and events.</figcaption>
+</figure>
+<div style="overflow-x:auto">
+<table>
+<tr><th></th><th>Monolith</th><th>Microservices</th></tr>
+<tr><td>Start-up speed</td><td>Fast, simple</td><td>Slow, lots of setup</td></tr>
+<tr><td>Deploy</td><td>One deploy for everything</td><td>Each service on its own</td></tr>
+<tr><td>Scale</td><td>Scale the whole app</td><td>Scale only the busy service</td></tr>
+<tr><td>Failure</td><td>One bug can take down all</td><td>One service can fail alone</td></tr>
+<tr><td>Data</td><td>One database, easy joins and transactions</td><td>DB per service, harder consistency</td></tr>
+<tr><td>Debugging</td><td>One log, one stack trace</td><td>Needs tracing across services</td></tr>
+<tr><td>Team size</td><td>Small–medium teams</td><td>Many teams working in parallel</td></tr>
+</table>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Modular monolith</b>: one deploy, but code split into clear modules (users, notes, billing) with strict boundaries. The best start for most projects.</li>
+<li>Split into microservices only when there is a real reason: one part needs very different scaling, separate teams keep blocking each other, or a part needs a different tech.</li>
+<li>Microservices need extras: API gateway, service discovery, a message queue, distributed tracing, and a plan for data consistency (e.g. the <b>saga</b> pattern).</li>
+</ul>
+<div class="note"><b>Remember:</b> "Start with a modular monolith. Split out a service when a clear need appears." That is the answer most interviewers want.</div>
+</section>
+
+<section id="s6">
+<h3>6. How Services Talk</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Parts of a system talk in two ways: <b>synchronous</b> (ask and wait for the answer) or <b>asynchronous</b> (drop a message and move on).</p>
+<p class="analogy">Synchronous is a phone call: you wait on the line. Asynchronous is a text message: you send it and carry on; the reply comes later.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Style</th><th>What it is</th><th>Use it for</th></tr>
+<tr><td><b>REST</b></td><td>HTTP + JSON, URLs for resources</td><td>Most public and frontend APIs</td></tr>
+<tr><td><b>GraphQL</b></td><td>One endpoint; the client asks for exactly the fields it needs</td><td>Complex UIs with many related objects</td></tr>
+<tr><td><b>gRPC</b></td><td>Fast binary calls with strict contracts (protobuf)</td><td>Service-to-service inside your system</td></tr>
+<tr><td><b>WebSocket</b></td><td>An open two-way connection</td><td>Chat, live updates</td></tr>
+<tr><td><b>Message queue / events</b></td><td>Send a message to a broker; whoever listens handles it</td><td>Emails, payments, "something happened" events</td></tr>
+</table>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>API gateway</b>: one front door for all services. Handles auth, rate limits and routing.</li>
+<li><b>BFF</b> (Backend for Frontend): a small backend made for one client (web or mobile), shaping data exactly for its screens.</li>
+<li>Events decouple services: the notes service says "NoteShared", and the email service and the analytics service both react, without the notes service knowing about them.</li>
+<li>Network calls can fail: use <b>timeouts</b>, <b>retries</b> with backoff, and <b>idempotency keys</b> so a retry doesn't charge a card twice.</li>
+</ul>
+<div class="note"><b>Remember:</b> need the answer now → sync (REST/gRPC). Can happen a bit later → async (queue/events).</div>
+</section>
+
+<!-- ================= FRONTEND ================= -->
+<div class="part">Part 3 — Frontend</div>
+
+<section id="s7">
+<h3>7. The Frontend Layer</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The frontend is everything the user sees and clicks. In JavaScript this is usually <b>React</b>, often inside <b>Next.js</b>, which adds routing, server rendering and API routes.</p>
+<p class="analogy">React components are LEGO bricks: a Button, a NoteCard, a Sidebar. You build pages by snapping bricks together, and reuse the same brick everywhere.</p>
+</div>
+<h4>Where the page is built (rendering)</h4>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Mode</th><th>Page is built…</th><th>Good for</th></tr>
+<tr><td><b>CSR</b> (client-side)</td><td>In the browser, after JS loads</td><td>Dashboards behind a login</td></tr>
+<tr><td><b>SSR</b> (server-side)</td><td>On the server, on every request</td><td>Pages that change often and need SEO</td></tr>
+<tr><td><b>SSG</b> (static)</td><td>Once, at build time</td><td>Blogs, docs, landing pages</td></tr>
+<tr><td><b>ISR</b> (incremental)</td><td>Static, but rebuilt every N seconds</td><td>Product pages, news</td></tr>
+<tr><td><b>Server Components</b></td><td>On the server; only HTML is sent, no extra JS</td><td>Next.js App Router default</td></tr>
+</table>
+</div>
+<h4>State: where data lives in the UI</h4>
+<ul>
+<li><b>Local state</b> (<code>useState</code>): one component's own data, like "is this menu open?".</li>
+<li><b>Global state</b> (Context, Zustand, Redux): shared app data, like the logged-in user or theme.</li>
+<li><b>Server state</b> (<b>TanStack Query</b> / SWR): data from the API. These tools cache it, refetch it, and handle loading and error states for you.</li>
+<li><b>URL state</b>: filters and page numbers in the URL, so links can be shared.</li>
+</ul>
+<div class="note"><b>Remember:</b> the frontend is <b>never</b> trusted. Anyone can change browser code, so every check (prices, permissions) must happen again on the backend.</div>
+</section>
+
+<section id="s8">
+<h3>8. Talking to the Backend</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The frontend gets and sends data through <b>HTTP requests</b> to the backend's API, usually as JSON.</p>
+<p class="analogy">The API is a restaurant menu. The frontend can only order what is on the menu, in the format the menu says.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Use <code>fetch</code> (built in) or axios. Wrap calls in TanStack Query for caching and retries.</li>
+<li><b>CORS</b>: browsers block a page on <code>app.com</code> from reading <code>api.com</code> unless the API says it's allowed (<code>Access-Control-Allow-Origin</code>). Same domain = no CORS problem.</li>
+<li><b>Environment variables</b>: the API URL changes between dev and production, so keep it in <code>.env</code>. In Next.js, only variables starting with <code>NEXT_PUBLIC_</code> reach the browser, so never put secrets in them.</li>
+<li><b>Optimistic updates</b>: update the screen first, then undo it if the server says no. Makes the app feel instant.</li>
+</ul>
+<pre><code>// React + TanStack Query
+const { data: notes, isLoading } = useQuery({
+  queryKey: ["notes"],
+  queryFn: () =&gt; fetch("/api/notes", { credentials: "include" }).then(r =&gt; r.json()),
+});
+
+const addNote = useMutation({
+  mutationFn: (text) =&gt; fetch("/api/notes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  }),
+  onSuccess: () =&gt; queryClient.invalidateQueries({ queryKey: ["notes"] }),
+});</code></pre>
+<div class="note"><b>Remember:</b> secrets (API keys, DB passwords) live <b>only</b> on the backend. If it's in the browser, assume everyone can see it.</div>
+</section>
+
+<!-- ================= BACKEND ================= -->
+<div class="part">Part 4 — Backend</div>
+
+<section id="s9">
+<h3>9. The Backend Layer</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The backend is a program on a server that listens for requests, runs your rules, talks to the database and sends back responses. In JavaScript that program runs on <b>Node.js</b>.</p>
+<p class="analogy">Node.js is one very fast waiter. It never stands still waiting for the kitchen. It takes an order, moves to the next table, and comes back when the food is ready. That's the <b>event loop</b>, and it's why one Node server handles thousands of users.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Framework</th><th>Style</th><th>Pick it when</th></tr>
+<tr><td><b>Express</b></td><td>Small and flexible, you choose the structure</td><td>Learning, small/medium APIs</td></tr>
+<tr><td><b>NestJS</b></td><td>Structured (modules, controllers, DI), like Spring for Node</td><td>Big apps, big teams, TypeScript-first</td></tr>
+<tr><td><b>Fastify / Hono</b></td><td>Like Express, but faster and more modern</td><td>Performance, edge/serverless</td></tr>
+<tr><td><b>Next.js route handlers</b></td><td>API inside the Next.js app</td><td>Small full-stack apps, one deploy</td></tr>
+</table>
+</div>
+<pre><code>import express from "express";
+
+const app = express();
+app.use(express.json());                 // middleware: read JSON bodies
+
+app.get("/api/health", (req, res) =&gt; res.json({ ok: true }));
+app.use("/api/notes", notesRouter);      // routes from routes/notes.routes.ts
+
+app.listen(3000, () =&gt; console.log("API on :3000"));</code></pre>
+<div class="note"><b>Remember:</b> never block the event loop with heavy CPU work (big loops, image resizing) in a request. Move it to a worker (topic 16).</div>
+</section>
+
+<section id="s10">
+<h3>10. Middleware</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Middleware</b> is a function that runs <b>between</b> the request arriving and your route handler. Each one does one job, then passes the request to the next with <code>next()</code>, or stops it early.</p>
+<p class="analogy">Airport security: ID check, bag scan, boarding pass check. Every passenger goes through the same line in the same order. Anyone can be stopped at any step.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 130" role="img" aria-label="A request passes through logger, CORS, rate limit, auth and validation middleware before reaching the route handler; the error handler sits at the end.">
+  <rect class="d-box" x="13" y="40" width="74" height="44" rx="8"/><text class="d-label" x="50" y="67" text-anchor="middle">Request</text>
+  <path class="d-line" d="M87 62 H97"/><path class="d-arrow" d="M103 62 l-7 -3.5 v7 z"/>
+  <rect class="d-box" x="103" y="40" width="74" height="44" rx="8"/><text class="d-sub" x="140" y="67" text-anchor="middle">logger</text>
+  <path class="d-line" d="M177 62 H187"/><path class="d-arrow" d="M193 62 l-7 -3.5 v7 z"/>
+  <rect class="d-box" x="193" y="40" width="74" height="44" rx="8"/><text class="d-sub" x="230" y="67" text-anchor="middle">CORS</text>
+  <path class="d-line" d="M267 62 H277"/><path class="d-arrow" d="M283 62 l-7 -3.5 v7 z"/>
+  <rect class="d-box" x="283" y="40" width="74" height="44" rx="8"/><text class="d-sub" x="320" y="67" text-anchor="middle">rate limit</text>
+  <path class="d-line" d="M357 62 H367"/><path class="d-arrow" d="M373 62 l-7 -3.5 v7 z"/>
+  <rect class="d-box-accent" x="373" y="40" width="74" height="44" rx="8"/><text class="d-accent-text" x="410" y="67" text-anchor="middle">auth</text>
+  <path class="d-line" d="M447 62 H457"/><path class="d-arrow" d="M463 62 l-7 -3.5 v7 z"/>
+  <rect class="d-box" x="463" y="40" width="74" height="44" rx="8"/><text class="d-sub" x="500" y="67" text-anchor="middle">validate</text>
+  <path class="d-line" d="M537 62 H547"/><path class="d-arrow" d="M553 62 l-7 -3.5 v7 z"/>
+  <rect class="d-fill-accent" x="553" y="40" width="74" height="44" rx="8"/>
+  <rect class="d-box-accent" x="553" y="40" width="74" height="44" rx="8"/><text class="d-accent-text" x="590" y="67" text-anchor="middle">route</text>
+  <text class="d-sub" x="320" y="24" text-anchor="middle">each one calls next() to pass the request on</text>
+  <text class="d-sub" x="410" y="110" text-anchor="middle">no valid token? → stop here with 401</text>
+</svg>
+<figcaption>Requests flow left to right. Order matters: auth must run before the route, and the error handler goes last.</figcaption>
+</figure>
+<h4>Common middleware</h4>
+<ul>
+<li><b>Body parser</b> (<code>express.json()</code>), <b>CORS</b>, <b>helmet</b> (security headers), <b>compression</b>.</li>
+<li><b>Logger</b> (pino, morgan): logs every request with a request ID.</li>
+<li><b>Rate limiter</b>: e.g. 100 requests per minute per user, counted in Redis.</li>
+<li><b>Auth</b>: reads the cookie or token, sets <code>req.user</code>, or returns 401.</li>
+<li><b>Validation</b>: checks the body with Zod, or returns 400.</li>
+<li><b>Error handler</b>: one place that turns thrown errors into clean JSON responses.</li>
+</ul>
+<pre><code>// auth middleware
+export function requireAuth(req, res, next) {
+  const token = req.cookies.session;
+  const user = token &amp;&amp; verifyToken(token);
+  if (!user) return res.status(401).json({ error: "Not logged in" });
+  req.user = user;      // later handlers can use req.user
+  next();               // pass to the next step
+}
+
+// error-handling middleware: 4 arguments, registered LAST
+app.use((err, req, res, next) =&gt; {
+  req.log?.error(err);
+  res.status(err.status ?? 500).json({ error: err.expose ? err.message : "Something went wrong" });
+});
+
+app.use("/api/notes", requireAuth, notesRouter);   // auth only on these routes</code></pre>
+<div class="note"><b>Remember:</b> middleware = reusable steps for many routes. If you copy the same check into five handlers, it should be middleware.</div>
+</section>
+
+<section id="s11">
+<h3>11. Authentication &amp; Authorization</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Authentication</b> answers "who are you?" (login). <b>Authorization</b> answers "what are you allowed to do?" (permissions).</p>
+<p class="analogy">At a hotel, showing your ID at check-in is authentication. Your key card opening only your own room (and not the manager's office) is authorization.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th></th><th>Sessions</th><th>JWT (tokens)</th></tr>
+<tr><td>What the client holds</td><td>A random session ID in a cookie</td><td>A signed token with user info inside</td></tr>
+<tr><td>Server stores</td><td>Session data (often in Redis)</td><td>Nothing (it checks the signature)</td></tr>
+<tr><td>Log out / ban a user</td><td>Easy: delete the session</td><td>Hard: the token is valid until it expires</td></tr>
+<tr><td>Good for</td><td>Web apps</td><td>Mobile apps, many services</td></tr>
+</table>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Hash passwords with <b>bcrypt</b> or <b>argon2</b>. Never store plain passwords.</li>
+<li>For JWT: a short-lived <b>access token</b> (about 15 minutes) plus a long-lived <b>refresh token</b> to get new ones.</li>
+<li>In browsers, keep tokens in <b>httpOnly, Secure, SameSite cookies</b>, not in <code>localStorage</code>, where any injected script can steal them.</li>
+<li><b>OAuth / social login</b> ("Login with Google"): Google checks the user and your app gets a token. Use Auth.js, Clerk or Auth0 instead of building it yourself.</li>
+<li><b>Authorization</b>: roles (<b>RBAC</b>: admin, editor, viewer) and ownership checks ("is this note yours?"), always on the backend.</li>
+</ul>
+<div class="note"><b>Remember:</b> 401 = "I don't know who you are". 403 = "I know you, but you can't do this".</div>
+</section>
+
+<section id="s12">
+<h3>12. Validation, Errors &amp; API Design</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Check every input before using it, answer with clear errors, and design URLs that are easy to guess.</p>
+<p class="analogy">A good API is like a well-run post office: forms are checked at the counter, wrong forms are returned with a clear reason, and every counter has a sensible sign.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Zod</b> describes the shape of data once; you can use the same schema on the frontend (forms) and the backend (API).</li>
+<li>REST style: nouns in URLs, HTTP methods for actions: <code>GET /notes</code>, <code>POST /notes</code>, <code>PATCH /notes/42</code>, <code>DELETE /notes/42</code>.</li>
+<li>Correct status codes: 200 OK, 201 Created, 400 bad input, 401, 403, 404, 409 conflict, 429 too many requests, 500 server error.</li>
+<li><b>Pagination</b> for lists: <code>?limit=20&amp;cursor=...</code>. Never return 100,000 rows.</li>
+<li><b>Versioning</b>: <code>/api/v1/...</code> so old mobile apps keep working.</li>
+<li>One error format everywhere: <code>{ "error": { "code": "NOTE_NOT_FOUND", "message": "..." } }</code>.</li>
+</ul>
+<pre><code>import { z } from "zod";
+
+const CreateNote = z.object({
+  title: z.string().min(1).max(200),
+  body: z.string().max(50_000),
+  tags: z.array(z.string()).max(10).default([]),
+});
+
+app.post("/api/notes", requireAuth, async (req, res) =&gt; {
+  const parsed = CreateNote.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
+  const note = await notesService.create(req.user.id, parsed.data);
+  res.status(201).json(note);
+});</code></pre>
+<div class="note"><b>Remember:</b> validate at the edge (as soon as data enters), so everything deeper can trust it.</div>
+</section>
+
+<!-- ================= DATA ================= -->
+<div class="part">Part 5 — Data</div>
+
+<section id="s13">
+<h3>13. Databases</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The database keeps your data safe forever, even after a restart. <b>SQL</b> databases (PostgreSQL, MySQL) store data in tables with strict rules. <b>NoSQL</b> databases (MongoDB) store flexible documents.</p>
+<p class="analogy">SQL is a spreadsheet with fixed columns: tidy, and easy to link sheets together. NoSQL is a folder of paper forms: each form can look a bit different, which is flexible but harder to cross-check.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th></th><th>SQL (PostgreSQL)</th><th>NoSQL (MongoDB)</th></tr>
+<tr><td>Shape</td><td>Tables, fixed columns</td><td>JSON-like documents</td></tr>
+<tr><td>Relations</td><td>Strong (JOINs, foreign keys)</td><td>Embed or reference</td></tr>
+<tr><td>Transactions</td><td>Strong, built in (ACID)</td><td>Supported, used less</td></tr>
+<tr><td>Pick it for</td><td>Users, orders, payments: most apps</td><td>Very flexible or nested data, logs, catalogs</td></tr>
+<tr><td>JS tool</td><td>Prisma, Drizzle</td><td>Mongoose</td></tr>
+</table>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>ORM</b> (Prisma, Drizzle): write database queries in TypeScript, with types and autocomplete.</li>
+<li><b>Migrations</b>: versioned files that change the table structure, like git for your database (<code>prisma migrate</code>).</li>
+<li><b>Indexes</b> make lookups fast (like a book's index). Add them on columns you filter or sort by.</li>
+<li><b>Connection pool</b>: reuse a few open connections instead of opening one per request. Serverless apps need a pooler (PgBouncer, Prisma Accelerate).</li>
+<li><b>Read replicas</b>: copies of the database that handle reads, so the main one can focus on writes.</li>
+<li><b>Backups</b>: automatic daily backups, and test that you can restore them.</li>
+</ul>
+<pre><code>// prisma/schema.prisma
+model User {
+  id    String @id @default(cuid())
+  email String @unique
+  notes Note[]
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  ownerId   String
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId, updatedAt])
+}
+
+// in a repository
+const notes = await prisma.note.findMany({
+  where: { ownerId: userId },
+  orderBy: { updatedAt: "desc" },
+  take: 20,
+});</code></pre>
+<div class="note"><b>Remember:</b> the default choice is <b>PostgreSQL</b>. Use something else only when you can say why.</div>
+</section>
+
+<section id="s14">
+<h3>14. Redis &amp; Caching</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Redis</b> is a super-fast database that keeps data in <b>memory</b> (RAM). A <b>cache</b> keeps a copy of slow-to-get data somewhere fast, so the next request is quick.</p>
+<p class="analogy">The database is the big warehouse: everything is there, but it takes time to fetch. Redis is the small shelf right next to the cashier with the most popular items. Check the shelf first; go to the warehouse only if it's not there.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 200" role="img" aria-label="Cache-aside: the API first asks Redis. On a hit it returns the cached value. On a miss it reads from PostgreSQL, stores the result in Redis with a time-to-live, and returns it.">
+  <rect class="d-fill-accent" x="20" y="70" width="120" height="56" rx="8"/>
+  <rect class="d-box-accent" x="20" y="70" width="120" height="56" rx="8"/>
+  <text class="d-accent-text" x="80" y="102" text-anchor="middle">API</text>
+
+  <rect class="d-box-accent" x="260" y="20" width="140" height="56" rx="8"/>
+  <text class="d-accent-text" x="330" y="44" text-anchor="middle">Redis</text>
+  <text class="d-sub" x="330" y="62" text-anchor="middle">~1 ms</text>
+
+  <rect class="d-box" x="260" y="124" width="140" height="56" rx="8"/>
+  <text class="d-label" x="330" y="148" text-anchor="middle">PostgreSQL</text>
+  <text class="d-sub" x="330" y="166" text-anchor="middle">~20–200 ms</text>
+
+  <path class="d-line-accent" d="M140 84 L254 50"/><path class="d-arrow-accent" d="M260 48 l-8 5.5 l-2 -8.5 z"/>
+  <text class="d-sub" x="190" y="52" text-anchor="middle">1. get key</text>
+  <path class="d-line" d="M140 112 L254 148"/><path class="d-arrow" d="M260 150 l-9.5 0.5 l2.5 -8.5 z"/>
+  <text class="d-sub" x="190" y="152" text-anchor="middle">2. miss → query</text>
+
+  <path class="d-line" d="M400 152 H520 V60 H406"/><path class="d-arrow" d="M400 60 l9 -4.5 v9 z"/>
+  <text class="d-sub" x="560" y="100" text-anchor="middle">3. save with</text>
+  <text class="d-sub" x="560" y="116" text-anchor="middle">TTL 60 s</text>
+</svg>
+<figcaption>Cache-aside, the most common pattern: read from the cache, fall back to the database, then fill the cache.</figcaption>
+</figure>
+<pre><code>import { createClient } from "redis";
+
+const redis = createClient({ url: process.env.REDIS_URL });
+await redis.connect();
+
+export async function getNotes(userId) {
+  const key = `notes:${userId}`;
+  const cached = await redis.get(key);
+  if (cached) return JSON.parse(cached);                          // hit
+
+  const notes = await notesRepo.findByOwner(userId);              // miss
+  await redis.set(key, JSON.stringify(notes), { EX: 60 });        // expires in 60 s
+  return notes;
+}
+
+export async function updateNote(userId, id, data) {
+  const note = await notesRepo.update(id, data);
+  await redis.del(`notes:${userId}`);                             // invalidate
+  return note;
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>TTL</b> (time to live): every cached value should expire, so stale data fixes itself.</li>
+<li><b>Invalidation</b>: when data changes, delete the cache key. "Cache invalidation is one of the two hard things in computer science."</li>
+<li>Cache what is <b>read often and changes rarely</b>: dashboards, profiles, product pages, results of slow queries or external API calls.</li>
+<li>Other Redis jobs: <b>sessions</b>, <b>rate limiting</b> (count requests per minute), <b>queues</b> (BullMQ), <b>pub/sub</b> (real-time messages between servers), <b>leaderboards</b> (sorted sets), <b>locks</b>.</li>
+<li>Redis data can be lost on a crash (unless persistence is on). Never keep the only copy of important data there.</li>
+<li>Cache layers in a full app: browser cache → CDN → Redis → database's own cache.</li>
+</ul>
+<div class="note"><b>Remember:</b> cache-aside: check Redis → if missing, read DB → store in Redis with a TTL → delete the key on update.</div>
+</section>
+
+<section id="s15">
+<h3>15. Files &amp; CDN</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Don't store user files (images, PDFs) on your server's disk or in the database. Put them in <b>object storage</b> (AWS S3, Cloudflare R2) and serve them through a <b>CDN</b> (Content Delivery Network).</p>
+<p class="analogy">A CDN is like a chain of local shops: instead of everyone ordering from one central factory, copies are kept in shops near each customer.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Servers come and go (scaling, redeploys), so files on their disk get lost. Object storage keeps them safe.</li>
+<li><b>Presigned URL upload</b>: the backend gives the browser a short-lived upload link; the browser uploads straight to S3. Big files never pass through your API.</li>
+<li>Save only the file's <b>key/URL</b> in the database, not the file itself.</li>
+<li>The CDN also serves your frontend's JS, CSS and images. Vercel and Netlify do this automatically.</li>
+</ul>
+<pre><code>import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+
+const s3 = new S3Client({ region: "ap-south-1" });
+
+app.post("/api/uploads", requireAuth, async (req, res) =&gt; {
+  const key = `users/${req.user.id}/${crypto.randomUUID()}.png`;
+  const url = await getSignedUrl(s3,
+    new PutObjectCommand({ Bucket: "notes-files", Key: key, ContentType: "image/png" }),
+    { expiresIn: 300 });                       // link works for 5 minutes
+  res.json({ uploadUrl: url, key });           // browser PUTs the file to uploadUrl
+});</code></pre>
+<div class="note"><b>Remember:</b> files go to S3, metadata goes to the database, and delivery goes through the CDN.</div>
+</section>
+
+<!-- ================= BACKGROUND WORK ================= -->
+<div class="part">Part 6 — Background Work</div>
+
+<section id="s16">
+<h3>16. Queues &amp; Workers</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Some work is slow: sending emails, making PDFs, resizing images, calling an AI model. Instead of making the user wait, the API puts a <b>job</b> in a <b>queue</b> and answers straight away. A separate <b>worker</b> process picks up jobs and does them in the background.</p>
+<p class="analogy">A dry cleaner: you hand in your clothes, get a ticket immediately, and leave. The cleaning happens in the back room. You don't stand at the counter for two hours.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 150" role="img" aria-label="The API adds a job to a queue stored in Redis and replies to the user immediately. Worker processes take jobs from the queue and send emails or create PDFs. A cron scheduler can also add jobs on a timer.">
+  <rect class="d-fill-accent" x="20" y="50" width="120" height="56" rx="8"/>
+  <rect class="d-box-accent" x="20" y="50" width="120" height="56" rx="8"/>
+  <text class="d-accent-text" x="80" y="74" text-anchor="middle">API</text>
+  <text class="d-sub" x="80" y="92" text-anchor="middle">replies at once</text>
+
+  <rect class="d-box-accent" x="240" y="50" width="160" height="56" rx="8"/>
+  <text class="d-accent-text" x="320" y="74" text-anchor="middle">Queue</text>
+  <text class="d-sub" x="320" y="92" text-anchor="middle">BullMQ in Redis</text>
+
+  <rect class="d-box" x="500" y="20" width="120" height="44" rx="8"/><text class="d-sub" x="560" y="47" text-anchor="middle">worker 1</text>
+  <rect class="d-box" x="500" y="92" width="120" height="44" rx="8"/><text class="d-sub" x="560" y="119" text-anchor="middle">worker 2</text>
+
+  <rect class="d-box" x="240" y="0" width="160" height="30" rx="6" transform="translate(0,118)"/>
+  <text class="d-sub" x="320" y="138" text-anchor="middle">cron scheduler</text>
+
+  <path class="d-line-accent" d="M140 78 H234"/><path class="d-arrow-accent" d="M240 78 l-9 -4.5 v9 z"/>
+  <text class="d-sub" x="188" y="70" text-anchor="middle">add job</text>
+  <path class="d-line" d="M400 70 L494 46"/><path class="d-arrow" d="M500 44 l-8 5.5 l-2 -8.5 z"/>
+  <path class="d-line" d="M400 86 L494 110"/><path class="d-arrow" d="M500 112 l-9.5 0.5 l2.5 -8.5 z"/>
+  <path class="d-line" d="M320 118 V112"/><path class="d-arrow" d="M320 106 l-4.5 9 h9 z"/>
+</svg>
+<figcaption>The API only drops a job in the queue. Workers do the slow part, and you can add more workers when the queue grows.</figcaption>
+</figure>
+<pre><code>import { Queue, Worker } from "bullmq";
+const connection = { host: "localhost", port: 6379 };
+
+// in the API
+const emailQueue = new Queue("email", { connection });
+await emailQueue.add("welcome", { userId: user.id },
+  { attempts: 3, backoff: { type: "exponential", delay: 5000 } });   // retry on failure
+
+// in a separate worker process (worker.ts)
+new Worker("email", async (job) =&gt; {
+  const user = await usersRepo.find(job.data.userId);
+  await mailer.send(user.email, "Welcome to Notes!");
+}, { connection });</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Workers run as a <b>separate process</b> (often a separate container), so heavy jobs never slow down the API.</li>
+<li>Set <b>retries</b> with backoff; failed jobs go to a "failed" list you can inspect and replay.</li>
+<li>Make jobs <b>idempotent</b>: running the same job twice must be safe (don't send two welcome emails). Store "already sent" flags.</li>
+<li>Pass <b>IDs</b> in the job, not whole objects; the data may change before the job runs.</li>
+<li>Bigger systems use RabbitMQ, AWS SQS or Kafka (Kafka is for huge event streams).</li>
+</ul>
+<div class="note"><b>Remember:</b> if a task takes more than about a second, or calls a slow outside service, move it to a queue.</div>
+</section>
+
+<section id="s17">
+<h3>17. Cron Jobs</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>cron job</b> is a task that runs automatically on a <b>schedule</b>: every night, every hour, every Monday. Nobody clicks a button; the clock starts it.</p>
+<p class="analogy">An alarm clock for your server. "Every night at 2 am: delete old trash, send the daily summary email, back up the database."</p>
+</div>
+<h4>Cron syntax: 5 fields</h4>
+<pre><code>┌ minute (0–59)
+│ ┌ hour (0–23)
+│ │ ┌ day of month (1–31)
+│ │ │ ┌ month (1–12)
+│ │ │ │ ┌ day of week (0–6, Sunday = 0)
+* * * * *
+
+0 2 * * *      every day at 02:00
+*/15 * * * *   every 15 minutes
+0 9 * * 1      every Monday at 09:00
+0 0 1 * *      on the 1st of every month at midnight</code></pre>
+<h4>Ways to run cron in a JS app</h4>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Option</th><th>How</th><th>Watch out</th></tr>
+<tr><td><b>node-cron</b></td><td>Schedule inside your Node process</td><td>Runs once <b>per server</b>: 3 servers = 3 runs</td></tr>
+<tr><td><b>BullMQ job scheduler</b></td><td>Redis makes sure each run happens once</td><td>Needs Redis + a worker</td></tr>
+<tr><td><b>Platform cron</b></td><td>Vercel Cron, GitHub Actions, Kubernetes CronJob, AWS EventBridge call your endpoint or script</td><td>Protect the endpoint with a secret</td></tr>
+<tr><td><b>Linux crontab</b></td><td>The server's own scheduler runs a script</td><td>Tied to one machine</td></tr>
+</table>
+</div>
+<pre><code>// simple: node-cron (fine for ONE server)
+import cron from "node-cron";
+cron.schedule("0 2 * * *", () =&gt; cleanupTrash(), { timezone: "Asia/Kolkata" });
+
+// safe with many servers: BullMQ job scheduler (runs once, wherever a worker is free)
+await maintenanceQueue.upsertJobScheduler(
+  "nightly-cleanup",
+  { pattern: "0 2 * * *" },
+  { name: "cleanup-trash" },
+);</code></pre>
+<div class="note"><b>Remember:</b> the classic cron bug: you scale to 3 servers and every nightly email goes out 3 times. Use one scheduler (BullMQ, platform cron) or a lock in Redis.</div>
+</section>
+
+<section id="s18">
+<h3>18. Real-time Features</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Normal HTTP is "ask, then get an answer". For chat, live cursors or notifications, the server needs to <b>push</b> updates to the browser without being asked.</p>
+<p class="analogy">HTTP is sending letters. A WebSocket is an open phone line: either side can talk at any time.</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Option</th><th>Direction</th><th>Use for</th></tr>
+<tr><td><b>Polling</b></td><td>Client asks every few seconds</td><td>Simple, low traffic</td></tr>
+<tr><td><b>SSE</b> (Server-Sent Events)</td><td>Server → client only</td><td>Notifications, AI text streaming</td></tr>
+<tr><td><b>WebSocket / Socket.IO</b></td><td>Both ways</td><td>Chat, collaborative editing, games</td></tr>
+</table>
+</div>
+<pre><code>import { Server } from "socket.io";
+import { createAdapter } from "@socket.io/redis-adapter";
+
+const io = new Server(httpServer, { cors: { origin: process.env.APP_URL } });
+io.adapter(createAdapter(pubClient, subClient));   // Redis: share events across servers
+
+io.on("connection", (socket) =&gt; {
+  socket.on("note:open", (noteId) =&gt; socket.join(`note:${noteId}`));
+});
+
+// after saving a note anywhere in the backend:
+io.to(`note:${note.id}`).emit("note:updated", note);</code></pre>
+<div class="note"><b>Remember:</b> with more than one server, a user on server A can't hear events from server B. A <b>Redis pub/sub adapter</b> connects them.</div>
+</section>
+
+<!-- ================= AI LAYER ================= -->
+<div class="part">Part 7 — The AI Layer</div>
+
+<section id="s19">
+<h3>19. Adding AI to Your App</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Most modern apps add AI features: summarise a note, answer questions, write a draft. Your <b>backend</b> calls an LLM (large language model) API, like Claude, and sends the answer to the frontend, often <b>streamed</b> word by word.</p>
+<p class="analogy">The LLM is an expert consultant on the phone. Your backend makes the call (it has the company phone and the bill), not each customer directly.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>Call the LLM from the <b>backend only</b>; the API key must never reach the browser.</li>
+<li><b>Stream</b> the answer (SSE) so users see text appear right away instead of waiting.</li>
+<li>Long or heavy AI jobs (summarise 500 notes) → put them in a <b>queue</b>.</li>
+<li>Add <b>rate limits</b> and usage limits per user, because AI calls cost money.</li>
+<li><b>RAG</b> (Retrieval-Augmented Generation): to answer questions about the user's own notes, first find the relevant notes (search or vector database, e.g. pgvector), then send them to the model with the question.</li>
+<li><b>Tool use</b>: the model can ask your code to run functions (e.g. "search_notes"). That's the idea MCP standardises (next topic).</li>
+</ul>
+<pre><code>// Express route that streams a Claude answer to the browser (SSE)
+import Anthropic from "@anthropic-ai/sdk";
+const client = new Anthropic();               // reads ANTHROPIC_API_KEY from env
+
+app.post("/api/notes/:id/summary", requireAuth, async (req, res) =&gt; {
+  const note = await notesService.getOwned(req.user.id, req.params.id);
+  res.setHeader("Content-Type", "text/event-stream");
+
+  const stream = client.messages.stream({
+    model: "claude-opus-5-5",
+    max_tokens: 64000,
+    messages: [{ role: "user", content: `Summarise this note in 3 bullet points:\n\n${note.body}` }],
+  });
+
+  for await (const event of stream) {
+    if (event.type === "content_block_delta" &amp;&amp; event.delta.type === "text_delta") {
+      res.write(`data: ${JSON.stringify(event.delta.text)}\n\n`);   // send each piece
+    }
+  }
+  res.end();
+});</code></pre>
+<div class="note"><b>Remember:</b> AI calls are slow, cost money, and can fail. Treat them like any outside service: backend only, timeouts, retries, limits, and a queue for big jobs.</div>
+</section>
+
+<section id="s20">
+<h3>20. MCP (Model Context Protocol)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>MCP</b> is an open standard that lets AI apps (like Claude, Claude Code, or your own AI agent) connect to outside <b>tools and data</b> in one common way. You write an <b>MCP server</b> once ("here are my tools: search_notes, create_note"), and any MCP-compatible AI app can use it.</p>
+<p class="analogy">MCP is like USB-C for AI. Before USB-C, every phone needed its own cable. With MCP, any AI app can plug into any tool that speaks MCP.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 160" role="img" aria-label="An MCP host, such as Claude Desktop or an IDE, runs an MCP client. The client connects to MCP servers for notes, GitHub and a database. Each server exposes tools, resources and prompts.">
+  <rect class="d-box-accent" x="20" y="40" width="170" height="80" rx="10"/>
+  <text class="d-accent-text" x="105" y="66" text-anchor="middle">Host (AI app)</text>
+  <text class="d-sub" x="105" y="86" text-anchor="middle">Claude, IDE, your agent</text>
+  <text class="d-sub" x="105" y="104" text-anchor="middle">contains an MCP client</text>
+
+  <rect class="d-fill-accent" x="390" y="10" width="230" height="40" rx="8"/>
+  <rect class="d-box-accent" x="390" y="10" width="230" height="40" rx="8"/>
+  <text class="d-accent-text" x="505" y="35" text-anchor="middle">MCP server: your Notes app</text>
+  <rect class="d-box" x="390" y="60" width="230" height="40" rx="8"/>
+  <text class="d-label" x="505" y="85" text-anchor="middle">MCP server: GitHub</text>
+  <rect class="d-box" x="390" y="110" width="230" height="40" rx="8"/>
+  <text class="d-label" x="505" y="135" text-anchor="middle">MCP server: database</text>
+
+  <path class="d-line-accent" d="M190 70 L384 32"/><path class="d-arrow-accent" d="M390 30 l-8 5.5 l-1.5 -8.5 z"/>
+  <path class="d-line" d="M190 80 H384"/><path class="d-arrow" d="M390 80 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M190 92 L384 128"/><path class="d-arrow" d="M390 130 l-9.5 0.5 l2 -8.5 z"/>
+  <text class="d-sub" x="290" y="150" text-anchor="middle">same protocol for every server</text>
+</svg>
+<figcaption>One AI app, many MCP servers. Each server tells the app what tools it offers.</figcaption>
+</figure>
+<h4>Key points</h4>
+<ul>
+<li><b>Host</b>: the AI app the user talks to. <b>Client</b>: the part of the host that connects to servers. <b>Server</b>: your program that offers capabilities.</li>
+<li>A server can offer three things:
+  <ul>
+  <li><b>Tools</b>: actions the model can call (<code>create_note</code>, <code>search_notes</code>).</li>
+  <li><b>Resources</b>: data the app can read (a note, a file).</li>
+  <li><b>Prompts</b>: ready-made prompt templates.</li>
+  </ul></li>
+<li><b>Transports</b>: <b>stdio</b> (the server runs on the user's machine as a local process) or <b>Streamable HTTP</b> (a remote server on the internet, with auth).</li>
+<li>Messages use <b>JSON-RPC</b>. The official TypeScript SDK is <code>@modelcontextprotocol/sdk</code>.</li>
+<li>In a full-stack app, an MCP server is usually a thin layer on top of your existing <b>services</b>, the same ones your REST API uses. It's just one more "front door", made for AI.</li>
+<li><b>Security</b>: the AI can call your tools, so apply the same auth, permissions, validation and rate limits as your API. Be careful with tools that delete or send things.</li>
+</ul>
+<pre><code>import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const server = new McpServer({ name: "notes", version: "1.0.0" });
+
+server.registerTool(
+  "search_notes",
+  {
+    title: "Search notes",
+    description: "Find the user's notes that match a search phrase",
+    inputSchema: { query: z.string() },
+  },
+  async ({ query }) =&gt; {
+    const notes = await notesService.search(query);      // reuse your normal service layer
+    return { content: [{ type: "text", text: JSON.stringify(notes) }] };
+  },
+);
+
+await server.connect(new StdioServerTransport());</code></pre>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Don't mix these up</th><th>Meaning</th></tr>
+<tr><td><b>MVC</b></td><td>Model–View–Controller: a way to organise your app's code (topic 4).</td></tr>
+<tr><td><b>MCP</b></td><td>Model Context Protocol: a standard for connecting AI apps to tools and data.</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> REST API = a door for your frontend. MCP server = a door for AI assistants. Both should call the same service layer behind them.</div>
+</section>
+
+<!-- ================= SHIPPING ================= -->
+<div class="part">Part 8 — Shipping</div>
+
+<section id="s21">
+<h3>21. Docker &amp; Docker Compose</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Docker</b> packs your app with everything it needs (Node version, packages, settings) into an <b>image</b>. A running image is a <b>container</b>. It runs the same on your laptop, your teammate's laptop and the server.</p>
+<p class="analogy">A shipping container: whatever is inside, every ship, crane and truck knows how to carry it. "It works on my machine" becomes "it works in the container, everywhere".</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Dockerfile</b>: the recipe to build your image.</li>
+<li><b>Image</b>: the built package. <b>Container</b>: a running copy of the image. <b>Registry</b>: where images are stored (Docker Hub, AWS ECR, GitHub GHCR).</li>
+<li><b>Docker Compose</b>: starts several containers together (API + worker + Postgres + Redis) with one command: <code>docker compose up</code>.</li>
+<li>Containers are throwaway; keep data in <b>volumes</b> or managed services.</li>
+<li>Use small base images (<code>node:22-alpine</code>) and multi-stage builds to keep images small.</li>
+</ul>
+<pre><code># Dockerfile
+FROM node:22-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+EXPOSE 3000
+CMD ["node", "dist/server.js"]</code></pre>
+<pre><code># docker-compose.yml
+services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    env_file: .env
+    depends_on: [db, redis]
+  worker:
+    build: .
+    command: ["node", "dist/worker.js"]   # same image, different start command
+    env_file: .env
+    depends_on: [db, redis]
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: example
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+volumes:
+  pgdata:</code></pre>
+<div class="note"><b>Remember:</b> one image, many roles. The API and the worker are often the same image started with a different command.</div>
+</section>
+
+<section id="s22">
+<h3>22. Deployment &amp; CI/CD</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Deployment</b> puts your app online. <b>CI/CD</b> (Continuous Integration / Continuous Delivery) is a robot that tests and deploys your code automatically every time you push to git.</p>
+<p class="analogy">CI/CD is a factory line: every new part (commit) is checked by machines (tests) before it is allowed into the finished product (production).</p>
+</div>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Where</th><th>Good for</th></tr>
+<tr><td><b>Vercel / Netlify</b></td><td>Next.js and frontends; zero setup, CDN included</td></tr>
+<tr><td><b>Render / Railway / Fly.io</b></td><td>APIs, workers, databases with little setup</td></tr>
+<tr><td><b>AWS / GCP / Azure</b></td><td>Full control at scale (ECS, Kubernetes, Lambda, RDS)</td></tr>
+<tr><td><b>Managed DB / Redis</b></td><td>Neon, Supabase, RDS (Postgres); Upstash, ElastiCache (Redis)</td></tr>
+</table>
+</div>
+<h4>A typical pipeline (GitHub Actions)</h4>
+<ol>
+<li>Push or open a pull request.</li>
+<li>Install, <b>lint</b>, <b>type-check</b>, run <b>tests</b>.</li>
+<li>Build the Docker image and push it to the registry.</li>
+<li>Run database <b>migrations</b>.</li>
+<li>Deploy to <b>staging</b>, check it, then to <b>production</b>.</li>
+</ol>
+<h4>Key points</h4>
+<ul>
+<li><b>Environments</b>: development → staging → production, each with its own database and secrets.</li>
+<li><b>Secrets</b> go in the platform's secret store, never in git.</li>
+<li><b>Reverse proxy</b> (Nginx, Caddy, or the cloud's load balancer): handles HTTPS and forwards traffic to your containers.</li>
+<li><b>Health check</b> endpoint (<code>/health</code>) so the platform knows when a container is ready or broken.</li>
+<li><b>Zero-downtime deploys</b>: start new containers, switch traffic, then stop old ones. Be able to <b>roll back</b> quickly.</li>
+</ul>
+<div class="note"><b>Remember:</b> if deploying is scary and manual, people deploy rarely and break more. Automate it so it's boring.</div>
+</section>
+
+<section id="s23">
+<h3>23. Scaling</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Scaling</b> means handling more users without the app getting slow or falling over.</p>
+<p class="analogy">A busy shop can buy a faster cashier machine (<b>vertical</b> scaling), or open more checkout counters (<b>horizontal</b> scaling). More counters scale much further.</p>
+</div>
+<h4>The usual order of steps</h4>
+<ol>
+<li><b>Measure first</b>: find the slow part (logs, metrics, slow-query log).</li>
+<li><b>Fix the database</b>: add indexes, fix N+1 queries, paginate.</li>
+<li><b>Cache</b> hot reads in Redis; serve static files from a CDN.</li>
+<li><b>Make API servers stateless</b> (sessions in Redis, files in S3), then run several behind a <b>load balancer</b>; autoscale on CPU or requests.</li>
+<li><b>Move slow work to queues</b> and add more workers as needed.</li>
+<li><b>Scale the database</b>: read replicas, connection pooling, and later partitioning/sharding.</li>
+<li><b>Split services</b> only for the parts that really need separate scaling.</li>
+</ol>
+<div class="note"><b>Remember:</b> <b>stateless</b> servers are the key to horizontal scaling. If any server can handle any request, you can just add more servers.</div>
+</section>
+
+<section id="s24">
+<h3>24. Monitoring &amp; Security</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Monitoring</b> tells you what your app is doing in production, and warns you before users complain. <b>Security</b> keeps attackers and mistakes from hurting users.</p>
+<p class="analogy">Monitoring is the dashboard and warning lights in a car. Security is the locks, the seatbelts and the airbags.</p>
+</div>
+<h4>The three pillars of observability</h4>
+<ul>
+<li><b>Logs</b>: what happened (structured JSON logs with pino, with a request ID).</li>
+<li><b>Metrics</b>: numbers over time: requests per second, error rate, latency (p95), queue length.</li>
+<li><b>Traces</b>: one request's path across services (OpenTelemetry).</li>
+<li>Tools: Sentry (errors), Grafana/Prometheus, Datadog, the cloud's own monitoring. Set <b>alerts</b> on error rate and latency.</li>
+</ul>
+<h4>Security checklist</h4>
+<ul>
+<li>HTTPS everywhere; security headers (helmet); strict CORS.</li>
+<li>Hash passwords; httpOnly cookies; short-lived tokens.</li>
+<li>Validate every input (Zod); use the ORM or parameterised queries (stops <b>SQL injection</b>).</li>
+<li>Escape output; React does it by default (stops <b>XSS</b>). SameSite cookies or CSRF tokens (stop <b>CSRF</b>).</li>
+<li>Check <b>ownership</b> on every request ("is this note yours?").</li>
+<li>Rate limit logins and expensive endpoints.</li>
+<li>Secrets in env/secret stores, never in git or the frontend; keep dependencies updated (<code>npm audit</code>, Dependabot).</li>
+</ul>
+<div class="note"><b>Remember:</b> you can't fix what you can't see. Add logging, error tracking and a health check on day one.</div>
+</section>
+
+<!-- ================= PUT IT TOGETHER ================= -->
+<div class="part">Part 9 — Put It Together</div>
+
+<section id="s25">
+<h3>25. Example: Design a Notes SaaS</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Let's use every piece above to design one real product: a notes app where users write notes, share them, get AI summaries, and receive a daily digest email.</p>
+<p class="analogy">This is the answer you would sketch on a whiteboard in a system design interview.</p>
+</div>
+<h4>1. Requirements</h4>
+<ul>
+<li>Sign up / log in (email + Google). Create, edit, search and delete notes. Share a note with others.</li>
+<li>Live updates when a shared note is edited. Upload images into notes.</li>
+<li>"Summarise with AI" button. Daily digest email at 8 am. Free plan limited to 50 notes.</li>
+</ul>
+<h4>2. Choices and why</h4>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Need</th><th>Choice</th><th>Why</th></tr>
+<tr><td>Web app</td><td>Next.js + React + TanStack Query</td><td>Fast pages, SEO for public shared notes</td></tr>
+<tr><td>API</td><td>NestJS (or Express) as a <b>modular monolith</b></td><td>Simple to start, clear modules</td></tr>
+<tr><td>Data</td><td>PostgreSQL + Prisma</td><td>Users, notes and shares are relational</td></tr>
+<tr><td>Search</td><td>Postgres full-text search</td><td>Good enough at first; Elasticsearch later if needed</td></tr>
+<tr><td>Cache &amp; sessions</td><td>Redis</td><td>Fast note lists, sessions, rate limits</td></tr>
+<tr><td>Live edits</td><td>Socket.IO + Redis adapter</td><td>Push updates to everyone viewing a note</td></tr>
+<tr><td>Images</td><td>S3/R2 + CDN, presigned uploads</td><td>Files never pass through the API</td></tr>
+<tr><td>AI summary, emails</td><td>BullMQ queue + worker</td><td>Slow work stays out of requests</td></tr>
+<tr><td>Daily digest</td><td>BullMQ job scheduler <code>0 8 * * *</code></td><td>Runs once even with many servers</td></tr>
+<tr><td>AI assistants</td><td>MCP server over the notes service</td><td>Users can search notes from Claude</td></tr>
+<tr><td>Ship</td><td>Docker, GitHub Actions, Render/AWS</td><td>Same image everywhere, automatic deploys</td></tr>
+</table>
+</div>
+<h4>3. Folder structure (monorepo)</h4>
+<pre><code>notes-saas/
+├── apps/
+│   ├── web/          # Next.js frontend
+│   ├── api/          # NestJS/Express API (modules: auth, notes, sharing, billing)
+│   ├── worker/       # BullMQ workers + schedulers
+│   └── mcp/          # MCP server
+├── packages/
+│   ├── db/           # Prisma schema + client
+│   ├── shared/       # Zod schemas and types used by web AND api
+│   └── ui/           # shared React components
+├── docker-compose.yml
+└── .github/workflows/ci.yml</code></pre>
+<h4>4. Key flows</h4>
+<ul>
+<li><b>Open notes list</b>: web → API (auth middleware) → Redis (hit?) → Postgres → cache it → JSON → React.</li>
+<li><b>Edit a shared note</b>: API saves to Postgres → deletes the cache key → Socket.IO emits <code>note:updated</code> to the note's room → other viewers' screens update.</li>
+<li><b>Summarise</b>: API adds an <code>ai-summary</code> job → replies "processing" → worker calls the LLM → saves the summary → pushes it via Socket.IO.</li>
+<li><b>Daily digest</b>: scheduler adds a job at 08:00 → worker finds active users → adds one email job per user → email workers send them, with retries.</li>
+<li><b>Free plan limit</b>: the notes <b>service</b> checks the count before creating; never trust the frontend for this.</li>
+</ul>
+<h4>5. When it grows</h4>
+<ul>
+<li>More users → more API containers behind the load balancer, more workers, a Postgres read replica.</li>
+<li>Search gets slow → move search to a dedicated engine (Elasticsearch / Meilisearch), kept in sync by events.</li>
+<li>Billing team needs its own release cycle → split billing into its own service, talking through events.</li>
+</ul>
+<div class="note"><b>Remember:</b> in the interview, go in this order: requirements → high-level boxes → data model → key flows → scaling and trade-offs.</div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="glossary">
+<h3>Glossary</h3>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Term</th><th>In one line</th></tr>
+<tr><td>Frontend / Backend</td><td>Code in the browser / code on the server.</td></tr>
+<tr><td>API</td><td>The menu of requests the backend accepts.</td></tr>
+<tr><td>REST / GraphQL</td><td>URL-per-resource API / one endpoint where the client picks the fields.</td></tr>
+<tr><td>Middleware</td><td>A step that runs before the route handler: auth, logging, limits.</td></tr>
+<tr><td>MVC</td><td>Model (data), View (screen), Controller (go-between).</td></tr>
+<tr><td>Controller / Service / Repository</td><td>HTTP layer / business rules / database access.</td></tr>
+<tr><td>Monolith</td><td>One app, one deploy.</td></tr>
+<tr><td>Modular monolith</td><td>One deploy, but strict internal modules.</td></tr>
+<tr><td>Microservices</td><td>Many small apps, each deployed and scaled on its own.</td></tr>
+<tr><td>API gateway</td><td>Single front door that routes to services.</td></tr>
+<tr><td>ORM</td><td>Write DB queries in code (Prisma, Mongoose).</td></tr>
+<tr><td>Migration</td><td>Versioned change to the database structure.</td></tr>
+<tr><td>Redis</td><td>In-memory store for cache, sessions, queues, pub/sub.</td></tr>
+<tr><td>Cache-aside / TTL</td><td>Check cache, else DB then fill cache / how long a cached value lives.</td></tr>
+<tr><td>CDN</td><td>Servers worldwide that serve copies of your static files.</td></tr>
+<tr><td>Queue / Worker</td><td>A list of jobs / a process that does them in the background.</td></tr>
+<tr><td>Cron job</td><td>A task that runs on a schedule.</td></tr>
+<tr><td>WebSocket / SSE</td><td>Two-way live connection / server-to-client stream.</td></tr>
+<tr><td>Idempotent</td><td>Safe to run twice with the same result.</td></tr>
+<tr><td>RAG</td><td>Find relevant data first, then give it to the LLM with the question.</td></tr>
+<tr><td>MCP</td><td>Standard way for AI apps to use tools and data (MCP servers).</td></tr>
+<tr><td>Docker image / container</td><td>Packaged app / a running copy of it.</td></tr>
+<tr><td>Docker Compose</td><td>Run several containers together from one file.</td></tr>
+<tr><td>CI/CD</td><td>Automatic test and deploy on every push.</td></tr>
+<tr><td>Load balancer</td><td>Spreads traffic across several servers.</td></tr>
+<tr><td>Stateless</td><td>The server keeps no user data in memory between requests.</td></tr>
+<tr><td>Horizontal / vertical scaling</td><td>More machines / a bigger machine.</td></tr>
+</table>
+</div>
+</section>
+
+<section id="rev">
+<h3>Quick Revision</h3>
+<p>Short answers to common full-stack and system-design questions. Give the simple answer first, then an example.</p>
+<h4>Architecture</h4>
+<ul>
+<li><b>Walk me through what happens when a user clicks "Save".</b> Request → load balancer → middleware (auth, validation) → controller → service → database → invalidate cache → response → UI update.</li>
+<li><b>Monolith or microservices?</b> Start with a modular monolith; split a service out when it needs separate scaling, deploys or teams.</li>
+<li><b>What is MVC?</b> Model = data, View = UI, Controller = handles input and connects the two.</li>
+<li><b>Why separate controller, service and repository?</b> One job each, easier to test and to change.</li>
+<li><b>Sync vs async communication?</b> Need the answer now → REST/gRPC. Can happen later → queue/events.</li>
+</ul>
+<h4>Backend &amp; data</h4>
+<ul>
+<li><b>What is middleware?</b> A function that runs before the handler and can modify the request or stop it.</li>
+<li><b>Sessions or JWT?</b> Sessions: easy to revoke, server stores state. JWT: stateless, hard to revoke. Store either in httpOnly cookies on the web.</li>
+<li><b>SQL or NoSQL?</b> Relational data and transactions → PostgreSQL. Very flexible documents → MongoDB.</li>
+<li><b>When would you add Redis?</b> When the same slow read happens often, or for sessions, rate limiting and queues.</li>
+<li><b>How do you keep the cache correct?</b> TTL on every key, and delete the key whenever the data changes.</li>
+<li><b>Where do user uploads go?</b> Object storage (S3) via presigned URLs, served by a CDN; the DB stores only the key.</li>
+</ul>
+<h4>Background, real-time &amp; AI</h4>
+<ul>
+<li><b>Why use a queue?</b> To answer users fast and do slow work (email, AI, PDFs) in workers with retries.</li>
+<li><b>Cron job with many servers?</b> Use a single scheduler (BullMQ job scheduler, platform cron) or a Redis lock, or it runs once per server.</li>
+<li><b>WebSocket vs SSE vs polling?</b> Two-way live / server push only / ask repeatedly.</li>
+<li><b>How do you scale WebSockets across servers?</b> A Redis pub/sub adapter so all servers share events.</li>
+<li><b>Where should LLM calls happen?</b> On the backend, with streaming, rate limits, and a queue for big jobs.</li>
+<li><b>What is MCP?</b> An open protocol so AI apps can use your tools and data through an MCP server.</li>
+</ul>
+<h4>Shipping</h4>
+<ul>
+<li><b>Why Docker?</b> The same package runs everywhere; no "works on my machine".</li>
+<li><b>What does a CI/CD pipeline do?</b> Lint, test, build, migrate, deploy, automatically on every push.</li>
+<li><b>How do you scale an API?</b> Make it stateless, put several instances behind a load balancer, cache, and move slow work to queues.</li>
+<li><b>How do you know production is healthy?</b> Logs, metrics, traces, error tracking and alerts.</li>
+</ul>
+</section>
+
+<section id="road">
+<h3>Learning Path</h3>
+<p>Build one real project and add one layer at a time. Each step adds one box to the big diagram in topic 1.</p>
+<ol>
+<li><b>JavaScript + TypeScript basics</b>: see the <a href="javascript.html">JavaScript notes</a>.</li>
+<li><b>React + Next.js</b>: pages, components, forms, TanStack Query. See <a href="react-nextjs.html">React &amp; Next.js</a>.</li>
+<li><b>Node + Express</b>: routes, middleware, error handling. See <a href="node-express.html">Node.js &amp; Express</a>.</li>
+<li><b>PostgreSQL + Prisma</b>: schema, migrations, indexes. See <a href="databases.html">Databases</a>.</li>
+<li><b>Auth</b>: sessions or JWT in httpOnly cookies, then Google login.</li>
+<li><b>Docker Compose</b>: run API + Postgres + Redis locally with one command.</li>
+<li><b>Redis</b>: cache one slow endpoint, add rate limiting.</li>
+<li><b>BullMQ</b>: send emails from a worker; add one scheduled (cron) job.</li>
+<li><b>Real-time</b>: live updates with Socket.IO.</li>
+<li><b>AI</b>: a streamed "summarise" feature, then an MCP server for your app.</li>
+<li><b>Deploy</b>: GitHub Actions → Docker → Render/AWS, with logs and Sentry.</li>
+<li><b>System design</b>: practise drawing designs like topic 25. See <a href="system-design.html">System Design</a>.</li>
+</ol>
+<div class="note"><b>Remember:</b> one deployed project with login, a database, a cache, a background job and tests teaches more than ten tutorials.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>
