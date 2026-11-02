@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js Developer (JD) — Interview Questions</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>Node.js &amp; JavaScript</h2>
+  <nav>
+    <a href="#s1">1 · Node.js Core &amp; Async <span class="rm-n">Q1–10</span></a>
+    <a href="#s2">2 · JavaScript &amp; TypeScript <span class="rm-n">Q11–19</span></a>
+  </nav>
+
+  <h2>Frameworks &amp; APIs</h2>
+  <nav>
+    <a href="#s3">3 · Express.js <span class="rm-n">Q20–25</span></a>
+    <a href="#s4">4 · NestJS <span class="rm-n">Q26–29</span></a>
+    <a href="#s5">5 · REST &amp; GraphQL <span class="rm-n">Q30–38</span></a>
+  </nav>
+
+  <h2>Databases</h2>
+  <nav>
+    <a href="#s6">6 · MySQL <span class="rm-n">Q39–49</span></a>
+    <a href="#s7">7 · MongoDB &amp; Redis <span class="rm-n">Q50–57</span></a>
+  </nav>
+
+  <h2>PHP Legacy</h2>
+  <nav>
+    <a href="#s8">8 · PHP for Legacy Systems <span class="rm-n">Q58–65</span></a>
+  </nav>
+
+  <h2>Quality &amp; Security</h2>
+  <nav>
+    <a href="#s9">9 · Testing <span class="rm-n">Q66–72</span></a>
+    <a href="#s10">10 · Security <span class="rm-n">Q73–80</span></a>
+  </nav>
+
+  <h2>Architecture &amp; DevOps</h2>
+  <nav>
+    <a href="#s11">11 · Performance &amp; Scale <span class="rm-n">Q81–85</span></a>
+    <a href="#s12">12 · Microservices &amp; Patterns <span class="rm-n">Q86–91</span></a>
+    <a href="#s13">13 · Docker &amp; Kubernetes <span class="rm-n">Q92–95</span></a>
+  </nav>
+
+  <h2>Working Style</h2>
+  <nav>
+    <a href="#s14">14 · Git, Debugging, Teamwork <span class="rm-n">Q96–100</span></a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><span>Node.js Developer (2–3 yrs)</span></li><li><span aria-current="page">Interview Questions</span></li></ol></nav>
+<header class="top">
+  <h1>Node.js Developer — JD Interview Prep</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="../interview-questions/node-express.html">Node Q&amp;A</a>
+    <a class="ghost-link" href="../interview-questions/php.html">PHP Q&amp;A</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">100 likely questions for a <b>Node.js Developer (2–3 years)</b> role, built from the job description: Node.js and async, JavaScript/TypeScript, Express and NestJS, REST and GraphQL, MySQL, MongoDB and Redis, legacy PHP, testing, security, microservices, Docker and Kubernetes. Short answers in simple words, the way you'd say them in the room. Tap a question to reveal the answer.</p>
+<div class="note"><b>Short on time?</b> The JD stresses <b>MySQL (Q39–49)</b>, <b>async Node (Q1–10)</b>, <b>REST APIs (Q30–38)</b> and <b>PHP legacy (Q58–65)</b>. Do those first, then testing and security.</div>
+<div class="qa-tools">
+  <button class="ghost" id="toggleAll">Expand all</button>
+  <span class="count" id="qaCount"></span>
+</div>
+
+<div class="part">Part 1 — Node.js &amp; JavaScript</div>
+
+<section id="s1">
+<h3>1. Node.js Core &amp; Async</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>1. What is Node.js, and why would you use it for a backend?</summary>
+<div class="answer">
+<p>Node.js is a runtime that lets me run JavaScript on the server. It uses Chrome's V8 engine to run the code and a library called libuv for things like files, network and timers.</p>
+<p>I use it because it handles many requests at once very well when the work is mostly waiting: database calls, API calls, file reads. It's also one language for frontend and backend, and npm has a package for almost everything.</p>
+<p class="tip"><b>Interviewers look for:</b> "runtime, not a language or framework", and that Node is great for I/O-heavy work, not CPU-heavy work.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>2. What is the event loop?</summary>
+<div class="answer">
+<p>JavaScript in Node runs on one main thread. The event loop is what keeps that thread busy. When I start slow work like a DB query, Node hands it off and moves on. When the work is done, its callback is put in a queue, and the event loop runs it as soon as the main thread is free.</p>
+<p>So one thread can serve thousands of users, because it never sits and waits.</p>
+<p class="tip"><b>Interviewers look for:</b> one thread, hand off slow work, run callbacks when ready. Bonus: microtasks (promises) run before timers.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>3. What does "non-blocking I/O" mean?</summary>
+<div class="answer">
+<p>It means Node doesn't stop and wait for input/output, like reading a file or calling a database. It starts the operation and continues with other code. The result comes back later through a callback, a promise or <code>await</code>.</p>
+<pre><code>const fs = require("node:fs/promises");
+
+console.log("start");
+fs.readFile("big.txt", "utf8").then(() =&gt; console.log("file read"));
+console.log("not waiting");
+// start → not waiting → file read</code></pre>
+<p>The opposite is blocking code like <code>fs.readFileSync</code>, which stops everything until the file is read.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>4. How did async code move from callbacks to promises to async/await?</summary>
+<div class="answer">
+<p>First we had <b>callbacks</b>: pass a function to run later. With many steps they nest deeply ("callback hell") and error handling is messy.</p>
+<p>Then <b>promises</b>: an object for a future value, so I can chain <code>.then()</code> and handle errors once with <code>.catch()</code>.</p>
+<p>Now <b>async/await</b>: it's built on promises but reads like normal top-to-bottom code, and I use <code>try/catch</code> for errors.</p>
+<pre><code>async function getOrder(id) {
+  const order = await db.orders.findById(id);
+  const user = await db.users.findById(order.userId);
+  return { order, user };
+}</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>5. What's the difference between <code>Promise.all</code> and <code>Promise.allSettled</code>?</summary>
+<div class="answer">
+<p><code>Promise.all</code> runs promises in parallel and fails as soon as <b>one</b> fails. I use it when I need all results, like loading a user and their orders together.</p>
+<p><code>Promise.allSettled</code> waits for <b>all</b> of them and tells me which passed and which failed. I use it when partial success is fine, like sending emails to 50 people.</p>
+<pre><code>const results = await Promise.allSettled([Promise.resolve(1), Promise.reject(new Error("x"))]);
+console.log(results.map(r =&gt; r.status));   // [ 'fulfilled', 'rejected' ]</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>6. How do you handle errors in async code?</summary>
+<div class="answer">
+<p>With async/await I wrap the code in <code>try/catch</code>. With promises I add <code>.catch()</code>. In Express I pass errors to one central error middleware, so every error gets the same clean response.</p>
+<p>I also make sure no promise is left without handling. An unhandled rejection crashes the process in modern Node. I add a <code>process.on("unhandledRejection")</code> logger as a last safety net, then let the process restart.</p>
+<pre><code>try {
+  const user = await userService.create(data);
+  res.status(201).json(user);
+} catch (err) {
+  next(err);   // goes to the error middleware
+}</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>7. What's the difference between <code>process.nextTick</code>, promises and <code>setImmediate</code>?</summary>
+<div class="answer">
+<p><code>process.nextTick</code> runs right after the current code finishes, even before promise callbacks. Promise callbacks (microtasks) run next. <code>setImmediate</code> runs later, in the "check" phase of the event loop, after I/O.</p>
+<pre><code>setImmediate(() =&gt; console.log("immediate"));
+Promise.resolve().then(() =&gt; console.log("promise"));
+process.nextTick(() =&gt; console.log("nextTick"));
+console.log("sync");
+// sync → nextTick → promise → immediate</code></pre>
+<p>In real code I rarely need <code>nextTick</code>. Too many of them can starve the event loop.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>8. What are streams, and when would you use them?</summary>
+<div class="answer">
+<p>A stream processes data in small chunks instead of loading it all into memory. I use streams for big files, CSV exports, file uploads and proxying responses.</p>
+<p>For example, sending a 2 GB file with streams uses a few MB of memory, not 2 GB. <code>pipeline</code> also handles errors and backpressure (slowing down when the receiver is slow).</p>
+<pre><code>const { pipeline } = require("node:stream/promises");
+const fs = require("node:fs");
+const zlib = require("node:zlib");
+
+await pipeline(fs.createReadStream("logs.txt"), zlib.createGzip(), fs.createWriteStream("logs.txt.gz"));</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>9. When would you use cluster vs worker threads?</summary>
+<div class="answer">
+<p><b>Cluster</b> starts several copies of my Node app, one per CPU core, all sharing the same port. It's for handling more <b>requests</b>. Today I usually let PM2, Docker or Kubernetes run multiple copies instead.</p>
+<p><b>Worker threads</b> run heavy JavaScript (image processing, big calculations, PDF generation) on another thread inside the same app, so the main thread stays free for requests.</p>
+<p class="tip"><b>Interviewers look for:</b> cluster = more processes for more traffic; worker threads = offload CPU work.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>10. What blocks the event loop, and how do you avoid it?</summary>
+<div class="answer">
+<p>Anything long and synchronous blocks it: big loops, <code>JSON.parse</code> on huge payloads, sync file calls like <code>readFileSync</code> inside requests, heavy crypto like <code>bcrypt.hashSync</code>, or a bad regex. While it runs, every other user waits.</p>
+<p>To avoid it, I use async versions of functions, paginate big data, move CPU-heavy work to worker threads or a background queue, and monitor event-loop lag in production.</p>
+<pre><code>// ❌ blocks every request for the whole hash
+const hash = bcrypt.hashSync(password, 12);
+// ✅ runs in libuv's thread pool
+const hash2 = await bcrypt.hash(password, 12);</code></pre>
+</div>
+</details>
+</section>
+
+<section id="s2">
+<h3>2. JavaScript &amp; TypeScript</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>11. What's the difference between <code>var</code>, <code>let</code> and <code>const</code>?</summary>
+<div class="answer">
+<p><code>var</code> is function-scoped, can be redeclared, and is hoisted as <code>undefined</code>. <code>let</code> and <code>const</code> are block-scoped and can't be redeclared. <code>let</code> can be reassigned, <code>const</code> can't.</p>
+<p>I use <code>const</code> by default, <code>let</code> when a value must change, and I don't use <code>var</code> in new code.</p>
+<pre><code>const user = { name: "Asha" };
+user.name = "Ravi";   // ✅ allowed: changing the object's inside
+// user = {};         // ❌ TypeError: can't reassign a const</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>12. What is a closure?</summary>
+<div class="answer">
+<p>A closure is a function that remembers the variables from the place where it was created, even after that outer function has finished.</p>
+<pre><code>function makeCounter() {
+  let count = 0;
+  return () =&gt; ++count;
+}
+const next = makeCounter();
+next(); next();
+console.log(next());   // 3</code></pre>
+<p>In backend code I use closures for middleware factories like <code>requireRole("admin")</code>, for private state, and in helpers like debounce.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>13. How does <code>this</code> work in JavaScript?</summary>
+<div class="answer">
+<p><code>this</code> depends on <b>how a function is called</b>. Called as <code>obj.method()</code>, <code>this</code> is <code>obj</code>. Called as a plain function, it's <code>undefined</code> in strict mode. With <code>new</code>, it's the new object. <code>call</code>, <code>apply</code> and <code>bind</code> set it by hand.</p>
+<p>Arrow functions don't have their own <code>this</code>. They use the <code>this</code> of the code around them. That's why arrows are handy inside class methods and callbacks.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>14. Which ES6+ features do you use every day?</summary>
+<div class="answer">
+<p>Destructuring, spread/rest, arrow functions, template literals, async/await, optional chaining <code>?.</code>, nullish coalescing <code>??</code>, ES modules, <code>Map</code>/<code>Set</code>, and array methods like <code>map</code>, <code>filter</code> and <code>reduce</code>.</p>
+<pre><code>const { page = 1, limit = 20 } = req.query;
+const city = user?.address?.city ?? "Unknown";
+const updated = { ...task, status: "done" };</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>15. Why use TypeScript on a Node backend?</summary>
+<div class="answer">
+<p>TypeScript adds types to JavaScript. It catches mistakes before the code runs, like a typo in a field name or passing a string where a number is expected. Editors give better autocomplete, and refactoring is much safer in a big codebase.</p>
+<p>It compiles to normal JavaScript, so it runs anywhere Node runs. NestJS is built on TypeScript, and most new Node projects use it.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>16. What's the difference between <code>interface</code> and <code>type</code>?</summary>
+<div class="answer">
+<p>Both describe the shape of data, and for objects they're mostly interchangeable. <code>interface</code> can be extended and merged, so it's nice for object shapes and class contracts. <code>type</code> can also describe unions, tuples and more complex combinations.</p>
+<pre><code>interface User { id: number; name: string }
+type Status = "active" | "blocked";         // a union needs type
+type Admin = User &amp; { permissions: string[] };</code></pre>
+<p>My rule: <code>interface</code> for object shapes, <code>type</code> for unions and combinations. The important thing is to be consistent in the team.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>17. What are generics, in simple words?</summary>
+<div class="answer">
+<p>Generics let me write one function or type that works with many types while keeping the type information. It's like a box that remembers what you put inside.</p>
+<pre><code>type ApiResponse&lt;T&gt; = { data: T; error: string | null };
+
+function first&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+const n = first([1, 2, 3]);   // n is number | undefined</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>18. What's the difference between <code>unknown</code> and <code>any</code>?</summary>
+<div class="answer">
+<p><code>any</code> switches off type checking completely, so mistakes slip through. <code>unknown</code> also means "could be anything", but TypeScript forces me to check the type before using it. That makes it safe.</p>
+<p>I use <code>unknown</code> for things like <code>JSON.parse</code> results, request bodies and caught errors, then narrow it with a check or a validator like Zod.</p>
+<pre><code>function getMessage(err: unknown) {
+  return err instanceof Error ? err.message : String(err);
+}</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>19. How do you add types to an Express request, like <code>req.user</code>?</summary>
+<div class="answer">
+<p>Express doesn't know about my custom fields, so I extend its <code>Request</code> type once with declaration merging. Then <code>req.user</code> is typed everywhere.</p>
+<pre><code>// src/types/express.d.ts
+declare global {
+  namespace Express {
+    interface Request {
+      user?: { id: number; role: "admin" | "user" };
+    }
+  }
+}
+export {};</code></pre>
+<p>For body and query I use Express generics, or better, I validate with Zod and use the inferred type. That way the type and the runtime check always match.</p>
+</div>
+</details>
+</section>
+
+<!-- ================= FRAMEWORKS ================= -->
+<div class="part">Part 2 — Frameworks &amp; APIs</div>
+
+<section id="s3">
+<h3>3. Express.js</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>20. What is Express.js?</summary>
+<div class="answer">
+<p>Express is a small, popular web framework for Node. It gives me routing (which code runs for which URL and method), middleware, and easy helpers for requests and responses. It doesn't force a structure, so I decide how to organise the project.</p>
+<pre><code>const express = require("express");
+const app = express();
+app.use(express.json());
+app.get("/health", (req, res) =&gt; res.json({ ok: true }));
+app.listen(3000);</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>21. What is middleware in Express?</summary>
+<div class="answer">
+<p>Middleware is a function that runs between the request coming in and the final route handler. It gets <code>req</code>, <code>res</code> and <code>next</code>. It can read or change the request, end the response, or call <code>next()</code> to pass control on.</p>
+<p>Common examples are JSON body parsing, logging, CORS, auth checks and rate limiting. Order matters: they run in the order I register them.</p>
+<pre><code>function requireAuth(req, res, next) {
+  if (!req.headers.authorization) return res.status(401).json({ error: "Login required" });
+  next();
+}
+app.get("/orders", requireAuth, listOrders);</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>22. How does error-handling middleware work?</summary>
+<div class="answer">
+<p>It's a middleware with <b>four</b> arguments: <code>(err, req, res, next)</code>. Express knows it's an error handler because of those four arguments. I register it <b>last</b>, after all routes. Whenever code calls <code>next(err)</code> or throws, Express jumps straight to it.</p>
+<pre><code>app.use((err, req, res, next) =&gt; {
+  console.error(err);
+  res.status(err.status || 500).json({ error: err.expose ? err.message : "Something went wrong" });
+});</code></pre>
+<p>This gives every error the same response shape and keeps stack traces out of client responses.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>23. How do you structure an Express project?</summary>
+<div class="answer">
+<p>I split it into layers so each file has one job: <b>routes</b> map URLs, <b>controllers</b> handle the request and response, <b>services</b> hold business logic, and <b>models/repositories</b> talk to the database. I group them by feature, like <code>modules/orders/</code>.</p>
+<pre><code>src/
+├── app.js            express app + middleware
+├── server.js         starts listening
+├── config/           env settings
+├── middleware/       auth, errors, validation
+└── modules/orders/
+    ├── orders.routes.js
+    ├── orders.controller.js
+    ├── orders.service.js
+    └── orders.repository.js</code></pre>
+<p>This makes the code easier to test, because the service doesn't know about Express.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>24. How do you validate request data?</summary>
+<div class="answer">
+<p>I never trust input from the client. I validate the body, params and query with a schema library like Zod or Joi in a middleware, before the controller runs. Bad input gets a clear 400 response, and the rest of the code can trust the data.</p>
+<pre><code>const { z } = require("zod");
+const CreateOrder = z.object({ productId: z.number().int(), qty: z.number().int().min(1).max(10) });
+
+const validate = (schema) =&gt; (req, res, next) =&gt; {
+  const result = schema.safeParse(req.body);
+  if (!result.success) return res.status(400).json({ errors: result.error.issues });
+  req.body = result.data;
+  next();
+};
+router.post("/orders", validate(CreateOrder), createOrder);</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>25. What changed for async errors between Express 4 and Express 5?</summary>
+<div class="answer">
+<p>In Express 4, if an <code>async</code> route handler threw an error or a promise rejected, Express didn't catch it. The request just hung, or the process got an unhandled rejection. So we wrapped handlers with a helper, or used the <code>express-async-errors</code> package.</p>
+<p>Express 5 catches rejected promises from async handlers automatically and sends them to the error middleware. So the wrapper isn't needed any more.</p>
+<pre><code>// Express 4 helper
+const asyncHandler = (fn) =&gt; (req, res, next) =&gt; Promise.resolve(fn(req, res, next)).catch(next);
+router.get("/orders/:id", asyncHandler(getOrder));</code></pre>
+</div>
+</details>
+</section>
+
+<section id="s4">
+<h3>4. NestJS</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>26. What is NestJS, and how is it different from Express?</summary>
+<div class="answer">
+<p>NestJS is a Node framework built with TypeScript. Under the hood it uses Express (or Fastify), but it adds a fixed structure: modules, controllers, services and dependency injection, a lot like Spring or Angular.</p>
+<p>Express gives freedom and is quick for small APIs. Nest gives structure, which helps big apps and big teams stay consistent. It also has built-in support for validation, guards, testing, microservices and GraphQL.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>27. What are modules, controllers and providers in NestJS?</summary>
+<div class="answer">
+<p>A <b>module</b> groups one feature, like <code>OrdersModule</code>. A <b>controller</b> handles incoming requests and routes. A <b>provider</b> (usually a service) holds the business logic and can be injected wherever it's needed.</p>
+<pre><code>@Controller("orders")
+export class OrdersController {
+  constructor(private readonly orders: OrdersService) {}
+
+  @Get(":id")
+  findOne(@Param("id", ParseIntPipe) id: number) {
+    return this.orders.findOne(id);
+  }
+}</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>28. What is dependency injection, and why does Nest use it?</summary>
+<div class="answer">
+<p>Dependency injection means a class doesn't create the things it needs. It just asks for them in its constructor, and the framework provides them. In the example above, <code>OrdersController</code> asks for <code>OrdersService</code>, and Nest creates and passes it in.</p>
+<p>The benefit is loose coupling. In tests I can give a fake service instead of the real one, and I can swap implementations without changing the class.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>29. What are guards, pipes and interceptors in NestJS?</summary>
+<div class="answer">
+<p>They're hooks that run around a route handler, each with one job:</p>
+<div class="table-wrap"><table>
+<tr><th>Piece</th><th>Job</th><th>Example</th></tr>
+<tr><td><b>Guard</b></td><td>Decide if the request is allowed</td><td>JWT auth guard, roles guard</td></tr>
+<tr><td><b>Pipe</b></td><td>Validate or transform input</td><td><code>ParseIntPipe</code>, <code>ValidationPipe</code> with DTOs</td></tr>
+<tr><td><b>Interceptor</b></td><td>Run code before and after the handler</td><td>Logging, timing, reshaping the response, caching</td></tr>
+<tr><td><b>Exception filter</b></td><td>Turn errors into responses</td><td>One error format for the whole API</td></tr>
+</table></div>
+<p>Order for a request: middleware → guards → interceptors (before) → pipes → handler → interceptors (after) → exception filters if something fails.</p>
+</div>
+</details>
+</section>
+
+<section id="s5">
+<h3>5. REST APIs &amp; GraphQL</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>30. What makes an API RESTful?</summary>
+<div class="answer">
+<p>A REST API treats data as <b>resources</b> with clear URLs, like <code>/users/42/orders</code>. It uses HTTP methods for actions (GET, POST, PUT, PATCH, DELETE), proper status codes, and JSON. It's <b>stateless</b>: every request carries all it needs, like the auth token, so any server can handle it.</p>
+<p>Good habits: nouns in URLs (not <code>/getOrders</code>), plural names, a consistent error format, and versioning.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>31. What are the main HTTP methods, and which ones are idempotent?</summary>
+<div class="answer">
+<p>GET reads, POST creates, PUT replaces, PATCH updates part of something, and DELETE removes.</p>
+<p><b>Idempotent</b> means doing it twice has the same effect as doing it once. GET, PUT and DELETE are idempotent. POST is not: sending it twice can create two orders. For payments I use an <b>idempotency key</b> header so a retry doesn't charge twice.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>32. Which HTTP status codes do you use most?</summary>
+<div class="answer">
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Meaning</th></tr>
+<tr><td>200 / 201 / 204</td><td>OK / created / done, nothing to return</td></tr>
+<tr><td>400</td><td>Bad input (validation failed)</td></tr>
+<tr><td>401 / 403</td><td>Not logged in / logged in but not allowed</td></tr>
+<tr><td>404</td><td>Not found</td></tr>
+<tr><td>409</td><td>Conflict, like an email that already exists</td></tr>
+<tr><td>422</td><td>Valid format but breaks a business rule (some teams use 400)</td></tr>
+<tr><td>429</td><td>Too many requests (rate limited)</td></tr>
+<tr><td>500 / 502 / 503</td><td>Server error / bad upstream / temporarily unavailable</td></tr>
+</table></div>
+<p class="tip"><b>Interviewers look for:</b> a clear 401 vs 403 difference.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>33. How do you version an API?</summary>
+<div class="answer">
+<p>The most common way is in the URL: <code>/api/v1/orders</code>. When I need a breaking change, like renaming or removing a field, I release <code>/api/v2</code> and keep v1 running until mobile apps and partners have moved.</p>
+<p>Adding a new optional field isn't breaking, so it doesn't need a new version. Other options are a header (<code>Accept-Version</code>), but URL versioning is the simplest to see and debug.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>34. How do you paginate a list endpoint?</summary>
+<div class="answer">
+<p>Never return all rows. I use either <b>offset</b> pagination (<code>?page=3&amp;limit=20</code>), which is simple and lets users jump to a page, or <b>cursor</b> pagination (<code>?after=last_id</code>), which stays fast on huge tables and doesn't skip or repeat rows when new data arrives.</p>
+<pre><code>-- offset: slow on page 5000, because MySQL still reads all skipped rows
+SELECT * FROM orders ORDER BY id DESC LIMIT 20 OFFSET 100000;
+
+-- cursor: uses the index, fast on any page
+SELECT * FROM orders WHERE id &lt; 98123 ORDER BY id DESC LIMIT 20;</code></pre>
+<p>I always cap <code>limit</code>, say at 100.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>35. How do you call third-party APIs safely?</summary>
+<div class="answer">
+<p>I treat them as unreliable. I always set a <b>timeout</b>, so a slow partner doesn't hang my requests. I <b>retry</b> only safe calls, with growing delays (exponential backoff). I keep API keys in environment variables, log failures, and wrap the SDK in my own service class so the rest of the code doesn't depend on it directly.</p>
+<pre><code>const res = await fetch("https://api.partner.com/rates", {
+  headers: { Authorization: `Bearer ${process.env.PARTNER_KEY}` },
+  signal: AbortSignal.timeout(5000),   // give up after 5 seconds
+});
+if (!res.ok) throw new Error(`Partner API failed: ${res.status}`);</code></pre>
+<p>For slow work, like sending an SMS, I put it in a background queue so the user doesn't wait.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>36. What is a webhook, and how do you handle one safely?</summary>
+<div class="answer">
+<p>A webhook is the opposite of calling an API: the other service calls <b>my</b> URL when something happens, like "payment succeeded" from Razorpay or Stripe.</p>
+<p>To handle it safely I: verify the <b>signature</b> using the shared secret, so nobody can fake it; reply <b>200 quickly</b> and do the heavy work in a queue; and make it <b>idempotent</b> by storing the event ID, because providers can send the same event more than once.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>37. GraphQL vs REST: what's the difference?</summary>
+<div class="answer">
+<p>REST has many endpoints and each returns a fixed shape. GraphQL has <b>one</b> endpoint, and the client asks for exactly the fields it needs in a query. That avoids getting too much data (over-fetching) or making several calls (under-fetching).</p>
+<pre><code>query {
+  user(id: 42) { name orders(last: 3) { id total } }
+}</code></pre>
+<p>REST is simpler, easy to cache over HTTP, and great for public APIs. GraphQL fits when many clients (web, mobile) need different shapes of related data. It needs extra care with caching, query depth limits and performance.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>38. What is the N+1 problem in GraphQL, and how does DataLoader fix it?</summary>
+<div class="answer">
+<p>If a query asks for 50 orders and each order's customer, a simple resolver runs 1 query for the orders, then 50 more queries, one per customer. That's N+1, and it gets slow fast.</p>
+<p><b>DataLoader</b> collects all the customer IDs requested in the same tick and loads them in <b>one</b> batched query. It also caches them for that request.</p>
+<pre><code>const customerLoader = new DataLoader(async (ids) =&gt; {
+  const rows = await db.query("SELECT * FROM customers WHERE id IN (?)", [ids]);
+  const byId = new Map(rows.map(r =&gt; [r.id, r]));
+  return ids.map(id =&gt; byId.get(id));   // same order as the ids
+});
+// resolver: customer: (order) =&gt; customerLoader.load(order.customerId)</code></pre>
+<p>I create a new loader per request, so one user's cache never leaks to another.</p>
+</div>
+</details>
+</section>
+
+<!-- ================= DATABASES ================= -->
+<div class="part">Part 3 — Databases</div>
+
+<section id="s6">
+<h3>6. MySQL</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>39. What are the types of JOIN?</summary>
+<div class="answer">
+<p><b>INNER JOIN</b> returns only rows that match in both tables. <b>LEFT JOIN</b> returns all rows from the left table, with NULLs where there's no match on the right. <b>RIGHT JOIN</b> is the mirror. <b>CROSS JOIN</b> pairs every row with every row. MySQL has no FULL OUTER JOIN, but I can get one by combining a LEFT and a RIGHT JOIN with <code>UNION</code>.</p>
+<pre><code>-- every customer, even those with no orders
+SELECT c.name, COUNT(o.id) AS orders
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name;</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>40. What is an index, and how does it work?</summary>
+<div class="answer">
+<p>An index is like the index at the back of a book. Without it, MySQL reads every row to find matches (a full table scan). With it, MySQL jumps straight to the right rows.</p>
+<p>InnoDB indexes are <b>B-trees</b>: sorted trees, so lookups, ranges and sorting are fast. The primary key is the table itself (a clustered index). Other indexes store the column value plus the primary key.</p>
+<p>The cost: indexes use disk space and make INSERT/UPDATE a bit slower, so I add them for real query patterns, not on every column.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>41. What is a composite index, and what is the leftmost-prefix rule?</summary>
+<div class="answer">
+<p>A composite index covers several columns in a fixed order, like <code>(customer_id, status, created_at)</code>. MySQL can use it only from the <b>left</b>: for <code>customer_id</code>, or <code>customer_id + status</code>, or all three. It can't use it for <code>status</code> alone.</p>
+<pre><code>CREATE INDEX idx_orders_cust_status_date ON orders (customer_id, status, created_at);
+
+-- ✅ uses the index
+SELECT * FROM orders WHERE customer_id = 7 AND status = 'paid' ORDER BY created_at DESC;
+-- ❌ can't use it (skips the first column)
+SELECT * FROM orders WHERE status = 'paid';</code></pre>
+<p>Rule of thumb: put equality columns first, then the range or sort column.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>42. How do you use EXPLAIN?</summary>
+<div class="answer">
+<p>I put <code>EXPLAIN</code> before a query to see how MySQL plans to run it. I check: <b>type</b> (<code>ALL</code> means a full table scan, which is bad on big tables; <code>ref</code>/<code>range</code>/<code>const</code> are good), <b>key</b> (which index it picked), <b>rows</b> (how many rows it expects to read), and <b>Extra</b> (watch for "Using filesort" and "Using temporary").</p>
+<p><code>EXPLAIN ANALYZE</code> actually runs the query and shows real timings, which is even better for finding the slow step.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>43. A query is slow. What steps do you take?</summary>
+<div class="answer">
+<ol>
+<li>Find it: the <b>slow query log</b> or APM tool shows which queries are slow and how often they run.</li>
+<li>Run <code>EXPLAIN</code> to see if it scans the whole table or uses the wrong index.</li>
+<li>Add or fix an index that matches the WHERE, JOIN and ORDER BY columns.</li>
+<li>Rewrite the query: select only needed columns (no <code>SELECT *</code>), avoid functions on indexed columns like <code>WHERE YEAR(created_at) = 2026</code>, and use cursor pagination instead of big OFFSETs.</li>
+<li>Fix N+1 queries in the code by batching.</li>
+<li>If it's still heavy and read often, cache the result in Redis.</li>
+</ol>
+<p>Then I measure again to prove it got faster.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>44. What is a transaction, and what does ACID mean?</summary>
+<div class="answer">
+<p>A transaction groups several queries so they all succeed or all fail together. For example, placing an order: reduce stock and create the order. If one fails, both are rolled back.</p>
+<p><b>ACID</b>: <b>Atomic</b> (all or nothing), <b>Consistent</b> (rules and constraints stay valid), <b>Isolated</b> (transactions running together don't mess each other up), <b>Durable</b> (once committed, the data survives a crash).</p>
+<pre><code>const conn = await pool.getConnection();
+try {
+  await conn.beginTransaction();
+  await conn.execute("UPDATE products SET stock = stock - ? WHERE id = ? AND stock &gt;= ?", [qty, id, qty]);
+  await conn.execute("INSERT INTO orders (product_id, qty) VALUES (?, ?)", [id, qty]);
+  await conn.commit();
+} catch (err) {
+  await conn.rollback();
+  throw err;
+} finally {
+  conn.release();
+}</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>45. What are transaction isolation levels, in simple words?</summary>
+<div class="answer">
+<p>They decide how much one transaction can see of another's unfinished or new changes. From weakest to strongest:</p>
+<div class="table-wrap"><table>
+<tr><th>Level</th><th>What it stops</th></tr>
+<tr><td>READ UNCOMMITTED</td><td>Nothing: you can see other people's uncommitted data (dirty reads)</td></tr>
+<tr><td>READ COMMITTED</td><td>Dirty reads. But reading the same row twice can give different values.</td></tr>
+<tr><td><b>REPEATABLE READ</b> (MySQL default)</td><td>Dirty and non-repeatable reads. You see a consistent snapshot.</td></tr>
+<tr><td>SERIALIZABLE</td><td>Everything, as if transactions ran one by one. Safest, slowest.</td></tr>
+</table></div>
+<p>For things like stock or wallet balances I lock the row with <code>SELECT ... FOR UPDATE</code> inside the transaction, or use a conditional update like <code>WHERE stock &gt;= ?</code>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>46. What is normalization, and when would you denormalize?</summary>
+<div class="answer">
+<p><b>Normalization</b> means storing each fact in one place and linking tables with keys. For example, the customer's address lives in <code>customers</code>, not copied into every order. It avoids duplicate data and update mistakes.</p>
+<p><b>Denormalization</b> means copying some data on purpose to make reads faster, like storing <code>order_count</code> on the customer row, or the product price at the time of the order. I do it when a read is very frequent and slow, and I accept that I must keep the copies in sync.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>47. What is SQL injection, and how do you prevent it in Node?</summary>
+<div class="answer">
+<p>SQL injection is when user input changes the SQL itself. For example, typing <code>' OR '1'='1</code> into a login form to bypass the password check.</p>
+<p>I prevent it with <b>prepared statements</b> (placeholders). The database treats the values only as data, never as SQL. ORMs like Prisma or Sequelize do this for me.</p>
+<pre><code>// ❌ never build SQL with strings
+const [rows] = await pool.query(`SELECT * FROM users WHERE email = '${email}'`);
+
+// ✅ placeholders
+const [rows2] = await pool.execute("SELECT * FROM users WHERE email = ?", [email]);</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>48. What is connection pooling, and why does it matter?</summary>
+<div class="answer">
+<p>Opening a new database connection for every request is slow and can hit MySQL's connection limit. A <b>pool</b> keeps a few connections open and lends them out to requests, then takes them back.</p>
+<pre><code>const mysql = require("mysql2/promise");
+const pool = mysql.createPool({
+  host: process.env.DB_HOST, user: process.env.DB_USER,
+  password: process.env.DB_PASS, database: "shop",
+  connectionLimit: 10,          // per app instance
+});</code></pre>
+<p>I remember the maths: 10 app instances × 10 connections = 100 connections, so I size the pool against MySQL's <code>max_connections</code>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>49. What is the N+1 problem with ORMs, and how do you fix it?</summary>
+<div class="answer">
+<p>N+1 happens when I load a list (1 query) and then run one more query for each item to load its relation (N queries). With 100 orders, that's 101 queries. It often hides inside ORM lazy loading.</p>
+<p>The fix is to load relations together: <b>eager loading</b> with a JOIN or a single <code>IN (...)</code> query.</p>
+<pre><code>// Sequelize: one query with a JOIN instead of 101
+const orders = await Order.findAll({ include: [{ model: Customer }], limit: 100 });
+
+// Prisma
+const orders2 = await prisma.order.findMany({ include: { customer: true }, take: 100 });</code></pre>
+<p>I spot it by turning on query logging in development and counting queries per request.</p>
+</div>
+</details>
+</section>
+
+<section id="s7">
+<h3>7. MongoDB &amp; Redis</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>50. MongoDB vs MySQL — when would you use which?</summary>
+<div class="answer">
+<p>So MySQL stores data in <b>tables</b> with fixed columns and strong relations. MongoDB stores <b>documents</b>, which are JSON-like objects that can have different shapes.</p>
+<p>I pick MySQL when the data is strongly connected and must be consistent: users, orders, payments, invoices. Joins and transactions are its strength. I pick MongoDB when the data is flexible or nested, like product catalogs with different attributes, activity logs or content.</p>
+<p>Many real apps use both. Orders live in MySQL, and logs or user activity live in MongoDB.</p>
+<p class="tip"><b>Interviewers look for:</b> a reason based on the data shape, not "MongoDB is faster".</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>51. In MongoDB, when do you embed data and when do you reference it?</summary>
+<div class="answer">
+<p>I <b>embed</b> when the child data is small, always read together with the parent, and doesn't grow without limit. For example, a user's address inside the user document.</p>
+<p>I <b>reference</b> (store an ID) when the child list can grow big, is shared by many parents, or is often read on its own. For example, an order's comments or a product used by many orders.</p>
+<pre><code>// embed: small, always read together
+{ _id: 1, name: "Asha", address: { city: "Delhi", pin: "110001" } }
+
+// reference: can grow large
+{ _id: 101, userId: 1, total: 499 }   // in the orders collection</code></pre>
+<p>A simple rule: a single document can't go over 16 MB, so never embed an array that keeps growing.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>52. How do indexes work in MongoDB?</summary>
+<div class="answer">
+<p>An index is a sorted list of values that points to the documents, like the index at the back of a book. Without it, MongoDB scans every document (a <b>COLLSCAN</b>). With it, it jumps straight to the matches (an <b>IXSCAN</b>).</p>
+<pre><code>db.orders.createIndex({ userId: 1, createdAt: -1 });
+db.orders.find({ userId: 7 }).sort({ createdAt: -1 }).explain("executionStats");</code></pre>
+<p>For compound indexes I follow the ESR rule: <b>E</b>quality fields first, then <b>S</b>ort fields, then <b>R</b>ange fields. I check with <code>explain()</code> that the query really uses the index.</p>
+<p>Indexes aren't free. Each one makes writes a little slower and uses memory, so I only add indexes for real query patterns.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>53. What is the aggregation pipeline? Give a simple example.</summary>
+<div class="answer">
+<p>It's a list of steps that data passes through, one after another, like an assembly line. Each stage filters, groups or reshapes the documents.</p>
+<pre><code>// total sales per user in 2026, highest first
+db.orders.aggregate([
+  { $match: { createdAt: { $gte: ISODate("2026-01-01") } } },
+  { $group: { _id: "$userId", total: { $sum: "$amount" } } },
+  { $sort: { total: -1 } },
+  { $limit: 10 }
+]);</code></pre>
+<p>I put <code>$match</code> first so fewer documents go through the later stages, and so it can use an index. <code>$lookup</code> works like a join when I need data from another collection.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>54. What is Redis and why do we use it?</summary>
+<div class="answer">
+<p>So Redis is an <b>in-memory</b> key–value store. Because the data lives in RAM, reads and writes take well under a millisecond.</p>
+<p>I use it for things that need to be fast and shared by all servers: caching slow queries, storing sessions, rate limiting, queues (BullMQ runs on Redis), and pub/sub messages.</p>
+<p>I don't use it as the only place for important data. If Redis restarts without persistence, the data can be lost. The main data stays in MySQL or MongoDB.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>55. How do you cache an API response with Redis? How do you keep the cache fresh?</summary>
+<div class="answer">
+<p>I use the <b>cache-aside</b> pattern. First check Redis. If the data is there, return it. If not, read from the database, save it in Redis with an expiry time (TTL), and return it.</p>
+<pre><code>async function getProduct(id) {
+  const key = `product:${id}`;
+  const hit = await redis.get(key);
+  if (hit) return JSON.parse(hit);
+
+  const product = await db.products.findById(id);
+  await redis.set(key, JSON.stringify(product), "EX", 300);  // 5 minutes
+  return product;
+}
+
+// when the product changes
+await redis.del(`product:${id}`);</code></pre>
+<p>To keep it fresh, I <b>delete the key when the data changes</b>, and the TTL is a safety net in case I miss a delete.</p>
+<p class="tip"><b>Interviewers look for:</b> cache-aside, TTL, and invalidation on write.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>56. How can Redis help with sessions and rate limiting?</summary>
+<div class="answer">
+<p><b>Sessions:</b> if I run three Node servers, a session kept in one server's memory is lost when the next request hits another server. So I store sessions in Redis, and every server can read them. Logging out is instant: I just delete the key.</p>
+<p><b>Rate limiting:</b> I count requests per user or IP in Redis with an expiry.</p>
+<pre><code>const key = `rl:${req.ip}:${Math.floor(Date.now() / 60000)}`;  // one key per minute
+const count = await redis.incr(key);
+if (count === 1) await redis.expire(key, 60);
+if (count &gt; 100) return res.status(429).json({ error: "Too many requests" });</code></pre>
+<p>Because the counter is in Redis, the limit works across all servers, not just one.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>57. What data types does Redis have, and when do you use each?</summary>
+<div class="answer">
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>What it is</th><th>Use it for</th></tr>
+<tr><td>String</td><td>One value per key</td><td>Cache, counters (<code>INCR</code>), flags</td></tr>
+<tr><td>Hash</td><td>A small object with fields</td><td>User profile, session data</td></tr>
+<tr><td>List</td><td>Ordered list, push/pop at both ends</td><td>Simple queues, recent items</td></tr>
+<tr><td>Set</td><td>Unique values, no order</td><td>Tags, "users online", unique visitors</td></tr>
+<tr><td>Sorted set</td><td>Unique values with a score</td><td>Leaderboards, "top 10", time-ordered feeds</td></tr>
+<tr><td>Stream</td><td>Append-only log of events</td><td>Event processing with consumer groups</td></tr>
+</table></div>
+<p>Picking the right type keeps things simple. For example, a leaderboard with a sorted set is one <code>ZADD</code> and one <code>ZREVRANGE</code>, with no sorting code in Node.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 4 — PHP Legacy Systems</div>
+
+<section id="s8">
+<h3>8. PHP for Legacy Systems</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>58. How is PHP's request model different from Node's?</summary>
+<div class="answer">
+<p>In classic PHP (with PHP-FPM), <b>every request starts fresh</b>. The script runs, sends the response, and everything in memory is thrown away. Many requests are handled by many worker processes at once.</p>
+<p>Node runs <b>one long-lived process</b> with an event loop. It handles many requests in the same process, and memory stays between requests.</p>
+<p>So in PHP a memory leak or a global variable dies with the request. In Node I have to be careful: a global array that keeps growing will crash the server after some hours.</p>
+<p class="tip"><b>Interviewers look for:</b> "shared-nothing per request" for PHP vs "one process, event loop" for Node.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>59. You're given an old PHP codebase you've never seen. How do you start?</summary>
+<div class="answer">
+<p>First I get it running locally, ideally in Docker, with the same PHP version as production. Then I find the entry points: <code>index.php</code>, the routes or the <code>.htaccess</code> rewrites.</p>
+<p>Next I follow one real request end to end, for example "user logs in", through the files, the database queries and the output. I read the database schema too, because it tells me a lot about the business.</p>
+<p>I write down what I learn, ask the team about the risky parts, and make my first change small and safe. I don't start by rewriting things I don't understand yet.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>60. What's the difference between == and === in PHP?</summary>
+<div class="answer">
+<p><code>==</code> compares values <b>after converting types</b>. <code>===</code> compares value <b>and</b> type, with no conversion. Same idea as in JavaScript.</p>
+<pre><code>&lt;?php
+var_dump(0 == "0");      // bool(true)
+var_dump(0 === "0");     // bool(false) — int vs string
+var_dump(null == false); // bool(true)
+var_dump("abc" == 0);    // bool(false) in PHP 8 (it was true in PHP 7)</code></pre>
+<p>In legacy code, loose <code>==</code> checks can cause real bugs, even security bugs, like comparing tokens or passwords. I use <code>===</code>, and <code>hash_equals()</code> for comparing secrets.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>61. How do you query MySQL safely in PHP?</summary>
+<div class="answer">
+<p>With <b>PDO prepared statements</b>. The SQL and the user's data are sent separately, so the data can never change the query. That stops SQL injection.</p>
+<pre><code>&lt;?php
+$pdo = new PDO($dsn, $user, $pass, [
+    PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+]);
+
+$stmt = $pdo-&gt;prepare('SELECT id, name FROM users WHERE email = ?');
+$stmt-&gt;execute([$email]);
+$user = $stmt-&gt;fetch();</code></pre>
+<p>In old code I often see <code>"... WHERE id = " . $_GET['id']</code>. That's the first thing I'd fix, because it's a direct SQL injection hole.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>62. How do sessions work in PHP?</summary>
+<div class="answer">
+<p>When I call <code>session_start()</code>, PHP sends the browser a cookie with a session ID (<code>PHPSESSID</code>). The actual data is stored on the server, by default in files. On the next request PHP reads the cookie and loads that data into <code>$_SESSION</code>.</p>
+<pre><code>&lt;?php
+session_start();
+session_regenerate_id(true);       // new ID after login: stops session fixation
+$_SESSION['user_id'] = $user['id'];</code></pre>
+<p>If the app runs on more than one server, file sessions break, so I move them to Redis. I also set the cookie as <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>63. What is Composer and how does autoloading work?</summary>
+<div class="answer">
+<p>Composer is PHP's package manager, like npm for Node. <code>composer.json</code> lists the packages, and <code>composer.lock</code> pins the exact versions so every machine installs the same thing.</p>
+<p><b>Autoloading</b> means I don't write <code>require</code> for every file. With PSR-4, the namespace maps to a folder, and Composer loads the class file the first time it's used.</p>
+<pre><code>"autoload": { "psr-4": { "App\\": "src/" } }
+// App\Services\Mailer  →  src/Services/Mailer.php</code></pre>
+<p>Many legacy apps have long lists of <code>include</code> files. Adding Composer autoloading is often a good first clean-up step.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>64. How do you safely improve or refactor legacy PHP code?</summary>
+<div class="answer">
+<p>My rule is <b>"test first, small steps"</b>. Before changing a risky part, I write a few tests around its current behaviour, even ugly ones, so I know if I break something.</p>
+<p>Then I make one small change at a time: rename a variable, extract a function, replace raw SQL with PDO. Each change is its own commit and gets released and checked before the next one.</p>
+<p>For bigger changes I use the <b>strangler pattern</b>. New features are built in the new code (for example a Node service), and old pages are moved over one by one, until the old code can be switched off. I never do a big-bang rewrite of a system that's making money.</p>
+<p class="tip"><b>Interviewers look for:</b> safety first: tests, small steps, gradual migration.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>65. How can a new Node service and an old PHP app work together during a migration?</summary>
+<div class="answer">
+<p>There are two common ways.</p>
+<p><b>1. Share the MySQL database for a while.</b> Both apps read and write the same tables. It's quick to set up, but I make sure only one app "owns" writes to each table, and schema changes must keep both apps working.</p>
+<p><b>2. Talk through APIs.</b> The Node service exposes REST endpoints, and the PHP app calls them (or the other way round). This keeps them cleanly separated and is the better long-term goal.</p>
+<p>In front of both I put a reverse proxy like Nginx. It sends <code>/api/v2/*</code> to Node and everything else to PHP, so users don't notice anything while routes move over.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 5 — Quality &amp; Security</div>
+
+<section id="s9">
+<h3>9. Testing</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>66. What's the difference between unit, integration and end-to-end tests?</summary>
+<div class="answer">
+<p><b>Unit test:</b> tests one small piece, like one function, on its own. It's very fast, and I write lots of them.</p>
+<p><b>Integration test:</b> tests pieces working together, like an API route hitting a real test database. Slower, but it catches the bugs unit tests miss.</p>
+<p><b>End-to-end (E2E) test:</b> tests the whole app like a real user would, for example "sign up, log in, place an order". The slowest, so I keep only a few for the most important flows.</p>
+<p>That's the <b>testing pyramid</b>: many unit tests, fewer integration tests, very few E2E tests.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>67. Jest vs Mocha — what's the difference?</summary>
+<div class="answer">
+<p><b>Jest</b> is all-in-one: test runner, assertions (<code>expect</code>), mocking and coverage are built in. It's the most popular choice today.</p>
+<p><b>Mocha</b> is only the test runner. I add <b>Chai</b> for assertions and <b>Sinon</b> for mocks. It's more flexible, and I see it a lot in older Node projects.</p>
+<pre><code>// Jest
+expect(add(2, 3)).toBe(5);
+
+// Mocha + Chai
+expect(add(2, 3)).to.equal(5);</code></pre>
+<p>Both do the job. In a new project I'd pick Jest (or Vitest) for less setup. In an existing project I use whatever the team already has.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>68. How do you test an Express API with Supertest?</summary>
+<div class="answer">
+<p>Supertest sends real HTTP requests to my Express app without starting a server on a port. I export the <code>app</code> separately from <code>app.listen()</code> so tests can import it.</p>
+<pre><code>const request = require("supertest");
+const app = require("../app");
+
+test("POST /users creates a user", async () =&gt; {
+  const res = await request(app)
+    .post("/users")
+    .send({ name: "Asha", email: "asha@test.com" })
+    .expect(201);
+
+  expect(res.body.email).toBe("asha@test.com");
+});</code></pre>
+<p>I test the happy path and the error paths too: missing fields return 400, no token returns 401.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>69. What is mocking? When do you use it?</summary>
+<div class="answer">
+<p>Mocking means replacing a real dependency with a fake one in a test. I use it for things that are slow, cost money or that I don't control, like a payment gateway, an email service or a third-party API.</p>
+<pre><code>jest.mock("../services/email");             // replace the whole module
+const email = require("../services/email");
+
+test("sends a welcome email on signup", async () =&gt; {
+  await signup({ email: "a@b.com" });
+  expect(email.send).toHaveBeenCalledWith("a@b.com", "welcome");
+});</code></pre>
+<p>I don't mock everything, though. If I mock the database in every test, I might miss real query bugs. So I keep a set of integration tests that use a real test database.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>70. How do you test code that talks to a database?</summary>
+<div class="answer">
+<p>I use a <b>separate test database</b>, never the real one. For MySQL that's a test schema, often started with Docker. For MongoDB I like <b>mongodb-memory-server</b>, which starts a throwaway MongoDB inside the test run.</p>
+<p>Each test must start from a clean state. I either clear the tables after each test, or run each test inside a <b>transaction and roll it back</b> at the end, so nothing is left behind.</p>
+<pre><code>afterEach(async () =&gt; {
+  await db.query("DELETE FROM orders");
+  await db.query("DELETE FROM users");
+});</code></pre>
+<p>That way tests don't depend on each other and give the same result every time.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>71. What is code coverage? Is 100% coverage the goal?</summary>
+<div class="answer">
+<p>Code coverage is the percentage of my code that runs during the tests: lines, branches and functions. Jest shows it with <code>jest --coverage</code>.</p>
+<p>100% isn't the goal. High coverage only means the code <b>ran</b>, not that the tests check the right things. I aim for good coverage (around 70–80%) on the important parts: business logic, permissions, payments.</p>
+<p>I'd rather have fewer tests that check real behaviour than many tests written just to raise the number.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>72. How do you automate tests in CI?</summary>
+<div class="answer">
+<p>I set up a pipeline, for example GitHub Actions, that runs on every pull request. It installs packages, runs the linter, starts a test database, and runs all the tests. If anything fails, the PR can't be merged.</p>
+<pre><code># .github/workflows/test.yml
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8
+        env: { MYSQL_ROOT_PASSWORD: test, MYSQL_DATABASE: app_test }
+        ports: ["3306:3306"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test</code></pre>
+<p>This way nobody has to remember to run tests, and broken code is caught before it reaches production.</p>
+</div>
+</details>
+</section>
+
+<section id="s10">
+<h3>10. Security</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>73. What's the difference between authentication and authorization?</summary>
+<div class="answer">
+<p><b>Authentication</b> answers "who are you?". That's login: checking a password, a token or an OTP.</p>
+<p><b>Authorization</b> answers "what are you allowed to do?". That's permissions: can this user delete this order, or open the admin page?</p>
+<p>Authentication comes first. In Express I usually have an <code>auth</code> middleware that finds the user, then a role or permission check on each route.</p>
+<p class="tip"><b>Interviewers look for:</b> 401 = not logged in, 403 = logged in but not allowed.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>74. How does JWT work? Where should the token be stored?</summary>
+<div class="answer">
+<p>A JWT has three parts: header, payload (like user ID and role) and signature. The server signs it with a secret key. On every request the client sends it back, and the server checks the signature. If someone changes the payload, the signature no longer matches.</p>
+<pre><code>const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "15m" });
+const data = jwt.verify(token, process.env.JWT_SECRET);   // throws if changed or expired</code></pre>
+<p>The payload is only encoded, not encrypted, so I never put passwords in it. For web apps I store the token in an <b>httpOnly, Secure cookie</b>, because <code>localStorage</code> can be read by any injected script. I keep access tokens short-lived and use a refresh token to get new ones.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>75. What's the difference between hashing and encryption?</summary>
+<div class="answer">
+<p><b>Hashing</b> is one-way. I can turn a password into a hash, but I can't turn the hash back into the password. To check a login, I hash the typed password and compare. I use it for <b>passwords</b>.</p>
+<p><b>Encryption</b> is two-way. With the key I can decrypt the data back. I use it for data I need to read later, like a customer's PAN number, bank details or API keys for third-party services.</p>
+<p>So: passwords are hashed, sensitive data I need again is encrypted.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>76. Why use bcrypt for passwords instead of SHA-256?</summary>
+<div class="answer">
+<p>SHA-256 is designed to be <b>fast</b>. That's bad for passwords, because an attacker with a leaked database can try billions of guesses per second.</p>
+<p>bcrypt is designed to be <b>slow</b> on purpose, and it adds a random <b>salt</b> to every password. So two users with the same password get different hashes, and guessing becomes very expensive.</p>
+<pre><code>const bcrypt = require("bcrypt");
+const hash = await bcrypt.hash(password, 12);          // 12 = cost factor
+const ok = await bcrypt.compare(typedPassword, hash);  // true or false</code></pre>
+<p>Argon2 is the newer recommended option, and it's also a good choice.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>77. How would you encrypt sensitive data before saving it in the database?</summary>
+<div class="answer">
+<p>I use <b>AES-256-GCM</b> from Node's built-in <code>crypto</code> module. GCM both hides the data and detects if anyone tampered with it. Every encryption uses a new random IV.</p>
+<pre><code>const crypto = require("node:crypto");
+const key = Buffer.from(process.env.DATA_KEY, "hex");      // 32 bytes, from a secret manager
+
+function encrypt(text) {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const data = Buffer.concat([cipher.update(text, "utf8"), cipher.final()]);
+  return [iv, cipher.getAuthTag(), data].map(b =&gt; b.toString("base64")).join(".");
+}
+
+function decrypt(stored) {
+  const [iv, tag, data] = stored.split(".").map(s =&gt; Buffer.from(s, "base64"));
+  const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(data), decipher.final()]).toString("utf8");
+}</code></pre>
+<p>The key never goes in the code or the database. It comes from an environment variable or a secret manager like AWS KMS.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>78. What does HTTPS do, in simple words?</summary>
+<div class="answer">
+<p>HTTPS is HTTP sent through an encrypted <b>TLS</b> connection. It does three things:</p>
+<ul>
+<li><b>Privacy:</b> nobody on the network, like public Wi-Fi, can read the data.</li>
+<li><b>Integrity:</b> nobody can change the data on the way.</li>
+<li><b>Identity:</b> the certificate proves the browser is really talking to my server, not a fake one.</li>
+</ul>
+<p>In production, every API should be HTTPS only. Usually TLS is handled at the load balancer or by Nginx, and certificates come from Let's Encrypt or the cloud provider.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>79. How do you protect a Node API from SQL injection, NoSQL injection, XSS and CSRF?</summary>
+<div class="answer">
+<ul>
+<li><b>SQL injection:</b> always use parameterized queries or an ORM. Never build SQL by joining strings.</li>
+<li><b>NoSQL injection:</b> someone sends <code>{"password": {"$gt": ""}}</code> instead of a string. I validate input types (with Zod or Joi), so a password must be a string.</li>
+<li><b>XSS:</b> escape output, never put user input straight into HTML, and set a Content-Security-Policy header.</li>
+<li><b>CSRF:</b> if I use cookies for auth, I set <code>SameSite</code> on the cookie and use a CSRF token or an Origin check for forms.</li>
+</ul>
+<pre><code>// SQL: safe with mysql2 placeholders
+const [rows] = await db.execute("SELECT * FROM users WHERE email = ?", [email]);</code></pre>
+<p class="tip"><b>Interviewers look for:</b> parameterized queries and input validation as the first line of defence.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>80. What other security basics do you set up in every Node app?</summary>
+<div class="answer">
+<ul>
+<li><b>helmet</b> for secure HTTP headers.</li>
+<li><b>Rate limiting</b> (express-rate-limit, with Redis when there are several servers), especially on login and OTP routes.</li>
+<li><b>CORS</b> that allows only my real frontend domains.</li>
+<li><b>Secrets in environment variables</b> or a secret manager, never in git. <code>.env</code> is in <code>.gitignore</code>.</li>
+<li><b>Dependency checks</b> with <code>npm audit</code> or Dependabot.</li>
+<li><b>No sensitive data in logs</b>: no passwords, tokens or card numbers.</li>
+<li>Generic error messages for users, with full details only in server logs.</li>
+</ul>
+<pre><code>app.use(helmet());
+app.use(cors({ origin: ["https://app.example.com"], credentials: true }));
+app.use("/auth/login", rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 }));</code></pre>
+</div>
+</details>
+</section>
+
+<div class="part">Part 6 — Architecture &amp; DevOps</div>
+
+<section id="s11">
+<h3>11. Performance &amp; Scalability</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>81. An API endpoint is slow. How do you find out why?</summary>
+<div class="answer">
+<p>I measure first and don't guess. I check the logs or APM tool for the response time, then add timing around the main steps to see which part is slow: the database, an external API, or the code itself.</p>
+<p>Most of the time it's the database. So I run <code>EXPLAIN</code> on the query to see if it's using an index, and I look for <b>N+1 queries</b> (one query per item in a loop).</p>
+<p>Then I fix the real cause: add an index, combine queries into a join, cache the result, or move slow work to a background job. Finally, I measure again to confirm it's faster.</p>
+<p class="tip"><b>Interviewers look for:</b> measure → find the bottleneck → fix → measure again.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>82. Where can you add caching in a web app?</summary>
+<div class="answer">
+<p>There are several layers, from closest to the user to closest to the data:</p>
+<ul>
+<li><b>Browser cache:</b> static files with <code>Cache-Control</code> headers.</li>
+<li><b>CDN:</b> images, JS and CSS served from a server near the user.</li>
+<li><b>Application cache:</b> Redis for results of slow queries or external API calls.</li>
+<li><b>Database:</b> its own buffer cache, plus good indexes.</li>
+</ul>
+<p>I cache data that is read often and changes rarely. I never cache user-specific data in a shared cache without the user ID in the key.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>83. What's the difference between vertical and horizontal scaling?</summary>
+<div class="answer">
+<p><b>Vertical scaling</b> means a bigger machine: more CPU and RAM. It's easy, but there's a limit, and it's still one machine that can fail.</p>
+<p><b>Horizontal scaling</b> means more machines running the same app behind a load balancer. There's no hard limit, and if one server dies the others keep working.</p>
+<p>For Node this matters a lot, because one Node process uses only one CPU core for JavaScript. So I run several processes, with PM2 cluster mode or several containers, to use all the cores and servers.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>84. What does "stateless server" mean, and why does it matter?</summary>
+<div class="answer">
+<p>A stateless server doesn't keep any user data in its own memory or disk between requests. Any request can go to any server and get the same result.</p>
+<p>So I keep sessions in Redis, uploaded files in S3, and shared data in the database, not in a server variable or a local folder.</p>
+<p>This is what makes horizontal scaling work. If server A held a user's session in memory and the next request went to server B, the user would suddenly be "logged out".</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>85. When and how do you use a background job queue?</summary>
+<div class="answer">
+<p>I use a queue for work that is slow or can fail, and that the user doesn't need to wait for: sending emails, generating PDFs, resizing images, calling slow third-party APIs.</p>
+<p>The API adds a job to the queue and replies straight away. A separate worker process picks up the job and retries if it fails. In Node I use <b>BullMQ</b>, which runs on Redis.</p>
+<pre><code>// API: add the job and respond fast
+await emailQueue.add("welcome", { userId: user.id }, { attempts: 5, backoff: { type: "exponential", delay: 2000 } });
+res.status(201).json(user);
+
+// worker.js: a separate process
+new Worker("email", async (job) =&gt; sendWelcomeEmail(job.data.userId), { connection });</code></pre>
+<p>Jobs can run twice after a crash, so I make them safe to repeat, for example by checking "email already sent?" first.</p>
+</div>
+</details>
+</section>
+
+<section id="s12">
+<h3>12. Microservices, Events &amp; Design Patterns</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>86. Monolith vs microservices — which would you choose?</summary>
+<div class="answer">
+<p>A <b>monolith</b> is one app with all features, deployed together. A <b>microservices</b> system splits features into small separate apps (users, orders, payments), each with its own deploy and usually its own database.</p>
+<p>Monoliths are simpler to build, test and debug. Microservices let teams work and scale parts independently, but they add network calls, more deployments and harder debugging.</p>
+<p>For most teams I'd start with a <b>well-structured monolith</b> (clear modules), and split out a service only when there's a real reason: one part needs very different scaling, or separate teams keep blocking each other.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>87. How do microservices talk to each other?</summary>
+<div class="answer">
+<p>Two main ways:</p>
+<ul>
+<li><b>Synchronous:</b> one service calls another and waits. REST over HTTP is the most common. gRPC is faster and has strict contracts, so it's good for internal service-to-service calls.</li>
+<li><b>Asynchronous:</b> a service sends a message to a broker (RabbitMQ, Kafka, SQS) and moves on. Other services handle it when they can.</li>
+</ul>
+<p>I use sync when I need the answer right now, like "is this user valid?". I use async when it can happen a bit later, like "order placed → send email, update stock". Sync calls always get a timeout and retries.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>88. What is event-driven architecture? How is Node's EventEmitter different from Kafka or RabbitMQ?</summary>
+<div class="answer">
+<p>In event-driven architecture, a part of the system announces "something happened" (an event), and other parts react to it. The sender doesn't need to know who is listening.</p>
+<p><b>EventEmitter</b> works inside <b>one Node process</b>. It's great for decoupling code within an app, but the events are lost if the process restarts, and other servers can't hear them.</p>
+<pre><code>const { EventEmitter } = require("node:events");
+const bus = new EventEmitter();
+bus.on("order:placed", (order) =&gt; console.log("send email for", order.id));
+bus.emit("order:placed", { id: 42 });   // prints: send email for 42</code></pre>
+<p><b>Kafka / RabbitMQ</b> work <b>between services and servers</b>. Messages are stored, so they survive restarts, and many consumers can process them. RabbitMQ is a classic message queue. Kafka is an event log that can replay old events and handle huge volume.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>89. What is an API gateway?</summary>
+<div class="answer">
+<p>An API gateway is the <b>single front door</b> for all the microservices. The client calls one URL, and the gateway sends each request to the right service.</p>
+<p>It also handles common things in one place, so each service doesn't repeat them: authentication, rate limiting, logging, CORS and SSL.</p>
+<p>Examples are Kong, AWS API Gateway, or Nginx set up as a gateway. The downside is that it's one more piece to run, and it must be highly available, because if it's down, everything is down.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>90. Which design patterns do you use in Node.js?</summary>
+<div class="answer">
+<ul>
+<li><b>Singleton:</b> one shared instance, like the database connection pool. Node's module cache makes this easy: export one instance.</li>
+<li><b>Factory:</b> a function that creates objects, like <code>createPaymentProvider("razorpay")</code>.</li>
+<li><b>Middleware / chain of responsibility:</b> Express middleware, where each step handles the request or passes it on with <code>next()</code>.</li>
+<li><b>Repository:</b> all database queries for one entity in one place, so services don't write SQL.</li>
+<li><b>Observer:</b> EventEmitter, where listeners react to events.</li>
+</ul>
+<pre><code>// singleton: every file that requires db.js gets the same pool
+const mysql = require("mysql2/promise");
+module.exports = mysql.createPool({ uri: process.env.DATABASE_URL, connectionLimit: 10 });</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>91. Explain SOLID in simple words.</summary>
+<div class="answer">
+<ul>
+<li><b>S — Single responsibility:</b> a module or class should do one job. A controller handles HTTP, a service holds business rules.</li>
+<li><b>O — Open/closed:</b> add new behaviour by adding code, not by editing working code. For example, add a new payment provider class instead of growing a big <code>if/else</code>.</li>
+<li><b>L — Liskov substitution:</b> if something says it's a "payment provider", any provider should work in its place without surprises.</li>
+<li><b>I — Interface segregation:</b> don't force a module to depend on methods it doesn't use. Keep interfaces small.</li>
+<li><b>D — Dependency inversion:</b> depend on an abstraction, and pass dependencies in. That makes swapping and testing easy.</li>
+</ul>
+<pre><code>// D in practice: the service gets its repository passed in, so tests can pass a fake
+function createOrderService(orderRepo) {
+  return { place: (data) =&gt; orderRepo.create(data) };
+}</code></pre>
+</div>
+</details>
+</section>
+
+<section id="s13">
+<h3>13. Docker &amp; Kubernetes</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>92. What is Docker and why use it?</summary>
+<div class="answer">
+<p>Docker packs my app, the right Node version and all dependencies into an <b>image</b>. A running image is a <b>container</b>. The same image runs the same way on my laptop, in CI and in production.</p>
+<p>That removes "it works on my machine" problems. It also makes it easy to run MySQL and Redis locally with one command, and to deploy the exact image that was tested.</p>
+<p>A container is lighter than a virtual machine, because it shares the host's operating system kernel instead of running a full OS.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>93. How would you write a good Dockerfile for a Node app?</summary>
+<div class="answer">
+<p>I use a <b>multi-stage</b> build so the final image is small, copy <code>package*.json</code> first so the dependency layer is cached, and run as a <b>non-root</b> user.</p>
+<pre><code>FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]</code></pre>
+<p>I also add a <code>.dockerignore</code> (with <code>node_modules</code>, <code>.env</code>, <code>.git</code>) so secrets and junk don't end up in the image.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>94. How do you run Node, MySQL and Redis together locally?</summary>
+<div class="answer">
+<p>With <b>docker-compose</b>. One file describes all the services, and <code>docker compose up</code> starts them together. Services reach each other by name, so the app connects to <code>mysql:3306</code>, not <code>localhost</code>.</p>
+<pre><code>services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: mysql://root:secret@mysql:3306/app
+      REDIS_URL: redis://redis:6379
+    depends_on: [mysql, redis]
+  mysql:
+    image: mysql:8
+    environment: { MYSQL_ROOT_PASSWORD: secret, MYSQL_DATABASE: app }
+    volumes: ["dbdata:/var/lib/mysql"]
+  redis:
+    image: redis:7
+volumes:
+  dbdata:</code></pre>
+<p>The volume keeps the database data when containers restart. A new teammate can start the whole stack in minutes.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>95. What are the basics of Kubernetes?</summary>
+<div class="answer">
+<p>Kubernetes runs and manages containers across many machines. I describe what I want ("run 3 copies of the API"), and it keeps it that way: it restarts crashed containers and spreads them over machines.</p>
+<ul>
+<li><b>Pod:</b> the smallest unit, usually one running container.</li>
+<li><b>Deployment:</b> keeps N identical pods running and handles rolling updates with no downtime.</li>
+<li><b>Service:</b> a stable name and address in front of the pods, which also load-balances between them.</li>
+<li><b>HPA</b> (Horizontal Pod Autoscaler): adds or removes pods based on CPU or other metrics.</li>
+<li><b>Probes:</b> a <b>readiness</b> probe ("can I get traffic?") and a <b>liveness</b> probe ("am I stuck? restart me").</li>
+</ul>
+<p>For this, the Node app needs a <code>/health</code> endpoint, must handle <code>SIGTERM</code> to shut down gracefully, and must be stateless.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 7 — Working Style</div>
+
+<section id="s14">
+<h3>14. Git, Debugging &amp; Teamwork</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>96. What Git workflow do you follow? Merge vs rebase?</summary>
+<div class="answer">
+<p>I create a feature branch from <code>main</code>, make small commits with clear messages, push, and open a pull request. After review and passing tests, it's merged into <code>main</code>.</p>
+<p><b>Merge</b> joins two branches and keeps the full history, with a merge commit. <b>Rebase</b> replays my commits on top of the latest <code>main</code>, which gives a clean straight history.</p>
+<pre><code>git checkout -b feature/order-export
+git fetch origin
+git rebase origin/main        # update my branch with the latest main
+git push --force-with-lease   # only on MY branch, never on main</code></pre>
+<p>My rule: rebase my own branch to keep it up to date, but never rebase a shared branch that others are using.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>97. How do you resolve a merge conflict?</summary>
+<div class="answer">
+<p>A conflict happens when two people change the same lines. Git marks the conflicting part in the file with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
+<p>I open the file, read both versions, and decide the correct result. Sometimes that's mine, sometimes theirs, often a mix of both. If I'm not sure what the other change was for, I ask the person who made it.</p>
+<p>Then I remove the markers, run the app and the tests, and commit. Pulling <code>main</code> often and keeping PRs small means fewer and smaller conflicts.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>98. How do you debug a bug that only happens in production?</summary>
+<div class="answer">
+<p>First I check how big the impact is. If it's serious, I roll back or turn off the feature to stop the damage.</p>
+<p>Then I look at the logs and error tracking (like Sentry). Using the <b>request ID</b> from the failing request, I find all the log lines for it. I look at the input, the user, the time, and what changed recently, like a deploy or a config change.</p>
+<p>Next I try to reproduce it locally or in staging with the same data. Once I find the cause, I write a test that fails because of the bug, fix it, and check that the test passes. Finally, I add better logging or alerts if they would have helped find it sooner.</p>
+<p class="tip"><b>Interviewers look for:</b> stop the damage → logs and request IDs → reproduce → fix with a test → prevent it next time.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>99. How do you write clean, reusable and well-documented code?</summary>
+<div class="answer">
+<p>I keep a clear structure: routes, controllers, services and repositories, so each file has one job. I use clear names, so the code explains itself. Small functions, no copy-paste: if I write the same logic twice, I move it into a shared function or middleware.</p>
+<p>For documentation, I write a good README (how to run the project, env vars), short comments for the "why" behind tricky code, and API docs with Swagger/OpenAPI so frontend and mobile developers know exactly what to send.</p>
+<p>In my internship at Xellerate AI I built 95+ REST endpoints on Node and PostgreSQL. Keeping one consistent structure and shared middleware for auth and validation was what kept that many endpoints easy to work with. ESLint, Prettier and code reviews help keep everything consistent across the team.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>100. Tell me about working with a cross-functional team, or a tough technical problem you solved.</summary>
+<div class="answer">
+<p>At Xellerate AI, an important part of the API was slow, and the first idea was to add caching. Before doing that, I profiled it and found the real problem was N+1 queries: the code ran one database query for every item in a list.</p>
+<p>I shared the numbers with the team, showing how many queries ran per request and where the time went. I suggested fixing the queries first. I combined them into joins and added composite indexes. That was part of how we made the API about 35% faster on average, without adding a cache.</p>
+<p>Now, as a Software Engineer at RDX Digital Solutions, I work with clients, designers and QA on production apps for clients like TCS, Adani and SBI. What I've learned is to ask questions early, confirm requirements in writing, and show a working version quickly. People give much better feedback on something real.</p>
+<p class="tip"><b>Interviewers look for:</b> a real story with what you did, how you worked with others, and a measurable result.</p>
+</div>
+</details>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

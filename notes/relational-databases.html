@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relational Databases — SQL, MySQL, PostgreSQL</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body data-store="reldb">
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2 data-tab="sql">SQL Basics</h2>
+  <nav data-tab="sql">
+    <a href="#sql-1">1 · What a Relational DB Is</a>
+    <a href="#sql-2">2 · Keys &amp; Constraints</a>
+    <a href="#sql-3">3 · JOINs</a>
+    <a href="#sql-4">4 · Normalization</a>
+    <a href="#sql-5">5 · ACID &amp; Transactions</a>
+    <a href="#sql-6">6 · Indexes</a>
+    <a href="#sql-7">7 · GROUP BY, WHERE vs HAVING</a>
+    <a href="#sql-8">8 · Commands People Mix Up</a>
+    <a href="#sql-9">9 · Query Execution Order</a>
+    <a href="#sql-10">10 · Classic Interview Queries</a>
+    <a href="#sql-11">11 · Quick Answers</a>
+  </nav>
+
+  <h2 data-tab="mysql">MySQL</h2>
+  <nav data-tab="mysql">
+    <a href="#mysql-1">1 · What MySQL Is</a>
+    <a href="#mysql-2">2 · What's Different in MySQL</a>
+    <a href="#mysql-3">3 · When to Use It</a>
+    <a href="#mysql-4">4 · Build a Project: Online Shop</a>
+    <a href="#mysql-5">5 · Quick Answers</a>
+  </nav>
+
+  <h2 data-tab="pg">PostgreSQL</h2>
+  <nav data-tab="pg">
+    <a href="#pg-1">1 · What PostgreSQL Is</a>
+    <a href="#pg-2">2 · What's Different in PostgreSQL</a>
+    <a href="#pg-3">3 · When to Use It</a>
+    <a href="#pg-4">4 · Build a Project: Team SaaS</a>
+    <a href="#pg-5">5 · Quick Answers</a>
+  </nav>
+
+  <h2 data-tab="pick">Which One?</h2>
+  <nav data-tab="pick">
+    <a href="#pick-1">1 · MySQL vs PostgreSQL</a>
+    <a href="#pick-2">2 · How to Choose</a>
+    <a href="#pick-3">3 · SQL vs NoSQL in One Minute</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="databases.html">Databases</a></li><li><span aria-current="page">Relational</span></li></ol></nav>
+<header class="top">
+  <h1>Relational Databases</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="databases.html">Full DB Notes</a>
+    <a class="ghost-link" href="nosql-databases.html">NoSQL</a>
+    <a class="ghost-link" href="../interview-questions/databases.html">Interview Q&amp;A</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Short notes on SQL databases: the concepts every interview asks, what makes <b>MySQL</b> and <b>PostgreSQL</b> different, which kind of project suits each, and how to build one. Pick a tab. Your choice is remembered.</p>
+
+<div class="tabs" role="tablist" aria-label="Database">
+  <button class="tab" role="tab" id="tab-sql" aria-controls="panel-sql">SQL Basics</button>
+  <button class="tab" role="tab" id="tab-mysql" aria-controls="panel-mysql">MySQL</button>
+  <button class="tab" role="tab" id="tab-pg" aria-controls="panel-pg">PostgreSQL</button>
+  <button class="tab" role="tab" id="tab-pick" aria-controls="panel-pick">Which One?</button>
+</div>
+
+<!-- ======================= SQL BASICS ======================= -->
+<div class="panel" id="panel-sql" role="tabpanel" aria-labelledby="tab-sql">
+
+<section id="sql-1">
+<h3>1. What a Relational DB Is</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>relational database</b> stores data in <b>tables</b>. A table has <b>columns</b> (what we store, like <code>name</code>, <code>email</code>) and <b>rows</b> (one record each). Tables are linked to each other with <b>keys</b>. You talk to it using <b>SQL</b> (Structured Query Language).</p>
+<p class="analogy">Think of an Excel workbook with strict rules. Each sheet is a table, every column has a fixed type, and a "Customer ID" on the Orders sheet points to a row on the Customers sheet.</p>
+</div>
+<ul>
+<li><b>Schema</b> = the plan of the tables: names, columns, types and rules. You define it <b>before</b> saving data.</li>
+<li>Popular relational databases: <b>MySQL</b>, <b>PostgreSQL</b>, SQL Server, Oracle, SQLite. They all speak SQL, with small differences.</li>
+<li>They are great when data has clear <b>relationships</b> (users → orders → items) and must stay <b>correct</b> (money, stock, bookings).</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "A relational database stores data in tables with a fixed schema, links tables with keys, and guarantees correctness with constraints and ACID transactions."</p>
+</section>
+
+<section id="sql-2">
+<h3>2. Keys &amp; Constraints</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Keys</b> identify rows and link tables. <b>Constraints</b> are rules the database enforces, so bad data can't get in, even if your code has a bug.</p>
+<p class="analogy">A primary key is like an Aadhaar number: one per person, never repeated, never empty. A foreign key is writing that number on a form, so the form points to exactly one person.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Key / constraint</th><th>Meaning</th></tr>
+<tr><td><b>PRIMARY KEY</b></td><td>Unique + not null. One per table. Identifies each row.</td></tr>
+<tr><td><b>FOREIGN KEY</b></td><td>A column that must match a primary key in another table. Stops "orphan" rows.</td></tr>
+<tr><td><b>UNIQUE</b></td><td>No two rows can have the same value (e.g. email). Unlike a primary key, a table can have many.</td></tr>
+<tr><td><b>Composite key</b></td><td>A key made of 2+ columns together, e.g. <code>(order_id, product_id)</code>.</td></tr>
+<tr><td><b>Candidate key</b></td><td>Any column (or set) that could be the primary key. You pick one.</td></tr>
+<tr><td><b>NOT NULL / CHECK / DEFAULT</b></td><td>Must have a value / must pass a rule (<code>price &gt; 0</code>) / value used when none is given.</td></tr>
+</table>
+</div>
+<pre><code>CREATE TABLE customers (
+  id    INT PRIMARY KEY,
+  name  VARCHAR(50) NOT NULL,
+  email VARCHAR(255) UNIQUE
+);
+
+CREATE TABLE orders (
+  id          INT PRIMARY KEY,
+  customer_id INT NOT NULL,
+  amount      INT NOT NULL CHECK (amount &gt; 0),
+  FOREIGN KEY (customer_id) REFERENCES customers(id)   -- foreign key (this form works in every database)
+);</code></pre>
+<div class="note"><b>Remember:</b> <code>ON DELETE CASCADE</code> on a foreign key means "delete the child rows too when the parent is deleted". Without it, the database refuses to delete a customer who still has orders.</div>
+</section>
+
+<section id="sql-3">
+<h3>3. JOINs</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>JOIN</b> combines rows from two tables using a matching column. It's the most-asked SQL topic.</p>
+<p class="analogy">You have a guest list and a gift list. An INNER JOIN shows only guests who brought a gift. A LEFT JOIN shows every guest, with an empty gift column for those who brought nothing.</p>
+</div>
+<p>Example data:</p>
+<div class="table-wrap">
+<table>
+<tr><th colspan="2">customers</th><th></th><th colspan="3">orders</th></tr>
+<tr><td><b>id</b></td><td><b>name</b></td><td></td><td><b>id</b></td><td><b>customer_id</b></td><td><b>amount</b></td></tr>
+<tr><td>1</td><td>Asha</td><td></td><td>101</td><td>1</td><td>500</td></tr>
+<tr><td>2</td><td>Ravi</td><td></td><td>102</td><td>1</td><td>300</td></tr>
+<tr><td>3</td><td>Meera</td><td></td><td>103</td><td>2</td><td>900</td></tr>
+</table>
+</div>
+<pre><code>SELECT c.name, o.id AS order_id, o.amount
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id;</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>name</th><th>order_id</th><th>amount</th></tr>
+<tr><td>Asha</td><td>101</td><td>500</td></tr>
+<tr><td>Asha</td><td>102</td><td>300</td></tr>
+<tr><td>Ravi</td><td>103</td><td>900</td></tr>
+<tr><td>Meera</td><td>NULL</td><td>NULL</td></tr>
+</table>
+</div>
+<p>With <code>INNER JOIN</code> the Meera row disappears: 3 rows instead of 4.</p>
+<div class="table-wrap">
+<table>
+<tr><th>JOIN</th><th>Returns</th></tr>
+<tr><td><b>INNER</b></td><td>Only rows that match in both tables</td></tr>
+<tr><td><b>LEFT</b></td><td>All rows from the left table + matches (NULL if none)</td></tr>
+<tr><td><b>RIGHT</b></td><td>All rows from the right table + matches</td></tr>
+<tr><td><b>FULL OUTER</b></td><td>All rows from both sides. PostgreSQL has it. MySQL doesn't, so you combine LEFT + RIGHT with UNION.</td></tr>
+<tr><td><b>CROSS</b></td><td>Every row × every row (3 × 3 = 9 rows)</td></tr>
+<tr><td><b>SELF</b></td><td>A table joined to itself, e.g. employee → their manager in the same table</td></tr>
+</table>
+</div>
+<p class="tip"><b>Interview line:</b> "To find customers with no orders, I LEFT JOIN orders and keep rows where the order id IS NULL."</p>
+</section>
+
+<section id="sql-4">
+<h3>4. Normalization</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Normalization</b> means splitting data into tables so that every fact is stored <b>once</b>. That avoids duplicates, and avoids the bugs that come from updating one copy but not the other.</p>
+<p class="analogy">If a customer's phone number is written on every order slip, changing it means finding every slip. Keep it once in the customer file and point to it instead.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Form</th><th>Rule (simple)</th><th>Breaks it</th></tr>
+<tr><td><b>1NF</b></td><td>One value per cell. No lists in a column.</td><td><code>phones = "98..., 99..."</code></td></tr>
+<tr><td><b>2NF</b></td><td>1NF + every column depends on the <b>whole</b> key (matters for composite keys).</td><td>In <code>order_items(order_id, product_id, product_name)</code>, the product name depends only on <code>product_id</code></td></tr>
+<tr><td><b>3NF</b></td><td>2NF + no column depends on another non-key column.</td><td><code>orders(customer_id, customer_city)</code>: the city belongs to the customer, not the order</td></tr>
+</table>
+</div>
+<ul>
+<li><b>Denormalization</b> = copying some data on purpose to make reads faster (e.g. storing <code>order_total</code> instead of summing items every time). Use it for read-heavy screens and reports, and keep the copies in sync.</li>
+<li>Most apps aim for <b>3NF</b>, then denormalize only where measurements show it's needed.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "Normalization removes duplicate data to prevent update anomalies. I normalize to 3NF, then denormalize specific read-heavy paths when needed."</p>
+</section>
+
+<section id="sql-5">
+<h3>5. ACID &amp; Transactions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>transaction</b> is a group of statements that succeed or fail <b>together</b>. <b>ACID</b> is the promise relational databases make about transactions.</p>
+<p class="analogy">A bank transfer: take ₹500 from A and add ₹500 to B. If the power goes out after the first step, the money must not vanish. Either both steps happen, or neither does.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Letter</th><th>Means</th><th>In simple words</th></tr>
+<tr><td><b>A</b>tomicity</td><td>All or nothing</td><td>Half a transfer never happens</td></tr>
+<tr><td><b>C</b>onsistency</td><td>Rules always hold</td><td>Constraints (no negative balance) are never broken</td></tr>
+<tr><td><b>I</b>solation</td><td>Transactions don't step on each other</td><td>Two transfers at the same time behave as if one ran after the other (to a set level)</td></tr>
+<tr><td><b>D</b>urability</td><td>Saved means saved</td><td>After COMMIT, data survives a crash</td></tr>
+</table>
+</div>
+<pre><code>BEGIN;
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+COMMIT;      -- or ROLLBACK; to undo both</code></pre>
+<p><b>Isolation levels</b>, from weakest to strongest: READ UNCOMMITTED → READ COMMITTED → REPEATABLE READ → SERIALIZABLE. Stronger means fewer surprises, but more waiting. The problems they prevent are <b>dirty reads</b> (seeing uncommitted data), <b>non-repeatable reads</b> (the same row changes between two reads) and <b>phantom reads</b> (new rows appear).</p>
+<div class="note"><b>Remember:</b> default isolation differs. <b>MySQL (InnoDB) = REPEATABLE READ</b>, <b>PostgreSQL = READ COMMITTED</b>. This is a common interview follow-up.</div>
+</section>
+
+<section id="sql-6">
+<h3>6. Indexes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <b>index</b> is a sorted lookup structure (usually a <b>B-tree</b>) that lets the database find rows without reading the whole table.</p>
+<p class="analogy">The index at the back of a book. To find "JOIN", you check the index and jump to page 214, instead of reading all 600 pages.</p>
+</div>
+<pre><code>CREATE INDEX idx_orders_customer ON orders (customer_id);
+
+-- composite index: column order matters (leftmost first)
+CREATE INDEX idx_orders_cust_date ON orders (customer_id, created_at);
+-- ✅ used for: WHERE customer_id = 7
+-- ✅ used for: WHERE customer_id = 7 ORDER BY created_at
+-- ❌ not used for: WHERE created_at &gt; '2026-01-01'   (skips the first column)</code></pre>
+<ul>
+<li><b>Add indexes on</b> columns used in WHERE, JOIN, ORDER BY, and on foreign keys.</li>
+<li><b>Indexes cost something</b>: every INSERT/UPDATE/DELETE must update them too, and they use disk. Don't index everything.</li>
+<li>They don't help much on tiny tables, or on columns with few distinct values (like <code>is_active</code> true/false).</li>
+<li>Check with <code>EXPLAIN</code>: a "full table scan" means no index was used.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "An index is a B-tree that makes reads fast but writes a bit slower. For composite indexes, the query must use the leftmost column first."</p>
+</section>
+
+<section id="sql-7">
+<h3>7. GROUP BY, WHERE vs HAVING</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>GROUP BY</b> puts rows into buckets so you can count or sum each bucket. <b>WHERE</b> filters rows <b>before</b> grouping. <b>HAVING</b> filters groups <b>after</b> grouping.</p>
+<p class="analogy">Sorting exam papers: WHERE throws out blank papers first, GROUP BY makes one pile per class, and HAVING keeps only the piles with more than 30 papers.</p>
+</div>
+<pre><code>-- customers with more than one order
+SELECT c.name, COUNT(*) AS orders, SUM(o.amount) AS total
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+GROUP BY c.name
+HAVING COUNT(*) &gt; 1;</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>name</th><th>orders</th><th>total</th></tr>
+<tr><td>Asha</td><td>2</td><td>800</td></tr>
+</table>
+</div>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>You can't use an aggregate like <code>COUNT(*)</code> in WHERE. <code>WHERE COUNT(*) &gt; 1</code> is an error. That's what HAVING is for.</p></div>
+</section>
+
+<section id="sql-8">
+<h3>8. Commands People Mix Up</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Pair</th><th>Difference</th></tr>
+<tr><td><b>DELETE</b> vs <b>TRUNCATE</b> vs <b>DROP</b></td><td>DELETE removes chosen rows (can use WHERE, can roll back, fires triggers). TRUNCATE removes <b>all</b> rows fast and resets auto-increment. DROP removes the whole table, structure included.</td></tr>
+<tr><td><b>UNION</b> vs <b>UNION ALL</b></td><td>Both stack two result sets. UNION removes duplicates (slower). UNION ALL keeps everything (faster).</td></tr>
+<tr><td><b>Subquery</b> vs <b>JOIN</b></td><td>A subquery is a query inside a query. A JOIN combines tables side by side. JOINs are usually clearer and easier for the planner to optimize. <code>EXISTS</code> subqueries are fine for "has any…" checks.</td></tr>
+<tr><td><b>CHAR</b> vs <b>VARCHAR</b></td><td>CHAR(10) is a fixed length (padded). VARCHAR(10) takes up to 10 characters, using only what's needed.</td></tr>
+<tr><td><b>View</b> vs <b>table</b></td><td>A view is a saved SELECT that you query like a table. It stores no data (unless it's a <i>materialized</i> view).</td></tr>
+<tr><td><b>Primary key</b> vs <b>unique</b></td><td>One primary key per table and it can't be NULL. You can have many unique keys.</td></tr>
+<tr><td><b>DDL</b> / <b>DML</b> / <b>DCL</b> / <b>TCL</b></td><td>Define structure (CREATE, ALTER, DROP) / change data (INSERT, UPDATE, DELETE) / permissions (GRANT, REVOKE) / transactions (COMMIT, ROLLBACK).</td></tr>
+</table>
+</div>
+</section>
+
+<section id="sql-9">
+<h3>9. Query Execution Order</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>You <b>write</b> SELECT first, but the database <b>runs</b> it in a different order. This explains many errors, like why you can't use a SELECT alias inside WHERE.</p>
+</div>
+<div class="flow">FROM / JOIN  →  WHERE  →  GROUP BY  →  HAVING  →  SELECT  →  DISTINCT  →  ORDER BY  →  LIMIT</div>
+<ul>
+<li>WHERE runs before SELECT, so a column alias made in SELECT doesn't exist yet in WHERE.</li>
+<li>ORDER BY runs after SELECT, so it <b>can</b> use the alias.</li>
+</ul>
+</section>
+
+<section id="sql-10">
+<h3>10. Classic Interview Queries</h3>
+<p>Example table <code>employees</code>: Asha (Eng, 90000), Ravi (Eng, 120000), Meera (Eng, 120000), John (Sales, 70000), Sara (Sales, 85000), Ali (HR, 60000).</p>
+<h4>Second-highest salary</h4>
+<pre><code>-- Way 1: works everywhere
+SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);        -- → 90000
+
+-- Way 2: DISTINCT so the tie at 120000 counts once
+SELECT DISTINCT salary FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;                                          -- → 90000</code></pre>
+<h4>Find duplicates</h4>
+<pre><code>SELECT email, COUNT(*) AS times
+FROM employees
+GROUP BY email
+HAVING COUNT(*) &gt; 1;</code></pre>
+<h4>Top earner in each department (window function)</h4>
+<pre><code>SELECT dept, name, salary
+FROM (
+  SELECT dept, name, salary,
+         ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC, name) AS rn
+  FROM employees
+) t
+WHERE rn = 1;</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>dept</th><th>name</th><th>salary</th></tr>
+<tr><td>Eng</td><td>Meera</td><td>120000</td></tr>
+<tr><td>HR</td><td>Ali</td><td>60000</td></tr>
+<tr><td>Sales</td><td>Sara</td><td>85000</td></tr>
+</table>
+</div>
+<ul>
+<li><code>ROW_NUMBER()</code> gives 1, 2, 3 with no ties, so Ravi and Meera get different numbers.</li>
+<li><code>RANK()</code> gives ties the same number and skips the next (1, 1, 3). <code>DENSE_RANK()</code> gives ties the same number without gaps (1, 1, 2). Use DENSE_RANK for "Nth highest salary".</li>
+<li>Window functions work in MySQL 8+ and PostgreSQL.</li>
+</ul>
+</section>
+
+<section id="sql-11">
+<h3>11. Quick Answers</h3>
+<ul>
+<li><b>SQL vs MySQL?</b> SQL is the language. MySQL is a database that understands it.</li>
+<li><b>What is a foreign key?</b> A column that must match a primary key in another table. It keeps links valid.</li>
+<li><b>INNER vs LEFT JOIN?</b> INNER = only matches. LEFT = all left rows, with NULLs where there's no match.</li>
+<li><b>What is normalization?</b> Storing each fact once to avoid duplicate and inconsistent data (1NF → 3NF).</li>
+<li><b>What is ACID?</b> Atomic, Consistent, Isolated, Durable: the guarantees of a transaction.</li>
+<li><b>Why not index every column?</b> Indexes slow down writes and use space.</li>
+<li><b>WHERE vs HAVING?</b> WHERE filters rows, HAVING filters groups.</li>
+<li><b>DELETE vs TRUNCATE?</b> DELETE removes chosen rows. TRUNCATE empties the table fast.</li>
+<li><b>What is a view?</b> A saved query you can use like a table.</li>
+<li><b>What is SQL injection?</b> Attacker input changing your query. Prevent it with parameterized queries (<code>?</code> or <code>$1</code>), never string concatenation.</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ======================= MYSQL ======================= -->
+<div class="panel" id="panel-mysql" role="tabpanel" aria-labelledby="tab-mysql" hidden>
+
+<section id="mysql-1">
+<h3>1. What MySQL Is</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>MySQL</b> is the most widely used open-source relational database. It's known for being <b>simple, fast for common web reads/writes, and available everywhere</b>: every hosting company and every cloud offers it. It's owned by Oracle. <b>MariaDB</b> is a community fork that is mostly compatible.</p>
+<p class="analogy">MySQL is the reliable family hatchback. Not the fanciest, but cheap to run, easy to drive, and every mechanic in town knows how to fix it.</p>
+</div>
+<ul>
+<li>Powers WordPress, Magento, many PHP/Laravel apps, and huge sites (Facebook, YouTube and Booking.com have all used it at scale).</li>
+<li>Cloud versions: AWS RDS / Aurora MySQL, Google Cloud SQL, Azure, PlanetScale.</li>
+</ul>
+</section>
+
+<section id="mysql-2">
+<h3>2. What's Different in MySQL</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Concept</th><th>What to know</th></tr>
+<tr><td><b>Storage engines</b></td><td>MySQL lets each table choose an engine. <b>InnoDB</b> (default) has transactions, foreign keys and row-level locks. <b>MyISAM</b> (old) has no transactions, no foreign keys and table-level locks. Always use InnoDB.</td></tr>
+<tr><td><b>Clustered primary key</b></td><td>InnoDB stores the table's rows <b>sorted by the primary key</b>. Lookups by PK are very fast. Use a short, increasing key (<code>AUTO_INCREMENT</code>), because random keys (like random UUIDs) cause page splits.</td></tr>
+<tr><td><b>AUTO_INCREMENT</b></td><td>MySQL's way to auto-number IDs (<code>id INT AUTO_INCREMENT PRIMARY KEY</code>).</td></tr>
+<tr><td><b>Default isolation</b></td><td><b>REPEATABLE READ</b>: within a transaction, the rows you read don't change under you.</td></tr>
+<tr><td><b>utf8mb4, not utf8</b></td><td>MySQL's old <code>utf8</code> stores max 3 bytes, so emojis 😀 fail. Always use <code>utf8mb4</code>.</td></tr>
+<tr><td><b>Upsert</b></td><td><code>INSERT … ON DUPLICATE KEY UPDATE</code>: insert, or update if the key already exists.</td></tr>
+<tr><td><b>ENUM type</b></td><td>A column limited to a fixed list: <code>ENUM('pending','paid')</code>.</td></tr>
+<tr><td><b>JSON</b></td><td>Has a <code>JSON</code> column type and functions. Good for small extras, but less powerful to index than PostgreSQL's JSONB.</td></tr>
+<tr><td><b>EXPLAIN</b></td><td>Shows the query plan. In the table format, <code>type: ALL</code> = full scan (bad on big tables) and <code>ref</code>/<code>range</code> = index used. Newer versions may print a tree, where you look for "Index lookup" vs "Table scan".</td></tr>
+<tr><td><b>No FULL OUTER JOIN</b></td><td>Emulate it with <code>LEFT JOIN … UNION … RIGHT JOIN</code>.</td></tr>
+<tr><td><b>Replication</b></td><td>Easy primary → replica setup for scaling reads. A very common production setup.</td></tr>
+</table>
+</div>
+<pre><code>-- count product views: insert the first time, add 1 after that
+INSERT INTO product_views (product_id, views) VALUES (1, 1)
+ON DUPLICATE KEY UPDATE views = views + 1;</code></pre>
+<p class="tip"><b>Interview line:</b> "InnoDB is MySQL's default engine. It supports transactions, foreign keys and row locks, and stores rows clustered by the primary key, which is why a short auto-increment PK works best."</p>
+</section>
+
+<section id="mysql-3">
+<h3>3. When to Use It</h3>
+<div class="table-wrap">
+<table>
+<tr><th>✅ Good fit</th><th>⚠️ Think twice</th></tr>
+<tr><td>Classic web apps: shops, booking sites, CMS, blogs, school/college portals</td><td>Heavy analytics or complex reports (PostgreSQL's planner and features are stronger)</td></tr>
+<tr><td>PHP/Laravel, WordPress, legacy apps, cheap shared hosting</td><td>Lots of JSON querying, geo data, full-text search, vector search</td></tr>
+<tr><td>Read-heavy apps that scale with read replicas</td><td>When you need strict SQL standards or advanced types</td></tr>
+<tr><td>Teams that already know it</td><td></td></tr>
+</table>
+</div>
+<p><b>Project types that suit MySQL:</b> an e-commerce store, a hotel or movie booking app, an inventory or billing system, a blog or CMS, a job portal.</p>
+</section>
+
+<section id="mysql-4">
+<h3>4. Build a Project: Online Shop</h3>
+<div class="plain">
+<span class="plain-label">The project</span>
+<p>A small store: users sign up, browse products and place orders. Placing an order must <b>reduce stock</b> and <b>save the order</b> together, so a transaction is the heart of the project.</p>
+</div>
+<h4>Step 1: Run MySQL locally</h4>
+<pre><code>docker run -d --name shop-mysql -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=shop mysql:8.4</code></pre>
+<h4>Step 2: Create the schema</h4>
+<pre><code>CREATE TABLE users (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email      VARCHAR(255) NOT NULL UNIQUE,
+  name       VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE products (
+  id    INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name  VARCHAR(200) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,            -- DECIMAL for money, never FLOAT
+  stock INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE orders (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  status     ENUM('pending','paid','shipped','cancelled') NOT NULL DEFAULT 'pending',
+  total      DECIMAL(10,2) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  INDEX idx_orders_user_created (user_id, created_at)    -- "my orders, newest first"
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE order_items (
+  order_id   INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NOT NULL,
+  qty        INT UNSIGNED NOT NULL,
+  price      DECIMAL(10,2) NOT NULL,       -- price at the time of buying
+  PRIMARY KEY (order_id, product_id),
+  FOREIGN KEY (order_id)   REFERENCES orders(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre>
+<h4>Step 3: Connect from Node (mysql2)</h4>
+<pre><code>// src/db.js
+import mysql from "mysql2/promise";
+
+export const pool = mysql.createPool({
+  uri: process.env.DATABASE_URL,          // mysql://root:secret@localhost:3306/shop
+  connectionLimit: 10,                    // reuse 10 connections, don't open one per request
+});
+
+// a prepared statement: values go in separately, so SQL injection can't happen
+export async function getProduct(id) {
+  const [rows] = await pool.execute("SELECT id, name, price, stock FROM products WHERE id = ?", [id]);
+  return rows[0] ?? null;
+}</code></pre>
+<h4>Step 4: Place an order inside a transaction</h4>
+<pre><code>// src/orders.js
+import { pool } from "./db.js";
+
+export async function placeOrder(userId, productId, qty) {
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+
+    // reduce stock only if enough is left (atomic check + update)
+    const [res] = await conn.execute(
+      "UPDATE products SET stock = stock - ? WHERE id = ? AND stock &gt;= ?",
+      [qty, productId, qty]
+    );
+    if (res.affectedRows === 0) throw new Error("Out of stock");
+
+    const [[product]] = await conn.execute("SELECT price FROM products WHERE id = ?", [productId]);
+    const total = product.price * qty;
+
+    const [order] = await conn.execute(
+      "INSERT INTO orders (user_id, total) VALUES (?, ?)", [userId, total]
+    );
+    await conn.execute(
+      "INSERT INTO order_items (order_id, product_id, qty, price) VALUES (?, ?, ?, ?)",
+      [order.insertId, productId, qty, product.price]
+    );
+
+    await conn.commit();          // both changes saved together
+    return order.insertId;
+  } catch (err) {
+    await conn.rollback();        // any error → undo everything
+    throw err;
+  } finally {
+    conn.release();               // give the connection back to the pool
+  }
+}</code></pre>
+<h4>Folder structure</h4>
+<pre><code>shop-api/
+├── src/
+│   ├── db.js              pool
+│   ├── routes/            products.js, orders.js, auth.js
+│   ├── services/          orders.js (placeOrder with the transaction)
+│   └── app.js             Express app
+├── migrations/            001_init.sql, 002_add_reviews.sql
+├── .env                   DATABASE_URL=...
+└── package.json</code></pre>
+<div class="note"><b>Remember:</b> <code>WHERE stock &gt;= ?</code> inside the UPDATE is what stops two buyers from both getting the last item. The database does the check and the change in one step.</div>
+</section>
+
+<section id="mysql-5">
+<h3>5. Quick Answers</h3>
+<ul>
+<li><b>InnoDB vs MyISAM?</b> InnoDB has transactions, foreign keys and row locks. MyISAM has none of those. Use InnoDB.</li>
+<li><b>Default isolation level in MySQL?</b> REPEATABLE READ.</li>
+<li><b>Why utf8mb4?</b> MySQL's old <code>utf8</code> can't store 4-byte characters like emojis.</li>
+<li><b>How do you upsert in MySQL?</b> <code>INSERT … ON DUPLICATE KEY UPDATE</code>.</li>
+<li><b>How do you check a slow query?</b> <code>EXPLAIN</code> it, look for full table scans, and add the right (composite) index.</li>
+<li><b>How do you scale reads?</b> Read replicas, caching (Redis), and good indexes.</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ======================= POSTGRESQL ======================= -->
+<div class="panel" id="panel-pg" role="tabpanel" aria-labelledby="tab-pg" hidden>
+
+<section id="pg-1">
+<h3>1. What PostgreSQL Is</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>PostgreSQL</b> ("Postgres") is an advanced open-source relational database. It follows the SQL standard closely and has <b>rich data types</b> (JSONB, arrays, UUID, ranges), powerful queries, and <b>extensions</b> that add features like maps and AI search.</p>
+<p class="analogy">Postgres is a Swiss Army knife. It's still a solid database at heart, but it also folds out a JSON store, a search engine, a map tool and a vector database when you need them.</p>
+</div>
+<ul>
+<li>Fully community-run, with a very permissive licence.</li>
+<li>The default database for many modern stacks: Supabase, Neon, Heroku, Rails, Django and most new SaaS products.</li>
+</ul>
+</section>
+
+<section id="pg-2">
+<h3>2. What's Different in PostgreSQL</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Concept</th><th>What to know</th></tr>
+<tr><td><b>JSONB</b></td><td>Stores JSON in binary form. You can query inside it and index it with a <b>GIN</b> index. Great for flexible "settings" or "metadata" next to normal columns.</td></tr>
+<tr><td><b>Rich types</b></td><td><code>uuid</code>, arrays (<code>text[]</code>), <code>timestamptz</code>, ranges, custom <code>ENUM</code> types, <code>inet</code> for IP addresses.</td></tr>
+<tr><td><b>IDENTITY vs SERIAL</b></td><td>Both auto-number IDs. The modern, standard way is <code>GENERATED ALWAYS AS IDENTITY</code>. <code>SERIAL</code> is the older shortcut.</td></tr>
+<tr><td><b>RETURNING</b></td><td><code>INSERT … RETURNING id</code> gives back the new row in the same query.</td></tr>
+<tr><td><b>Upsert</b></td><td><code>INSERT … ON CONFLICT (col) DO UPDATE …</code> (or <code>DO NOTHING</code>).</td></tr>
+<tr><td><b>MVCC + VACUUM</b></td><td>Updates write a <b>new version</b> of the row, so readers never block writers. The old versions are cleaned up later by <b>VACUUM</b>, which autovacuum does for you.</td></tr>
+<tr><td><b>Default isolation</b></td><td><b>READ COMMITTED</b>: each statement sees data committed before it started.</td></tr>
+<tr><td><b>Smart indexes</b></td><td><b>Partial</b> (<code>WHERE archived_at IS NULL</code>), <b>expression</b> (<code>lower(email)</code>), <b>GIN</b> (JSONB, arrays, full-text), <b>GiST</b> (geo, ranges).</td></tr>
+<tr><td><b>CTEs &amp; window functions</b></td><td><code>WITH … AS (…)</code> breaks big queries into readable steps. Window functions handle rankings and running totals.</td></tr>
+<tr><td><b>Extensions</b></td><td><b>PostGIS</b> (maps and distance), <b>pgvector</b> (AI embeddings / similarity search), <code>pg_trgm</code> (fuzzy search).</td></tr>
+<tr><td><b>Row-Level Security</b></td><td>The database itself can hide rows a user shouldn't see. Useful for multi-tenant apps (Supabase relies on it).</td></tr>
+<tr><td><b>FULL OUTER JOIN</b></td><td>Supported directly.</td></tr>
+</table>
+</div>
+<pre><code>-- query inside JSON, and index it
+CREATE INDEX projects_settings_gin ON projects USING gin (settings);
+SELECT name FROM projects WHERE settings @&gt; '{"theme":"dark"}';
+
+-- get the new row back without a second query
+INSERT INTO orgs (name) VALUES ('Acme') RETURNING id, plan;
+
+-- upsert
+INSERT INTO page_views VALUES ('/home', 1)
+ON CONFLICT (page) DO UPDATE SET views = page_views.views + 1;</code></pre>
+<p class="tip"><b>Interview line:</b> "Postgres is a standards-strict relational database with rich types like JSONB and arrays, MVCC so reads don't block writes, and extensions like PostGIS and pgvector."</p>
+</section>
+
+<section id="pg-3">
+<h3>3. When to Use It</h3>
+<div class="table-wrap">
+<table>
+<tr><th>✅ Good fit</th><th>⚠️ Think twice</th></tr>
+<tr><td>SaaS products with complex relations and reports</td><td>Very simple CRUD on cheap shared hosting (MySQL is everywhere there)</td></tr>
+<tr><td>Mixing relational data with flexible JSON fields</td><td>A team or legacy system already built around MySQL</td></tr>
+<tr><td>Analytics dashboards (CTEs, window functions)</td><td>Pure key-value caching (use Redis)</td></tr>
+<tr><td>Location apps (PostGIS), AI search apps (pgvector)</td><td>Massive write-heavy event streams (look at Cassandra or a time-series DB)</td></tr>
+<tr><td>Fintech and anything where data correctness matters most</td><td></td></tr>
+</table>
+</div>
+<p><b>Project types that suit PostgreSQL:</b> a multi-tenant SaaS (team task manager, CRM), an analytics dashboard, a food delivery app with "restaurants near me", an AI app with semantic search, a fintech ledger.</p>
+</section>
+
+<section id="pg-4">
+<h3>4. Build a Project: Team SaaS</h3>
+<div class="plain">
+<span class="plain-label">The project</span>
+<p>A team project tracker. Many companies (<b>orgs</b>) sign up, each has users and projects, and each project has flexible settings. Every query is filtered by <code>org_id</code>, so one company never sees another's data.</p>
+</div>
+<h4>Step 1: Run PostgreSQL locally</h4>
+<pre><code>docker run -d --name saas-pg -p 5432:5432 \
+  -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=saas postgres:17</code></pre>
+<h4>Step 2: Create the schema</h4>
+<pre><code>CREATE TYPE plan AS ENUM ('free', 'pro', 'enterprise');
+
+CREATE TABLE orgs (
+  id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name       text NOT NULL,
+  plan       plan NOT NULL DEFAULT 'free',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE users (
+  id     bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  org_id uuid NOT NULL REFERENCES orgs(id) ON DELETE CASCADE,
+  email  text NOT NULL UNIQUE,
+  role   text NOT NULL DEFAULT 'member'
+);
+
+CREATE TABLE projects (
+  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  org_id      uuid NOT NULL REFERENCES orgs(id) ON DELETE CASCADE,
+  name        text NOT NULL,
+  tags        text[] NOT NULL DEFAULT '{}',           -- array column
+  settings    jsonb NOT NULL DEFAULT '{}',            -- flexible per-project settings
+  archived_at timestamptz
+);
+
+-- partial index: only active projects, the ones the app lists all day
+CREATE INDEX projects_org_idx ON projects (org_id) WHERE archived_at IS NULL;
+-- expression index: case-insensitive email lookups
+CREATE INDEX users_email_lower_idx ON users (lower(email));</code></pre>
+<h4>Step 3: Connect from Node (node-postgres)</h4>
+<pre><code>// src/db.js
+import pg from "pg";
+
+export const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,   // postgres://postgres:secret@localhost:5432/saas
+  max: 10,
+});
+
+// $1, $2 are parameters: safe from SQL injection
+export async function createProject(orgId, name, settings) {
+  const { rows } = await pool.query(
+    "INSERT INTO projects (org_id, name, settings) VALUES ($1, $2, $3) RETURNING id, name",
+    [orgId, name, settings]
+  );
+  return rows[0];
+}
+
+export async function listActiveProjects(orgId) {
+  const { rows } = await pool.query(
+    "SELECT id, name, tags, settings-&gt;&gt;'theme' AS theme FROM projects WHERE org_id = $1 AND archived_at IS NULL ORDER BY id",
+    [orgId]
+  );
+  return rows;
+}</code></pre>
+<h4>Step 4: Manage the schema with migrations</h4>
+<p>Don't run <code>CREATE TABLE</code> by hand in production. Use a migration tool such as <b>Prisma</b>, <b>Drizzle</b> or <b>knex</b>. Each schema change becomes a versioned file in git, and the same files run on every machine and in CI/CD.</p>
+<div class="note"><b>Remember:</b> in a multi-tenant SaaS, <code>org_id</code> goes on every table and in every <code>WHERE</code>. Postgres <b>Row-Level Security</b> can enforce it inside the database as a safety net.</div>
+</section>
+
+<section id="pg-5">
+<h3>5. Quick Answers</h3>
+<ul>
+<li><b>JSON vs JSONB?</b> JSON stores the text as-is. JSONB stores a parsed binary form that's faster to query and can be indexed. Use JSONB.</li>
+<li><b>Default isolation level in Postgres?</b> READ COMMITTED.</li>
+<li><b>What is MVCC?</b> Each update makes a new row version, so readers don't block writers. VACUUM cleans up old versions.</li>
+<li><b>SERIAL vs IDENTITY?</b> Both auto-number IDs. IDENTITY is the SQL-standard, recommended way.</li>
+<li><b>How do you upsert in Postgres?</b> <code>INSERT … ON CONFLICT … DO UPDATE</code>.</li>
+<li><b>What is a partial index?</b> An index on only some rows, like <code>WHERE archived_at IS NULL</code>. It's smaller and faster.</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ======================= WHICH ONE ======================= -->
+<div class="panel" id="panel-pick" role="tabpanel" aria-labelledby="tab-pick" hidden>
+
+<section id="pick-1">
+<h3>1. MySQL vs PostgreSQL</h3>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>MySQL</th><th>PostgreSQL</th></tr>
+<tr><td>Owner / licence</td><td>Oracle (GPL + commercial). MariaDB is the community fork.</td><td>Community-run, very permissive licence</td></tr>
+<tr><td>Strength</td><td>Simple, fast common web reads/writes, everywhere</td><td>Advanced features, strict correctness, complex queries</td></tr>
+<tr><td>SQL standard</td><td>Looser, with MySQL-specific syntax</td><td>Very close to the standard</td></tr>
+<tr><td>JSON</td><td><code>JSON</code> type, limited indexing</td><td><code>JSONB</code> + GIN indexes: much stronger</td></tr>
+<tr><td>Types</td><td>Standard set + ENUM</td><td>Arrays, UUID, ranges, custom types, ENUM</td></tr>
+<tr><td>Auto IDs</td><td><code>AUTO_INCREMENT</code></td><td><code>GENERATED … AS IDENTITY</code> (or <code>SERIAL</code>)</td></tr>
+<tr><td>Upsert</td><td><code>ON DUPLICATE KEY UPDATE</code></td><td><code>ON CONFLICT … DO UPDATE</code></td></tr>
+<tr><td>Default isolation</td><td>REPEATABLE READ</td><td>READ COMMITTED</td></tr>
+<tr><td>Extensions</td><td>Few</td><td>Many: PostGIS, pgvector, pg_trgm</td></tr>
+<tr><td>Replication</td><td>Mature and easy primary → replicas</td><td>Built-in streaming + logical replication</td></tr>
+<tr><td>Hosting</td><td>Every host, including cheap shared hosting</td><td>All major clouds + Supabase, Neon</td></tr>
+<tr><td>Common with</td><td>PHP, Laravel, WordPress, legacy apps</td><td>Node/Next.js SaaS, Django, Rails, data and AI apps</td></tr>
+</table>
+</div>
+</section>
+
+<section id="pick-2">
+<h3>2. How to Choose</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Pick MySQL if…</th><th>Pick PostgreSQL if…</th></tr>
+<tr><td>It's a classic CRUD web app (shop, booking, CMS)</td><td>It's a SaaS with complex relations, reports or dashboards</td></tr>
+<tr><td>You use PHP/Laravel/WordPress or cheap hosting</td><td>You want JSON fields next to normal tables</td></tr>
+<tr><td>The team or the existing system already uses it</td><td>You need geo search, fuzzy search or AI vector search</td></tr>
+<tr><td>You mostly need simple, fast reads that scale with replicas</td><td>Data correctness and strict SQL matter most (fintech)</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> for a typical project, <b>both work fine</b>. Interviewers want your <b>reason</b>: "I chose Postgres because we store flexible settings as JSONB and needed reports with window functions."</div>
+</section>
+
+<section id="pick-3">
+<h3>3. SQL vs NoSQL in One Minute</h3>
+<ul>
+<li><b>SQL (relational)</b>: fixed schema, tables and JOINs, ACID transactions. Best when data is related and must be correct (orders, payments, bookings).</li>
+<li><b>NoSQL</b>: flexible schema (documents, key-value, wide-column, graph), easy horizontal scaling. Best for changing data shapes, huge scale, caching or real-time feeds.</li>
+<li>Many real apps use <b>both</b>: Postgres or MySQL as the main database, Redis for cache and sessions, sometimes MongoDB for flexible content.</li>
+</ul>
+<p>More on the NoSQL side: <a href="nosql-databases.html">NoSQL Databases notes</a>.</p>
+<p class="tip"><b>Interview line:</b> "I default to a relational database for core business data because of ACID and relations. I add NoSQL where it clearly fits: Redis for caching, MongoDB for flexible documents."</p>
+</section>
+
+</div>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

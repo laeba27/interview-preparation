@@ -24,9 +24,12 @@
   <h2>Foundations</h2>
   <nav>
     <a href="#s1">1 · What Backend Really Is</a>
+    <a href="#principles">★ Backend Principles</a>
     <a href="#s2">2 · How the Internet Works</a>
     <a href="#s3">3 · HTTP in Depth</a>
-    <a href="#s4">4 · Cookies, Cache, CORS</a>
+    <a href="#s4-cookies">4a · Cookies</a>
+    <a href="#s4-cache">4b · Caching</a>
+    <a href="#s4-cors">4c · CORS</a>
   </nav>
   <h2>Node.js</h2>
   <nav>
@@ -64,6 +67,7 @@
   <nav>
     <a href="#s25">25 · Architecture Patterns</a>
     <a href="#s26">26 · Scaling & Performance</a>
+    <a href="#optimize">★ Backend Optimization</a>
     <a href="#s27">27 · Queues & Background Jobs</a>
     <a href="#s28">28 · Testing</a>
     <a href="#s29">29 · Deployment & DevOps</a>
@@ -165,6 +169,64 @@
 </figure>
 <p>Almost every backend framework in every language is a variation of this pipeline. Learn the pipeline and switching stacks becomes easy.</p>
 </section>
+
+<section id="principles">
+<h3>Backend Principles</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Principles</b> are the rules good backend developers follow no matter which language or framework they use. Tools change every few years. These rules don't. Interviewers ask about them to see if you think like an engineer, not just a coder.</p>
+<p class="analogy">Think of the rules of good cooking: wash your hands, taste before serving, keep raw and cooked food apart. They work in any kitchen, with any recipe. Backend principles are the same for code.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Principle</th><th>In simple words</th><th>Example</th><th>If you ignore it…</th></tr>
+<tr><td><b>1. Never trust the client</b></td><td>Check every input on the server, even if the frontend already checked it.</td><td>Validate the body with Zod/Joi. Check the price on the server, not from the request.</td><td>Someone edits the request in DevTools and buys a phone for ₹1.</td></tr>
+<tr><td><b>2. Stateless servers</b></td><td>The server keeps nothing in its own memory between requests. State lives in the database, Redis or file storage.</td><td>Sessions in Redis, uploads in S3.</td><td>You can't run 2 servers. The user is "logged out" when the next request hits a different one.</td></tr>
+<tr><td><b>3. Separation of concerns</b></td><td>Each part of the code has one job.</td><td>Route → controller → service → repository.</td><td>SQL mixed with HTTP code. Nothing can be tested or reused.</td></tr>
+<tr><td><b>4. Single source of truth</b></td><td>Each piece of data is owned by one place. Copies are only caches.</td><td>The <code>orders</code> table is the truth. Redis only holds a copy.</td><td>Two places disagree about the order status, and nobody knows which is right.</td></tr>
+<tr><td><b>5. Fail safely</b></td><td>Expect errors. Catch them, log them, and answer with a clear message, never a crash or a stack trace.</td><td>One central error handler. Timeouts on every outside call.</td><td>One slow payment API freezes your whole server.</td></tr>
+<tr><td><b>6. Security by default</b></td><td>The safe choice is the default. Give every user and service the least access it needs.</td><td>Hash passwords, use HTTPS, run the DB user without admin rights.</td><td>One leaked key opens everything.</td></tr>
+<tr><td><b>7. Idempotency</b></td><td>Doing the same request twice has the same effect as doing it once.</td><td>An <code>Idempotency-Key</code> on "Pay" requests.</td><td>The user double-clicks "Pay" and is charged twice.</td></tr>
+<tr><td><b>8. Consistent API design</b></td><td>Same naming, same status codes, same error shape everywhere.</td><td><code>GET /orders</code>, <code>POST /orders</code>, errors always <code>{ error: { code, message } }</code>.</td><td>Every frontend screen needs special handling.</td></tr>
+<tr><td><b>9. Backward compatibility</b></td><td>Don't break apps that already use your API.</td><td>Add new fields instead of renaming. Use <code>/api/v2</code> for big changes.</td><td>An old mobile app stops working the day you deploy.</td></tr>
+<tr><td><b>10. Measure before you optimise</b></td><td>Find the real slow part first, then fix it.</td><td>Check slow-query logs, then add an index or a cache.</td><td>Weeks spent "optimising" the wrong thing.</td></tr>
+<tr><td><b>11. Observability</b></td><td>You can see what production is doing.</td><td>Structured logs with a request ID, metrics, error tracking.</td><td>A user says "it failed" and you have no way to find out why.</td></tr>
+<tr><td><b>12. Keep it simple</b></td><td>KISS (keep it simple), YAGNI (don't build what you don't need yet), DRY (don't repeat logic).</td><td>Start with one well-structured app, not 10 microservices.</td><td>Complex code that nobody can change safely.</td></tr>
+<tr><td><b>13. Config outside code</b></td><td>Passwords, URLs and keys come from environment variables.</td><td><code>process.env.DATABASE_URL</code>, with <code>.env</code> kept out of git.</td><td>Secrets leak to GitHub. You need a code change to switch databases.</td></tr>
+<tr><td><b>14. Automate checks</b></td><td>Tests and CI run on every change, not "when we remember".</td><td>GitHub Actions runs lint + tests on every pull request.</td><td>The same bug comes back again and again.</td></tr>
+</table>
+</div>
+<h4>Two principles in code</h4>
+<pre><code>// 1. Never trust the client: the server decides the price, not the request body
+app.post("/orders", requireAuth, async (req, res) =&gt; {
+  const { productId, qty } = OrderInput.parse(req.body);   // validate shape and limits
+  const product = await Product.findById(productId);       // price comes from OUR database
+  const total = product.price * qty;                       // never req.body.price
+  const order = await Order.create({ userId: req.user.id, productId, qty, total });
+  res.status(201).json(order);
+});
+
+// 7. Idempotency: the same key twice returns the first result instead of charging again
+app.post("/payments", requireAuth, async (req, res) =&gt; {
+  const key = req.get("Idempotency-Key");
+  const saved = key &amp;&amp; await redis.get(`idem:${key}`);
+  if (saved) return res.json(JSON.parse(saved));            // repeat request → same answer
+  const payment = await chargeCard(req.user.id, req.body.amount);
+  if (key) await redis.set(`idem:${key}`, JSON.stringify(payment), "EX", 86400);
+  res.status(201).json(payment);
+});</code></pre>
+<h4>Bonus: SOLID in one line each</h4>
+<ul>
+<li><b>S</b>ingle responsibility: one class or module, one job.</li>
+<li><b>O</b>pen/closed: add new behaviour by adding code, not by editing old, working code.</li>
+<li><b>L</b>iskov substitution: a child class must work wherever the parent works.</li>
+<li><b>I</b>nterface segregation: small, focused interfaces, not one giant one.</li>
+<li><b>D</b>ependency inversion: depend on an abstraction (e.g. a <code>PaymentGateway</code> interface), so you can swap Stripe for Razorpay or a fake in tests.</li>
+</ul>
+<div class="note"><b>Remember:</b> if you only remember three: <b>never trust the client</b>, <b>keep servers stateless</b>, and <b>fail safely</b>. Most production bugs break one of these.</div>
+<p class="tip"><b>Interview line:</b> "I follow a few core principles: validate everything on the server, keep servers stateless so they scale, separate routes from business logic and data access, make important operations idempotent, and make the system observable with logs and metrics. And I keep it simple until there's a measured reason not to."</p>
+</section>
+
 
 <section id="s2">
 <h3>2. How the Internet Works (the part backend devs need)</h3>
@@ -287,31 +349,211 @@ Location: /api/v1/orders/1001
 
 <section id="s4">
 <h3>4. Cookies, Caching and CORS</h3>
-<h4>Cookies</h4>
-<p>A cookie is a small key/value the server sets via <code>Set-Cookie</code> and the browser <b>automatically</b> returns on every matching request. That automatic behaviour is both the convenience and the danger (CSRF).</p>
-<div class="table-wrap"><table>
+<p>Three browser-and-server ideas that come up in almost every backend interview. They are often confused, so here is the one-line difference first:</p>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>Cookies</th><th>Caching</th><th>CORS</th></tr>
+<tr><td><b>Question it answers</b></td><td>"How does the server remember this browser?"</td><td>"How do we avoid doing the same work again?"</td><td>"May this website read that API's response?"</td></tr>
+<tr><td><b>Set by</b></td><td>Server (<code>Set-Cookie</code>)</td><td>Server headers (<code>Cache-Control</code>) or your code (Redis)</td><td>Server headers (<code>Access-Control-Allow-*</code>)</td></tr>
+<tr><td><b>Enforced by</b></td><td>Browser stores and sends it</td><td>Browser, CDN, proxy or your app</td><td>Only the browser</td></tr>
+</table>
+</div>
+
+<h3 id="s4-cookies">4a. Cookies</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>cookie</b> is a small piece of text (max about 4 KB) that the <b>server asks the browser to store</b>. After that, the browser <b>automatically sends it back</b> on every request to the same site. HTTP itself forgets you after each request, and cookies are how the server remembers you.</p>
+<p class="analogy">A cookie is like a wristband at a concert. You get it once at the entrance (login). After that you just show it at every door, and staff know you already paid.</p>
+</div>
+<h4>How it works</h4>
+<div class="flow">1. Browser → POST /login  { email, password }
+2. Server  → 200 OK
+             Set-Cookie: sid=abc123; HttpOnly; Secure; SameSite=Lax; Max-Age=604800
+3. Browser saves it. On EVERY later request to this site it sends:
+             Cookie: sid=abc123
+4. Server reads sid → looks up the session → knows who you are</div>
+<pre><code>// Express: set, read and clear a cookie
+import cookieParser from "cookie-parser";
+app.use(cookieParser());
+
+app.post("/login", async (req, res) =&gt; {
+  const user = await checkLogin(req.body);               // your login logic
+  const sid = await createSession(user.id);             // random id, stored in Redis/DB
+  res.cookie("sid", sid, {
+    httpOnly: true,                // JavaScript can't read it → safer against XSS
+    secure: true,                  // only sent over HTTPS
+    sameSite: "lax",               // not sent on most cross-site requests → CSRF help
+    maxAge: 7 * 24 * 60 * 60 * 1000,   // 7 days, in milliseconds
+  });
+  res.json({ ok: true });
+});
+
+app.get("/me", (req, res) =&gt; res.json({ sid: req.cookies.sid }));   // read
+app.post("/logout", (req, res) =&gt; { res.clearCookie("sid"); res.json({ ok: true }); });   // remove</code></pre>
+<h4>Cookie attributes you must know</h4>
+<div class="table-wrap">
+<table>
 <tr><th>Attribute</th><th>Meaning</th></tr>
-<tr><td><code>HttpOnly</code></td><td>JS can't read it → protects against XSS token theft</td></tr>
-<tr><td><code>Secure</code></td><td>Sent only over HTTPS</td></tr>
-<tr><td><code>SameSite=Lax/Strict/None</code></td><td>Controls sending on cross-site requests → CSRF defence</td></tr>
-<tr><td><code>Max-Age</code> / <code>Expires</code></td><td>Lifetime; without it, it's a session cookie</td></tr>
-<tr><td><code>Domain</code> / <code>Path</code></td><td>Scope of the cookie</td></tr>
-</table></div>
-<h4>HTTP caching</h4>
+<tr><td><code>HttpOnly</code></td><td>JavaScript (<code>document.cookie</code>) can't read it. Protects login cookies from XSS.</td></tr>
+<tr><td><code>Secure</code></td><td>Only sent over HTTPS.</td></tr>
+<tr><td><code>SameSite=Strict</code></td><td>Never sent when the request comes from another site. Safest, but a link from email arrives "logged out".</td></tr>
+<tr><td><code>SameSite=Lax</code></td><td>Sent when the user clicks a link to your site, but not on cross-site POSTs or background requests. Chrome's default, and the usual choice.</td></tr>
+<tr><td><code>SameSite=None</code></td><td>Sent everywhere, cross-site too. <b>Must</b> also have <code>Secure</code>. Needed when frontend and API are on different sites.</td></tr>
+<tr><td><code>Max-Age</code> / <code>Expires</code></td><td>How long it lives. Without them it's a <b>session cookie</b>, deleted when the browser closes.</td></tr>
+<tr><td><code>Domain</code> / <code>Path</code></td><td>Which hosts and URLs receive it. <code>Domain=example.com</code> also sends it to <code>api.example.com</code>.</td></tr>
+</table>
+</div>
+<h4>Cookies vs localStorage vs sessionStorage</h4>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>Cookie</th><th>localStorage</th><th>sessionStorage</th></tr>
+<tr><td>Sent to server automatically?</td><td><b>Yes</b>, every request</td><td>No</td><td>No</td></tr>
+<tr><td>Size</td><td>~4 KB</td><td>~5 MB</td><td>~5 MB</td></tr>
+<tr><td>Lifetime</td><td>Until it expires</td><td>Until deleted</td><td>Until the tab closes</td></tr>
+<tr><td>Readable by JS?</td><td>Not if <code>HttpOnly</code></td><td>Yes (so XSS can steal it)</td><td>Yes</td></tr>
+<tr><td>Best for</td><td>Login sessions / tokens</td><td>UI settings, drafts</td><td>One-tab temporary data</td></tr>
+</table>
+</div>
+<h4>Security: the two attacks</h4>
 <ul>
-<li><b><code>Cache-Control</code></b> is the main control: <code>no-store</code> (never cache — use for private data), <code>no-cache</code> (cache but revalidate), <code>max-age=3600</code>, <code>public</code>/<code>private</code>, <code>stale-while-revalidate</code>.</li>
-<li><b>Validators:</b> <code>ETag</code> (content hash) and <code>Last-Modified</code>. The client sends <code>If-None-Match</code>; if unchanged the server replies <b>304</b> with no body — saves bandwidth.</li>
-<li><b>Cache invalidation</b> is famously hard. The usual trick for static assets is <b>content hashing in filenames</b> (<code>app.9f2c.js</code>) so you can cache forever and change the name on deploy.</li>
+<li><b>XSS</b> (an attacker's script runs on your page): it could read tokens from localStorage. Fix: put login tokens in <code>HttpOnly</code> cookies, and escape user content.</li>
+<li><b>CSRF</b> (another site makes your browser send a request with your cookie): because cookies are sent automatically. Fix: <code>SameSite=Lax</code>/<code>Strict</code>, plus a CSRF token or an <code>Origin</code> check on changing requests.</li>
+<li>Never put secrets or personal data in a plain cookie. Store a random <b>session ID</b> and keep the real data on the server.</li>
 </ul>
-<h4>CORS (Cross-Origin Resource Sharing)</h4>
-<p>Browsers enforce the <b>Same-Origin Policy</b>: JS on <code>a.com</code> can't read responses from <code>b.com</code> unless <code>b.com</code> allows it. An origin = scheme + host + port. CORS is the server saying "this origin may read my responses" via <code>Access-Control-Allow-Origin</code>.</p>
+<div class="lc-box trap"><span class="lc-label">Common mistakes</span><p>1) The frontend calls the API with <code>fetch</code> but forgets <code>credentials: "include"</code>, so the cookie is never sent. 2) <code>SameSite=None</code> without <code>Secure</code>, so the browser rejects the cookie. 3) Testing on <code>http://</code> with <code>secure: true</code>, so the cookie is never stored. Use <code>secure</code> only in production, or use HTTPS locally.</p></div>
+<p class="tip"><b>Interview line:</b> "A cookie is small data the server sets with Set-Cookie and the browser sends back automatically. For login I store only a random session ID in an HttpOnly, Secure, SameSite=Lax cookie. HttpOnly protects it from XSS, and SameSite plus a CSRF check protects against CSRF."</p>
+
+<h3 id="s4-cache">4b. Caching</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Caching</b> means keeping a ready copy of a result somewhere faster, so you don't redo slow work (a DB query, an API call, downloading a file) every time.</p>
+<p class="analogy">You keep the things you use daily (pen, phone, water bottle) on your desk instead of walking to the storeroom each time. The desk is the cache, and the storeroom is the database. But if someone changes what's in the storeroom, your desk copy can be <b>out of date</b>. That's the hard part of caching.</p>
+</div>
+<h4>Where caches live (closest to the user first)</h4>
+<div class="flow">Browser cache  →  CDN (Cloudflare, CloudFront)  →  Reverse proxy (Nginx)  →  App cache (Redis / memory)  →  Database
+   fastest, per user        shared, near the user           in front of your servers      your code decides         the truth</div>
+<h4>1. HTTP caching: the server tells the browser and CDN what to keep</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Header</th><th>Meaning</th></tr>
+<tr><td><code>Cache-Control: max-age=3600</code></td><td>Keep and reuse it for 1 hour without asking again.</td></tr>
+<tr><td><code>Cache-Control: no-cache</code></td><td>You may store it, but <b>check with the server</b> before each use.</td></tr>
+<tr><td><code>Cache-Control: no-store</code></td><td><b>Never</b> store it. Use for private data (bank balance, profile).</td></tr>
+<tr><td><code>public</code> / <code>private</code></td><td><code>public</code>: CDNs may cache it. <code>private</code>: only the user's own browser may.</td></tr>
+<tr><td><code>s-maxage=600</code></td><td>Cache time for shared caches (CDN) only.</td></tr>
+<tr><td><code>immutable</code></td><td>"This file will never change." Use for files with a hash in the name.</td></tr>
+<tr><td><code>ETag</code> + <code>If-None-Match</code></td><td>A fingerprint of the content. If unchanged, the server replies <b>304 Not Modified</b> with no body, which saves bandwidth.</td></tr>
+</table>
+</div>
+<div class="flow">First visit:  GET /api/products            → 200 OK, ETag: "v42", body = 50 KB
+Next visit:   GET /api/products
+              If-None-Match: "v42"         → 304 Not Modified, no body (data unchanged)</div>
+<pre><code>// Express: long cache for built files, no cache for private API data
+app.use("/assets", express.static("dist/assets", { maxAge: "1y", immutable: true }));  // app.9f2c.js
+
+app.get("/api/me", requireAuth, (req, res) =&gt; {
+  res.set("Cache-Control", "no-store");          // private: never cache
+  res.json(req.user);
+});
+
+app.get("/api/products", async (req, res) =&gt; {
+  res.set("Cache-Control", "public, max-age=60"); // public list: OK to cache for 60 s
+  res.json(await Product.find().lean());          // Express adds an ETag automatically
+});</code></pre>
+<h4>2. Server-side caching with Redis (cache-aside)</h4>
+<pre><code>async function getProduct(id) {
+  const key = `product:${id}`;
+  const hit = await redis.get(key);
+  if (hit) return JSON.parse(hit);                         // 1. found in cache → fast
+
+  const product = await Product.findById(id).lean();      // 2. miss → ask the database
+  await redis.set(key, JSON.stringify(product), "EX", 600);   // 3. save for 10 minutes
+  return product;
+}
+
+async function updateProduct(id, data) {
+  const product = await Product.findByIdAndUpdate(id, data, { new: true });
+  await redis.del(`product:${id}`);                        // 4. data changed → delete the copy
+  return product;
+}</code></pre>
+<h4>Caching strategies</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Strategy</th><th>How</th><th>Good for</th></tr>
+<tr><td><b>Cache-aside</b> (most common)</td><td>App checks the cache, else reads the DB and fills the cache</td><td>Read-heavy data</td></tr>
+<tr><td><b>Write-through</b></td><td>Write to the cache and the DB together</td><td>Data that's read right after it's written</td></tr>
+<tr><td><b>Write-back</b></td><td>Write to the cache now, the DB later</td><td>Very fast writes, but you can lose data</td></tr>
+<tr><td><b>TTL only</b></td><td>Let entries expire after N seconds</td><td>Data where a little staleness is fine</td></tr>
+</table>
+</div>
+<h4>Caching problems interviewers ask about</h4>
 <ul>
-<li><b>Simple requests</b> (GET/POST with basic headers) go straight out; the browser just blocks reading the response if headers are missing.</li>
-<li><b>Preflight:</b> for other methods/headers the browser first sends an <code>OPTIONS</code> request and only proceeds if allowed.</li>
-<li>To send cookies cross-origin you need <code>credentials: "include"</code> on the client and <code>Access-Control-Allow-Credentials: true</code> plus an <b>explicit origin</b> (wildcard <code>*</code> is not allowed with credentials).</li>
+<li><b>Stale data / invalidation</b>: the cache shows old data after an update. Fix: delete the key on write, plus a TTL as a safety net.</li>
+<li><b>Cache stampede</b>: a popular key expires and 1,000 requests hit the DB at once. Fix: random extra TTL (jitter), or let only one request refill the cache.</li>
+<li><b>Cache penetration</b>: requests for IDs that don't exist always miss and hit the DB. Fix: cache the "not found" result for a short time.</li>
+<li><b>What not to cache</b>: data that changes every second, data that must be exactly right (bank balances), and user-private data in a shared cache.</li>
 </ul>
-<div class="note">CORS is a <b>browser</b> restriction, not a server security feature. curl, Postman and other servers ignore it entirely — so CORS never replaces authentication.</div>
+<div class="note"><b>Remember:</b> "There are only two hard things in computer science: cache invalidation and naming things." Always say how the cache gets <b>updated or cleared</b>, not just how it's filled.</div>
+<p class="tip"><b>Interview line:</b> "Caching keeps a fast copy so we don't repeat slow work. Static files get a long browser and CDN cache with hashed file names. API reads use cache-aside in Redis with a TTL, and I delete the key whenever the data changes. Private data gets Cache-Control: no-store."</p>
+
+<h3 id="s4-cors">4c. CORS</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Browsers follow the <b>Same-Origin Policy</b>: JavaScript on one website <b>can't read responses</b> from another origin. <b>CORS</b> (Cross-Origin Resource Sharing) is how a server says "it's OK, this website may read my responses".</p>
+<p class="analogy">The browser is a security guard at a building. Your React app (a visitor from <code>myapp.com</code>) wants to read data from the API office (<code>api.other.com</code>). The guard checks the API's guest list (the CORS headers). Name on the list? You may go in. Not on the list? The guard blocks you, even though the office was willing to talk.</p>
+</div>
+<h4>What is an "origin"?</h4>
+<p>Origin = <b>scheme + host + port</b>. All three must match to be the "same origin".</p>
+<div class="table-wrap">
+<table>
+<tr><th>Page</th><th>Calls</th><th>Same origin?</th></tr>
+<tr><td><code>https://shop.com</code></td><td><code>https://shop.com/api</code></td><td>✅ Yes (no CORS needed)</td></tr>
+<tr><td><code>https://shop.com</code></td><td><code>https://api.shop.com</code></td><td>❌ No: different host</td></tr>
+<tr><td><code>http://localhost:5173</code></td><td><code>http://localhost:5000</code></td><td>❌ No: different port (the classic React + Express dev setup)</td></tr>
+<tr><td><code>http://shop.com</code></td><td><code>https://shop.com</code></td><td>❌ No: different scheme</td></tr>
+</table>
+</div>
+<h4>How it works</h4>
+<div class="flow">Simple request (GET, or POST with basic headers):
+  Browser → GET https://api.shop.com/products   (Origin: https://shop.com)
+  Server  → 200 + Access-Control-Allow-Origin: https://shop.com
+  Browser → header matches? give the data to JS : block it and show a CORS error
+
+"Preflight" (PUT/PATCH/DELETE, JSON content-type, Authorization header…):
+  Browser → OPTIONS /products  (Access-Control-Request-Method: PATCH)   ← asks permission first
+  Server  → 204 + Allow-Origin, Allow-Methods: GET,POST,PATCH, Allow-Headers: Content-Type
+  Browser → allowed? now sends the real PATCH request</div>
+<pre><code>// Express with the cors package
+import cors from "cors";
+
+app.use(cors({
+  origin: ["https://shop.com", "http://localhost:5173"],   // exact list, not "*", in production
+  credentials: true,               // allow cookies → frontend must use credentials: "include"
+  methods: ["GET", "POST", "PATCH", "DELETE"],
+}));
+
+// Frontend
+fetch("https://api.shop.com/orders", { credentials: "include" });   // sends the cookie</code></pre>
+<h4>Common CORS errors and fixes</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Error / symptom</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>"No 'Access-Control-Allow-Origin' header is present"</td><td>The server didn't allow this origin</td><td>Add the frontend's exact origin to the CORS config</td></tr>
+<tr><td>Works in Postman, fails in the browser</td><td>Postman doesn't enforce CORS. Only browsers do.</td><td>Fix the server headers. Postman success proves nothing about CORS.</td></tr>
+<tr><td>Preflight (OPTIONS) fails with 401/404</td><td>Auth middleware or routing blocks OPTIONS requests</td><td>Put <code>cors()</code> before auth middleware so it answers OPTIONS</td></tr>
+<tr><td>"Wildcard '*' not allowed when credentials mode is include"</td><td><code>origin: "*"</code> together with cookies</td><td>List exact origins when using <code>credentials: true</code></td></tr>
+<tr><td>Cookie not sent/saved cross-origin</td><td>Missing <code>credentials: "include"</code>, or the cookie isn't <code>SameSite=None; Secure</code></td><td>Fix both sides, or serve frontend and API from the same domain</td></tr>
+</table>
+</div>
+<ul>
+<li>In development you can avoid CORS with the Vite/CRA <b>proxy</b>: the browser calls <code>/api</code> on its own origin, and the dev server forwards it.</li>
+<li><b>CORS is not API security.</b> It only stops browsers from <i>reading</i> responses. curl, Postman and other servers ignore it. You still need authentication.</li>
+<li><b>CORS ≠ CSRF.</b> CORS controls who can <i>read</i> responses. CSRF is about a request being <i>sent</i> with your cookie. They need different fixes.</li>
+</ul>
+<div class="note"><b>Remember:</b> a CORS error is the <b>browser</b> protecting the user, and you always fix it on the <b>server</b> by allowing the right origin. Never fix it by "disabling CORS" in the browser.</div>
+<p class="tip"><b>Interview line:</b> "Browsers block JavaScript from reading responses from another origin, meaning a different scheme, host or port. CORS lets the server allow specific origins with Access-Control-Allow-Origin. Non-simple requests send an OPTIONS preflight first. With cookies I need credentials: include on the client and an exact origin, not a wildcard, on the server. CORS isn't authentication. Postman ignores it."</p>
 </section>
+
 
 <!-- ================= NODE ================= -->
 <div class="part">Part 2 — Node.js Internals</div>
@@ -1462,6 +1704,117 @@ req.user = { id: payload.sub, role: payload.role };</code></pre>
 <li>Use a CDN for static assets and public cacheable responses.</li>
 <li>Set timeouts on every outbound call — a hung dependency shouldn't hang you.</li>
 </ul>
+</section>
+
+<section id="optimize">
+<h3>Backend Optimization</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Optimization</b> means making each request <b>faster</b> and <b>cheaper</b>: less waiting, less CPU, less memory, fewer database calls. Scaling (topic 26) adds more servers. Optimization makes each server do more with what it has. Always optimise <b>before</b> you scale: it's cheaper.</p>
+<p class="analogy">A restaurant is slow. You could hire more cooks (scaling). But first check why: maybe the cook walks to the storeroom for every onion (no cache), cooks one dish at a time when two could cook together (no parallel work), or the menu has a dish nobody orders that takes an hour (an expensive query). Fix those first.</p>
+</div>
+
+<h4>Step 0: Measure first, never guess</h4>
+<ul>
+<li>Find the <b>slowest endpoints</b>: request logs with response times, or an APM tool (Datadog, New Relic, Sentry Performance).</li>
+<li>Find the <b>slowest queries</b>: the database's slow-query log, then <code>EXPLAIN ANALYZE</code> on them.</li>
+<li>Find <b>CPU hot spots</b>: a profiler (<code>node --inspect</code> + Chrome DevTools, clinic.js, py-spy).</li>
+<li>Find the <b>breaking point</b>: a load test (k6, Locust) before launch.</li>
+</ul>
+<p>Fix the <b>biggest</b> problem first, measure again, then move to the next one.</p>
+
+<h4>1. Database: usually the slowest part</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Way</th><th>What it means</th></tr>
+<tr><td><b>Add the right indexes</b></td><td>Index the columns you filter, join and sort by. One index can turn 5 seconds into 5 ms.</td></tr>
+<tr><td><b>Fix N+1 queries</b></td><td>Don't run 1 query for a list and then 1 more per item. Use a join, <code>include</code> / <code>populate</code>, or <code>WHERE id IN (...)</code>.</td></tr>
+<tr><td><b>Select only needed columns</b></td><td>No <code>SELECT *</code>. Less data read, sent and parsed.</td></tr>
+<tr><td><b>Paginate</b></td><td>Never return 10,000 rows. Return 20 at a time (cursor pagination for big lists).</td></tr>
+<tr><td><b>Connection pooling</b></td><td>Reuse a few open connections instead of opening a new one for every request.</td></tr>
+<tr><td><b>Short transactions</b></td><td>Don't call slow APIs inside a transaction. It holds locks and blocks other requests.</td></tr>
+<tr><td><b>Precompute heavy reports</b></td><td>Summary tables or materialized views, refreshed by a background job, instead of a huge query on every page load.</td></tr>
+<tr><td><b>Read replicas</b></td><td>Send heavy reads (reports, search) to a copy of the database.</td></tr>
+</table>
+</div>
+<pre><code>// ❌ N+1: 1 query for posts + 1 query per post for its author (21 queries for 20 posts)
+const posts = await Post.find().limit(20);
+for (const p of posts) p.author = await User.findById(p.authorId);
+
+// ✅ 2 queries total, only the needed fields, paginated
+const latest = await Post.find({}, "title authorId createdAt").sort({ createdAt: -1 }).limit(20).lean();
+const authors = await User.find({ _id: { $in: latest.map(p =&gt; p.authorId) } }, "name").lean();</code></pre>
+
+<h4>2. Caching: don't do the same work twice</h4>
+<ul>
+<li><b>Redis cache</b> for data that's read often and changes rarely (product pages, settings, dashboards). Set a TTL and delete the key when the data changes.</li>
+<li><b>HTTP caching</b>: <code>Cache-Control</code> and <code>ETag</code>, so browsers and CDNs reuse responses and get <b>304 Not Modified</b> instead of the full body.</li>
+<li><b>CDN</b> for images, files and public pages, so most traffic never reaches your server.</li>
+<li><b>Memoize</b> small, fixed data in memory (a country list, feature config) when it's the same for every user.</li>
+</ul>
+<p>See <a href="#s4-cache">4b. Caching</a> and topic 21 for the details.</p>
+
+<h4>3. Code: don't wait when you don't have to</h4>
+<pre><code>// ❌ Sequential: 300 ms + 300 ms + 300 ms = ~900 ms
+const user = await getUser(id);
+const orders = await getOrders(id);
+const notifications = await getNotifications(id);
+
+// ✅ Parallel (they don't depend on each other): ~300 ms total
+const [user2, orders2, notifications2] = await Promise.all([
+  getUser(id), getOrders(id), getNotifications(id),
+]);</code></pre>
+<ul>
+<li><b>Never block the event loop</b> (in Node): no big synchronous loops, <code>readFileSync</code> or heavy JSON work inside requests. Move CPU-heavy work (images, PDFs, big calculations) to <b>worker threads</b> or a background job.</li>
+<li><b>Use the right data structure</b>: a <code>Map</code> or <code>Set</code> lookup is O(1). Searching an array with <code>find</code> inside a loop is O(n²).</li>
+<li><b>Stream big data</b> (CSV exports, file downloads) instead of loading everything into memory first.</li>
+<li><b>Set timeouts</b> on every outside call, so one slow API doesn't make every request slow.</li>
+<li><b>Reuse clients</b>: create the DB pool, Redis client and HTTP client once at startup, not per request.</li>
+</ul>
+
+<h4>4. Payload &amp; network: send less, send it smarter</h4>
+<pre><code>import compression from "compression";
+app.use(compression());           // gzip/brotli: JSON often shrinks by 70–90%
+
+// Stream a big export row by row instead of building it all in memory
+app.get("/export.csv", async (req, res) =&gt; {
+  res.setHeader("Content-Type", "text/csv");
+  for await (const order of Order.find().cursor()) {
+    res.write(`${order.id},${order.total}\n`);
+  }
+  res.end();
+});</code></pre>
+<ul>
+<li>Return only the fields the screen needs (DTOs / response schemas). Smaller JSON is faster to send and to parse.</li>
+<li>Use <b>HTTP keep-alive</b> and HTTP/2 so connections are reused.</li>
+<li><b>Batch</b> many small calls into one when you control both sides (e.g. <code>GET /products?ids=1,2,3</code>).</li>
+<li>Put servers and the database in the <b>same region</b>. Every round trip across the world adds ~100–200 ms.</li>
+</ul>
+
+<h4>5. Background jobs: the user shouldn't wait</h4>
+<p>Emails, PDF generation, image resizing, webhooks and reports go to a <b>queue</b> (BullMQ, Celery, SQS). The API saves, adds a job, and answers in milliseconds. A worker does the slow part, with retries. See topic 27.</p>
+
+<h4>6. Infrastructure: when the code is already good</h4>
+<ul>
+<li>Run several processes so you use every CPU core (Node cluster / PM2, more containers).</li>
+<li>Autoscale on CPU or request rate, behind a load balancer (topic 26).</li>
+<li>Upgrade the database machine, or add PgBouncer, before attempting anything exotic.</li>
+</ul>
+
+<h4>Symptom → likely cause → fix</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>One endpoint is slow, DB CPU is high</td><td>Missing index, N+1, <code>SELECT *</code></td><td><code>EXPLAIN</code>, add an index, join or batch, select fewer fields</td></tr>
+<tr><td>Every endpoint gets slow at the same time</td><td>Event loop blocked, or DB pool exhausted</td><td>Move CPU work out, shorten transactions, size the pool / add PgBouncer</td></tr>
+<tr><td>Slow only on the first request</td><td>Cold cache, cold start, a new connection per request</td><td>Warm the cache, reuse clients and pools, keep instances warm</td></tr>
+<tr><td>Memory keeps growing until a crash</td><td>Memory leak (a global cache that never shrinks, listeners never removed)</td><td>Heap snapshot, size-limited caches (LRU), use Redis</td></tr>
+<tr><td>Slow when a third-party API is slow</td><td>No timeout, called inside the request</td><td>Timeouts + retries, cache the result, or move it to a job</td></tr>
+<tr><td>Big responses are slow on mobile</td><td>Huge JSON payloads</td><td>Pagination, fewer fields, compression</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> the order is <b>measure → database → cache → code → payload → background jobs → scale</b>. Most real wins come from the first three.</div>
+<p class="tip"><b>Interview line:</b> "First I measure: APM and slow-query logs to find the worst endpoint. Usually it's the database, so I check EXPLAIN, add indexes, fix N+1 queries and paginate. Then I cache hot reads in Redis with a TTL, run independent calls in parallel with Promise.all, compress responses and move slow work like emails to a queue. Only after that do I add more servers."</p>
 </section>
 
 <section id="s27">

@@ -1,0 +1,3351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript — Last-Minute Prep</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body data-roadmap="js-last-minute">
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Start</h2>
+  <nav>
+    <a href="#plan">The 24-Hour Plan</a>
+  </nav>
+  <h2>Core</h2>
+  <nav>
+    <a href="#s1">1 · Fundamentals <span class="rm-n"></span></a>
+    <a href="#s2">2 · Scope &amp; Execution <span class="rm-n"></span></a>
+    <a href="#s3">3 · Functions <span class="rm-n"></span></a>
+    <a href="#s4">4 · Objects &amp; Prototypes <span class="rm-n"></span></a>
+    <a href="#s5">5 · Arrays &amp; Methods <span class="rm-n"></span></a>
+    <a href="#s6">6 · Async JavaScript <span class="rm-n"></span></a>
+  </nav>
+  <h2>Modern &amp; Browser</h2>
+  <nav>
+    <a href="#s7">7 · ES6+ Features <span class="rm-n"></span></a>
+    <a href="#s8">8 · DOM &amp; Browser <span class="rm-n"></span></a>
+    <a href="#s9">9 · Advanced JavaScript <span class="rm-n"></span></a>
+  </nav>
+  <h2>Practice</h2>
+  <nav>
+    <a href="#s10">10 · Tricky Output Questions <span class="rm-n"></span></a>
+    <a href="#s11">11 · Coding Problems <span class="rm-n"></span></a>
+    <a href="#s12">12 · JS for React <span class="rm-n"></span></a>
+  </nav>
+  <h2>Interview Day</h2>
+  <nav>
+    <a href="#day">Interview-Day Checklist</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="javascript.html">JavaScript</a></li><li><span aria-current="page">Last-Minute Prep</span></li></ol></nav>
+<header class="top">
+  <h1>JavaScript — Last-Minute Prep</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="javascript.html">Full Notes</a>
+    <a class="ghost-link" href="../interview-questions/javascript.html">Interview Q&amp;A</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Interview in 24 hours? Here are 195 topics, each explained in a few lines with a tiny example, ready to say out loud. They're pitched at a typical ~10 LPA JavaScript / frontend role (2–4 years). Read a card's title, answer it in your head, then open it to check. Tick <b>Done</b> as you go. Your ticks are saved in this browser.</p>
+
+<section id="plan">
+<h3>The 24-Hour Plan</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>You can't learn JavaScript in a day, but you can <b>refresh</b> what you know and fix the classic traps. Go in this order. It puts the most-asked topics first. Spend about <b>1 minute per card</b>, longer only on the ones marked <span class="pill hard">Must know</span>.</p>
+<p class="analogy">Think of it as packing for a trip the night before: essentials first (passport, tickets = fundamentals and closures), then clothes (async, arrays), then extras (Web Workers, BigInt). If time runs out, you're still ready to travel.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Block</th><th>Time</th><th>Topics</th><th>How to study</th></tr>
+<tr><td><b>1</b></td><td>~3 h</td><td><a href="#s1">1–45</a>: fundamentals, scope, event loop, functions, <code>this</code></td><td>Say each answer out loud before opening the card. These come up in every interview.</td></tr>
+<tr><td><b>2</b></td><td>~3 h</td><td><a href="#s4">48–90</a>: objects, prototypes, arrays, promises, async/await</td><td>Type the small examples into the browser console. Predict, then run.</td></tr>
+<tr><td><b>3</b></td><td>~3 h</td><td><a href="#s10">141–180</a>: tricky output questions + coding problems</td><td>Write the output on paper <b>before</b> opening. Hand-code at least: flatten (169), <code>Promise.all</code> (175), debounce (176), throttle (177), deep clone (178), bind (179).</td></tr>
+<tr><td><b>4</b></td><td>~2 h</td><td><a href="#s6">91–140</a>: rest of async, ES6+, DOM &amp; browser, advanced</td><td>Do the <span class="pill hard">Must know</span> cards first, then skim the rest.</td></tr>
+<tr><td><b>5</b></td><td>~1 h</td><td><a href="#s12">181–195</a>: JavaScript behind React</td><td>Essential if the role mentions React. Stale closures and referential equality come up a lot.</td></tr>
+<tr><td>Sleep</td><td>7–8 h</td><td>—</td><td>Sleep is worth more than one extra hour of reading. A tired brain fails output questions.</td></tr>
+<tr><td><b>Morning</b></td><td>~1 h</td><td>Only the <span class="pill hard">Must know</span> cards + your project</td><td>Click <b>Hide done</b> to see what's left. Redo 5 output questions. Practise a 2-minute "tell me about your project" answer.</td></tr>
+</table>
+</div>
+<h4>What a ~10 LPA JavaScript interview usually checks</h4>
+<ul>
+<li><b>Fundamentals, with "why"</b>: hoisting, closures, <code>this</code>, <code>==</code> vs <code>===</code>, the event loop. They often ask "what does this print?"</li>
+<li><b>Async</b>: promises, <code>async/await</code>, <code>Promise.all</code>, microtask vs task order.</li>
+<li><b>1–2 coding problems</b>: an array or string problem (duplicates, frequency, anagram, flatten) and often a polyfill (debounce, throttle, <code>Promise.all</code>, <code>bind</code>, <code>map</code>).</li>
+<li><b>Browser basics</b>: event delegation, storage, CORS. Plus <b>React</b> if it's a frontend role.</li>
+<li><b>Your project</b>: what you built, a hard bug you fixed, a decision you made and why.</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">How to answer any concept question</span><p><b>1. One-line definition → 2. tiny example → 3. where it's used or the common trap.</b> Example: "A closure is a function that remembers the variables from where it was created. Like a counter function that keeps its <code>count</code> between calls. We use it for data privacy and in debounce. The classic trap is <code>var</code> in a loop."</p></div>
+</section>
+
+<div class="progress rm-total"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+<div class="qa-tools rm-tools">
+  <button class="ghost" id="rmExpand">Expand all</button>
+  <button class="ghost" id="rmHideDone" aria-pressed="false">Hide done</button>
+  <button class="ghost" id="rmReset">Reset ticks</button>
+</div>
+<div class="rm-map" id="rmMap"></div>
+
+<section id="s1" class="rm-sec">
+<div class="part">Part 1 — JavaScript Fundamentals</div>
+<p class="topic-intro">The first 10 minutes of almost every JS interview: types, <code>var/let/const</code>, hoisting and equality. Get these crisp.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t1">
+<summary><span class="lc-num">1</span><span class="lc-title">JavaScript Basics and Data Types</span></summary>
+<div class="lc-body">
+<p>JavaScript is <b>dynamically typed</b>: a variable can hold any type, and the type is checked at runtime. There are <b>8 types</b>: 7 primitives (string, number, bigint, boolean, undefined, null, symbol) and <b>object</b> (arrays, functions, dates are all objects).</p>
+<pre><code>console.log(typeof "hi", typeof 42, typeof 10n);   // → string number bigint
+console.log(typeof true, typeof undefined);       // → boolean undefined
+console.log(typeof Symbol(), typeof {});          // → symbol object
+console.log(typeof null);                         // → object  (a famous old bug)</code></pre>
+<p class="tip"><b>Say:</b> "JS has 7 primitive types and one non-primitive type, object. Arrays and functions are objects too."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t2">
+<summary><span class="lc-num">2</span><span class="lc-title">Primitive vs Non-Primitive Data Types</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>Primitives</b> are immutable and copied by value. <b>Objects</b> (non-primitives) are stored by reference: copying a variable copies the reference, so both point to the same object.</p>
+<pre><code>let a = 5; let b = a; b++;
+console.log(a, b);            // → 5 6
+const o1 = { n: 1 }; const o2 = o1; o2.n = 2;
+console.log(o1.n);            // → 2
+console.log({} === {});       // → false  (two different objects)</code></pre>
+<p class="tip"><b>Say:</b> "Primitives are compared and copied by value. Objects are compared and copied by reference."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t3">
+<summary><span class="lc-num">3</span><span class="lc-title"><code>var</code>, <code>let</code>, and <code>const</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<div class="table-wrap"><table>
+<tr><th></th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr>
+<tr><td>Hoisted</td><td>Yes, as <code>undefined</code></td><td>Yes, but in TDZ</td><td>Yes, but in TDZ</td></tr>
+<tr><td>Redeclare</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Reassign</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+</table></div>
+<pre><code>for (var i = 0; i &lt; 3; i++) {}
+console.log(i);               // → 3  (var leaks out of the block)
+const user = { name: "A" };
+user.name = "B";              // OK: the object itself can change
+// user = {};                 // TypeError: the binding can't be reassigned</code></pre>
+<p class="tip"><b>Say:</b> "I use <code>const</code> by default, <code>let</code> when I must reassign, and never <code>var</code>. <code>const</code> freezes the binding, not the object."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t4">
+<summary><span class="lc-num">4</span><span class="lc-title">Hoisting</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Before code runs, JS registers all declarations in their scope. <code>var</code> is set to <code>undefined</code>. Function declarations are fully hoisted (you can call them early). <code>let</code>/<code>const</code>/<code>class</code> are hoisted but not initialised (TDZ).</p>
+<pre><code>console.log(x);       // → undefined
+var x = 5;
+console.log(sayHi()); // → hi
+function sayHi() { return "hi"; }</code></pre>
+<p class="tip"><b>Say:</b> "Declarations are hoisted, not assignments. Function declarations are hoisted with their body. <code>let</code> and <code>const</code> are hoisted but sit in the TDZ."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t5">
+<summary><span class="lc-num">5</span><span class="lc-title">Temporal Dead Zone (TDZ)</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>The TDZ is the time from the start of a block until a <code>let</code>/<code>const</code> line runs. Touching the variable in that window throws a <code>ReferenceError</code>.</p>
+<pre><code>try { console.log(y); } catch (e) { console.log(e.name); }   // → ReferenceError
+let y = 1;</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>typeof</code> of an undeclared name gives <code>"undefined"</code>, but <code>typeof</code> of a <code>let</code> variable inside its TDZ throws.</p></div>
+<p class="tip"><b>Say:</b> "<code>let</code> and <code>const</code> are hoisted, but you can't use them before the declaration line. That window is the TDZ."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t6">
+<summary><span class="lc-num">6</span><span class="lc-title">Type Coercion</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>JS converts types automatically when operators mix them. <code>+</code> with a string joins strings. Other math operators (<code>- * /</code>) convert to numbers.</p>
+<pre><code>console.log("5" + 1);                   // → 51
+console.log("5" - 1);                   // → 4
+console.log(true + 1);                  // → 2
+console.log([] + {});                   // → [object Object]
+console.log(JSON.stringify([] + []));   // → ""</code></pre>
+<p class="tip"><b>Say:</b> "<code>+</code> prefers strings if either side is a string. Other arithmetic operators convert to numbers."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t7">
+<summary><span class="lc-num">7</span><span class="lc-title">Implicit vs Explicit Conversion</span></summary>
+<div class="lc-body">
+<p><b>Implicit</b>: JS converts for you (<code>"5" * 2</code>). <b>Explicit</b>: you convert on purpose with <code>Number()</code>, <code>String()</code>, <code>Boolean()</code>, <code>parseInt()</code>. Explicit is clearer and safer.</p>
+<pre><code>console.log(Number("42"), String(42), Boolean(""));   // → 42 42 false
+console.log(+"3" + 1, `${7}`, !!"hi");                // → 4 7 true
+console.log(parseInt("42px"), Number("42px"));        // → 42 NaN</code></pre>
+<p class="tip"><b>Say:</b> "I convert explicitly at boundaries, like form inputs and query strings, so I never depend on coercion rules."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t8">
+<summary><span class="lc-num">8</span><span class="lc-title"><code>==</code> vs <code>===</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><code>===</code> checks value <b>and</b> type, with no conversion. <code>==</code> converts types first, then compares.</p>
+<pre><code>console.log(0 == "0", 0 === "0");     // → true false
+console.log(null == undefined);       // → true
+console.log(null === undefined);      // → false
+console.log(NaN == NaN);              // → false
+console.log([] == false);             // → true</code></pre>
+<p class="tip"><b>Say:</b> "I always use <code>===</code>. The one common exception is <code>x == null</code>, which checks for both null and undefined."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t9">
+<summary><span class="lc-num">9</span><span class="lc-title">Truthy and Falsy Values</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>There are only 8 <b>falsy</b> values: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Everything else is truthy, including <code>"0"</code>, <code>[]</code> and <code>{}</code>.</p>
+<pre><code>const falsy = [false, 0, -0, 0n, "", null, undefined, NaN];
+console.log(falsy.every(v =&gt; !v));                    // → true
+console.log(Boolean("0"), Boolean([]), Boolean({}));  // → true true true</code></pre>
+<p class="tip"><b>Say:</b> "Memorise the 8 falsy values. Empty arrays and empty objects are truthy."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t10">
+<summary><span class="lc-num">10</span><span class="lc-title"><code>null</code> vs <code>undefined</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><code>undefined</code> = "no value yet" (set by JS: missing variables, missing properties, missing arguments). <code>null</code> = "empty on purpose" (set by you).</p>
+<pre><code>let a; console.log(a);                                 // → undefined
+console.log(typeof null, typeof undefined);            // → object undefined
+console.log(null == undefined, null === undefined);    // → true false
+console.log(Number(null), Number(undefined));          // → 0 NaN</code></pre>
+<p class="tip"><b>Say:</b> "<code>undefined</code> means not assigned yet, <code>null</code> means intentionally empty. They're loosely equal but not strictly equal."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t11">
+<summary><span class="lc-num">11</span><span class="lc-title"><code>NaN</code> and <code>isNaN()</code></span></summary>
+<div class="lc-body">
+<p><code>NaN</code> means "Not a Number", but its type is <code>number</code>. It's the only value not equal to itself. <code>isNaN()</code> converts its argument first. <code>Number.isNaN()</code> doesn't, so it's the reliable one.</p>
+<pre><code>console.log(typeof NaN);                // → number
+console.log(isNaN("hello"));            // → true  (converts "hello" to NaN first)
+console.log(Number.isNaN("hello"));     // → false  (no conversion)
+console.log(Number.isNaN(0 / 0));       // → true</code></pre>
+<p class="tip"><b>Say:</b> "Use <code>Number.isNaN</code>. <code>NaN !== NaN</code>, so you can't check it with <code>===</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t12">
+<summary><span class="lc-num">12</span><span class="lc-title"><code>typeof</code> Operator</span></summary>
+<div class="lc-body">
+<p>Returns the type as a string. Three quirks to know: <code>null</code> gives <code>"object"</code>, functions give <code>"function"</code>, and arrays give <code>"object"</code> (use <code>Array.isArray</code>).</p>
+<pre><code>console.log(typeof null);          // → object
+console.log(typeof function(){});  // → function
+console.log(typeof []);            // → object
+console.log(Array.isArray([]));    // → true
+console.log(typeof notDeclared);   // → undefined  (no error)</code></pre>
+<p class="tip"><b>Say:</b> "<code>typeof null</code> is <code>'object'</code>, a historical bug. For arrays I use <code>Array.isArray</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t13">
+<summary><span class="lc-num">13</span><span class="lc-title">Pass by Value vs Reference Behavior</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>JS always passes <b>by value</b>. For objects, the value <i>is a reference</i>. So a function can change the object's properties, but reassigning the parameter doesn't affect the caller.</p>
+<pre><code>function change(n, obj) { n = 99; obj.x = 99; }
+let num = 1, o = { x: 1 };
+change(num, o);
+console.log(num, o.x);       // → 1 99
+function replace(obj) { obj = { x: 5 }; }
+replace(o);
+console.log(o.x);            // → 99  (reassigning the parameter changed nothing outside)</code></pre>
+<p class="tip"><b>Say:</b> "JS is pass-by-value. For objects the value is a reference, sometimes called 'pass by sharing'."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t14">
+<summary><span class="lc-num">14</span><span class="lc-title">Strict Mode (<code>"use strict"</code>)</span></summary>
+<div class="lc-body">
+<p>Strict mode turns silent mistakes into errors. Assigning to an undeclared variable throws, <code>this</code> in a plain function call is <code>undefined</code>, and duplicate parameter names are banned. ES modules and classes are always strict.</p>
+<pre><code>"use strict";
+try { undeclared = 5; } catch (e) { console.log(e.name); }   // → ReferenceError
+function f() { return this; }
+console.log(f());                                           // → undefined</code></pre>
+<p class="tip"><b>Say:</b> "Strict mode catches accidental globals and makes <code>this</code> undefined in plain calls. Modules are strict by default."</p>
+</div>
+</details>
+</section>
+
+<section id="s2" class="rm-sec">
+<div class="part">Part 2 — Scope and Execution</div>
+<p class="topic-intro">How JS actually runs your code. This is where the "predict the output" questions come from.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t15">
+<summary><span class="lc-num">15</span><span class="lc-title">Global, Function, and Block Scope</span></summary>
+<div class="lc-body">
+<p><b>Scope</b> = where a variable can be seen. <b>Global</b>: everywhere. <b>Function</b>: inside that function (<code>var</code>). <b>Block</b>: inside <code>{ }</code> (<code>let</code>/<code>const</code>).</p>
+<pre><code>function fn() {
+  if (true) { let b = "block"; var v = "var"; }
+  console.log(typeof b, v);   // → undefined var
+}
+fn();</code></pre>
+<p class="tip"><b>Say:</b> "<code>var</code> is function-scoped, <code>let</code> and <code>const</code> are block-scoped."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t16">
+<summary><span class="lc-num">16</span><span class="lc-title">Lexical Scope</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Scope is decided by <b>where code is written</b>, not where it's called. A function looks up variables in the place it was defined.</p>
+<pre><code>const name = "outer";
+function show() { console.log(name); }
+function run() { const name = "inner"; show(); }
+run();   // → outer</code></pre>
+<p class="tip"><b>Say:</b> "Lexical scope means a function uses the variables from where it was written. That's what makes closures work."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t17">
+<summary><span class="lc-num">17</span><span class="lc-title">Scope Chain</span></summary>
+<div class="lc-body">
+<p>When a variable is used, JS looks in the current scope, then the outer one, and so on up to global. If it isn't found anywhere, that's a <code>ReferenceError</code>.</p>
+<pre><code>const a = 1;
+function outer() {
+  const b = 2;
+  function inner() {
+    const c = 3;
+    console.log(a + b + c);   // → 6  (c here, b in outer, a in global)
+  }
+  inner();
+}
+outer();</code></pre>
+<p class="tip"><b>Say:</b> "Lookups walk outward through the scope chain. Inner scopes can see outer ones, never the other way round."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t18">
+<summary><span class="lc-num">18</span><span class="lc-title">Execution Context</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>An <b>execution context</b> is the environment a piece of code runs in. There's one <b>global</b> context, and a new <b>function</b> context for every call. Each holds its variables, a link to the outer scope, and the value of <code>this</code>.</p>
+<p>Each context is created in two phases: <b>memory creation</b>, then <b>execution</b> (see 19). Contexts are pushed onto the <b>call stack</b> (see 20).</p>
+<p class="tip"><b>Say:</b> "Every function call creates an execution context with its variables, its scope chain and <code>this</code>. It's pushed on the call stack and popped when the function returns."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t19">
+<summary><span class="lc-num">19</span><span class="lc-title">Memory Creation and Execution Phases</span></summary>
+<div class="lc-body">
+<p><b>Phase 1, memory creation</b>: JS scans the code, reserves <code>var</code> as <code>undefined</code>, stores whole function declarations, and registers <code>let</code>/<code>const</code> as uninitialised. <b>Phase 2, execution</b>: runs line by line and assigns values. This is why hoisting happens.</p>
+<pre><code>console.log(a, typeof greet);   // → undefined function
+var a = 10;
+function greet() {}
+console.log(a);                 // → 10</code></pre>
+<p class="tip"><b>Say:</b> "Hoisting is just the memory phase: declarations are set up before any line runs."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t20">
+<summary><span class="lc-num">20</span><span class="lc-title">Call Stack</span></summary>
+<div class="lc-body">
+<p>A stack that tracks which function is running. A call <b>pushes</b> a frame, and a return <b>pops</b> it. JS runs whatever is on top. Errors show this stack as the "stack trace".</p>
+<pre><code>function first() { console.log("first start"); second(); console.log("first end"); }
+function second() { console.log("second"); }
+first();
+// → first start
+// → second
+// → first end</code></pre>
+<p class="tip"><b>Say:</b> "The call stack is last-in, first-out. JS has exactly one, which is why it's single-threaded."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t21">
+<summary><span class="lc-num">21</span><span class="lc-title">Stack Overflow</span></summary>
+<div class="lc-body">
+<p>Too many nested calls (usually recursion with no base case) fill the stack, and JS throws a <code>RangeError</code>.</p>
+<pre><code>function forever() { return forever(); }
+try { forever(); } catch (e) { console.log(e.name, e.message); }
+// → RangeError Maximum call stack size exceeded</code></pre>
+<p class="tip"><b>Say:</b> "Fix it with a correct base case, or turn deep recursion into a loop."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t22">
+<summary><span class="lc-num">22</span><span class="lc-title">Event Loop</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>The event loop lets single-threaded JS do async work. Timers, network calls and events are handled outside the stack. When the stack is empty, the loop first runs <b>all microtasks</b> (promises), then <b>one task</b> (e.g. a <code>setTimeout</code> callback), and repeats.</p>
+<pre><code>console.log("1");
+setTimeout(() =&gt; console.log("2"), 0);
+Promise.resolve().then(() =&gt; console.log("3"));
+console.log("4");
+// Output: 1 4 3 2</code></pre>
+<p class="tip"><b>Say:</b> "Sync code first, then all microtasks, then the next macrotask. That's why the promise logs before <code>setTimeout(0)</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t23">
+<summary><span class="lc-num">23</span><span class="lc-title">Single-Threaded JavaScript</span></summary>
+<div class="lc-body">
+<p>JS runs your code on <b>one thread</b> with one call stack, so only one thing runs at a time. Long synchronous work blocks everything: clicks, timers, rendering.</p>
+<pre><code>const start = Date.now();
+setTimeout(() =&gt; console.log("timer waited", Date.now() - start &gt;= 100), 0);
+while (Date.now() - start &lt; 100) {}   // blocks the thread for 100 ms
+// → timer waited true</code></pre>
+<p class="tip"><b>Say:</b> "One thread for my code, but the browser or Node does I/O in the background. Heavy CPU work goes to Web Workers or worker threads."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t24">
+<summary><span class="lc-num">24</span><span class="lc-title">Synchronous vs Asynchronous JavaScript</span></summary>
+<div class="lc-body">
+<p><b>Sync</b>: each line waits for the previous one. <b>Async</b>: start a task (timer, fetch), keep going, and handle the result later with a callback, promise or <code>await</code>.</p>
+<pre><code>console.log("A");
+setTimeout(() =&gt; console.log("B"), 0);
+console.log("C");
+// Output: A C B</code></pre>
+<p class="tip"><b>Say:</b> "Async code doesn't block. Its callback runs later, when the call stack is empty."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t25">
+<summary><span class="lc-num">25</span><span class="lc-title">Microtask Queue vs Task Queue</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>Microtasks</b>: promise <code>.then/catch/finally</code>, <code>await</code> continuations, <code>queueMicrotask</code>. <b>Tasks</b> (macrotasks): <code>setTimeout</code>, <code>setInterval</code>, I/O, UI events. After each task, the loop empties the <b>whole</b> microtask queue.</p>
+<pre><code>setTimeout(() =&gt; console.log("task"), 0);
+queueMicrotask(() =&gt; console.log("micro 1"));
+Promise.resolve().then(() =&gt; console.log("micro 2"));
+console.log("sync");
+// Output: sync micro 1 micro 2 task</code></pre>
+<p class="tip"><b>Say:</b> "Microtasks always run before the next macrotask. All of them, even ones added while draining."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t26">
+<summary><span class="lc-num">26</span><span class="lc-title">JavaScript Engine Internals</span></summary>
+<div class="lc-body">
+<p>An engine (V8 in Chrome and Node) <b>parses</b> code into a tree (AST), turns it into <b>bytecode</b> and runs it with an interpreter, then <b>JIT-compiles</b> hot functions into fast machine code. If its assumptions about types break, it <b>de-optimises</b>.</p>
+<ul>
+<li><b>Hidden classes</b> and <b>inline caches</b> make property access fast when objects keep the same shape.</li>
+<li>Tip: create objects with the same properties in the same order, and don't mix types in one variable.</li>
+</ul>
+<p class="tip"><b>Say:</b> "V8 parses, interprets bytecode, then JIT-compiles hot code. Consistent object shapes keep it on the fast path."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t27">
+<summary><span class="lc-num">27</span><span class="lc-title">Garbage Collection</span></summary>
+<div class="lc-body">
+<p>JS frees memory automatically. Anything <b>unreachable</b> from the roots (globals, the current stack) is garbage. Engines use <b>mark-and-sweep</b>: mark everything reachable, sweep the rest. V8 is also <b>generational</b>: new objects are collected often, old ones rarely.</p>
+<pre><code>let user = { name: "A" };
+let admin = user;
+user = null;      // still reachable through admin
+admin = null;     // now unreachable → can be collected</code></pre>
+<p class="tip"><b>Say:</b> "GC frees objects that are no longer reachable, using mark-and-sweep. I can't free memory directly. I can only stop referencing things."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t28">
+<summary><span class="lc-num">28</span><span class="lc-title">Memory Leaks</span></summary>
+<div class="lc-body">
+<p>A leak is memory that stays reachable when you no longer need it. Common causes: accidental globals, timers and listeners never cleared, caches or Maps that only grow, detached DOM nodes still referenced, and closures holding big data.</p>
+<pre><code>const cache = new Map();
+function handle(req) { cache.set(req.id, req); }   // grows forever → leak
+// fix: cap the size, add expiry, or use a WeakMap keyed by objects</code></pre>
+<p class="tip"><b>Say:</b> "I clear intervals and remove listeners on cleanup (like the React effect cleanup), bound my caches, and check the DevTools Memory tab with heap snapshots."</p>
+</div>
+</details>
+</section>
+
+<section id="s3" class="rm-sec">
+<div class="part">Part 3 — Functions</div>
+<p class="topic-intro">Closures, <code>this</code>, <code>call/apply/bind</code>, debounce and throttle come up in nearly every 2–4 year interview, often as live coding.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t29">
+<summary><span class="lc-num">29</span><span class="lc-title">Function Declaration vs Function Expression</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>A <b>declaration</b> (<code>function f() {}</code>) is hoisted with its body, so you can call it before the line. An <b>expression</b> (<code>const f = function () {}</code>) follows its variable's hoisting rules, so you can't.</p>
+<pre><code>console.log(decl());                                  // → works
+function decl() { return "works"; }
+try { expr(); } catch (e) { console.log(e.name); }    // → TypeError  (expr is undefined here)
+var expr = function () {};</code></pre>
+<p class="tip"><b>Say:</b> "Declarations are fully hoisted. Expressions aren't usable until the assignment runs."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t30">
+<summary><span class="lc-num">30</span><span class="lc-title">Arrow Functions vs Regular Functions</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Arrow functions have <b>no own <code>this</code></b> (they use the outer one), no <code>arguments</code>, no <code>prototype</code>, and can't be called with <code>new</code>. They're great for callbacks, but bad as object methods.</p>
+<pre><code>const Arrow = () =&gt; {};
+try { new Arrow(); } catch (e) { console.log(e.name); }   // → TypeError
+const timer = {
+  seconds: 0,
+  start() {
+    setTimeout(() =&gt; { this.seconds++; console.log(this.seconds); }, 0);   // → 1  (arrow uses start's this)
+  },
+};
+timer.start();</code></pre>
+<p class="tip"><b>Say:</b> "Arrows take <code>this</code> from where they're defined. I use them for callbacks, and regular methods on objects and classes."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t31">
+<summary><span class="lc-num">31</span><span class="lc-title">Anonymous Functions</span></summary>
+<div class="lc-body">
+<p>Functions without a name, usually passed straight into something (a callback). When assigned to a variable, JS infers the name from it.</p>
+<pre><code>const add = function (a, b) { return a + b; };
+console.log(add.name);                                     // → add  (name inferred)
+setTimeout(function () { console.log("no name"); }, 0);   // → no name</code></pre>
+<p class="tip"><b>Say:</b> "Anonymous functions are fine for short callbacks. Named ones give clearer stack traces."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t32">
+<summary><span class="lc-num">32</span><span class="lc-title">Callback Functions</span></summary>
+<div class="lc-body">
+<p>A function passed to another function, to be called later, either when work finishes (async) or for each item (like <code>map</code>).</p>
+<pre><code>function fetchUser(id, callback) {
+  setTimeout(() =&gt; callback({ id, name: "Asha" }), 0);
+}
+fetchUser(1, user =&gt; console.log(user.name));   // → Asha</code></pre>
+<p class="tip"><b>Say:</b> "A callback is a function I hand over to be called later. Promises and async/await replaced most async callbacks."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t33">
+<summary><span class="lc-num">33</span><span class="lc-title">Higher-Order Functions</span></summary>
+<div class="lc-body">
+<p>A function that <b>takes</b> a function or <b>returns</b> one. <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>debounce</code> and <code>bind</code> are all higher-order.</p>
+<pre><code>const twice = fn =&gt; x =&gt; fn(fn(x));
+const addThree = n =&gt; n + 3;
+console.log(twice(addThree)(1));          // → 7
+console.log([1, 2, 3].map(n =&gt; n * 2));   // → [ 2, 4, 6 ]</code></pre>
+<p class="tip"><b>Say:</b> "Higher-order functions take or return functions. They let me reuse behaviour, like wrapping any function with logging or debounce."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t34">
+<summary><span class="lc-num">34</span><span class="lc-title">First-Class Functions</span></summary>
+<div class="lc-body">
+<p>In JS, functions are values. You can store them in variables, put them in objects and arrays, pass them in, and return them. That's what makes higher-order functions and closures possible.</p>
+<pre><code>const greet = () =&gt; "hi";
+const tools = { greet };
+const run = fn =&gt; fn();
+console.log(run(tools.greet));   // → hi</code></pre>
+<p class="tip"><b>Say:</b> "Functions are first-class citizens: they're treated like any other value."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t35">
+<summary><span class="lc-num">35</span><span class="lc-title">Pure vs Impure Functions</span></summary>
+<div class="lc-body">
+<p><b>Pure</b>: the same input always gives the same output, with no side effects (no changing outside data, no API calls, no logging). <b>Impure</b>: anything else. Pure functions are easy to test and to memoise.</p>
+<pre><code>const add = (a, b) =&gt; a + b;                 // pure
+let total = 0;
+const addToTotal = n =&gt; (total += n);        // impure: changes outside state
+console.log(add(2, 3), add(2, 3));           // → 5 5
+console.log(addToTotal(2), addToTotal(2));   // → 2 4</code></pre>
+<p class="tip"><b>Say:</b> "React components and reducers should be pure. Side effects belong in effects or event handlers."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t36">
+<summary><span class="lc-num">36</span><span class="lc-title">IIFE (Immediately Invoked Function Expression)</span></summary>
+<div class="lc-body">
+<p>A function that runs as soon as it's defined. It was used to create a private scope before modules and <code>let</code> existed (the "module pattern").</p>
+<pre><code>const counter = (function () {
+  let count = 0;                    // private
+  return { next: () =&gt; ++count };
+})();
+console.log(counter.next(), counter.next());   // → 1 2</code></pre>
+<p class="tip"><b>Say:</b> "An IIFE creates a private scope right away. Today ES modules do that job, but you still see IIFEs in older code."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t37">
+<summary><span class="lc-num">37</span><span class="lc-title">Closures</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>A <b>closure</b> is a function plus the variables it remembers from where it was created, even after the outer function has returned. Each call of the outer function creates a fresh set of variables.</p>
+<pre><code>function makeCounter() {
+  let count = 0;
+  return () =&gt; ++count;
+}
+const c1 = makeCounter();
+const c2 = makeCounter();
+console.log(c1(), c1(), c2());   // → 1 2 1</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Closures keep their variables alive, so a closure holding a large object prevents it from being garbage-collected. Also see the <code>var</code>-in-a-loop question (143, 153).</p></div>
+<p class="tip"><b>Say:</b> "A closure is a function bundled with its lexical environment. I use it for private state, memoisation, debounce and function factories."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t38">
+<summary><span class="lc-num">38</span><span class="lc-title">Currying</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Turning <code>f(a, b, c)</code> into <code>f(a)(b)(c)</code>: each call takes one argument and returns a function waiting for the next. It's useful for creating pre-configured functions.</p>
+<pre><code>const sum = a =&gt; b =&gt; c =&gt; a + b + c;
+console.log(sum(1)(2)(3));   // → 6
+
+function curry(fn) {
+  return function curried(...args) {
+    return args.length &gt;= fn.length ? fn(...args) : (...more) =&gt; curried(...args, ...more);
+  };
+}
+const add3 = curry((a, b, c) =&gt; a + b + c);
+console.log(add3(1)(2)(3), add3(1, 2)(3));   // → 6 6</code></pre>
+<p class="tip"><b>Say:</b> "Currying uses closures to collect arguments until there are enough, then calls the original function."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t39">
+<summary><span class="lc-num">39</span><span class="lc-title">Function Composition</span></summary>
+<div class="lc-body">
+<p>Combining small functions into one, where the output of one becomes the input of the next. <code>compose</code> runs right-to-left, <code>pipe</code> runs left-to-right.</p>
+<pre><code>const compose = (...fns) =&gt; x =&gt; fns.reduceRight((v, f) =&gt; f(v), x);
+const pipe = (...fns) =&gt; x =&gt; fns.reduce((v, f) =&gt; f(v), x);
+const inc = n =&gt; n + 1, double = n =&gt; n * 2;
+console.log(compose(inc, double)(5));   // → 11  (double, then inc)
+console.log(pipe(inc, double)(5));      // → 12  (inc, then double)</code></pre>
+<p class="tip"><b>Say:</b> "<code>pipe</code> is <code>reduce</code> over functions. It keeps small pure steps readable."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t40">
+<summary><span class="lc-num">40</span><span class="lc-title">Recursion</span></summary>
+<div class="lc-body">
+<p>A function that calls itself on a smaller problem. It always needs a <b>base case</b> to stop. Natural fits: trees, nested arrays and objects, deep clone, flatten.</p>
+<pre><code>const factorial = n =&gt; (n &lt;= 1 ? 1 : n * factorial(n - 1));
+console.log(factorial(5));   // → 120</code></pre>
+<p class="tip"><b>Say:</b> "Base case first, then the recursive step on a smaller input. For very deep data I switch to a loop with my own stack."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t41">
+<summary><span class="lc-num">41</span><span class="lc-title">Debouncing</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Wait until calls <b>stop</b> for <code>delay</code> ms, then run once. Every new call resets the timer. Typical uses: search-as-you-type, window resize, autosave.</p>
+<pre><code>function debounce(fn, delay) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() =&gt; fn.apply(this, args), delay);
+  };
+}
+const search = debounce(q =&gt; console.log("search:", q), 100);
+search("r"); search("re"); search("react");   // → search: react  (only the last call runs)</code></pre>
+<p class="tip"><b>Say:</b> "Debounce runs after the user stops. Throttle runs at most once per interval while they keep going."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t42">
+<summary><span class="lc-num">42</span><span class="lc-title">Throttling</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Run at most <b>once every <code>limit</code> ms</b>, however often it's called. Typical uses: scroll handlers, mouse move, a button that mustn't fire twice quickly.</p>
+<pre><code>function throttle(fn, limit) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last &gt;= limit) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+const ping = throttle(n =&gt; console.log("run", n), 1000);
+ping(1); ping(2); ping(3);   // → run 1  (the other two are inside the 1 s window)</code></pre>
+<p class="tip"><b>Say:</b> "Throttle limits the rate: the first call runs, the rest inside the window are dropped."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t43">
+<summary><span class="lc-num">43</span><span class="lc-title"><code>call()</code>, <code>apply()</code>, and <code>bind()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>All three set <code>this</code>. <b>call</b> runs now with arguments listed. <b>apply</b> runs now with arguments as an array. <b>bind</b> doesn't run: it returns a new function with <code>this</code> (and any arguments given) fixed.</p>
+<pre><code>function intro(city, country) { return `${this.name} from ${city}, ${country}`; }
+const user = { name: "Asha" };
+console.log(intro.call(user, "Pune", "IN"));      // → Asha from Pune, IN
+console.log(intro.apply(user, ["Pune", "IN"]));   // → Asha from Pune, IN
+const bound = intro.bind(user, "Pune");
+console.log(bound("IN"));                         // → Asha from Pune, IN</code></pre>
+<p class="tip"><b>Say:</b> "call and apply invoke immediately (C for comma, A for array). bind returns a new function for later, which is handy for event handlers."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t44">
+<summary><span class="lc-num">44</span><span class="lc-title"><code>this</code> Keyword</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><code>this</code> depends on <b>how a function is called</b>, not where it's written. Except for arrows, which take it from the outer scope. The rules, strongest first:</p>
+<ol>
+<li><code>new Fn()</code> → the new object.</li>
+<li><code>call</code>/<code>apply</code>/<code>bind</code> → the object you pass.</li>
+<li><code>obj.fn()</code> → <code>obj</code>.</li>
+<li>Plain <code>fn()</code> → <code>undefined</code> in strict mode (the global object in sloppy mode).</li>
+</ol>
+<pre><code>"use strict";
+const obj = { name: "Obj", show() { return this.name; } };
+console.log(obj.show());                                 // → Obj
+const loose = obj.show;
+try { loose(); } catch (e) { console.log(e.name); }      // → TypeError  (this is undefined)</code></pre>
+<p class="tip"><b>Say:</b> "Look at the call site: new, then explicit binding, then the object before the dot, then the default. Arrows ignore all of that."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t45">
+<summary><span class="lc-num">45</span><span class="lc-title"><code>arguments</code> Object</span></summary>
+<div class="lc-body">
+<p>An array-like object of all arguments passed to a <b>regular</b> function. It isn't a real array (no <code>map</code>), and arrow functions don't have it. Use rest parameters instead.</p>
+<pre><code>function sum() {
+  console.log(Array.isArray(arguments));                     // → false
+  return Array.from(arguments).reduce((a, b) =&gt; a + b, 0);
+}
+console.log(sum(1, 2, 3));                                   // → 6</code></pre>
+<p class="tip"><b>Say:</b> "<code>arguments</code> is legacy and array-like. I use <code>...args</code>, which is a real array and works in arrow functions."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t46">
+<summary><span class="lc-num">46</span><span class="lc-title">Rest Parameters</span></summary>
+<div class="lc-body">
+<p><code>...name</code> as the <b>last</b> parameter collects the remaining arguments into a real array.</p>
+<pre><code>const sum = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0);
+console.log(sum(1, 2, 3, 4));   // → 10</code></pre>
+<p class="tip"><b>Say:</b> "Rest collects many values into one array. Spread does the opposite and expands one array into many."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t47">
+<summary><span class="lc-num">47</span><span class="lc-title">Default Parameters</span></summary>
+<div class="lc-body">
+<p>A default is used when the argument is <code>undefined</code> (missing), <b>not</b> when it's <code>null</code>. Defaults can use earlier parameters.</p>
+<pre><code>function greet(name = "Guest", greeting = `Hi ${name}`) { return greeting; }
+console.log(greet());            // → Hi Guest
+console.log(greet(undefined));   // → Hi Guest
+console.log(greet(null));        // → Hi null</code></pre>
+<p class="tip"><b>Say:</b> "Defaults only apply for <code>undefined</code>. Passing <code>null</code> skips the default."</p>
+</div>
+</details>
+</section>
+
+<section id="s4" class="rm-sec">
+<div class="part">Part 4 — Objects and Prototypes</div>
+<p class="topic-intro">References, copying and the prototype chain: the source of most "why did my state change?" bugs, and a favourite theory question.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t48">
+<summary><span class="lc-num">48</span><span class="lc-title">Object Creation Methods</span></summary>
+<div class="lc-body">
+<p>Five ways: an object literal <code>{}</code>, <code>new Object()</code>, <code>Object.create(proto)</code>, a constructor function with <code>new</code>, and a <code>class</code> with <code>new</code>. Literals are the everyday choice.</p>
+<pre><code>const a = { x: 1 };                                       // literal
+const c = Object.create({ greet() { return "hi"; } });    // with a chosen prototype
+class P { constructor(x) { this.x = x; } }
+const d = new P(1);                                       // class
+function F(x) { this.x = x; }
+const e = new F(1);                                       // constructor function
+console.log(a.x, c.greet(), d.x, e.x);                    // → 1 hi 1 1</code></pre>
+<p class="tip"><b>Say:</b> "Literals for data, classes for many objects with shared behaviour, <code>Object.create</code> when I need a specific prototype."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t49">
+<summary><span class="lc-num">49</span><span class="lc-title">Object References and Equality</span></summary>
+<div class="lc-body">
+<p><code>===</code> on objects checks whether they're the <b>same object in memory</b>, not whether they look the same. Comparing contents needs a deep-equal function.</p>
+<pre><code>const a = { x: 1 }, b = { x: 1 }, c = a;
+console.log(a === b, a === c);                          // → false true
+console.log(JSON.stringify(a) === JSON.stringify(b));   // → true  (quick check; key order matters)</code></pre>
+<p class="tip"><b>Say:</b> "Objects are equal only if they're the same reference. That's why React re-renders when you create a new object, even with the same contents."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t50">
+<summary><span class="lc-num">50</span><span class="lc-title">Shallow Copy vs Deep Copy</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>A <b>shallow</b> copy (spread, <code>Object.assign</code>, <code>slice</code>) copies only the top level, so nested objects are still shared. A <b>deep</b> copy copies every level. Use <code>structuredClone()</code>.</p>
+<pre><code>const user = { name: "A", address: { city: "Pune" } };
+const shallow = { ...user };
+shallow.address.city = "Delhi";
+console.log(user.address.city);   // → Delhi  (nested object is shared)
+const deep = structuredClone(user);
+deep.address.city = "Mumbai";
+console.log(user.address.city);   // → Delhi  (original untouched)</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>JSON.parse(JSON.stringify(x))</code> drops functions and <code>undefined</code>, turns Dates into strings, and fails on circular references. <code>structuredClone</code> handles Dates, Maps and cycles, but not functions.</p></div>
+<p class="tip"><b>Say:</b> "Spread is shallow. For a deep copy I use <code>structuredClone</code>, or write a recursive clone if asked."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t51">
+<summary><span class="lc-num">51</span><span class="lc-title">Object Destructuring</span></summary>
+<div class="lc-body">
+<p>Pull properties into variables in one line. You can rename them, give defaults, and reach into nested objects.</p>
+<pre><code>const user = { name: "Asha", age: 28, address: { city: "Pune" } };
+const { name, age: years, role = "dev", address: { city } } = user;
+console.log(name, years, role, city);   // → Asha 28 dev Pune</code></pre>
+<p class="tip"><b>Say:</b> "Destructuring with renames and defaults keeps code short. I use it a lot for props and API responses."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t52">
+<summary><span class="lc-num">52</span><span class="lc-title">Spread vs Rest Operators</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Same <code>...</code> syntax, opposite jobs. <b>Spread</b> expands an array or object into pieces (in calls, array literals, object literals). <b>Rest</b> collects pieces into one array or object (in parameters and destructuring).</p>
+<pre><code>const a = [1, 2], b = [...a, 3];                 // spread: expands
+const [first, ...rest] = b;                      // rest: collects
+const { x, ...others } = { x: 1, y: 2, z: 3 };   // rest on objects
+console.log(b, first, rest, others);             // → [ 1, 2, 3 ] 1 [ 2, 3 ] { y: 2, z: 3 }</code></pre>
+<p class="tip"><b>Say:</b> "Spread on the right-hand side expands. Rest on the left-hand side, or in parameters, collects."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t53">
+<summary><span class="lc-num">53</span><span class="lc-title"><code>Object.keys()</code>, <code>Object.values()</code>, <code>Object.entries()</code></span></summary>
+<div class="lc-body">
+<p>Turn an object into arrays of its <b>own enumerable</b> keys, values, or <code>[key, value]</code> pairs. Pair <code>entries</code> with <code>Object.fromEntries</code> to transform an object.</p>
+<pre><code>const prices = { tea: 10, coffee: 20 };
+console.log(Object.keys(prices));      // → [ 'tea', 'coffee' ]
+console.log(Object.values(prices));    // → [ 10, 20 ]
+const doubled = Object.fromEntries(Object.entries(prices).map(([k, v]) =&gt; [k, v * 2]));
+console.log(doubled);                  // → { tea: 20, coffee: 40 }</code></pre>
+<p class="tip"><b>Say:</b> "entries → map → fromEntries is my pattern for transforming an object's values."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t54">
+<summary><span class="lc-num">54</span><span class="lc-title"><code>Object.freeze()</code> vs <code>Object.seal()</code></span></summary>
+<div class="lc-body">
+<p><b>freeze</b>: no adding, deleting or changing properties. <b>seal</b>: no adding or deleting, but existing values <b>can</b> change. Both are <b>shallow</b>. Outside strict mode, violations fail silently. In strict mode they throw.</p>
+<pre><code>const f = Object.freeze({ a: 1, inner: { b: 1 } });
+f.a = 2; f.c = 3; f.inner.b = 2;
+console.log(f.a, f.c, f.inner.b);    // → 1 undefined 2  (freeze is shallow)
+const s = Object.seal({ a: 1 });
+s.a = 2; s.b = 3; delete s.a;
+console.log(s.a, s.b);               // → 2 undefined</code></pre>
+<p class="tip"><b>Say:</b> "freeze locks values and shape, seal locks only the shape. Neither goes deep."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t55">
+<summary><span class="lc-num">55</span><span class="lc-title">Optional Chaining (<code>?.</code>)</span></summary>
+<div class="lc-body">
+<p>Stops and returns <code>undefined</code> if the value on the left is <code>null</code> or <code>undefined</code>, instead of throwing. It works for properties, array indexes and function calls.</p>
+<pre><code>const user = { profile: null };
+console.log(user.profile?.city);   // → undefined
+console.log(user.getAge?.());      // → undefined  (method doesn't exist: no error)
+console.log(user.list?.[0]);       // → undefined</code></pre>
+<p class="tip"><b>Say:</b> "<code>?.</code> short-circuits on null or undefined. Don't overuse it to hide data that should always exist."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t56">
+<summary><span class="lc-num">56</span><span class="lc-title">Nullish Coalescing (<code>??</code>)</span></summary>
+<div class="lc-body">
+<p><code>a ?? b</code> gives <code>b</code> only when <code>a</code> is <code>null</code> or <code>undefined</code>. <code>||</code> falls back on <b>any falsy</b> value, which wrongly replaces <code>0</code> and <code>""</code>.</p>
+<pre><code>const count = 0;
+console.log(count || 10);                    // → 10  (0 is falsy: wrong)
+console.log(count ?? 10);                    // → 0   (0 is kept: right)
+console.log(null ?? "x", undefined ?? "y");  // → x y</code></pre>
+<p class="tip"><b>Say:</b> "Use <code>??</code> for defaults when 0, empty string or false are valid values."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t57">
+<summary><span class="lc-num">57</span><span class="lc-title">Prototypes and Prototype Chain</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Every object has a hidden link, <code>[[Prototype]]</code>, to another object. If a property isn't on the object, JS looks at its prototype, then that object's prototype, and so on until <code>null</code>. That's the <b>prototype chain</b>.</p>
+<pre><code>const animal = { eats: true };
+const dog = Object.create(animal);
+dog.barks = true;
+console.log(dog.barks, dog.eats);                      // → true true  (eats comes from the prototype)
+console.log(Object.getPrototypeOf(dog) === animal);    // → true
+console.log(Object.hasOwn(dog, "eats"));               // → false
+console.log(Object.getPrototypeOf(Object.prototype));  // → null  (end of the chain)</code></pre>
+<p class="tip"><b>Say:</b> "Property lookups walk up the prototype chain until they find the key or reach null. Methods are shared through the prototype, not copied."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t58">
+<summary><span class="lc-num">58</span><span class="lc-title">Prototypal Inheritance</span></summary>
+<div class="lc-body">
+<p>Objects inherit directly from other objects through the prototype chain. Before classes existed, you linked prototypes yourself. <code>class extends</code> does this same thing behind the scenes.</p>
+<pre><code>function Animal(name) { this.name = name; }
+Animal.prototype.speak = function () { return `${this.name} makes a sound`; };
+function Dog(name) { Animal.call(this, name); }             // inherit own properties
+Dog.prototype = Object.create(Animal.prototype);           // inherit methods
+Dog.prototype.constructor = Dog;
+console.log(new Dog("Rex").speak());   // → Rex makes a sound</code></pre>
+<p class="tip"><b>Say:</b> "JS inheritance is prototype-based. Classes are syntax on top of the same mechanism."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t59">
+<summary><span class="lc-num">59</span><span class="lc-title">Constructor Functions</span></summary>
+<div class="lc-body">
+<p>A normal function called with <code>new</code>. <code>new</code> does 4 things: (1) creates an empty object, (2) links it to <code>Fn.prototype</code>, (3) runs the function with <code>this</code> = that object, (4) returns it (unless the function returns another object).</p>
+<pre><code>function User(name) { this.name = name; }
+User.prototype.hi = function () { return "hi " + this.name; };
+const u = new User("Asha");
+console.log(u.hi(), u instanceof User);   // → hi Asha true</code></pre>
+<p class="tip"><b>Say:</b> "<code>new</code> creates an object, links its prototype, binds <code>this</code>, and returns it. I can explain or write those 4 steps."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t60">
+<summary><span class="lc-num">60</span><span class="lc-title">Classes and Inheritance</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Classes are cleaner syntax over prototypes. You get <code>constructor</code>, methods on the prototype, <code>extends</code>/<code>super</code>, <code>static</code> members, and truly private <code>#fields</code>.</p>
+<pre><code>class Animal {
+  #id = 1;                                     // private field
+  constructor(name) { this.name = name; }
+  speak() { return `${this.name} makes a sound`; }
+  static create(name) { return new this(name); }
+}
+class Dog extends Animal {
+  speak() { return `${super.speak()}, woof`; }
+}
+console.log(Dog.create("Rex").speak());   // → Rex makes a sound, woof
+console.log(typeof Animal);               // → function</code></pre>
+<p class="tip"><b>Say:</b> "A class is a function under the hood. In a subclass constructor you must call <code>super()</code> before using <code>this</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t61">
+<summary><span class="lc-num">61</span><span class="lc-title">Getters and Setters</span></summary>
+<div class="lc-body">
+<p>Properties that run a function when read (<code>get</code>) or written (<code>set</code>). Good for computed values and for validating input.</p>
+<pre><code>const temp = {
+  _c: 25,
+  get f() { return this._c * 9 / 5 + 32; },
+  set f(v) { this._c = (v - 32) * 5 / 9; },
+};
+console.log(temp.f);    // → 77
+temp.f = 212;
+console.log(temp._c);   // → 100</code></pre>
+<p class="tip"><b>Say:</b> "Getters and setters look like plain properties to the caller but run code. I use them for derived values and validation."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t62">
+<summary><span class="lc-num">62</span><span class="lc-title">Property Descriptors</span></summary>
+<div class="lc-body">
+<p>Each property has hidden flags: <b>writable</b> (can change), <b>enumerable</b> (shows in loops and <code>Object.keys</code>), <b>configurable</b> (can be deleted or redefined). With <code>Object.defineProperty</code>, every flag defaults to <code>false</code>.</p>
+<pre><code>const o = {};
+Object.defineProperty(o, "id", { value: 1 });   // all flags false
+o.id = 2;                                       // silently ignored (throws in strict mode)
+console.log(o.id, Object.keys(o));              // → 1 []
+console.log(Object.getOwnPropertyDescriptor({ a: 1 }, "a"));
+// → { value: 1, writable: true, enumerable: true, configurable: true }</code></pre>
+<p class="tip"><b>Say:</b> "Descriptors control writable, enumerable and configurable. <code>Object.freeze</code> just sets them all to false."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t63">
+<summary><span class="lc-num">63</span><span class="lc-title"><code>Object.create()</code></span></summary>
+<div class="lc-body">
+<p>Creates a new object whose prototype is the object you pass. <code>Object.create(null)</code> makes a truly empty object with no inherited keys, which is handy as a plain dictionary.</p>
+<pre><code>const proto = { greet() { return `hi ${this.name}`; } };
+const user = Object.create(proto);
+user.name = "Asha";
+console.log(user.greet());          // → hi Asha
+const dict = Object.create(null);
+console.log("toString" in dict);    // → false</code></pre>
+<p class="tip"><b>Say:</b> "<code>Object.create(proto)</code> sets the prototype directly, without a constructor."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t64">
+<summary><span class="lc-num">64</span><span class="lc-title"><code>instanceof</code> Operator</span></summary>
+<div class="lc-body">
+<p><code>obj instanceof C</code> checks whether <code>C.prototype</code> appears anywhere in <code>obj</code>'s prototype chain.</p>
+<pre><code>class A {}
+class B extends A {}
+const b = new B();
+console.log(b instanceof B, b instanceof A, b instanceof Object);   // → true true true
+console.log([] instanceof Array);                                   // → true
+console.log(Object.create(null) instanceof Object);                 // → false  (no prototype at all)</code></pre>
+<p class="tip"><b>Say:</b> "<code>instanceof</code> walks the prototype chain. It can fail across iframes, so for arrays I prefer <code>Array.isArray</code>."</p>
+</div>
+</details>
+</section>
+
+<section id="s5" class="rm-sec">
+<div class="part">Part 5 — Arrays and Array Methods</div>
+<p class="topic-intro">Almost every coding round uses <code>map</code>, <code>filter</code>, <code>reduce</code> and <code>sort</code>. Know which methods change the array and which return a new one.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t65">
+<summary><span class="lc-num">65</span><span class="lc-title"><code>map()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Makes a <b>new array</b> by changing every item. Same length as the original. The original is not touched.</p>
+<pre><code>const prices = [10, 20, 30];
+const doubled = prices.map(p =&gt; p * 2);
+console.log(doubled);   // → [ 20, 40, 60 ]
+console.log(prices);    // → [ 10, 20, 30 ]</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>["1", "2", "3"].map(parseInt)</code> gives <code>[1, NaN, NaN]</code>. <code>map</code> passes <code>(value, index)</code>, so <code>parseInt</code> gets the index as its radix. Write <code>.map(Number)</code> or <code>.map(s =&gt; parseInt(s, 10))</code>.</p></div>
+<p class="tip"><b>Say:</b> "map transforms each element and returns a new array of the same length."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t66">
+<summary><span class="lc-num">66</span><span class="lc-title"><code>filter()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Keeps only the items where your function returns a truthy value. Returns a new, possibly shorter array.</p>
+<pre><code>const nums = [5, 12, 8, 130, 44];
+const big = nums.filter(n =&gt; n &gt; 10);
+console.log(big);   // → [ 12, 130, 44 ]</code></pre>
+<p class="tip"><b>Say:</b> "filter returns a new array with only the elements that pass the test."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t67">
+<summary><span class="lc-num">67</span><span class="lc-title"><code>reduce()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Walks the array and builds <b>one value</b> from it: a sum, an object, a new array. The callback gets <code>(accumulator, item)</code> and returns the next accumulator.</p>
+<pre><code>const cart = [{ price: 100 }, { price: 250 }, { price: 50 }];
+const total = cart.reduce((sum, item) =&gt; sum + item.price, 0);
+console.log(total);   // → 400
+
+const count = ["a", "b", "a"].reduce((acc, ch) =&gt; {
+  acc[ch] = (acc[ch] || 0) + 1;
+  return acc;
+}, {});
+console.log(count);   // → { a: 2, b: 1 }</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Always pass the initial value. Without it, the first item becomes the accumulator, and <code>[].reduce((a, b) =&gt; a + b)</code> throws a <code>TypeError</code>.</p></div>
+<p class="tip"><b>Say:</b> "reduce folds an array into a single value using an accumulator and an initial value."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t68">
+<summary><span class="lc-num">68</span><span class="lc-title"><code>forEach()</code></span></summary>
+<div class="lc-body">
+<p>Runs a function for each item, only for side effects (logging, pushing, saving). It returns <code>undefined</code> and you can't <code>break</code> out of it.</p>
+<pre><code>const r = [1, 2, 3].forEach(n =&gt; console.log(n));   // prints 1, 2, 3
+console.log(r);                                      // → undefined</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>forEach</code> does not wait for <code>async</code> callbacks. <code>items.forEach(async x =&gt; await save(x))</code> starts them all and moves on. Use <code>for...of</code> with <code>await</code>, or <code>await Promise.all(items.map(save))</code>.</p></div>
+<p class="tip"><b>Say:</b> "forEach is for side effects. It returns undefined, can't be stopped early, and doesn't await async callbacks."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t69">
+<summary><span class="lc-num">69</span><span class="lc-title"><code>find()</code> vs <code>findIndex()</code></span></summary>
+<div class="lc-body">
+<p><code>find</code> returns the <b>first matching item</b> (or <code>undefined</code>). <code>findIndex</code> returns its <b>position</b> (or <code>-1</code>). Both stop at the first match.</p>
+<pre><code>const users = [{ id: 1, name: "Asha" }, { id: 2, name: "Ravi" }];
+users.find(u =&gt; u.id === 2);       // → { id: 2, name: 'Ravi' }
+users.findIndex(u =&gt; u.id === 2);  // → 1
+users.find(u =&gt; u.id === 9);       // → undefined
+users.findIndex(u =&gt; u.id === 9);  // → -1</code></pre>
+<p><code>findLast()</code> and <code>findLastIndex()</code> search from the end.</p>
+<p class="tip"><b>Say:</b> "find gives the element, findIndex gives its index; both short-circuit on the first match."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t70">
+<summary><span class="lc-num">70</span><span class="lc-title"><code>some()</code> vs <code>every()</code></span></summary>
+<div class="lc-body">
+<p><code>some</code>: is <b>at least one</b> item true? <code>every</code>: are <b>all</b> items true? Both return a boolean and stop early.</p>
+<pre><code>const ages = [22, 17, 30];
+ages.some(a =&gt; a &lt; 18);    // → true   (one minor exists)
+ages.every(a =&gt; a &gt;= 18);  // → false  (not all adults)
+[].every(a =&gt; a &gt; 100);    // → true   (empty array!)</code></pre>
+<p class="tip"><b>Say:</b> "some is an OR over the array, every is an AND; every on an empty array is true."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t71">
+<summary><span class="lc-num">71</span><span class="lc-title"><code>slice()</code> vs <code>splice()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><code>slice(start, end)</code> <b>copies</b> a part and leaves the array alone. <code>splice(start, deleteCount, ...items)</code> <b>changes</b> the array in place and returns the removed items.</p>
+<pre><code>const a = [1, 2, 3, 4, 5];
+a.slice(1, 3);           // → [ 2, 3 ]   (end not included)
+console.log(a);          // → [ 1, 2, 3, 4, 5 ]  unchanged
+
+const b = [1, 2, 3, 4, 5];
+b.splice(1, 2, "x");     // → [ 2, 3 ]   (removed)
+console.log(b);          // → [ 1, 'x', 4, 5 ]  changed!</code></pre>
+<p>Need splice without mutation? <code>b.toSpliced(1, 2, "x")</code> (ES2023) returns a new array.</p>
+<p class="tip"><b>Say:</b> "slice is a non-mutating copy; splice mutates the array and returns what it removed."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t72">
+<summary><span class="lc-num">72</span><span class="lc-title"><code>map()</code> vs <code>forEach()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<div class="table-wrap"><table>
+<tr><th></th><th><code>map</code></th><th><code>forEach</code></th></tr>
+<tr><td>Returns</td><td>A new array</td><td><code>undefined</code></td></tr>
+<tr><td>Chainable</td><td>Yes (<code>.map().filter()</code>)</td><td>No</td></tr>
+<tr><td>Use for</td><td>Transforming data, rendering lists in React</td><td>Side effects: logging, saving</td></tr>
+</table></div>
+<pre><code>[1, 2, 3].map(n =&gt; n * 2);        // → [ 2, 4, 6 ]
+[1, 2, 3].forEach(n =&gt; n * 2);    // → undefined
+[1, 2].map(n =&gt; { n * 2 });       // → [ undefined, undefined ]  (no return!)</code></pre>
+<p class="tip"><b>Say:</b> "Use map when I need a new array back, forEach when I only need side effects."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t73">
+<summary><span class="lc-num">73</span><span class="lc-title"><code>sort()</code> and Its Tricky Behavior</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Three traps: by default <code>sort</code> compares items <b>as strings</b>, it <b>mutates</b> the array, and it returns the same array. Pass a compare function for numbers: negative means a comes first.</p>
+<pre><code>[10, 1, 5, 100].sort();                 // → [ 1, 10, 100, 5 ]   strings!
+[10, 1, 5, 100].sort((a, b) =&gt; a - b);  // → [ 1, 5, 10, 100 ]  ascending
+[10, 1, 5, 100].sort((a, b) =&gt; b - a);  // → [ 100, 10, 5, 1 ]  descending
+
+const names = ["Ravi", "asha", "Zoya"];
+names.sort((a, b) =&gt; a.localeCompare(b));   // → [ 'asha', 'Ravi', 'Zoya' ]
+
+const arr = [3, 1, 2];
+const sorted = arr.toSorted((a, b) =&gt; a - b);   // → [ 1, 2, 3 ]  arr unchanged (ES2023)</code></pre>
+<p class="tip"><b>Say:</b> "sort converts to strings by default and sorts in place, so for numbers I pass (a, b) => a - b, or use toSorted to keep the original."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t74">
+<summary><span class="lc-num">74</span><span class="lc-title">Array Flattening</span></summary>
+<div class="lc-body">
+<p>Turn nested arrays into one flat array. Built-in: <code>flat(depth)</code>. Interviews often ask you to write it yourself with recursion.</p>
+<pre><code>const nested = [1, [2, [3, [4]]]];
+nested.flat();          // → [ 1, 2, [ 3, [ 4 ] ] ]   (depth 1)
+nested.flat(Infinity);  // → [ 1, 2, 3, 4 ]
+
+function flatten(arr) {
+  return arr.reduce(
+    (acc, x) =&gt; Array.isArray(x) ? acc.concat(flatten(x)) : acc.concat(x),
+    []
+  );
+}
+flatten(nested);        // → [ 1, 2, 3, 4 ]</code></pre>
+<p><code>flatMap(fn)</code> = <code>map</code> then <code>flat(1)</code> in one step.</p>
+<p class="tip"><b>Say:</b> "flat(Infinity) flattens fully; by hand I recurse with reduce and concat."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t75">
+<summary><span class="lc-num">75</span><span class="lc-title">Removing Duplicates from Arrays</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>For simple values, a <code>Set</code> keeps only unique values. For objects, dedupe by a key with a <code>Map</code>.</p>
+<pre><code>const nums = [1, 2, 2, 3, 1];
+[...new Set(nums)];                               // → [ 1, 2, 3 ]   O(n)
+nums.filter((n, i) =&gt; nums.indexOf(n) === i);     // → [ 1, 2, 3 ]   O(n²)
+
+const users = [{ id: 1 }, { id: 2 }, { id: 1 }];
+[...new Map(users.map(u =&gt; [u.id, u])).values()]; // → [ { id: 1 }, { id: 2 } ]</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>A <code>Set</code> compares objects by <b>reference</b>, so two different <code>{ id: 1 }</code> objects both stay. Dedupe objects by a key.</p></div>
+<p class="tip"><b>Say:</b> "[...new Set(arr)] for primitives in O(n); for objects I key them in a Map by id."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t76">
+<summary><span class="lc-num">76</span><span class="lc-title">Array Destructuring</span></summary>
+<div class="lc-body">
+<p>Pull items out of an array into variables <b>by position</b>.</p>
+<pre><code>const [first, second, ...rest] = [10, 20, 30, 40];
+// first → 10, second → 20, rest → [ 30, 40 ]
+
+const [x = 5] = [];              // x → 5 (default value)
+const [, , third] = [1, 2, 3];   // third → 3 (skip items)
+
+let a = 1, b = 2;
+[a, b] = [b, a];                 // swap: a → 2, b → 1</code></pre>
+<p class="tip"><b>Say:</b> "Array destructuring is by position, object destructuring is by name. React's useState uses array destructuring."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t77">
+<summary><span class="lc-num">77</span><span class="lc-title">Mutable vs Immutable Operations</span></summary>
+<div class="lc-body">
+<div class="table-wrap"><table>
+<tr><th>Mutate (change the original)</th><th>Return a new array</th></tr>
+<tr><td><code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code>, <code>fill</code></td><td><code>map</code>, <code>filter</code>, <code>slice</code>, <code>concat</code>, spread <code>[...a]</code>, <code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code>, <code>with</code></td></tr>
+</table></div>
+<pre><code>const arr = [3, 1, 2];
+const sorted = [...arr].sort();   // copy first → arr untouched
+const next = arr.with(0, 99);     // → [ 99, 1, 2 ]   (ES2023)
+console.log(arr);                 // → [ 3, 1, 2 ]</code></pre>
+<p class="tip"><b>Say:</b> "In React state I only use non-mutating methods, because React detects changes by comparing references."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t78">
+<summary><span class="lc-num">78</span><span class="lc-title">Shallow Copying Arrays</span></summary>
+<div class="lc-body">
+<p><code>[...a]</code>, <code>a.slice()</code> and <code>Array.from(a)</code> copy the array, but objects <b>inside</b> it are still shared.</p>
+<pre><code>const a = [1, { n: 1 }];
+const b = [...a];
+b[0] = 99;              // a[0] is still 1
+b[1].n = 2;             // a[1].n is now 2 too! (same object)
+console.log(a);         // → [ 1, { n: 2 } ]
+
+const deep = structuredClone(a);   // real deep copy</code></pre>
+<p class="tip"><b>Say:</b> "Spread copies only the top level; nested objects are shared. For a deep copy I use structuredClone."</p>
+</div>
+</details>
+</section>
+
+<section id="s6" class="rm-sec">
+<div class="part">Part 6 — Asynchronous JavaScript</div>
+<p class="topic-intro">The most-tested area for 2–4 year roles: promises, async/await, the event loop and "what's the output" puzzles.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t79">
+<summary><span class="lc-num">79</span><span class="lc-title">Callbacks and Callback Hell</span></summary>
+<div class="lc-body">
+<p>A <b>callback</b> is a function you pass to run later. When each async step needs the previous result, callbacks nest deeper and deeper. That's <b>callback hell</b>: hard to read, with error handling repeated at every level.</p>
+<pre><code>getUser(id, (err, user) =&gt; {
+  if (err) return handle(err);
+  getOrders(user, (err, orders) =&gt; {
+    if (err) return handle(err);
+    getInvoice(orders[0], (err, invoice) =&gt; {
+      // ...and deeper
+    });
+  });
+});</code></pre>
+<p>The fix is promises and <code>async/await</code>, which read top to bottom with one <code>catch</code>.</p>
+<p class="tip"><b>Say:</b> "Callback hell is deep nesting of async callbacks; promises and async/await flatten it and centralise error handling."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t80">
+<summary><span class="lc-num">80</span><span class="lc-title">Promises and Promise States</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>A <b>promise</b> is an object for a value that will arrive later. It has 3 states: <b>pending</b>, then either <b>fulfilled</b> (with a value) or <b>rejected</b> (with a reason). Once settled, it never changes.</p>
+<pre><code>const p = new Promise((resolve, reject) =&gt; {
+  setTimeout(() =&gt; resolve("done"), 100);
+});
+p.then(v =&gt; console.log(v));   // after 100 ms → done
+
+new Promise(() =&gt; console.log("A"));   // the executor runs right away
+console.log("B");                      // prints A, then B</code></pre>
+<p class="tip"><b>Say:</b> "A promise is pending until it's fulfilled or rejected, and once settled it's immutable. The executor runs synchronously; only .then callbacks are async."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t81">
+<summary><span class="lc-num">81</span><span class="lc-title">Promise Chaining</span></summary>
+<div class="lc-body">
+<p>Every <code>.then</code> returns a <b>new promise</b>. What you return passes to the next <code>.then</code>. If you return a promise, the chain waits for it.</p>
+<pre><code>Promise.resolve(2)
+  .then(n =&gt; n * 3)                    // 6
+  .then(n =&gt; Promise.resolve(n + 1))   // waits → 7
+  .then(n =&gt; console.log(n));          // → 7</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Forgetting <code>return</code> inside a <code>.then</code> with braces. The next step gets <code>undefined</code> and doesn't wait.</p></div>
+<p class="tip"><b>Say:</b> "then always returns a new promise, so each step's return value feeds the next and returned promises are awaited."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t82">
+<summary><span class="lc-num">82</span><span class="lc-title">Promise Error Handling</span></summary>
+<div class="lc-body">
+<p>A thrown error or a rejection skips the following <code>.then</code>s and jumps to the nearest <code>.catch</code>. <code>.finally</code> runs either way.</p>
+<pre><code>Promise.resolve()
+  .then(() =&gt; { throw new Error("boom"); })
+  .then(() =&gt; console.log("skipped"))
+  .catch(e =&gt; console.log("caught:", e.message))   // → caught: boom
+  .finally(() =&gt; console.log("cleanup"));          // → cleanup</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>In <code>.then(onOk, onFail)</code>, <code>onFail</code> does <b>not</b> catch errors thrown inside <code>onOk</code>. A trailing <code>.catch</code> does. An unhandled rejection crashes a Node process.</p></div>
+<p class="tip"><b>Say:</b> "Errors propagate down the chain to the next catch; I always end a chain with catch, or wrap await in try/catch."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t83">
+<summary><span class="lc-num">83</span><span class="lc-title"><code>Promise.all()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Runs promises <b>in parallel</b> and waits for <b>all</b> of them. Results come back <b>in input order</b>. If <b>any one</b> rejects, the whole thing rejects straight away (fail-fast).</p>
+<pre><code>const wait = (ms, v) =&gt; new Promise(r =&gt; setTimeout(() =&gt; r(v), ms));
+
+const res = await Promise.all([wait(300, "a"), wait(100, "b")]);
+console.log(res);   // → [ 'a', 'b' ]   input order, ~300 ms total
+
+await Promise.all([wait(100, "ok"), Promise.reject(new Error("fail"))]);
+// throws Error: fail (the "ok" result is lost)</code></pre>
+<p class="tip"><b>Say:</b> "Promise.all runs tasks concurrently, keeps the input order, and rejects as soon as any one rejects."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t84">
+<summary><span class="lc-num">84</span><span class="lc-title"><code>Promise.allSettled()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Waits for <b>all</b> promises and <b>never rejects</b>. Each result says <code>fulfilled</code> with a <code>value</code>, or <code>rejected</code> with a <code>reason</code>. Use it when partial success is fine, like a dashboard loading many widgets.</p>
+<pre><code>const results = await Promise.allSettled([
+  Promise.resolve(1),
+  Promise.reject(new Error("no")),
+]);
+results.map(r =&gt; r.status);          // → [ 'fulfilled', 'rejected' ]
+results[0].value;                    // → 1
+results[1].reason.message;           // → 'no'</code></pre>
+<p class="tip"><b>Say:</b> "allSettled waits for everything and reports each outcome, so one failure doesn't hide the others."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t85">
+<summary><span class="lc-num">85</span><span class="lc-title"><code>Promise.race()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Settles like the <b>first promise to settle</b>, whether it fulfils or rejects. Classic use: a timeout.</p>
+<pre><code>const timeout = ms =&gt; new Promise((_, reject) =&gt;
+  setTimeout(() =&gt; reject(new Error("timeout")), ms));
+const slow = new Promise(r =&gt; setTimeout(() =&gt; r("data"), 500));
+
+await Promise.race([slow, timeout(200)]);   // throws Error: timeout</code></pre>
+<p class="tip"><b>Say:</b> "race settles with whichever promise settles first, success or failure; I use it to add timeouts."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t86">
+<summary><span class="lc-num">86</span><span class="lc-title"><code>Promise.any()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Fulfils with the <b>first success</b> and ignores failures. It rejects only if <b>all</b> reject, with an <code>AggregateError</code>.</p>
+<pre><code>const r = await Promise.any([
+  Promise.reject(new Error("server A down")),
+  new Promise(res =&gt; setTimeout(() =&gt; res("B"), 100)),
+  new Promise(res =&gt; setTimeout(() =&gt; res("C"), 50)),
+]);
+console.log(r);   // → C</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Resolves when</th><th>Rejects when</th></tr>
+<tr><td><code>all</code></td><td>All fulfil</td><td>Any one rejects (fast)</td></tr>
+<tr><td><code>allSettled</code></td><td>All settle</td><td>Never</td></tr>
+<tr><td><code>race</code></td><td>First to settle fulfils</td><td>First to settle rejects</td></tr>
+<tr><td><code>any</code></td><td>First to fulfil</td><td>All reject (<code>AggregateError</code>)</td></tr>
+</table></div>
+<p class="tip"><b>Say:</b> "any gives me the first success, for example the fastest of several mirrors, and fails only if all of them fail."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t87">
+<summary><span class="lc-num">87</span><span class="lc-title"><code>async</code> and <code>await</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>An <code>async</code> function <b>always returns a promise</b>. <code>await</code> pauses <b>that function</b> (not the whole program) until the promise settles. It's promise code that reads like normal code.</p>
+<pre><code>async function getName() {
+  return "Asha";
+}
+console.log(getName());        // → Promise { 'Asha' }
+getName().then(console.log);   // → Asha
+
+async function load() {
+  try {
+    const res = await fetch("/api/user");
+    return await res.json();
+  } catch (err) {
+    console.error("failed", err);   // catches rejections from awaited promises
+  }
+}</code></pre>
+<p class="tip"><b>Say:</b> "async/await is syntax over promises: async returns a promise, await pauses only that function, and try/catch handles rejections."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t88">
+<summary><span class="lc-num">88</span><span class="lc-title">Sequential vs Parallel Execution</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Two <code>await</code>s in a row run <b>one after the other</b>. If the tasks don't depend on each other, start them together with <code>Promise.all</code>.</p>
+<pre><code>const wait = ms =&gt; new Promise(r =&gt; setTimeout(r, ms, ms));
+
+// Sequential: ~600 ms
+const a = await wait(300);
+const b = await wait(300);
+
+// Parallel: ~300 ms
+const [c, d] = await Promise.all([wait(300), wait(300)]);</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>for (const id of ids) await getUser(id)</code> is sequential. <code>await Promise.all(ids.map(getUser))</code> is parallel. For thousands of items, limit how many run at once (batches, or a library like p-limit).</p></div>
+<p class="tip"><b>Say:</b> "I await sequentially only when a step needs the previous result; independent calls go through Promise.all."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t89">
+<summary><span class="lc-num">89</span><span class="lc-title"><code>try...catch...finally</code></span></summary>
+<div class="lc-body">
+<p><code>try</code> runs code, <code>catch</code> handles an error, and <code>finally</code> <b>always</b> runs, even after a <code>return</code>. With <code>async/await</code>, it also catches rejected promises.</p>
+<pre><code>function test() {
+  try {
+    return "try";
+  } finally {
+    console.log("finally runs anyway");
+  }
+}
+console.log(test());
+// → finally runs anyway
+// → try</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>try/catch</code> can't catch an error thrown later inside a <code>setTimeout</code> callback, or a promise you didn't <code>await</code>. That code runs after the <code>try</code> block has finished.</p></div>
+<p class="tip"><b>Say:</b> "finally is for cleanup like hiding a loader, and it runs whether the code returned, threw or succeeded."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t90">
+<summary><span class="lc-num">90</span><span class="lc-title">Microtasks and Macrotasks</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>Microtasks</b>: promise callbacks, <code>await</code> continuations, <code>queueMicrotask</code>. <b>Macrotasks</b> (tasks): <code>setTimeout</code>, <code>setInterval</code>, I/O, UI events. Rule: after each task, the engine runs <b>all</b> microtasks before the next task.</p>
+<pre><code>console.log("1");
+setTimeout(() =&gt; console.log("2"), 0);
+Promise.resolve().then(() =&gt; console.log("3"));
+console.log("4");
+// → 1, 4, 3, 2</code></pre>
+<p>In Node, <code>process.nextTick</code> callbacks run even before promise microtasks.</p>
+<p class="tip"><b>Say:</b> "Sync code first, then every microtask, then one macrotask, and repeat. That's why a resolved promise beats setTimeout 0."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t91">
+<summary><span class="lc-num">91</span><span class="lc-title"><code>setTimeout()</code> vs <code>setInterval()</code></span></summary>
+<div class="lc-body">
+<p><code>setTimeout</code> runs once after a delay. <code>setInterval</code> repeats every N ms until you clear it. The delay is a <b>minimum</b>, not exact: the callback waits for the call stack to be free.</p>
+<pre><code>let count = 0;
+const id = setInterval(() =&gt; {
+  console.log("tick", ++count);
+  if (count === 3) clearInterval(id);   // → tick 1, tick 2, tick 3
+}, 1000);</code></pre>
+<p>For repeating <b>async</b> work, prefer a recursive <code>setTimeout</code>, so a slow run never overlaps the next one. Browsers also slow down timers in background tabs.</p>
+<p class="tip"><b>Say:</b> "setTimeout is once, setInterval repeats; both delays are minimums, and I always clear intervals, for example in a React effect cleanup."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t92">
+<summary><span class="lc-num">92</span><span class="lc-title"><code>queueMicrotask()</code></span></summary>
+<div class="lc-body">
+<p>Puts a function straight into the <b>microtask queue</b>. It runs right after the current sync code, before any timer.</p>
+<pre><code>setTimeout(() =&gt; console.log("timeout"), 0);
+queueMicrotask(() =&gt; console.log("microtask"));
+console.log("sync");
+// → sync, microtask, timeout</code></pre>
+<p class="tip"><b>Say:</b> "queueMicrotask schedules work in the microtask queue, the same queue promise callbacks use, so it runs before setTimeout 0."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t93">
+<summary><span class="lc-num">93</span><span class="lc-title"><code>fetch()</code> API</span></summary>
+<div class="lc-body">
+<p><code>fetch</code> makes HTTP requests and returns a promise of a <code>Response</code>. Reading the body (<code>res.json()</code>) is another promise.</p>
+<pre><code>async function getUser(id) {
+  const res = await fetch(`/api/users/${id}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);   // 404/500 do NOT reject!
+  return res.json();
+}
+
+await fetch("/api/notes", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "Hi" }),
+});</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>fetch</code> only rejects on <b>network failure</b>. A 404 or 500 still resolves, so always check <code>res.ok</code>. To send cookies to another origin, add <code>credentials: "include"</code>.</p></div>
+<p class="tip"><b>Say:</b> "fetch resolves even for HTTP errors, so I check res.ok, then parse the body with res.json()."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t94">
+<summary><span class="lc-num">94</span><span class="lc-title"><code>AbortController</code></span></summary>
+<div class="lc-body">
+<p>Lets you <b>cancel</b> a fetch (or anything else that accepts a <code>signal</code>). Cancelling rejects the promise with an <code>AbortError</code>.</p>
+<pre><code>const controller = new AbortController();
+fetch("/api/search?q=react", { signal: controller.signal })
+  .catch(err =&gt; {
+    if (err.name === "AbortError") console.log("cancelled");
+  });
+controller.abort();   // cancel the request
+
+fetch("/api/slow", { signal: AbortSignal.timeout(5000) });   // auto-cancel after 5 s</code></pre>
+<p>Typical uses: cancelling an old search request when the user types again, and aborting in a React <code>useEffect</code> cleanup.</p>
+<p class="tip"><b>Say:</b> "I pass controller.signal to fetch and call abort() to cancel, for example in useEffect cleanup to avoid stale responses."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t95">
+<summary><span class="lc-num">95</span><span class="lc-title">Race Conditions</span></summary>
+<div class="lc-body">
+<p>A <b>race condition</b> happens when async results arrive in an unexpected order. Classic case: the user types "re", then "react". The slow "re" response arrives last and overwrites the correct results.</p>
+<pre><code>let latest = 0;
+async function search(q) {
+  const id = ++latest;
+  const data = await fetchResults(q);
+  if (id !== latest) return;   // a newer search started: ignore this old answer
+  render(data);
+}</code></pre>
+<p>Fixes: ignore stale responses (above), cancel the old request with <code>AbortController</code>, or debounce the input.</p>
+<p class="tip"><b>Say:</b> "When responses can come back out of order, I cancel or ignore stale requests so only the latest result is shown."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t96">
+<summary><span class="lc-num">96</span><span class="lc-title">Event Loop Output-Based Questions</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Method: 1) run all <b>sync</b> code, 2) run <b>all microtasks</b> (promises, code after <code>await</code>), 3) run <b>one macrotask</b> (timer), then repeat step 2. Code after <code>await</code> behaves like a <code>.then</code>.</p>
+<pre><code>console.log("A");
+setTimeout(() =&gt; console.log("B"), 0);
+Promise.resolve().then(() =&gt; {
+  console.log("C");
+  setTimeout(() =&gt; console.log("D"), 0);
+});
+(async () =&gt; {
+  console.log("E");        // sync part of the async function
+  await null;
+  console.log("F");        // microtask
+})();
+console.log("G");
+// → A, E, G, C, F, B, D</code></pre>
+<p class="tip"><b>Say:</b> "Sync logs first, including code before the first await, then microtasks in order, then timers in the order they were scheduled."</p>
+</div>
+</details>
+</section>
+
+<section id="s7" class="rm-sec">
+<div class="part">Part 7 — ES6+ Features</div>
+<p class="topic-intro">Modern syntax you use every day in React and Node. Expect quick "what does this do" questions and small code snippets.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t97">
+<summary><span class="lc-num">97</span><span class="lc-title">Template Literals</span></summary>
+<div class="lc-body">
+<p>Strings in backticks. They can hold <code>${expressions}</code> and real line breaks.</p>
+<pre><code>const name = "Asha", n = 3;
+`Hi ${name}, you have ${n * 2} tasks`;   // → 'Hi Asha, you have 6 tasks'
+
+const multi = `line 1
+line 2`;                                  // the newline is kept</code></pre>
+<p><b>Tagged templates</b> (<code>tag`...`</code>) pass the string parts and values to a function. styled-components and SQL helpers use them.</p>
+<p class="tip"><b>Say:</b> "Template literals give interpolation and multi-line strings; tagged templates let a function process them."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t98">
+<summary><span class="lc-num">98</span><span class="lc-title">Destructuring</span></summary>
+<div class="lc-body">
+<p>Same idea as <a href="#t51">#51</a> (objects) and <a href="#t76">#76</a> (arrays). New detail: you can <b>rename</b>, set <b>defaults</b> and go <b>nested</b>, right in function parameters.</p>
+<pre><code>function show({ name, role = "user", address: { city } = {} }) {
+  return `${name} (${role}) from ${city}`;
+}
+show({ name: "Ravi", address: { city: "Pune" } });   // → 'Ravi (user) from Pune'
+
+const { a } = undefined;   // TypeError: cannot destructure undefined</code></pre>
+<p class="tip"><b>Say:</b> "I destructure props and params with defaults, and add = {} so a missing object doesn't throw."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t99">
+<summary><span class="lc-num">99</span><span class="lc-title">Spread and Rest Operators</span></summary>
+<div class="lc-body">
+<p>Same idea as <a href="#t52">#52</a>. New details: rest must be <b>last</b>, spread works on any iterable (strings too), and object rest is a neat way to <b>drop</b> a field.</p>
+<pre><code>[..."hey"];                    // → [ 'h', 'e', 'y' ]
+Math.max(...[4, 9, 2]);        // → 9
+
+const { password, ...safeUser } = { id: 1, name: "Asha", password: "x" };
+safeUser;                      // → { id: 1, name: 'Asha' }</code></pre>
+<p class="tip"><b>Say:</b> "Same three dots: spread expands values out, rest collects the remaining ones in."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t100">
+<summary><span class="lc-num">100</span><span class="lc-title">ES Modules (<code>import</code> and <code>export</code>)</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Each file is its own <b>module</b> with its own scope. You share values with <code>export</code> and use them with <code>import</code>. Imports are <b>static</b> (known before the code runs), which lets bundlers tree-shake unused code. Modules are always in strict mode.</p>
+<pre><code>// math.js
+export const add = (a, b) =&gt; a + b;
+export default function multiply(a, b) { return a * b; }
+
+// app.js
+import multiply, { add } from "./math.js";
+console.log(add(2, 3), multiply(2, 3));   // → 5 6</code></pre>
+<div class="table-wrap"><table>
+<tr><th></th><th>ES Modules</th><th>CommonJS (old Node)</th></tr>
+<tr><td>Syntax</td><td><code>import</code> / <code>export</code></td><td><code>require()</code> / <code>module.exports</code></td></tr>
+<tr><td>Loading</td><td>Static, async, tree-shakeable</td><td>Dynamic, synchronous</td></tr>
+<tr><td>Top-level <code>await</code></td><td>Yes</td><td>No</td></tr>
+<tr><td>Enable</td><td><code>&lt;script type="module"&gt;</code>, <code>"type": "module"</code> or <code>.mjs</code></td><td>Node default for <code>.js</code></td></tr>
+</table></div>
+<p class="tip"><b>Say:</b> "ES modules give each file its own scope with static imports, which is what makes tree-shaking and code-splitting possible."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t101">
+<summary><span class="lc-num">101</span><span class="lc-title">Named vs Default Exports</span></summary>
+<div class="lc-body">
+<p><b>Named</b>: many per file, imported with the exact name in braces (rename with <code>as</code>). <b>Default</b>: one per file, imported with any name you like.</p>
+<pre><code>// App.js
+export const API_URL = "/api";        // named
+export default function App() {}      // default
+
+// main.js
+import App, { API_URL as BASE } from "./App.js";</code></pre>
+<p>Many teams prefer named exports (clearer imports, safer renames). <code>React.lazy</code> needs a default export.</p>
+<p class="tip"><b>Say:</b> "A file can have many named exports but only one default; named imports must match the name, default imports can be called anything."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t102">
+<summary><span class="lc-num">102</span><span class="lc-title">Optional Chaining</span></summary>
+<div class="lc-body">
+<p>Same idea as <a href="#t55">#55</a>. New detail: it also works for <b>method calls</b> and <b>brackets</b>, and stops the whole chain at the first <code>null</code>/<code>undefined</code>.</p>
+<pre><code>const user = { getName() { return "Asha"; } };
+user.getAge?.();           // → undefined   (no "not a function" error)
+user.friends?.[0]?.name;   // → undefined</code></pre>
+<p>You can't assign through it: <code>user?.name = "x"</code> is a SyntaxError.</p>
+<p class="tip"><b>Say:</b> "?. short-circuits to undefined for properties, brackets and calls."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t103">
+<summary><span class="lc-num">103</span><span class="lc-title">Nullish Coalescing</span></summary>
+<div class="lc-body">
+<p>Same idea as <a href="#t56">#56</a>. New detail: the assignment forms <code>??=</code>, <code>||=</code> and <code>&amp;&amp;=</code>.</p>
+<pre><code>const a = { volume: 0 };
+a.volume ||= 50;   // → 50   (0 is falsy, so it's replaced!)
+
+const b = { volume: 0 };
+b.volume ??= 50;   // → 0    (only null/undefined get replaced)</code></pre>
+<p>Mixing <code>??</code> with <code>||</code> or <code>&amp;&amp;</code> without parentheses is a SyntaxError.</p>
+<p class="tip"><b>Say:</b> "??= assigns only when the value is null or undefined, so valid zeros and empty strings survive."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t104">
+<summary><span class="lc-num">104</span><span class="lc-title">Symbols</span></summary>
+<div class="lc-body">
+<p>A <code>Symbol</code> is a <b>unique</b> primitive value. It's used as an object key that can never clash with another key, and it's hidden from normal loops and JSON.</p>
+<pre><code>const id = Symbol("id");
+const user = { name: "Asha", [id]: 123 };
+
+Symbol("id") === Symbol("id");   // → false  (always unique)
+Object.keys(user);               // → [ 'name' ]
+JSON.stringify(user);            // → '{"name":"Asha"}'
+user[id];                        // → 123</code></pre>
+<p>Built-in "well-known" symbols such as <code>Symbol.iterator</code> let you customise language behaviour (#105).</p>
+<p class="tip"><b>Say:</b> "Symbols are unique keys, good for hidden or collision-free properties; Symbol.iterator is the famous built-in one."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t105">
+<summary><span class="lc-num">105</span><span class="lc-title">Iterators and Iterables</span></summary>
+<div class="lc-body">
+<p>An <b>iterable</b> has a <code>[Symbol.iterator]()</code> method that returns an <b>iterator</b>. An iterator is an object whose <code>next()</code> returns <code>{ value, done }</code>. <code>for...of</code>, spread and destructuring all use this. Arrays, strings, Maps and Sets are iterable. Plain objects are not.</p>
+<pre><code>const range = {
+  from: 1, to: 3,
+  [Symbol.iterator]() {
+    let cur = this.from;
+    const last = this.to;
+    return { next: () =&gt; (cur &lt;= last ? { value: cur++, done: false } : { value: undefined, done: true }) };
+  },
+};
+[...range];                      // → [ 1, 2, 3 ]
+
+for (const x of { a: 1 }) {}     // TypeError: not iterable</code></pre>
+<p class="tip"><b>Say:</b> "An object is iterable if it has Symbol.iterator returning an object with next(); that's what for...of and spread consume."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t106">
+<summary><span class="lc-num">106</span><span class="lc-title">Generators</span></summary>
+<div class="lc-body">
+<p>A <code>function*</code> can <b>pause</b> at <code>yield</code> and continue later. Calling it returns an iterator. Values are produced lazily, one at a time.</p>
+<pre><code>function* ids() {
+  let id = 1;
+  while (true) yield id++;   // infinite, but lazy: only runs when asked
+}
+const gen = ids();
+gen.next();   // → { value: 1, done: false }
+gen.next();   // → { value: 2, done: false }
+
+function* range(a, b) { for (let i = a; i &lt;= b; i++) yield i; }
+[...range(1, 3)];   // → [ 1, 2, 3 ]</code></pre>
+<p class="tip"><b>Say:</b> "Generators are pausable functions that return iterators; they're handy for lazy sequences and custom iterables."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t107">
+<summary><span class="lc-num">107</span><span class="lc-title">Sets and Maps</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>Set</b>: a list of <b>unique</b> values. <b>Map</b>: key–value pairs where the key can be <b>any type</b> (even an object). Both keep insertion order and have a <code>.size</code>.</p>
+<pre><code>const s = new Set([1, 2, 2, 3]);
+s.size;            // → 3
+s.has(2);          // → true
+
+const m = new Map();
+const key = { id: 1 };
+m.set(key, "user data");
+m.get(key);        // → 'user data'
+m.size;            // → 1</code></pre>
+<div class="table-wrap"><table>
+<tr><th></th><th>Map</th><th>Plain object</th></tr>
+<tr><td>Key types</td><td>Anything</td><td>Strings and symbols only</td></tr>
+<tr><td>Size</td><td><code>map.size</code></td><td><code>Object.keys(o).length</code></td></tr>
+<tr><td>Frequent add/delete</td><td>Faster</td><td>Slower</td></tr>
+<tr><td>JSON</td><td>Not directly</td><td>Yes</td></tr>
+</table></div>
+<p class="tip"><b>Say:</b> "Set for uniqueness and fast has(); Map when keys aren't strings or I add and remove often."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t108">
+<summary><span class="lc-num">108</span><span class="lc-title">WeakMap and WeakSet</span></summary>
+<div class="lc-body">
+<p>Like Map and Set, but the keys must be <b>objects</b> and are held <b>weakly</b>. If nothing else references the object, it can be garbage-collected along with its entry. They're not iterable and have no <code>size</code>.</p>
+<pre><code>const meta = new WeakMap();
+function getMeta(el) {
+  if (!meta.has(el)) meta.set(el, { clicks: 0 });
+  return meta.get(el);
+}
+// When `el` is removed and no longer referenced, its entry goes away too: no memory leak.</code></pre>
+<p class="tip"><b>Say:</b> "WeakMap attaches data to objects without keeping them alive, so caches keyed by DOM nodes or objects don't leak."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t109">
+<summary><span class="lc-num">109</span><span class="lc-title">BigInt</span></summary>
+<div class="lc-body">
+<p>Normal numbers are exact only up to <code>2^53 − 1</code>. <code>BigInt</code> (written with an <code>n</code>) holds whole numbers of any size.</p>
+<pre><code>Number.MAX_SAFE_INTEGER;                 // → 9007199254740991
+9007199254740992 === 9007199254740993;   // → true   (precision lost!)
+10n ** 20n;                              // → 100000000000000000000n
+typeof 10n;                              // → 'bigint'
+10n + 5;                                 // TypeError: cannot mix BigInt and other types</code></pre>
+<p>Typical uses: very large IDs and exact big integers. <code>JSON.stringify</code> can't serialise a BigInt, so large IDs are usually sent as strings.</p>
+<p class="tip"><b>Say:</b> "BigInt handles integers beyond MAX_SAFE_INTEGER; you can't mix it with Number without converting."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t110">
+<summary><span class="lc-num">110</span><span class="lc-title">Dynamic Imports</span></summary>
+<div class="lc-body">
+<p><code>import("./file.js")</code> loads a module <b>on demand</b> and returns a promise. Bundlers split it into a separate file, so the first page load is smaller (<b>code splitting</b>).</p>
+<pre><code>button.addEventListener("click", async () =&gt; {
+  const { exportToPdf } = await import("./pdf.js");   // downloaded only when clicked
+  exportToPdf(doc);
+});
+
+// React
+const Chart = React.lazy(() =&gt; import("./Chart"));</code></pre>
+<p class="tip"><b>Say:</b> "Dynamic import loads code only when it's needed, which is how React.lazy and route-based code splitting work."</p>
+</div>
+</details>
+</section>
+
+<section id="s8" class="rm-sec">
+<div class="part">Part 8 — DOM and Browser Concepts</div>
+<p class="topic-intro">Frontend rounds check that you know how the browser works: events, storage, rendering and CORS.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t111">
+<summary><span class="lc-num">111</span><span class="lc-title">DOM Manipulation</span></summary>
+<div class="lc-body">
+<p>The <b>DOM</b> is the page as a tree of objects. JavaScript finds elements, changes them, and adds or removes them. (Browser only.)</p>
+<pre><code>const list = document.querySelector("#todo-list");
+const li = document.createElement("li");
+li.textContent = "Buy milk";      // safe: always treated as text
+li.classList.add("item");
+list.append(li);
+li.remove();</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>el.innerHTML = userInput</code> can run injected scripts (XSS). Use <code>textContent</code> for text. Add many elements through a <code>DocumentFragment</code> to cause fewer reflows.</p></div>
+<p class="tip"><b>Say:</b> "I select with querySelector, create with createElement, and set text with textContent, never innerHTML for user data."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t112">
+<summary><span class="lc-num">112</span><span class="lc-title">Event Bubbling and Capturing</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>An event travels in 3 phases: <b>capture</b> (window down to the target), <b>target</b>, then <b>bubble</b> (target back up to window). Listeners run in the bubble phase by default. Add <code>{ capture: true }</code> to run on the way down. (Browser only.)</p>
+<pre><code>// &lt;div id="outer"&gt;&lt;button id="btn"&gt;Click&lt;/button&gt;&lt;/div&gt;
+outer.addEventListener("click", () =&gt; console.log("outer"));
+btn.addEventListener("click", () =&gt; console.log("button"));
+outer.addEventListener("click", () =&gt; console.log("outer capture"), { capture: true });
+// click the button → outer capture, button, outer</code></pre>
+<p>Some events don't bubble: <code>focus</code>, <code>blur</code>, <code>mouseenter</code>. Use <code>focusin</code>/<code>focusout</code> instead.</p>
+<p class="tip"><b>Say:</b> "Events capture down, hit the target, then bubble up; handlers listen in the bubble phase unless capture is set."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t113">
+<summary><span class="lc-num">113</span><span class="lc-title">Event Delegation</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Put <b>one listener on the parent</b> instead of one on every child. Thanks to bubbling, the parent sees every child's click, and <code>e.target</code> tells you which one. It also works for items added later. (Browser only.)</p>
+<pre><code>document.querySelector("#todo-list").addEventListener("click", (e) =&gt; {
+  const item = e.target.closest("li");   // the clicked li, even if a child span was clicked
+  if (!item) return;
+  item.classList.toggle("done");
+});</code></pre>
+<p class="tip"><b>Say:</b> "Event delegation uses bubbling: one parent listener handles all children, including dynamic ones, with less memory."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t114">
+<summary><span class="lc-num">114</span><span class="lc-title"><code>event.target</code> vs <code>event.currentTarget</code></span></summary>
+<div class="lc-body">
+<p><code>target</code> = the element <b>actually clicked</b> (the deepest one). <code>currentTarget</code> = the element <b>the listener is attached to</b>. (Browser only.)</p>
+<pre><code>// &lt;ul id="menu"&gt;&lt;li&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+menu.addEventListener("click", (e) =&gt; {
+  console.log(e.target.tagName);     // → SPAN  (what was clicked)
+  console.log(e.currentTarget.id);   // → menu  (who is listening)
+});</code></pre>
+<p class="tip"><b>Say:</b> "target is where the event started, currentTarget is the element whose handler is running."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t115">
+<summary><span class="lc-num">115</span><span class="lc-title"><code>preventDefault()</code> vs <code>stopPropagation()</code></span></summary>
+<div class="lc-body">
+<p><code>preventDefault()</code> stops the <b>browser's default action</b> (form submit reload, link navigation), but the event still bubbles. <code>stopPropagation()</code> stops the event <b>moving to other elements</b>, but the default action still happens.</p>
+<pre><code>form.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();          // no page reload; we send it with fetch instead
+  save(new FormData(form));
+});</code></pre>
+<p><code>stopImmediatePropagation()</code> also stops other listeners on the same element.</p>
+<p class="tip"><b>Say:</b> "preventDefault cancels the browser action, stopPropagation cancels the bubbling; they're independent."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t116">
+<summary><span class="lc-num">116</span><span class="lc-title">Browser Storage: Local Storage, Session Storage, Cookies</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<div class="table-wrap"><table>
+<tr><th></th><th>localStorage</th><th>sessionStorage</th><th>Cookies</th></tr>
+<tr><td>Size</td><td>~5 MB</td><td>~5 MB</td><td>~4 KB each</td></tr>
+<tr><td>Lifetime</td><td>Until cleared</td><td>Until the tab closes</td><td>Until it expires</td></tr>
+<tr><td>Sent to server</td><td>No</td><td>No</td><td><b>Yes, with every request</b></td></tr>
+<tr><td>JS can read</td><td>Yes</td><td>Yes</td><td>Yes, unless <code>HttpOnly</code></td></tr>
+</table></div>
+<pre><code>localStorage.setItem("theme", "dark");
+localStorage.getItem("theme");                // → 'dark'  (always strings)
+localStorage.setItem("user", JSON.stringify({ id: 1 }));
+JSON.parse(localStorage.getItem("user"));     // → { id: 1 }</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Don't keep auth tokens in <code>localStorage</code>: any XSS script can read them. Prefer <code>HttpOnly</code> cookies. For large structured data, use <b>IndexedDB</b>.</p></div>
+<p class="tip"><b>Say:</b> "localStorage persists, sessionStorage is per tab, and cookies travel with each request; tokens go in HttpOnly cookies."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t117">
+<summary><span class="lc-num">117</span><span class="lc-title">Cookies and Session Management</span></summary>
+<div class="lc-body">
+<p>The server sends <code>Set-Cookie</code>, and the browser sends that cookie back automatically on every request to the same site. In a <b>session</b> setup, the cookie only holds a random session ID, and the server keeps the real data.</p>
+<pre><code>Set-Cookie: sid=abc123; HttpOnly; Secure; SameSite=Lax; Max-Age=604800; Path=/
+
+// cookies to ANOTHER origin are only sent if you ask:
+fetch("https://api.example.com/me", { credentials: "include" });</code></pre>
+<ul>
+<li><code>HttpOnly</code>: JavaScript can't read it, which protects against XSS theft.</li>
+<li><code>Secure</code>: sent over HTTPS only.</li>
+<li><code>SameSite=Lax/Strict</code>: not sent on most cross-site requests, which protects against CSRF.</li>
+</ul>
+<p class="tip"><b>Say:</b> "Sessions store a session ID in an HttpOnly, Secure, SameSite cookie; JWTs are stateless tokens, but harder to revoke."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t118">
+<summary><span class="lc-num">118</span><span class="lc-title">Web APIs</span></summary>
+<div class="lc-body">
+<p>Features the <b>browser</b> provides on top of the JavaScript language: DOM, <code>fetch</code>, timers, storage, History, Geolocation, Clipboard, WebSockets, Workers, and the observers. The JS engine (V8) has none of these by itself.</p>
+<pre><code>// Lazy-load images with IntersectionObserver (browser only)
+const io = new IntersectionObserver((entries) =&gt; {
+  entries.forEach((e) =&gt; {
+    if (e.isIntersecting) {
+      e.target.src = e.target.dataset.src;
+      io.unobserve(e.target);
+    }
+  });
+});
+document.querySelectorAll("img[data-src]").forEach((img) =&gt; io.observe(img));</code></pre>
+<p class="tip"><b>Say:</b> "setTimeout, fetch and the DOM are Web APIs from the browser, not part of JavaScript itself; Node provides its own versions."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t119">
+<summary><span class="lc-num">119</span><span class="lc-title">Rendering and the Critical Rendering Path</span></summary>
+<div class="lc-body">
+<p>The steps the browser takes to turn HTML into pixels. Making these steps faster is what makes the first screen appear sooner.</p>
+<div class="flow">HTML → DOM      CSS → CSSOM
+DOM + CSSOM → Render tree → Layout (sizes, positions) → Paint (pixels) → Composite (layers)</div>
+<ul>
+<li>CSS is <b>render-blocking</b>: nothing paints until the CSS is loaded.</li>
+<li>A normal <code>&lt;script&gt;</code> <b>blocks HTML parsing</b>. <code>defer</code> runs it after parsing, in order. <code>async</code> runs it as soon as it downloads, in any order.</li>
+<li>Speed-ups: inline critical CSS, <code>defer</code> scripts, preload key fonts and images, ship less JavaScript.</li>
+</ul>
+<p class="tip"><b>Say:</b> "DOM plus CSSOM make the render tree, then layout, paint and composite; I keep CSS lean and defer scripts so the first paint isn't blocked."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t120">
+<summary><span class="lc-num">120</span><span class="lc-title">Reflow vs Repaint</span></summary>
+<div class="lc-body">
+<p><b>Reflow</b> (layout) recalculates sizes and positions. It's expensive, and changing one element can affect many others. <b>Repaint</b> redraws pixels without a layout change (colour, visibility), which is cheaper. Animating <code>transform</code> and <code>opacity</code> is cheapest of all: it only composites.</p>
+<pre><code>// ❌ layout thrashing: read, write, read, write...
+for (const el of items) el.style.width = box.offsetWidth + "px";
+
+// ✅ read once, then write
+const w = box.offsetWidth;
+for (const el of items) el.style.width = w + "px";</code></pre>
+<p class="tip"><b>Say:</b> "Reflow is layout and costly, repaint is just pixels; I batch DOM reads and writes and animate with transform and opacity."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t121">
+<summary><span class="lc-num">121</span><span class="lc-title">CORS</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>CORS</b> (Cross-Origin Resource Sharing) is a browser rule. A page on origin A can't read a response from origin B unless B allows it with response headers. For "non-simple" requests (PUT/DELETE, JSON body, custom headers), the browser first sends an <code>OPTIONS</code> <b>preflight</b> request.</p>
+<pre><code>// response headers from api.example.com
+Access-Control-Allow-Origin: https://app.example.com
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Content-Type, Authorization
+Access-Control-Allow-Credentials: true      // needed for cookies (and no "*" origin then)</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>CORS is fixed on the <b>server</b>, not in frontend code. Postman and curl never hit CORS errors, because only browsers enforce it. In development, a dev-server proxy avoids it.</p></div>
+<p class="tip"><b>Say:</b> "CORS lets a server opt in to cross-origin reads via Access-Control headers; the browser enforces it, with a preflight for non-simple requests."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t122">
+<summary><span class="lc-num">122</span><span class="lc-title">Same-Origin Policy</span></summary>
+<div class="lc-body">
+<p>The browser's base security rule: a page can freely read data only from its <b>own origin</b>. Origin = <b>protocol + host + port</b>. CORS (#121) is the controlled exception.</p>
+<div class="table-wrap"><table>
+<tr><th>Compared with <code>https://app.com</code></th><th>Same origin?</th></tr>
+<tr><td><code>https://app.com/other/page</code></td><td>Yes (the path doesn't matter)</td></tr>
+<tr><td><code>http://app.com</code></td><td>No: different protocol</td></tr>
+<tr><td><code>https://api.app.com</code></td><td>No: different host</td></tr>
+<tr><td><code>https://app.com:8443</code></td><td>No: different port</td></tr>
+</table></div>
+<p>Loading images, scripts and CSS from other origins is allowed, and so is submitting forms to them. That's why CSRF protection exists.</p>
+<p class="tip"><b>Say:</b> "Same origin means same protocol, host and port; cross-origin reads are blocked unless CORS allows them."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t123">
+<summary><span class="lc-num">123</span><span class="lc-title">HTTP Requests and Responses</span></summary>
+<div class="lc-body">
+<p>A <b>request</b> has a method, URL, headers and an optional body. A <b>response</b> has a status code, headers and a body.</p>
+<pre><code>POST /api/notes HTTP/1.1
+Host: app.example.com
+Content-Type: application/json
+Cookie: sid=abc123
+
+{"title":"Hello"}
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"id":42,"title":"Hello"}</code></pre>
+<ul>
+<li>Methods: <code>GET</code> read, <code>POST</code> create, <code>PUT</code> replace, <code>PATCH</code> partial update, <code>DELETE</code> remove.</li>
+<li>Status codes: 2xx success, 3xx redirect, 4xx client error (400 bad input, <b>401</b> not logged in, <b>403</b> not allowed, 404, 429 too many), 5xx server error.</li>
+</ul>
+<p class="tip"><b>Say:</b> "401 means unauthenticated, 403 means authenticated but forbidden; GET, PUT and DELETE are idempotent, POST isn't."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t124">
+<summary><span class="lc-num">124</span><span class="lc-title">Web Workers</span></summary>
+<div class="lc-body">
+<p>A <b>Web Worker</b> runs JavaScript on a <b>background thread</b>, so heavy work doesn't freeze the page. Workers can't touch the DOM. They talk to the page with <code>postMessage</code>, and the data is copied.</p>
+<pre><code>// main.js
+const worker = new Worker("worker.js");
+worker.postMessage([5, 3, 9]);
+worker.onmessage = (e) =&gt; console.log("sum:", e.data);   // → sum: 17
+
+// worker.js
+self.onmessage = (e) =&gt; {
+  const total = e.data.reduce((a, b) =&gt; a + b, 0);
+  self.postMessage(total);
+};</code></pre>
+<p>Not to be confused with a <b>Service Worker</b>, which sits between the page and the network for offline caching and push notifications.</p>
+<p class="tip"><b>Say:</b> "Web Workers move CPU-heavy work off the main thread; no DOM access, and communication is through postMessage."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t125">
+<summary><span class="lc-num">125</span><span class="lc-title">Browser JavaScript vs Node.js</span></summary>
+<div class="lc-body">
+<p>Same language, often the same engine (V8), but a different environment around it.</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>Browser</th><th>Node.js</th></tr>
+<tr><td>Global object</td><td><code>window</code> (also <code>globalThis</code>)</td><td><code>global</code> (also <code>globalThis</code>)</td></tr>
+<tr><td>APIs</td><td>DOM, <code>localStorage</code>, <code>fetch</code></td><td><code>fs</code>, <code>http</code>, <code>process</code>, <code>fetch</code></td></tr>
+<tr><td>Modules</td><td>ES modules</td><td>ES modules and CommonJS</td></tr>
+<tr><td>Event loop extras</td><td>Rendering steps, <code>requestAnimationFrame</code></td><td><code>process.nextTick</code>, <code>setImmediate</code>, libuv phases</td></tr>
+<tr><td>Security</td><td>Sandboxed, same-origin rules</td><td>Full access to files, network, OS</td></tr>
+</table></div>
+<p class="tip"><b>Say:</b> "The language is the same; the browser adds the DOM and a sandbox, Node adds file system, process and network access."</p>
+</div>
+</details>
+</section>
+
+<section id="s9" class="rm-sec">
+<div class="part">Part 9 — Advanced JavaScript</div>
+<p class="topic-intro">The "why" behind the basics. Learn the one-line answer for each; interviewers use these to tell 2-year devs from 4-year devs.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t126">
+<summary><span class="lc-num">126</span><span class="lc-title">Closures and Memory Management</span></summary>
+<div class="lc-body">
+<p>Basics in <a href="#t37">#37</a>. The extra point: a closure keeps its outer variables <b>alive</b> as long as the function itself can be reached. Big data captured by a long-lived callback (timer, event listener, cache) can't be garbage-collected.</p>
+<pre><code>function attach() {
+  const big = new Array(1_000_000).fill("x");
+  return () =&gt; big.length;      // big stays in memory while this function exists
+}
+let fn = attach();
+console.log(fn());              // 1000000
+fn = null;                      // no more references → big can be collected</code></pre>
+<p class="tip"><b>Say:</b> "Closures hold references, not copies. To free memory, remove the listener, clear the timer, or drop the reference to the function."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t127">
+<summary><span class="lc-num">127</span><span class="lc-title">Execution Context Internals</span></summary>
+<div class="lc-body">
+<p>Basics in <a href="#t18">#18</a>. Every execution context holds three things: a <b>Lexical Environment</b> (for <code>let</code>, <code>const</code>, functions), a <b>Variable Environment</b> (for <code>var</code>), and the <b>this</b> binding. It's built in two phases: creation (memory set up, hoisting) and execution (code runs line by line).</p>
+<p class="tip"><b>Say:</b> "An execution context is the box a piece of code runs in: its variables, its link to the outer scope, and its <code>this</code>. The call stack is a stack of these boxes."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t128">
+<summary><span class="lc-num">128</span><span class="lc-title">Lexical Environment</span></summary>
+<div class="lc-body">
+<p>A lexical environment = a table of local variables + a pointer to the <b>outer</b> environment (where the code was <b>written</b>, not where it's called). Following those pointers is the scope chain (<a href="#t17">#17</a>).</p>
+<pre><code>const a = 1;
+function outer() {
+  const b = 2;
+  function inner() {
+    const c = 3;
+    return a + b + c;   // c: own table → b: outer's table → a: global table
+  }
+  return inner();
+}
+console.log(outer());   // 6</code></pre>
+<p class="tip"><b>Say:</b> "Each function call creates a lexical environment that links to the environment where the function was defined. Variable lookup walks that chain outward."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t129">
+<summary><span class="lc-num">129</span><span class="lc-title"><code>this</code> Binding Rules</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Basics in <a href="#t44">#44</a>. Four rules, in priority order: <b>new</b> → <b>explicit</b> (<code>call</code>/<code>apply</code>/<code>bind</code>) → <b>implicit</b> (<code>obj.method()</code>) → <b>default</b> (<code>undefined</code> in strict mode, the global object otherwise). Arrow functions ignore all four and take <code>this</code> from the surrounding code.</p>
+<pre><code>"use strict";
+function show() { return this?.label; }
+const obj = { label: "obj", show };
+
+console.log(show());                          // undefined  (default)
+console.log(obj.show());                      // "obj"      (implicit)
+console.log(show.call({ label: "call" }));    // "call"     (explicit)
+const bound = show.bind({ label: "bound" });
+console.log(bound.call({ label: "other" }));  // "bound"    (bind can't be overridden by call)
+function Person(label) { this.label = label; }
+console.log(new Person("new").label);         // "new"      (new)</code></pre>
+<p class="tip"><b>Say:</b> "<code>this</code> is decided by how a function is called: new, then call/apply/bind, then the object before the dot, then the default. Arrows don't have their own <code>this</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t130">
+<summary><span class="lc-num">130</span><span class="lc-title">Prototype Chain Resolution</span></summary>
+<div class="lc-body">
+<p>Basics in <a href="#t57">#57</a>. To read <code>obj.x</code>, JS checks the object's own properties, then its prototype, then that prototype's prototype… until it reaches <code>null</code>. Not found → <code>undefined</code>. An own property with the same name <b>shadows</b> the inherited one.</p>
+<pre><code>const animal = { eats: true, speak() { return "..."; } };
+const dog = Object.create(animal);
+dog.speak = () =&gt; "woof";                  // shadows animal.speak
+
+console.log(dog.eats);                     // true   (found on animal)
+console.log(dog.speak());                  // "woof" (own property wins)
+console.log(Object.hasOwn(dog, "eats"));   // false
+console.log(dog.fly);                      // undefined (chain ended at null)</code></pre>
+<p class="tip"><b>Say:</b> "Property reads walk up the prototype chain; writes always go on the object itself."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t131">
+<summary><span class="lc-num">131</span><span class="lc-title">Event Loop Internals</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Basics in <a href="#t22">#22</a> and <a href="#t90">#90</a>. One loop turn = run <b>one macrotask</b> → run <b>all microtasks</b> → (browser) render → next macrotask. Node adds its own phases (timers → I/O poll → check for <code>setImmediate</code>), and <code>process.nextTick</code> runs even before promise callbacks.</p>
+<pre><code>// Node.js
+setTimeout(() =&gt; console.log("timeout"), 0);
+setImmediate(() =&gt; console.log("immediate"));
+process.nextTick(() =&gt; console.log("nextTick"));
+Promise.resolve().then(() =&gt; console.log("promise"));
+console.log("sync");
+// sync → nextTick → promise → then timeout and immediate
+// (those last two can swap when run from the main script)</code></pre>
+<p class="tip"><b>Say:</b> "After each macrotask the engine empties the whole microtask queue before doing anything else. That's why promise callbacks beat <code>setTimeout(…, 0)</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t132">
+<summary><span class="lc-num">132</span><span class="lc-title">Microtask Starvation</span></summary>
+<div class="lc-body">
+<p>If microtasks keep adding new microtasks, the queue never empties. Timers, clicks and rendering never get a turn, so the page freezes even though nothing looks like an infinite loop.</p>
+<pre><code>// ❌ don't run this: the page freezes, "tick" never prints
+setTimeout(() =&gt; console.log("tick"), 0);
+function loop() { Promise.resolve().then(loop); }
+loop();
+
+// ✅ give the loop a chance: schedule the next chunk as a macrotask
+function work() { /* do a chunk */ setTimeout(work, 0); }</code></pre>
+<p class="tip"><b>Say:</b> "Microtasks run to completion, so a recursive promise chain can starve timers and rendering. Break long work into macrotasks."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t133">
+<summary><span class="lc-num">133</span><span class="lc-title">Garbage Collection Algorithms</span></summary>
+<div class="lc-body">
+<p>Basics in <a href="#t27">#27</a>. JS uses <b>mark-and-sweep</b>: start from roots (globals, the current call stack), mark everything reachable, delete the rest. Old <b>reference counting</b> failed on cycles (A → B → A); mark-and-sweep doesn't care about cycles. V8 is <b>generational</b>: new objects live in a small "young" space that is cleaned often and fast; survivors move to the "old" space, cleaned less often, mostly in the background.</p>
+<p class="tip"><b>Say:</b> "An object is freed when it's no longer reachable from the roots. V8 splits memory into young and old generations because most objects die young."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t134">
+<summary><span class="lc-num">134</span><span class="lc-title">Weak References</span></summary>
+<div class="lc-body">
+<p>A weak reference doesn't keep an object alive. <code>WeakMap</code>/<code>WeakSet</code> (<a href="#t108">#108</a>) hold object keys weakly: when the object is gone, its entry disappears too. <code>WeakRef</code> and <code>FinalizationRegistry</code> exist but are rarely needed.</p>
+<pre><code>const cache = new WeakMap();
+function area(shape) {
+  if (!cache.has(shape)) cache.set(shape, shape.w * shape.h);
+  return cache.get(shape);
+}
+let s = { w: 2, h: 3 };
+console.log(area(s));   // 6
+s = null;               // the cache entry can now be collected too: no leak</code></pre>
+<p class="tip"><b>Say:</b> "WeakMap is for attaching data to objects you don't own, without stopping them being garbage-collected."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t135">
+<summary><span class="lc-num">135</span><span class="lc-title">JavaScript Modules and Scope</span></summary>
+<div class="lc-body">
+<p>Every ES module has its own scope: top-level variables are <b>not</b> global. Modules are always in strict mode, top-level <code>this</code> is <code>undefined</code>, each module runs <b>once</b> (it's a singleton), and imports are <b>live bindings</b>, not copies. Top-level <code>await</code> works.</p>
+<pre><code>// counter.js
+export let count = 0;
+export const inc = () =&gt; { count++; };
+
+// main.js
+import { count, inc } from "./counter.js";
+inc();
+console.log(count);   // 1 — the import sees the updated value
+// count = 5;         // TypeError: imports are read-only</code></pre>
+<p class="tip"><b>Say:</b> "A module is its own scope and runs once. Imports are read-only live views of the exporting module's variables."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t136">
+<summary><span class="lc-num">136</span><span class="lc-title">Immutability</span></summary>
+<div class="lc-body">
+<p>Instead of changing data in place, create a <b>new</b> copy with the change. <code>const</code> only stops re-assignment, not mutation. <code>Object.freeze</code> is shallow. Newer array methods return copies: <code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code>, <code>with</code>.</p>
+<pre><code>const user = { name: "A", tags: ["x"] };
+const updated = { ...user, name: "B" };     // new object, user untouched
+const arr = [3, 1, 2];
+const sorted = arr.toSorted();
+console.log(arr, sorted);                   // [ 3, 1, 2 ] [ 1, 2, 3 ]
+console.log(user === updated);              // false</code></pre>
+<p class="tip"><b>Say:</b> "Immutable updates make changes easy to detect: a new reference means something changed. React and Redux depend on that."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t137">
+<summary><span class="lc-num">137</span><span class="lc-title">Referential Equality</span></summary>
+<div class="lc-body">
+<p>Objects, arrays and functions are compared by <b>reference</b> (same place in memory), not by content. See <a href="#t49">#49</a>; it matters a lot in React (<a href="#t192">#192</a>).</p>
+<pre><code>console.log({} === {});              // false — two different objects
+const a = [1, 2];
+const b = a;
+console.log(a === b);                // true — same reference
+console.log((() =&gt; {}) === (() =&gt; {})); // false — new function each time</code></pre>
+<p class="tip"><b>Say:</b> "<code>===</code> on objects asks 'is this the same object?', never 'do they look the same?'"</p>
+</div>
+</details>
+
+<details class="lc rm" id="t138">
+<summary><span class="lc-num">138</span><span class="lc-title">Functional Programming Concepts</span></summary>
+<div class="lc-body">
+<p>Key ideas: <b>pure functions</b> (<a href="#t35">#35</a>), <b>immutability</b>, <b>higher-order functions</b> (<a href="#t33">#33</a>), <b>composition</b> (<a href="#t39">#39</a>), <b>currying</b> (<a href="#t38">#38</a>), and being declarative (say <i>what</i>, not <i>how</i>).</p>
+<pre><code>const pipe = (...fns) =&gt; x =&gt; fns.reduce((v, f) =&gt; f(v), x);
+const double = x =&gt; x * 2;
+const inc = x =&gt; x + 1;
+console.log(pipe(double, inc)(5));                         // 11
+console.log([1, 2, 3, 4].filter(n =&gt; n % 2).map(double));  // [ 2, 6 ]</code></pre>
+<p class="tip"><b>Say:</b> "Functional style means small pure functions combined together, with no shared mutable state, so code is easy to test and reason about."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t139">
+<summary><span class="lc-num">139</span><span class="lc-title">Design Patterns in JavaScript</span></summary>
+<div class="lc-body">
+<p>The ones to name: <b>Module</b> (private state via closures or ES modules), <b>Singleton</b> (one shared instance, e.g. a DB client), <b>Factory</b> (function that creates objects), <b>Observer / Pub-Sub</b> (event emitters), <b>Decorator</b> (wrap a function to add behaviour, e.g. debounce), <b>Proxy</b>, <b>Strategy</b> (swap algorithms via an object of functions).</p>
+<pre><code>// Observer: a tiny event emitter
+function createEmitter() {
+  const listeners = {};
+  return {
+    on(event, fn) { (listeners[event] ||= []).push(fn); },
+    off(event, fn) { listeners[event] = (listeners[event] || []).filter(f =&gt; f !== fn); },
+    emit(event, data) { (listeners[event] || []).forEach(fn =&gt; fn(data)); },
+  };
+}
+const bus = createEmitter();
+bus.on("login", user =&gt; console.log("welcome", user));
+bus.emit("login", "Asha");   // welcome Asha</code></pre>
+<p class="tip"><b>Say:</b> "I use the module pattern for encapsulation, observer for events, and decorators like debounce. I'd mention one I used in a real project."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t140">
+<summary><span class="lc-num">140</span><span class="lc-title">Polyfills</span></summary>
+<div class="lc-body">
+<p>A polyfill is code that adds a missing built-in feature in older environments, only if it isn't there already. Polyfills add <b>APIs</b> (e.g. via core-js). New <b>syntax</b> (like <code>?.</code>) can't be polyfilled: it has to be <b>transpiled</b> (Babel, TypeScript). Writing polyfills for map/filter/reduce/bind/Promise.all is a classic round (<a href="#t172">#172</a>–<a href="#t179">#179</a>).</p>
+<pre><code>if (!Array.prototype.at) {
+  Array.prototype.at = function (i) {
+    i = Math.trunc(i) || 0;
+    if (i &lt; 0) i += this.length;
+    return this[i];
+  };
+}
+console.log([1, 2, 3].at(-1));   // 3</code></pre>
+<p class="tip"><b>Say:</b> "Polyfill = fill a missing API at runtime, guarded with an existence check. Transpiling = rewrite new syntax into old syntax at build time."</p>
+</div>
+</details>
+</section>
+
+<section id="s10" class="rm-sec">
+<div class="part">Part 10 — Common Tricky Interview Questions</div>
+<p class="topic-intro">Output puzzles. Read the code, say your answer out loud, then open the card. Every output here was checked in Node.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t141">
+<summary><span class="lc-num">141</span><span class="lc-title">Hoisting Output Questions</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>console.log(a);
+var a = 5;
+console.log(b());
+function b() { return "hi"; }
+console.log(c);
+let c = 1;</code></pre>
+<p><b>Answer:</b> <code>undefined</code>, then <code>hi</code>, then <code>ReferenceError: Cannot access 'c' before initialization</code>.</p>
+<p><b>Why:</b> <code>var</code> is hoisted and set to <code>undefined</code>; function declarations are hoisted whole; <code>let</code> is hoisted but stays in the TDZ until its line.</p>
+<p><b>What does this print?</b></p>
+<pre><code>var x = 1;
+function f() {
+  console.log(x);
+  var x = 2;
+}
+f();</code></pre>
+<p><b>Answer:</b> <code>undefined</code>. <b>Why:</b> the local <code>var x</code> is hoisted to the top of <code>f</code> and hides the global <code>x</code>.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t142">
+<summary><span class="lc-num">142</span><span class="lc-title">Closure Output Questions</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>function counter() {
+  let count = 0;
+  return () =&gt; ++count;
+}
+const c1 = counter();
+const c2 = counter();
+console.log(c1(), c1(), c2());</code></pre>
+<p><b>Answer:</b> <code>1 2 1</code>. <b>Why:</b> each call to <code>counter()</code> creates a new, separate <code>count</code>.</p>
+<p><b>What does this print?</b></p>
+<pre><code>let msg = "hi";
+const say = () =&gt; msg;
+msg = "bye";
+console.log(say());</code></pre>
+<p><b>Answer:</b> <code>bye</code>. <b>Why:</b> a closure captures the <b>variable</b>, not its value at that moment.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t143">
+<summary><span class="lc-num">143</span><span class="lc-title"><code>var</code> vs <code>let</code> in Loops</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i));
+for (let j = 0; j &lt; 3; j++) setTimeout(() =&gt; console.log(j));</code></pre>
+<p><b>Answer:</b> <code>3 3 3</code> then <code>0 1 2</code>.</p>
+<p><b>Why:</b> <code>var</code> gives one shared <code>i</code> for the whole loop, and it's 3 by the time the timers run. <code>let</code> creates a fresh <code>j</code> for every iteration.</p>
+<p class="tip"><b>Say:</b> "<code>let</code> is block-scoped, so each iteration gets its own copy of the loop variable."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t144">
+<summary><span class="lc-num">144</span><span class="lc-title"><code>this</code> Keyword Output Questions</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b> (normal script, not strict mode)</p>
+<pre><code>const obj = {
+  label: "obj",
+  regular() { return this.label; },
+  arrow: () =&gt; this.label,
+  nested() { return [1].map(function () { return this.label; }); },
+  nestedArrow() { return [1].map(() =&gt; this.label); },
+};
+console.log(obj.regular());
+console.log(obj.arrow());
+console.log(obj.nested());
+console.log(obj.nestedArrow());
+const f = obj.regular;
+console.log(f());</code></pre>
+<p><b>Answer:</b> <code>obj</code>, <code>undefined</code>, <code>[ undefined ]</code>, <code>[ 'obj' ]</code>, <code>undefined</code>.</p>
+<p><b>Why:</b> <code>regular</code> is called as <code>obj.regular()</code>, so <code>this = obj</code>. The arrow takes <code>this</code> from outside the object literal (not <code>obj</code>). The inner normal function is called plainly, so <code>this</code> is the global object. The inner arrow borrows <code>nestedArrow</code>'s <code>this</code>. <code>f()</code> loses the object, so <code>this</code> is the global object (in strict mode it's <code>undefined</code> and <code>f()</code> throws a TypeError).</p>
+</div>
+</details>
+
+<details class="lc rm" id="t145">
+<summary><span class="lc-num">145</span><span class="lc-title">Type Coercion Output Questions</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does each line print?</b></p>
+<pre><code>console.log(1 + "2");
+console.log("5" - 2);
+console.log("5" * "2");
+console.log(true + 1);
+console.log([] + []);
+console.log([] + {});
+console.log(+"");
+console.log(+"abc");
+console.log("b" + "a" + +"a" + "a");</code></pre>
+<p><b>Answer:</b> <code>"12"</code>, <code>3</code>, <code>10</code>, <code>2</code>, <code>""</code> (empty line), <code>"[object Object]"</code>, <code>0</code>, <code>NaN</code>, <code>"baNaNa"</code>.</p>
+<p><b>Why:</b> <code>+</code> with a string joins strings; every other math operator converts to numbers. Arrays/objects become strings first (<code>[]</code> → <code>""</code>, <code>{}</code> → <code>"[object Object]"</code>). Unary <code>+</code> converts to a number, and <code>+"a"</code> is <code>NaN</code>.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t146">
+<summary><span class="lc-num">146</span><span class="lc-title">Equality Comparison Traps</span></summary>
+<div class="lc-body">
+<p><b>True or false?</b></p>
+<pre><code>console.log(0 == "");             // true
+console.log(0 == "0");            // true
+console.log("" == "0");           // false  (== isn't transitive!)
+console.log(null == undefined);   // true
+console.log(null == 0);           // false
+console.log([] == false);         // true   ([] → "" → 0, false → 0)
+console.log([] == ![]);           // true   (![] is false)
+console.log(NaN === NaN);         // false
+console.log(Object.is(NaN, NaN)); // true
+console.log(Object.is(0, -0));    // false</code></pre>
+<p><b>Why:</b> <code>==</code> converts types first, with odd rules. <code>null</code> only loosely equals <code>undefined</code>. <code>Object.is</code> is like <code>===</code> except for <code>NaN</code> and <code>±0</code>.</p>
+<p class="tip"><b>Say:</b> "I always use <code>===</code>. The one place <code>== null</code> is handy is checking for null or undefined in one go."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t147">
+<summary><span class="lc-num">147</span><span class="lc-title">Promise Execution Order</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>console.log(1);
+setTimeout(() =&gt; console.log(2), 0);
+Promise.resolve().then(() =&gt; console.log(3)).then(() =&gt; console.log(4));
+new Promise(resolve =&gt; { console.log(5); resolve(); }).then(() =&gt; console.log(6));
+console.log(7);</code></pre>
+<p><b>Answer:</b> <code>1 5 7 3 6 4 2</code>.</p>
+<p><b>Why:</b> sync code first: 1, 5 (the Promise executor runs immediately), 7. Then microtasks: 3 and 6 were queued; running 3 queues 4, so 4 comes after 6. The <code>setTimeout</code> (macrotask) is last.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t148">
+<summary><span class="lc-num">148</span><span class="lc-title"><code>async/await</code> Output Questions</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>async function a() {
+  console.log("a1");
+  await b();
+  console.log("a2");
+}
+async function b() { console.log("b"); }
+
+console.log("start");
+a();
+Promise.resolve().then(() =&gt; console.log("p"));
+console.log("end");</code></pre>
+<p><b>Answer:</b> <code>start a1 b end a2 p</code>.</p>
+<p><b>Why:</b> an async function runs synchronously until its first <code>await</code>, so a1 and b print right away. Everything after <code>await</code> becomes a microtask, queued before "p".</p>
+<p class="tip"><b>Say:</b> "<code>await</code> splits the function: the rest is scheduled like a <code>.then</code> callback."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t149">
+<summary><span class="lc-num">149</span><span class="lc-title">Event Loop Output Questions</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>console.log("A");
+setTimeout(() =&gt; {
+  console.log("B");
+  Promise.resolve().then(() =&gt; console.log("C"));
+}, 0);
+setTimeout(() =&gt; console.log("D"), 0);
+Promise.resolve().then(() =&gt; {
+  console.log("E");
+  setTimeout(() =&gt; console.log("F"), 0);
+});
+console.log("G");</code></pre>
+<p><b>Answer:</b> <code>A G E B C D F</code>.</p>
+<p><b>Why:</b> sync A, G. Microtask E (which queues timer F at the end). Timer B runs, and its microtask C runs <b>before</b> the next timer D. Then F.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t150">
+<summary><span class="lc-num">150</span><span class="lc-title">Shallow Copy and Reference Traps</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>const a = { n: 1, inner: { x: 1 } };
+const b = { ...a };
+b.n = 2;
+b.inner.x = 99;
+console.log(a.n, a.inner.x);
+
+const arr = [[1], [2]];
+const copy = [...arr];
+copy[0].push(9);
+console.log(arr);</code></pre>
+<p><b>Answer:</b> <code>1 99</code> and <code>[ [ 1, 9 ], [ 2 ] ]</code>.</p>
+<p><b>Why:</b> spread copies only the top level. Nested objects and arrays are still <b>shared</b>. Use <code>structuredClone</code> for a deep copy.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t151">
+<summary><span class="lc-num">151</span><span class="lc-title">Object and Array Mutation Questions</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>function change(obj, arr, num) {
+  obj.v = 2;       // changes the caller's object
+  arr = [100];     // only re-points the local variable
+  num = 5;         // primitive: local copy
+}
+const o = { v: 1 }, a = [1], n = 1;
+change(o, a, n);
+console.log(o.v, a, n);
+
+const nums = [3, 1, 2];
+const sorted = nums.sort();
+console.log(nums === sorted, nums);</code></pre>
+<p><b>Answer:</b> <code>2 [ 1 ] 1</code> and <code>true [ 1, 2, 3 ]</code>.</p>
+<p><b>Why:</b> JS passes a copy of the reference: you can change the object, but re-assigning the parameter doesn't affect the caller. <code>sort()</code> sorts <b>in place</b> and returns the same array.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t152">
+<summary><span class="lc-num">152</span><span class="lc-title">Prototype Inheritance Questions</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>function Animal(name) { this.name = name; }
+Animal.prototype.speak = function () { return this.name + " makes a sound"; };
+function Dog(name) { Animal.call(this, name); }
+Dog.prototype = Object.create(Animal.prototype);
+Dog.prototype.constructor = Dog;
+
+const d = new Dog("Rex");
+console.log(d.speak());
+console.log(d instanceof Animal);
+Animal.prototype.legs = 4;
+console.log(d.legs);
+
+class A { greet() { return "A"; } }
+class B extends A { greet() { return super.greet() + "B"; } }
+console.log(new B().greet());</code></pre>
+<p><b>Answer:</b> <code>Rex makes a sound</code>, <code>true</code>, <code>4</code>, <code>AB</code>.</p>
+<p><b>Why:</b> <code>d</code> → <code>Dog.prototype</code> → <code>Animal.prototype</code>. Properties added to a prototype later are visible to existing objects, because lookup happens at read time.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t153">
+<summary><span class="lc-num">153</span><span class="lc-title"><code>setTimeout()</code> Inside Loops</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p><b>What does this print, and when?</b></p>
+<pre><code>for (var i = 1; i &lt;= 3; i++) {
+  setTimeout(() =&gt; console.log(i), i * 1000);
+}</code></pre>
+<p><b>Answer:</b> <code>4</code>, <code>4</code>, <code>4</code>, one second apart. The delays are right (1 s, 2 s, 3 s) because they're computed during the loop, but every callback reads the same <code>i</code>, which ended at 4.</p>
+<p><b>Three fixes</b> (each prints 1, 2, 3):</p>
+<pre><code>for (let i = 1; i &lt;= 3; i++) setTimeout(() =&gt; console.log(i), i * 1000);          // 1. let
+
+for (var i = 1; i &lt;= 3; i++) ((j) =&gt; setTimeout(() =&gt; console.log(j), j * 1000))(i); // 2. IIFE
+
+for (var i = 1; i &lt;= 3; i++) setTimeout(console.log, i * 1000, i);                 // 3. pass i as an argument</code></pre>
+</div>
+</details>
+
+<details class="lc rm" id="t154">
+<summary><span class="lc-num">154</span><span class="lc-title">Tricky <code>reduce()</code> Questions</span></summary>
+<div class="lc-body">
+<p><b>What does each line print?</b></p>
+<pre><code>console.log([1, 2, 3].reduce((acc, x) =&gt; acc + x));          // 6
+console.log([].reduce((acc, x) =&gt; acc + x, 0));              // 0
+// [].reduce((acc, x) =&gt; acc + x);   → TypeError: Reduce of empty array with no initial value
+console.log([[1, 2], [3]].reduce((acc, x) =&gt; acc.concat(x), []));   // [ 1, 2, 3 ]
+console.log(["a", "b", "a"].reduce((acc, x) =&gt; {
+  acc[x] = (acc[x] || 0) + 1;
+  return acc;
+}, {}));                                                       // { a: 2, b: 1 }
+console.log([1, 2, 3].reduce((acc, x) =&gt; { acc + x }, 0));    // undefined</code></pre>
+<p><b>Why:</b> with no initial value, reduce starts from the first element, and an empty array throws. The last line forgets <code>return</code> inside <code>{ }</code>, so the accumulator becomes <code>undefined</code>.</p>
+<p class="tip"><b>Say:</b> "Always pass an initial value to reduce. It avoids the empty-array crash and makes the result type obvious."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t155">
+<summary><span class="lc-num">155</span><span class="lc-title"><code>NaN</code>, <code>null</code>, and <code>undefined</code> Comparisons</span></summary>
+<div class="lc-body">
+<p><b>True or false?</b></p>
+<pre><code>console.log(NaN == NaN);            // false
+console.log(null == undefined);     // true
+console.log(null === undefined);    // false
+console.log(null &gt;= 0);             // true   (&gt;= converts null to 0)
+console.log(null &gt; 0);              // false
+console.log(null == 0);             // false  (== has a special rule for null)
+console.log(undefined == 0);        // false
+console.log(undefined &gt; 0);         // false  (undefined → NaN)
+console.log(typeof NaN);            // "number"
+console.log([NaN].includes(NaN));   // true
+console.log([NaN].indexOf(NaN));    // -1</code></pre>
+<p><b>Why:</b> <code>&gt;</code>/<code>&gt;=</code> convert <code>null</code> to 0, but <code>==</code> doesn't. <code>includes</code> uses SameValueZero (finds <code>NaN</code>); <code>indexOf</code> uses <code>===</code> (can't). Check for NaN with <code>Number.isNaN(x)</code>.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t156">
+<summary><span class="lc-num">156</span><span class="lc-title">Implicit Return in Arrow Functions</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>const a = () =&gt; { value: 1 };
+const b = () =&gt; ({ value: 1 });
+const c = x =&gt; x * 2;
+console.log(a(), b(), c(2));</code></pre>
+<p><b>Answer:</b> <code>undefined { value: 1 } 4</code>.</p>
+<p><b>Why:</b> in <code>a</code>, the braces are a function body and <code>value:</code> is a label, so nothing is returned. To return an object literal, wrap it in parentheses.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t157">
+<summary><span class="lc-num">157</span><span class="lc-title">Temporal Dead Zone Questions</span></summary>
+<div class="lc-body">
+<p><b>What happens?</b></p>
+<pre><code>let x = 1;
+{
+  console.log(x);   // ?
+  let x = 2;
+}</code></pre>
+<p><b>Answer:</b> <code>ReferenceError: Cannot access 'x' before initialization</code>. <b>Why:</b> the inner <code>let x</code> is hoisted to the top of the block and shadows the outer <code>x</code>, but it's in the TDZ until its line runs.</p>
+<pre><code>console.log(typeof notDeclared);  // "undefined" — safe
+console.log(typeof y);            // ReferenceError — y is in the TDZ
+let y = 1;</code></pre>
+<p class="tip"><b>Say:</b> "<code>let</code>, <code>const</code> and <code>class</code> are hoisted but not initialised. Touching them before their line throws, even with <code>typeof</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t158">
+<summary><span class="lc-num">158</span><span class="lc-title">Function Declaration vs Expression</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>console.log(decl());
+console.log(typeof expr);
+function decl() { return "decl"; }
+var expr = function () { return "expr"; };
+
+const f = function fact(n) { return n &lt;= 1 ? 1 : n * fact(n - 1); };
+console.log(f(4));
+console.log(typeof fact);</code></pre>
+<p><b>Answer:</b> <code>decl</code>, <code>undefined</code>, <code>24</code>, <code>undefined</code>.</p>
+<p><b>Why:</b> declarations are hoisted whole. For <code>var expr = function…</code> only the variable is hoisted (as <code>undefined</code>), so calling <code>expr()</code> early throws "expr is not a function". A named function expression's name (<code>fact</code>) exists only inside itself.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t159">
+<summary><span class="lc-num">159</span><span class="lc-title">Short-Circuit Evaluation (<code>&amp;&amp;</code>, <code>||</code>, <code>??</code>)</span></summary>
+<div class="lc-body">
+<p><b>What does each line print?</b></p>
+<pre><code>console.log(0 || "default");            // "default"
+console.log(0 ?? "default");            // 0
+console.log("" &amp;&amp; "x");                 // ""
+console.log("a" &amp;&amp; "b");                // "b"
+console.log(null ?? undefined ?? "z");  // "z"
+console.log(false || null || 0);        // 0
+const user = null;
+console.log(user &amp;&amp; user.name);         // null</code></pre>
+<p><b>Why:</b> they return one of the <b>operands</b>, not true/false. <code>||</code> returns the first truthy value (or the last one), <code>&amp;&amp;</code> the first falsy value (or the last one), and <code>??</code> skips only <code>null</code>/<code>undefined</code>, so <code>0</code> and <code>""</code> are kept.</p>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Mixing <code>??</code> with <code>||</code> or <code>&amp;&amp;</code> without parentheses is a SyntaxError: write <code>(a || b) ?? c</code>.</p></div>
+</div>
+</details>
+
+<details class="lc rm" id="t160">
+<summary><span class="lc-num">160</span><span class="lc-title">Automatic Semicolon Insertion</span></summary>
+<div class="lc-body">
+<p><b>What does this print?</b></p>
+<pre><code>function getObj() {
+  return
+  {
+    ok: true
+  };
+}
+console.log(getObj());</code></pre>
+<p><b>Answer:</b> <code>undefined</code>. <b>Why:</b> JS inserts a semicolon right after <code>return</code> when a line break follows it.</p>
+<pre><code>const a = 1
+const b = a
+[1, 2].forEach(n =&gt; console.log(n))</code></pre>
+<p><b>Answer:</b> <code>TypeError</code> (cannot read <code>forEach</code> of undefined). <b>Why:</b> no semicolon is inserted before <code>[</code>, so it reads as <code>a[1, 2].forEach(…)</code>.</p>
+<p class="tip"><b>Say:</b> "Keep <code>return</code> values on the same line, and use semicolons (or a linter/Prettier) so lines starting with <code>(</code> or <code>[</code> don't merge."</p>
+</div>
+</details>
+</section>
+
+<section id="s11" class="rm-sec">
+<div class="part">Part 11 — JavaScript Coding Interview Problems</div>
+<p class="topic-intro">Write each one from memory in a blank file before opening the card. Say the time and space complexity when you finish. Every solution here was run in Node.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t161">
+<summary><span class="lc-num">161</span><span class="lc-title">Reverse a String</span></summary>
+<div class="lc-body">
+<pre><code>const reverse = s =&gt; [...s].reverse().join("");
+console.log(reverse("hello"));   // "olleh"
+
+// without built-ins
+function reverseLoop(s) {
+  let out = "";
+  for (let i = s.length - 1; i &gt;= 0; i--) out += s[i];
+  return out;
+}
+console.log(reverseLoop("hello"));   // "olleh"</code></pre>
+<p><b>Complexity:</b> O(n) time, O(n) space.</p>
+<p class="tip"><b>Follow-up:</b> "Why <code>[...s]</code> and not <code>s.split('')</code>?" Spread splits by Unicode characters, so emoji like 😀 don't break into halves.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t162">
+<summary><span class="lc-num">162</span><span class="lc-title">Check Palindrome</span></summary>
+<div class="lc-body">
+<pre><code>function isPalindrome(s) {
+  const clean = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  let i = 0, j = clean.length - 1;
+  while (i &lt; j) {
+    if (clean[i++] !== clean[j--]) return false;
+  }
+  return true;
+}
+console.log(isPalindrome("A man, a plan, a canal: Panama"));  // true
+console.log(isPalindrome("hello"));                           // false</code></pre>
+<p><b>Complexity:</b> O(n) time; O(n) space for the cleaned string (two pointers on the original would make it O(1)).</p>
+<p class="tip"><b>Follow-up:</b> "Check if a number is a palindrome without turning it into a string": reverse it digit by digit with <code>% 10</code> and <code>Math.floor(n / 10)</code>.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t163">
+<summary><span class="lc-num">163</span><span class="lc-title">Find Duplicates in an Array</span></summary>
+<div class="lc-body">
+<pre><code>function findDuplicates(arr) {
+  const seen = new Set();
+  const dups = new Set();
+  for (const x of arr) {
+    if (seen.has(x)) dups.add(x);
+    else seen.add(x);
+  }
+  return [...dups];
+}
+console.log(findDuplicates([1, 2, 3, 2, 4, 1, 2]));   // [ 2, 1 ]</code></pre>
+<p><b>Complexity:</b> O(n) time, O(n) space. (Two nested loops would be O(n²).)</p>
+<p class="tip"><b>Follow-up:</b> "Return how many times each repeats": use a <code>Map</code> of counts and keep entries with count &gt; 1.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t164">
+<summary><span class="lc-num">164</span><span class="lc-title">Remove Duplicates from an Array</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<pre><code>const unique = arr =&gt; [...new Set(arr)];
+console.log(unique([1, 2, 2, 3, 1]));   // [ 1, 2, 3 ]
+
+// without Set (O(n²), but shows you know filter + indexOf)
+const uniqueFilter = arr =&gt; arr.filter((x, i) =&gt; arr.indexOf(x) === i);
+console.log(uniqueFilter([1, 2, 2, 3, 1]));   // [ 1, 2, 3 ]
+
+// objects: unique by a key
+const users = [{ id: 1 }, { id: 2 }, { id: 1 }];
+console.log([...new Map(users.map(u =&gt; [u.id, u])).values()]);   // [ { id: 1 }, { id: 2 } ]</code></pre>
+<p><b>Complexity:</b> Set version O(n) time and space.</p>
+<p class="tip"><b>Follow-up:</b> "Why doesn't <code>new Set</code> remove duplicate objects?" Because objects are compared by reference (<a href="#t137">#137</a>).</p>
+</div>
+</details>
+
+<details class="lc rm" id="t165">
+<summary><span class="lc-num">165</span><span class="lc-title">Find the Second-Largest Number</span></summary>
+<div class="lc-body">
+<pre><code>function secondLargest(arr) {
+  let first = -Infinity, second = -Infinity;
+  for (const x of arr) {
+    if (x &gt; first) {
+      second = first;
+      first = x;
+    } else if (x &gt; second &amp;&amp; x &lt; first) {
+      second = x;
+    }
+  }
+  return second === -Infinity ? null : second;
+}
+console.log(secondLargest([10, 5, 10, 8]));   // 8
+console.log(secondLargest([7, 7]));           // null</code></pre>
+<p><b>Complexity:</b> O(n) time, O(1) space, one pass.</p>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>arr.sort()[arr.length - 2]</code> is wrong twice: <code>sort()</code> compares as strings (<code>[9, 10].sort()</code> gives <code>[10, 9]</code>), and it ignores duplicates of the largest value.</p></div>
+</div>
+</details>
+
+<details class="lc rm" id="t166">
+<summary><span class="lc-num">166</span><span class="lc-title">Find Missing Numbers</span></summary>
+<div class="lc-body">
+<pre><code>// one number missing from 1..n: use the sum formula
+function missingOne(arr, n) {
+  const expected = (n * (n + 1)) / 2;
+  return expected - arr.reduce((a, b) =&gt; a + b, 0);
+}
+console.log(missingOne([1, 2, 4, 5], 5));   // 3
+
+// several numbers missing from 1..n
+function missingAll(arr, n) {
+  const have = new Set(arr);
+  const out = [];
+  for (let i = 1; i &lt;= n; i++) if (!have.has(i)) out.push(i);
+  return out;
+}
+console.log(missingAll([1, 3, 6], 6));   // [ 2, 4, 5 ]</code></pre>
+<p><b>Complexity:</b> O(n) time; O(1) space for the sum version, O(n) for the Set version.</p>
+<p class="tip"><b>Follow-up:</b> "What if the sum overflows?" Use XOR of 1..n and of the array instead of sums.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t167">
+<summary><span class="lc-num">167</span><span class="lc-title">Count Character Frequencies</span></summary>
+<div class="lc-body">
+<pre><code>function charCount(str) {
+  const freq = {};
+  for (const ch of str) freq[ch] = (freq[ch] || 0) + 1;
+  return freq;
+}
+console.log(charCount("hello"));   // { h: 1, e: 1, l: 2, o: 1 }
+
+// most frequent character
+const [top] = Object.entries(charCount("javascript")).sort((a, b) =&gt; b[1] - a[1]);
+console.log(top);   // [ 'a', 2 ]</code></pre>
+<p><b>Complexity:</b> O(n) time, O(k) space (k = distinct characters).</p>
+<p class="tip"><b>Follow-up:</b> "First non-repeating character": count first, then loop the string again and return the first char with count 1.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t168">
+<summary><span class="lc-num">168</span><span class="lc-title">Check Anagrams</span></summary>
+<div class="lc-body">
+<pre><code>function isAnagram(a, b) {
+  if (a.length !== b.length) return false;
+  const count = {};
+  for (const ch of a) count[ch] = (count[ch] || 0) + 1;
+  for (const ch of b) {
+    if (!count[ch]) return false;
+    count[ch]--;
+  }
+  return true;
+}
+console.log(isAnagram("listen", "silent"));   // true
+console.log(isAnagram("rat", "car"));         // false
+
+// short version, O(n log n)
+const isAnagramSort = (a, b) =&gt; [...a].sort().join("") === [...b].sort().join("");
+console.log(isAnagramSort("listen", "silent"));   // true</code></pre>
+<p><b>Complexity:</b> counting version O(n) time, O(k) space.</p>
+<p class="tip"><b>Follow-up:</b> "Group a list of words into anagram groups": use the sorted word as a <code>Map</code> key.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t169">
+<summary><span class="lc-num">169</span><span class="lc-title">Flatten a Nested Array</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<pre><code>console.log([1, [2, [3, [4]]]].flat(Infinity));   // [ 1, 2, 3, 4 ]  (built-in)
+
+function flatten(arr, depth = Infinity) {
+  const out = [];
+  for (const x of arr) {
+    if (Array.isArray(x) &amp;&amp; depth &gt; 0) out.push(...flatten(x, depth - 1));
+    else out.push(x);
+  }
+  return out;
+}
+console.log(flatten([1, [2, [3, [4]]]]));      // [ 1, 2, 3, 4 ]
+console.log(flatten([1, [2, [3, [4]]]], 1));   // [ 1, 2, [ 3, [ 4 ] ] ]</code></pre>
+<p><b>Complexity:</b> O(n) time (n = total elements), O(d) recursion depth.</p>
+<p class="tip"><b>Follow-up:</b> "Without recursion?" Use a stack: pop items, push array contents back, and collect non-arrays (reverse at the end). "Flatten an object?" Recurse and build keys like <code>"a.b.c"</code>.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t170">
+<summary><span class="lc-num">170</span><span class="lc-title">Group Array Elements</span></summary>
+<div class="lc-body">
+<pre><code>function groupBy(arr, keyFn) {
+  return arr.reduce((acc, item) =&gt; {
+    const key = keyFn(item);
+    (acc[key] ||= []).push(item);
+    return acc;
+  }, {});
+}
+const people = [
+  { name: "A", city: "Delhi" },
+  { name: "B", city: "Pune" },
+  { name: "C", city: "Delhi" },
+];
+const byCity = groupBy(people, p =&gt; p.city);
+console.log(Object.keys(byCity), byCity.Delhi.length);   // [ 'Delhi', 'Pune' ] 2
+
+// built-in in modern browsers and Node 21+:
+// Object.groupBy(people, p =&gt; p.city)</code></pre>
+<p><b>Complexity:</b> O(n) time and space.</p>
+<p class="tip"><b>Follow-up:</b> "Group numbers into even and odd" or "count per group": same pattern, push or add 1.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t171">
+<summary><span class="lc-num">171</span><span class="lc-title">Find Array Intersection and Union</span></summary>
+<div class="lc-body">
+<pre><code>const a = [1, 2, 3, 4], b = [3, 4, 5];
+const setB = new Set(b);
+
+const intersection = a.filter(x =&gt; setB.has(x));   // [ 3, 4 ]
+const union = [...new Set([...a, ...b])];          // [ 1, 2, 3, 4, 5 ]
+const difference = a.filter(x =&gt; !setB.has(x));    // [ 1, 2 ]
+console.log(intersection, union, difference);</code></pre>
+<p><b>Complexity:</b> O(n + m) with a Set. Nested <code>includes</code> would be O(n × m).</p>
+<p class="tip"><b>Follow-up:</b> newer engines (Node 22+, modern browsers) have <code>setA.intersection(setB)</code> and <code>setA.union(setB)</code>.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t172">
+<summary><span class="lc-num">172</span><span class="lc-title">Implement <code>map()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<pre><code>Array.prototype.myMap = function (callback, thisArg) {
+  if (typeof callback !== "function") throw new TypeError(callback + " is not a function");
+  const result = new Array(this.length);
+  for (let i = 0; i &lt; this.length; i++) {
+    if (i in this) result[i] = callback.call(thisArg, this[i], i, this);   // skip holes
+  }
+  return result;
+};
+console.log([1, 2, 3].myMap(x =&gt; x * 2));             // [ 2, 4, 6 ]
+console.log(["a", "b"].myMap((x, i) =&gt; x + i));       // [ 'a0', 'b1' ]</code></pre>
+<p><b>Complexity:</b> O(n) time, O(n) space.</p>
+<p class="tip"><b>Follow-up:</b> "Why <code>function</code> and not an arrow?" An arrow wouldn't get the array as <code>this</code>. "Why <code>i in this</code>?" To skip holes in sparse arrays, like the real <code>map</code>.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t173">
+<summary><span class="lc-num">173</span><span class="lc-title">Implement <code>filter()</code></span></summary>
+<div class="lc-body">
+<pre><code>Array.prototype.myFilter = function (callback, thisArg) {
+  const result = [];
+  for (let i = 0; i &lt; this.length; i++) {
+    if (i in this &amp;&amp; callback.call(thisArg, this[i], i, this)) result.push(this[i]);
+  }
+  return result;
+};
+console.log([1, 2, 3, 4].myFilter(x =&gt; x % 2 === 0));   // [ 2, 4 ]</code></pre>
+<p><b>Complexity:</b> O(n) time, O(k) space for the k kept items.</p>
+<p class="tip"><b>Follow-up:</b> "Implement <code>find</code>": same loop, but return the first match (or <code>undefined</code>) immediately.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t174">
+<summary><span class="lc-num">174</span><span class="lc-title">Implement <code>reduce()</code></span></summary>
+<div class="lc-body">
+<pre><code>Array.prototype.myReduce = function (callback, initialValue) {
+  let i = 0;
+  let acc;
+  if (arguments.length &gt;= 2) {
+    acc = initialValue;
+  } else {
+    while (i &lt; this.length &amp;&amp; !(i in this)) i++;           // skip leading holes
+    if (i &gt;= this.length) throw new TypeError("Reduce of empty array with no initial value");
+    acc = this[i++];
+  }
+  for (; i &lt; this.length; i++) {
+    if (i in this) acc = callback(acc, this[i], i, this);
+  }
+  return acc;
+};
+console.log([1, 2, 3].myReduce((a, b) =&gt; a + b));       // 6
+console.log([1, 2, 3].myReduce((a, b) =&gt; a + b, 10));   // 16</code></pre>
+<p><b>Complexity:</b> O(n) time, O(1) extra space.</p>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Check <code>arguments.length</code>, not <code>initialValue === undefined</code>. Someone may really pass <code>undefined</code> as the start value.</p></div>
+</div>
+</details>
+
+<details class="lc rm" id="t175">
+<summary><span class="lc-num">175</span><span class="lc-title">Implement <code>Promise.all()</code></span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<pre><code>function promiseAll(iterable) {
+  return new Promise((resolve, reject) =&gt; {
+    const items = [...iterable];
+    const results = new Array(items.length);
+    let remaining = items.length;
+    if (remaining === 0) return resolve(results);
+
+    items.forEach((item, i) =&gt; {
+      Promise.resolve(item).then(value =&gt; {   // also accepts plain values
+        results[i] = value;                   // keep INPUT order, not finish order
+        if (--remaining === 0) resolve(results);
+      }, reject);                             // first rejection rejects everything
+    });
+  });
+}
+
+const wait = (ms, v) =&gt; new Promise(r =&gt; setTimeout(() =&gt; r(v), ms));
+promiseAll([wait(30, "a"), 2, wait(10, "c")]).then(console.log);       // [ 'a', 2, 'c' ]
+promiseAll([wait(10, 1), Promise.reject(new Error("boom"))])
+  .catch(e =&gt; console.log(e.message));                                 // boom (prints first)</code></pre>
+<p><b>Complexity:</b> O(n) time and space; total wait = the slowest promise.</p>
+<p class="tip"><b>Follow-up:</b> "Now write <code>allSettled</code>": never reject; store <code>{ status: "fulfilled", value }</code> or <code>{ status: "rejected", reason }</code> for each item and resolve when all are done.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t176">
+<summary><span class="lc-num">176</span><span class="lc-title">Implement Debounce</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Run the function only after calls have <b>stopped</b> for <code>delay</code> ms. Typical use: search box, window resize, autosave.</p>
+<pre><code>function debounce(fn, delay) {
+  let timer;
+  function debounced(...args) {
+    clearTimeout(timer);                                   // cancel the previous plan
+    timer = setTimeout(() =&gt; fn.apply(this, args), delay); // keep `this` and the latest args
+  }
+  debounced.cancel = () =&gt; clearTimeout(timer);
+  return debounced;
+}
+
+const search = debounce(q =&gt; console.log("search:", q), 100);
+search("j");
+search("ja");
+search("jav");   // only "search: jav" prints, 100 ms after the last call</code></pre>
+<p><b>Complexity:</b> O(1) per call.</p>
+<p class="tip"><b>Follow-up:</b> "Add a leading option" (fire on the first call, then ignore until quiet). "Debounce vs throttle?" Debounce waits for a pause; throttle runs at most once per interval.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t177">
+<summary><span class="lc-num">177</span><span class="lc-title">Implement Throttle</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Run the function <b>at most once</b> per <code>interval</code> ms, however often it's called. Typical use: scroll, mousemove, resize handlers.</p>
+<pre><code>function throttle(fn, interval) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last &gt;= interval) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+const onScroll = throttle(n =&gt; console.log("run", n), 50);
+let n = 0;
+const id = setInterval(() =&gt; {
+  onScroll(++n);
+  if (n === 10) clearInterval(id);
+}, 10);
+// "run 1", then about one run every 50 ms (e.g. run 6) — not 10 runs</code></pre>
+<p><b>Complexity:</b> O(1) per call.</p>
+<p class="tip"><b>Follow-up:</b> "This drops the last call. Add a trailing call": keep the latest args and set a timer for the remaining time, so the final position is always handled.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t178">
+<summary><span class="lc-num">178</span><span class="lc-title">Implement Deep Clone</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<pre><code>function deepClone(value, seen = new WeakMap()) {
+  if (value === null || typeof value !== "object") return value;   // primitives, functions
+  if (seen.has(value)) return seen.get(value);                      // circular reference
+  if (value instanceof Date) return new Date(value);
+  if (value instanceof RegExp) return new RegExp(value.source, value.flags);
+  if (value instanceof Map) {
+    const copy = new Map();
+    seen.set(value, copy);
+    value.forEach((v, k) =&gt; copy.set(deepClone(k, seen), deepClone(v, seen)));
+    return copy;
+  }
+  if (value instanceof Set) {
+    const copy = new Set();
+    seen.set(value, copy);
+    value.forEach(v =&gt; copy.add(deepClone(v, seen)));
+    return copy;
+  }
+  const copy = Array.isArray(value) ? [] : Object.create(Object.getPrototypeOf(value));
+  seen.set(value, copy);                                            // before recursing!
+  for (const key of Reflect.ownKeys(value)) copy[key] = deepClone(value[key], seen);
+  return copy;
+}
+
+const original = { n: 1, list: [1, { x: 2 }], when: new Date(0), tags: new Set(["a"]) };
+original.self = original;                       // circular
+const copy = deepClone(original);
+console.log(copy.list[1] !== original.list[1]); // true  — nested object really copied
+console.log(copy.self === copy);                // true  — cycle points to the copy
+console.log(copy.when instanceof Date, copy.tags.has("a"));   // true true</code></pre>
+<p><b>Complexity:</b> O(n) time and space over all nested values.</p>
+<p class="tip"><b>Follow-up:</b> "Isn't there a built-in?" Yes: <code>structuredClone(obj)</code> handles Date, Map, Set and cycles, but not functions, DOM nodes or class prototypes. <code>JSON.parse(JSON.stringify(x))</code> loses Dates, <code>undefined</code>, Map/Set and fails on cycles.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t179">
+<summary><span class="lc-num">179</span><span class="lc-title">Implement a Custom Bind Function</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<pre><code>Function.prototype.myBind = function (context, ...preset) {
+  const fn = this;                                // the function being bound
+  return function (...later) {
+    return fn.apply(context, [...preset, ...later]);   // fixed this + partial args
+  };
+};
+
+function greet(greeting, punct) {
+  return `${greeting}, ${this.name}${punct}`;
+}
+const hi = greet.myBind({ name: "Asha" }, "Hi");
+console.log(hi("!"));   // "Hi, Asha!"</code></pre>
+<p><b>Complexity:</b> O(1) to bind; each call costs one <code>apply</code>.</p>
+<p class="tip"><b>Follow-up:</b> "Support <code>new</code>": inside the returned function, if <code>new.target</code> is set, return <code>new fn(...preset, ...later)</code> instead of applying the context. Also be ready to write <code>myCall</code>: put the function on the context object temporarily (<code>context[sym] = this</code>), call it, then delete it.</p>
+</div>
+</details>
+
+<details class="lc rm" id="t180">
+<summary><span class="lc-num">180</span><span class="lc-title">Implement a Counter Using Closures</span></summary>
+<div class="lc-body">
+<pre><code>function createCounter(start = 0) {
+  let count = start;                  // private: nothing outside can touch it
+  return {
+    increment: () =&gt; ++count,
+    decrement: () =&gt; --count,
+    reset: () =&gt; (count = start),
+    value: () =&gt; count,
+  };
+}
+const c = createCounter(5);
+c.increment();
+c.increment();
+c.decrement();
+console.log(c.value());   // 6
+console.log(c.count);     // undefined — truly private</code></pre>
+<p><b>Complexity:</b> O(1) per operation.</p>
+<p class="tip"><b>Follow-up:</b> "Make a function that returns 1, 2, 3… on each call with no global variable": the same closure idea, returning <code>() =&gt; ++count</code>.</p>
+</div>
+</details>
+</section>
+
+<section id="s12" class="rm-sec">
+<div class="part">Part 12 — JavaScript Topics for React Interviews</div>
+<p class="topic-intro">Where plain JavaScript shows up inside React. Most "React bugs" in interviews are really closure, reference or async bugs.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="t181">
+<summary><span class="lc-num">181</span><span class="lc-title">Virtual DOM Fundamentals</span></summary>
+<div class="lc-body">
+<p>The virtual DOM is a plain JavaScript object tree that describes the UI. On every render React builds a new tree, compares it with the previous one, and changes only the real DOM nodes that differ. Touching the real DOM is slow; comparing JS objects is cheap.</p>
+<pre><code>// JSX
+&lt;h1 className="title"&gt;Hi&lt;/h1&gt;
+// becomes (simplified) a plain object:
+{ type: "h1", props: { className: "title", children: "Hi" } }</code></pre>
+<p class="tip"><b>Say:</b> "JSX creates lightweight objects. React diffs the new tree against the old one and applies the smallest set of DOM updates."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t182">
+<summary><span class="lc-num">182</span><span class="lc-title">Reconciliation Basics</span></summary>
+<div class="lc-body">
+<p>Reconciliation is React's diffing step. Two rules make it fast: if the element <b>type</b> changes (<code>div</code> → <code>span</code>, or one component → another), React throws away that subtree and rebuilds it; if the type is the same, it just updates props. In lists, <b>keys</b> tell React which item is which.</p>
+<pre><code>{todos.map(todo =&gt; &lt;TodoRow key={todo.id} todo={todo} /&gt;)}   // ✅ stable id
+{todos.map((todo, i) =&gt; &lt;TodoRow key={i} todo={todo} /&gt;)}   // ❌ index breaks on insert/reorder</code></pre>
+<p class="tip"><b>Say:</b> "Keys must be stable and unique among siblings. Index keys cause wrong state and input values when items are inserted, removed or sorted."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t183">
+<summary><span class="lc-num">183</span><span class="lc-title">State Updates and Closures</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Inside one render, <code>count</code> is a fixed value (a snapshot). Calling <code>setCount</code> doesn't change it right away; React re-renders later with the new value. Several updates in one event are <b>batched</b> into one render.</p>
+<pre><code>function Counter() {
+  const [count, setCount] = useState(0);
+
+  function addThreeWrong() {
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(count + 1);       // count is 0 in this render → result is 1
+  }
+
+  function addThree() {
+    setCount(c =&gt; c + 1);
+    setCount(c =&gt; c + 1);
+    setCount(c =&gt; c + 1);      // each update gets the latest value → +3
+  }
+
+  return &lt;button onClick={addThree}&gt;{count}&lt;/button&gt;;
+}</code></pre>
+<p class="tip"><b>Say:</b> "When the new state depends on the old state, I use the functional form, <code>setX(prev =&gt; …)</code>."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t184">
+<summary><span class="lc-num">184</span><span class="lc-title">Stale Closures</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>A stale closure is a callback that still sees values from an <b>old</b> render. Classic case: an interval created once with an empty dependency array.</p>
+<pre><code>// ❌ count is always 0 inside this callback → the display gets stuck at 1
+useEffect(() =&gt; {
+  const id = setInterval(() =&gt; setCount(count + 1), 1000);
+  return () =&gt; clearInterval(id);
+}, []);
+
+// ✅ functional update: doesn't need to read count at all
+useEffect(() =&gt; {
+  const id = setInterval(() =&gt; setCount(c =&gt; c + 1), 1000);
+  return () =&gt; clearInterval(id);
+}, []);</code></pre>
+<p>Other fixes: list the value in the dependency array (the effect restarts when it changes), or keep the latest value in a <code>useRef</code>.</p>
+<p class="tip"><b>Say:</b> "Each render's functions close over that render's state. If a long-lived callback reads state, it goes stale unless I use a functional update, the right dependencies, or a ref."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t185">
+<summary><span class="lc-num">185</span><span class="lc-title">Event Handling</span></summary>
+<div class="lc-body">
+<p>React events are camelCase (<code>onClick</code>) and you pass a <b>function</b>, not a call. React wraps the native event in a <b>SyntheticEvent</b> with the same API, and listens at the app root using event delegation (<a href="#t113">#113</a>).</p>
+<pre><code>&lt;button onClick={handleSave}&gt;Save&lt;/button&gt;            // ✅ passes the function
+&lt;button onClick={handleSave()}&gt;Save&lt;/button&gt;          // ❌ calls it during render
+&lt;button onClick={() =&gt; remove(item.id)}&gt;Delete&lt;/button&gt;  // ✅ pass arguments via an arrow
+
+function handleSubmit(e) {
+  e.preventDefault();              // stop the page reload on form submit
+  save(form);
+}</code></pre>
+<p class="tip"><b>Say:</b> "<code>onClick={fn}</code> passes the handler; <code>onClick={fn()}</code> runs it on every render. Use an arrow when you need arguments."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t186">
+<summary><span class="lc-num">186</span><span class="lc-title">Immutability in State Updates</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>React decides whether to re-render by checking if the state <b>reference</b> changed (<code>Object.is</code>). If you mutate the old object or array and set it again, the reference is the same, so React may skip the update. Always create a new copy.</p>
+<pre><code>// objects (including nested)
+setUser(u =&gt; ({ ...u, address: { ...u.address, city: "Pune" } }));
+
+// arrays
+setTodos(todos =&gt; [...todos, newTodo]);                                     // add
+setTodos(todos =&gt; todos.filter(t =&gt; t.id !== id));                          // remove
+setTodos(todos =&gt; todos.map(t =&gt; (t.id === id ? { ...t, done: !t.done } : t)));   // update one
+
+// ❌ mutation: same reference, UI may not update
+todos.push(newTodo);
+setTodos(todos);</code></pre>
+<p class="tip"><b>Say:</b> "I never mutate state. Add with spread, remove with filter, update with map. For deep nesting, Immer lets me write 'mutating' code that produces copies."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t187">
+<summary><span class="lc-num">187</span><span class="lc-title">JavaScript Modules in React</span></summary>
+<div class="lc-body">
+<p>Each component usually lives in its own file and is exported. Named exports are easier to refactor and auto-import; default exports are needed for <code>React.lazy</code>. Dynamic <code>import()</code> (<a href="#t110">#110</a>) splits code, so heavy components load only when needed.</p>
+<pre><code>// Chart.jsx
+export default function Chart({ data }) { /* heavy library */ }
+
+// Dashboard.jsx
+import { lazy, Suspense } from "react";
+const Chart = lazy(() =&gt; import("./Chart"));   // separate bundle, loaded on first render
+
+export function Dashboard({ data }) {
+  return (
+    &lt;Suspense fallback={&lt;p&gt;Loading chart…&lt;/p&gt;}&gt;
+      &lt;Chart data={data} /&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+<p class="tip"><b>Say:</b> "I use <code>lazy</code> + dynamic import to code-split routes and heavy widgets, which cuts the initial bundle size."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t188">
+<summary><span class="lc-num">188</span><span class="lc-title">Promises and API Integration</span></summary>
+<div class="lc-body">
+<p>Wrap API calls in small async functions, check <code>res.ok</code> (fetch does <b>not</b> reject on 404/500), and handle loading, error and empty states in the UI. In real apps, a library like TanStack Query handles caching, retries and loading flags for you.</p>
+<pre><code>async function getUsers() {
+  const res = await fetch("/api/users");
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);   // fetch only rejects on network errors
+  return res.json();
+}
+
+// load two things in parallel, not one after the other
+const [users, roles] = await Promise.all([getUsers(), getRoles()]);</code></pre>
+<p class="tip"><b>Say:</b> "fetch resolves even for 500s, so I check <code>res.ok</code> and throw. Independent requests go through <code>Promise.all</code> to run in parallel."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t189">
+<summary><span class="lc-num">189</span><span class="lc-title">Debouncing Search Inputs</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Don't call the API on every keystroke. Wait until the user pauses typing. In React, the cleanest way is a timer inside <code>useEffect</code> whose cleanup cancels the previous timer.</p>
+<pre><code>function Search() {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState([]);
+
+  useEffect(() =&gt; {
+    if (!query) return;
+    const id = setTimeout(async () =&gt; {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+      setResults(await res.json());
+    }, 300);
+    return () =&gt; clearTimeout(id);   // next keystroke cancels the pending search
+  }, [query]);
+
+  return &lt;input value={query} onChange={e =&gt; setQuery(e.target.value)} /&gt;;
+}</code></pre>
+<p class="tip"><b>Say:</b> "The input updates instantly, but the request fires only 300 ms after the last keystroke. The effect cleanup is what makes it a debounce."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t190">
+<summary><span class="lc-num">190</span><span class="lc-title">Asynchronous Data Fetching</span></summary>
+<div class="lc-body">
+<p>Fetching in <code>useEffect</code> has a race condition: if <code>id</code> changes fast, an old slow response can arrive last and overwrite the new data. Cancel the old request with an <code>AbortController</code> (<a href="#t94">#94</a>) in the cleanup.</p>
+<pre><code>useEffect(() =&gt; {
+  const controller = new AbortController();
+  setLoading(true);
+  fetch(`/api/users/${id}`, { signal: controller.signal })
+    .then(res =&gt; res.json())
+    .then(setUser)
+    .catch(err =&gt; { if (err.name !== "AbortError") setError(err); })
+    .finally(() =&gt; { if (!controller.signal.aborted) setLoading(false); });
+  return () =&gt; controller.abort();   // id changed or component unmounted → cancel
+}, [id]);</code></pre>
+<p class="tip"><b>Say:</b> "Every fetch effect needs a cleanup. I abort the previous request, so a stale response can never overwrite newer data."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t191">
+<summary><span class="lc-num">191</span><span class="lc-title">Array Methods for Rendering Lists</span></summary>
+<div class="lc-body">
+<p><code>filter</code> then <code>map</code> to JSX, always with a <code>key</code>. Sort a <b>copy</b> (<code>toSorted</code> or <code>[...arr].sort()</code>), never the state array itself. Use <code>reduce</code> for totals.</p>
+<pre><code>const visible = todos
+  .filter(t =&gt; !t.done)
+  .toSorted((a, b) =&gt; a.title.localeCompare(b.title));
+const total = cart.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);
+
+return (
+  &lt;&gt;
+    &lt;ul&gt;{visible.map(t =&gt; &lt;li key={t.id}&gt;{t.title}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;p&gt;Total: ₹{total}&lt;/p&gt;
+  &lt;/&gt;
+);</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>{items.length &amp;&amp; &lt;List /&gt;}</code> renders a literal <b>0</b> when the list is empty, because <code>&amp;&amp;</code> returns the falsy value (<a href="#t159">#159</a>). Write <code>{items.length &gt; 0 &amp;&amp; &lt;List /&gt;}</code>.</p></div>
+</div>
+</details>
+
+<details class="lc rm" id="t192">
+<summary><span class="lc-num">192</span><span class="lc-title">Referential Equality and Memoization</span><span class="pill hard">Must know</span></summary>
+<div class="lc-body">
+<p>Every render creates <b>new</b> objects, arrays and functions. A <code>React.memo</code> child then sees "changed" props and re-renders anyway, and effects that depend on them re-run. <code>useMemo</code> keeps the same object and <code>useCallback</code> keeps the same function between renders, until their dependencies change.</p>
+<pre><code>const Child = memo(function Child({ options, onSave }) { /* … */ });
+
+function Parent({ id }) {
+  const [text, setText] = useState("");
+  const options = useMemo(() =&gt; ({ sort: "asc" }), []);           // same object every render
+  const onSave = useCallback(() =&gt; saveNote(id), [id]);           // new function only if id changes
+  return (
+    &lt;&gt;
+      &lt;input value={text} onChange={e =&gt; setText(e.target.value)} /&gt;
+      &lt;Child options={options} onSave={onSave} /&gt;   {/* typing no longer re-renders Child */}
+    &lt;/&gt;
+  );
+}</code></pre>
+<p class="tip"><b>Say:</b> "Memoization only helps when something compares references: a memo child or a dependency array. I measure first rather than wrapping everything. The React Compiler can now add this memoization automatically."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t193">
+<summary><span class="lc-num">193</span><span class="lc-title">Shallow Comparison</span></summary>
+<div class="lc-body">
+<p>Shallow comparison checks only the <b>top-level</b> keys with <code>Object.is</code>. It's what <code>React.memo</code> does with props, and dependency arrays compare each item the same way.</p>
+<pre><code>function shallowEqual(a, b) {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length &amp;&amp; ka.every(k =&gt; Object.is(a[k], b[k]));
+}
+console.log(shallowEqual({ x: 1 }, { x: 1 }));               // true
+console.log(shallowEqual({ o: { y: 1 } }, { o: { y: 1 } }));  // false — inner objects differ by reference</code></pre>
+<p class="tip"><b>Say:</b> "Shallow means one level deep, by reference. That's cheap, and it's why immutable updates and stable references matter."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t194">
+<summary><span class="lc-num">194</span><span class="lc-title"><code>this</code> in Class Components</span></summary>
+<div class="lc-body">
+<p>A class method passed as <code>onClick={this.handleClick}</code> is called later without its object, so <code>this</code> is <code>undefined</code> (class bodies are strict mode). Fix it with a class-field arrow function, or <code>bind</code> in the constructor.</p>
+<pre><code>class Counter extends React.Component {
+  state = { count: 0 };
+
+  handleClick = () =&gt; {                               // arrow class field: `this` is the instance
+    this.setState(s =&gt; ({ count: s.count + 1 }));
+  };
+
+  render() {
+    return &lt;button onClick={this.handleClick}&gt;{this.state.count}&lt;/button&gt;;
+  }
+}
+// older style: constructor() { super(); this.handleClick = this.handleClick.bind(this); }</code></pre>
+<p class="tip"><b>Say:</b> "It's the normal 'lost <code>this</code>' problem (<a href="#t129">#129</a>). Function components avoid it completely, which is one reason hooks replaced classes."</p>
+</div>
+</details>
+
+<details class="lc rm" id="t195">
+<summary><span class="lc-num">195</span><span class="lc-title">JavaScript Fundamentals Behind Hooks</span></summary>
+<div class="lc-body">
+<p>Hooks are built on plain JS: <b>closures</b> (each render's functions see that render's state), <b>arrays and call order</b> (React stores a component's hooks in a list and matches them by position, which is why hooks can't go inside <code>if</code> or loops), <b>referential equality</b> for dependency arrays, and <b>destructuring</b> for <code>const [a, setA] = useState()</code>.</p>
+<pre><code>// a toy useState: state is stored in an array and matched by call order
+let hooks = [], index = 0;
+function useState(initial) {
+  const i = index++;
+  if (hooks[i] === undefined) hooks[i] = initial;
+  const setState = v =&gt; { hooks[i] = typeof v === "function" ? v(hooks[i]) : v; };
+  return [hooks[i], setState];
+}
+function render(Component) { index = 0; return Component(); }
+
+function App() {
+  const [count, setCount] = useState(0);
+  const [name] = useState("Asha");
+  return { count, name, inc: () =&gt; setCount(c =&gt; c + 1) };
+}
+let ui = render(App);
+ui.inc();
+ui = render(App);
+console.log(ui.count, ui.name);   // 1 Asha</code></pre>
+<p class="tip"><b>Say:</b> "React remembers hooks by the order they're called. If an <code>if</code> skips one, every hook after it reads the wrong slot. That's the reason for the Rules of Hooks."</p>
+</div>
+</details>
+</section>
+
+<section id="day">
+<h3>Interview-Day Checklist</h3>
+<h4>1 hour before</h4>
+<ul>
+<li>Laptop charged, internet tested, camera and mic working, a quiet room.</li>
+<li>Open a browser console or a Node REPL, and keep an editor ready. Some interviews let you run code.</li>
+<li>Re-read only the <span class="pill hard">Must know</span> cards. Don't start anything new now.</li>
+<li>Have your answers ready for: "Tell me about yourself", "Explain your project", "Why are you leaving?", current/expected CTC, notice period.</li>
+</ul>
+<h4>During a concept question</h4>
+<ul>
+<li>Definition → small example → trap or real use. Stop after 60–90 seconds and let them ask more.</li>
+<li>Not sure? Say how you'd <b>check</b> it: "I believe it prints 3 3 3 because <code>var</code> is function-scoped. I'd confirm it in the console." That reasoning still earns points.</li>
+</ul>
+<h4>During a coding question</h4>
+<ol>
+<li><b>Repeat the problem</b> and ask about the input: empty array? negative numbers? strings or numbers? Can I change the input?</li>
+<li><b>Say the simple solution first</b> and its complexity, then improve it (e.g. nested loops O(n²) → <code>Set</code>/<code>Map</code> O(n)).</li>
+<li><b>Think out loud</b> while coding. Use clear names, no single-letter mysteries.</li>
+<li><b>Test it by hand</b> with one normal case and one edge case (empty, one item, duplicates).</li>
+<li>Finish with the time and space complexity, and one improvement you'd make with more time.</li>
+</ol>
+<h4>Questions to ask them at the end</h4>
+<ul>
+<li>"What does the frontend/backend stack look like, and what are you migrating towards?"</li>
+<li>"How do code reviews and releases work in the team?"</li>
+<li>"What would you expect me to deliver in my first 3 months?"</li>
+</ul>
+<div class="note"><b>Remember:</b> at this level, interviewers care more about <b>clear thinking and honest answers</b> than about knowing everything. "I haven't used WeakRef in production, but I know it holds a reference without stopping garbage collection" is a good answer.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

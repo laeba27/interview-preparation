@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 Case Studies — System Design &amp; Business</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body data-roadmap="case-studies">
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Start</h2>
+  <nav>
+    <a href="#start">How to Use This Page</a>
+  </nav>
+  <h2>Week 1–2</h2>
+  <nav>
+    <a href="#w1">India-Scale Systems <span class="rm-n"></span></a>
+  </nav>
+  <h2>Week 3–4</h2>
+  <nav>
+    <a href="#w2">E-commerce &amp; Quick Commerce <span class="rm-n"></span></a>
+  </nav>
+  <h2>Week 5</h2>
+  <nav>
+    <a href="#w3">Ride-Hailing &amp; Food Delivery <span class="rm-n"></span></a>
+  </nav>
+  <h2>Week 6</h2>
+  <nav>
+    <a href="#w4">Search, Social &amp; Content <span class="rm-n"></span></a>
+  </nav>
+  <h2>Week 7</h2>
+  <nav>
+    <a href="#w5">Streaming &amp; Entertainment <span class="rm-n"></span></a>
+  </nav>
+  <h2>Week 8</h2>
+  <nav>
+    <a href="#w6">Fintech <span class="rm-n"></span></a>
+  </nav>
+  <h2>Week 9</h2>
+  <nav>
+    <a href="#w7">Infrastructure &amp; Developer Tools <span class="rm-n"></span></a>
+  </nav>
+  <h2>Week 10</h2>
+  <nav>
+    <a href="#w8">Travel, Marketplaces &amp; AI <span class="rm-n"></span></a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="system-design.html">System Design</a></li><li><span aria-current="page">Case Studies</span></li></ol></nav>
+<header class="top">
+  <h1>50 Case Studies</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="system-design.html">System Design Notes</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">One company a day for 50 days: how it works technically, and how it makes money. Questions only. Research the answers yourself, then tick the day off.</p>
+
+<section id="start">
+<div class="plain">
+<span class="plain-label">How to use this page</span>
+<p>Each day is one company, with two sets of questions: <b>System design</b> (how it works) and <b>Business</b> (how it earns and why it wins).</p>
+<p>Tick <b>Done</b> only when you can answer every question <b>out loud, without notes</b>. Your ticks are saved in this browser.</p>
+<p class="analogy">The order matters. The early days teach caching, queues, locking and sharding. The later days keep reusing them, so each new company gets easier.</p>
+</div>
+
+<h4>For every company, answer these five</h4>
+<ol>
+<li><b>What problem does it solve?</b></li>
+<li><b>How does it work technically?</b> Draw it: clients, servers, databases, caches, queues.</li>
+<li><b>What is the hardest scaling challenge?</b></li>
+<li><b>How does it make money?</b></li>
+<li><b>What is its moat?</b> Why can't a competitor just copy it?</li>
+</ol>
+
+<h4>Where to research</h4>
+<ul>
+<li>Company engineering blogs: Uber, Netflix, Swiggy, Zomato, Flipkart, Razorpay, Meesho, Hotstar, Zerodha and others publish detailed posts.</li>
+<li>Annual reports and investor letters, for the business questions (listed companies: Zomato/Eternal, Swiggy, Nykaa, Paytm, IRCTC, Meesho).</li>
+<li>The ByteByteGo newsletter for system design diagrams.</li>
+<li><i>Designing Data-Intensive Applications</i> (Martin Kleppmann) when a concept keeps coming up and you want depth.</li>
+</ul>
+
+<div class="progress rm-total"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+<div class="qa-tools rm-tools">
+  <button class="ghost" id="rmExpand">Expand all</button>
+  <button class="ghost" id="rmHideDone" aria-pressed="false">Hide done</button>
+  <button class="ghost" id="rmReset">Reset ticks</button>
+</div>
+<div class="rm-map" id="rmMap"></div>
+</section>
+
+<section id="w1" class="rm-sec">
+<div class="part">Part 1 — India-Scale Systems</div>
+<p class="topic-intro">Week 1–2, days 1–7. Government and public platforms that serve a billion people. Start here: they teach authentication, payments switches, queues and traffic spikes, which every later topic reuses.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-1">
+<summary><span class="lc-num">Day 1</span><span class="lc-title">Aadhaar: verifying a billion people in seconds</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does UIDAI make sure one person gets only one Aadhaar number? What is biometric deduplication, and why is it so expensive at 1.3 billion people?</li>
+<li>What is the difference between 1:1 verification ("is this person who they claim?") and 1:N identification ("who is this person?")? Which one does authentication use, and why does that make it fast?</li>
+<li>Walk through an OTP authentication and a fingerprint authentication step by step. Which servers are involved, and what travels over the network?</li>
+<li>Why does Aadhaar authentication return only "yes" or "no"? How is e-KYC different, and what data does it share?</li>
+<li>How are biometrics protected on the way from the scanner to UIDAI (registered devices, encryption at capture)? What is a Virtual ID and why was it added?</li>
+<li>What happens to banks and ration shops when the authentication service is slow or down? How would you design for that?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Who pays for Aadhaar authentication and e-KYC, and roughly how much per transaction?</li>
+<li>How did Aadhaar e-KYC cut the cost and time of opening a bank account or a SIM (think of how Jio signed up millions of users)?</li>
+<li>What is the India Stack, and why is Aadhaar its bottom layer?</li>
+<li>Moat: why could no private company have built this, and what are the privacy concerns people raise?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2">
+<summary><span class="lc-num">Day 2</span><span class="lc-title">UPI / NPCI: moving money between banks in two seconds</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>Who are all the parties in one UPI payment (payer app, payer PSP bank, NPCI switch, payee bank)? In what order do the messages flow?</li>
+<li>How does a VPA like name@okbank turn into a real bank account number?</li>
+<li>How is the UPI PIN checked without the app (PhonePe, Google Pay) ever seeing it?</li>
+<li>Money left my account but didn't reach the other person. What went wrong, and how do timeouts, status checks and auto-reversals fix it?</li>
+<li>How does NPCI handle festival peaks of tens of crores of transactions a day? What happens when one bank's server is slow?</li>
+<li>Why were UPI Lite, UPI 123PAY and credit-card-on-UPI built? What problem does each one solve?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>UPI payments have zero MDR (no fee for the merchant). So how do PhonePe and Google Pay earn: ads, loans, insurance, soundboxes, rewards?</li>
+<li>What is the proposed 30% market-share cap for UPI apps, and why does it matter to PhonePe and Google Pay?</li>
+<li>What does NPCI itself earn, and who pays for running the UPI switch?</li>
+<li>Moat: why did UPI beat the wallets that came before it, like the Paytm wallet?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-3">
+<summary><span class="lc-num">Day 3</span><span class="lc-title">IRCTC Tatkal booking: surviving the 10 AM rush</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What happens to the servers at exactly 10:00:00 when lakhs of people press "Book" at once?</li>
+<li>How do you stop two people from getting the last berth? Which locks or transactions are needed?</li>
+<li>A virtual waiting room (queue) or rejecting extra requests: what are the trade-offs of each?</li>
+<li>How do rate limiting, CAPTCHA and login rules keep out bots and agent software?</li>
+<li>How is seat inventory split by quota (general, Tatkal, ladies, station quotas), and how does that complicate booking?</li>
+<li>The seat is held but the payment fails. What happens to the seat and to the money?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does IRCTC earn besides ticket sales (convenience fees, catering, tourism, Rail Neer, ads)?</li>
+<li>IRCTC is a listed PSU with a monopoly on online train tickets. How does that show up in its profit margins?</li>
+<li>If IRCTC sells every ticket, why do apps like ixigo and ConfirmTkt exist, and how do they earn?</li>
+<li>Moat: could a private company ever compete here?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4">
+<summary><span class="lc-num">Day 4</span><span class="lc-title">DigiLocker: documents you can trust without paper</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What is the difference between an "uploaded" document and an "issued" document pulled straight from the issuer (CBSE, RTO, a university)?</li>
+<li>How does a verifier know a document is genuine? Where do digital signatures and document URIs come in?</li>
+<li>How does login and consent work when you share a document with a bank or an employer?</li>
+<li>How should documents be stored and encrypted? What happens if an issuer's own system is down when you fetch a document?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>DigiLocker is free. Who pays for it, and what does it save the government and companies (paperless KYC, verification)?</li>
+<li>Why are DigiLocker documents legally valid, the same as originals?</li>
+<li>Who are the "requesters" (banks, telecoms, employers), and how do they plug in?</li>
+<li>Moat: why would anyone use a private document wallet instead?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5">
+<summary><span class="lc-num">Day 5</span><span class="lc-title">FASTag: paying tolls without stopping</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How is an RFID tag read on a car moving through a toll lane?</li>
+<li>What happens between the tag being read and the money leaving your wallet (acquirer bank, NPCI's NETC switch, issuer bank)?</li>
+<li>Why are toll deductions sometimes late or charged twice? How does reconciliation catch it?</li>
+<li>How does the toll plaza know a tag is blacklisted or low on balance, even when its network is poor?</li>
+<li>What changes when tolls move to GPS / satellite-based, barrier-free collection?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Who earns money in a FASTag payment (issuer bank, acquirer bank, NPCI), and from what fees?</li>
+<li>Why did the government make FASTag mandatory in 2021? What did it save in fuel, time and leakage?</li>
+<li>Where else can FASTag be used (parking, fuel stations), and why do banks want that?</li>
+<li>Moat: why is it hard for anyone to build a competing toll system?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-6">
+<summary><span class="lc-num">Day 6</span><span class="lc-title">CoWIN: booking vaccine slots for crores</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How do you design slot booking so one slot is never given to two people?</li>
+<li>Why did OTP login become a bottleneck, and how can it be fixed?</li>
+<li>Scripts and bots grabbed slots in seconds. How do CAPTCHA and rate limits help, and what are their limits?</li>
+<li>How is the vaccination certificate generated and verified? What does the signed QR code contain?</li>
+<li>CoWIN opened APIs to other apps (Paytm, HealthifyMe). What are the benefits and the risks?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>CoWIN had no revenue. How do you judge whether a public platform was "worth it"?</li>
+<li>How did CoWIN reuse the India Stack (Aadhaar, DigiLocker)?</li>
+<li>Why did other countries want to adopt the CoWIN platform?</li>
+<li>Moat: what made a government-built system work here when many failed?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7">
+<summary><span class="lc-num">Day 7</span><span class="lc-title">Hotstar / JioCinema IPL streaming: 3+ crore people watching one match live</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does live video get from the stadium camera to your phone (ingest, transcoding, HLS segments, CDN)?</li>
+<li>How do you serve over 3 crore concurrent viewers of one stream?</li>
+<li>A wicket falls and everyone presses "back" to the home screen at once. What is this "thundering herd" and how do you survive it?</li>
+<li>Why doesn't normal autoscaling work for IPL, and what is pre-scaling?</li>
+<li>How are ads put into a live stream? Server-side vs client-side ad insertion, and how can each viewer see a different ad?</li>
+<li>Why is the live stream 20–30 seconds behind TV, and how would you reduce it?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does IPL streaming earn: ads, subscriptions, sponsors? How does that compare to what the media rights cost?</li>
+<li>Why did JioCinema stream IPL for free in 2023, and what happened after the JioCinema–Hotstar merger?</li>
+<li>Ads per second during the toss vs a dull over: how is ad inventory priced?</li>
+<li>Moat: how much of this business is technology, and how much is just owning the rights?</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="w2" class="rm-sec">
+<div class="part">Part 2 — E-commerce &amp; Quick Commerce</div>
+<p class="topic-intro">Week 3–4, days 8–14. How online shopping works when you have millions of products, sellers and sale-day spikes, and how each company makes money from thin margins.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-8">
+<summary><span class="lc-num">Day 8</span><span class="lc-title">Meesho: zero commission, so where's the money?</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does Meesho's catalogue work when lakhs of small suppliers upload their own products?</li>
+<li>How do search and recommendations work for first-time online shoppers in small towns with cheap phones and slow networks?</li>
+<li>How is the app kept light and fast (app size, image compression, low data use)?</li>
+<li>How do you handle cash on delivery and RTO (return to origin) at huge scale?</li>
+<li>What is Valmo, and how does Meesho's own logistics network work?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Meesho charges sellers zero commission. Where does the revenue come from (ads, logistics fees, penalties)?</li>
+<li>Why did Meesho move away from social reselling (WhatsApp resellers) to a direct marketplace?</li>
+<li>Who is Meesho's customer compared with Flipkart's and Amazon's? How do the unit economics work at very low order values?</li>
+<li>Moat: what stops Flipkart Shopsy or Amazon from copying it?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9">
+<summary><span class="lc-num">Day 9</span><span class="lc-title">Flipkart Big Billion Days: preparing for sale-day traffic</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How do you get ready for 10–50 times normal traffic (load testing, capacity planning, game days)?</li>
+<li>1,000 phones in stock and 1 lakh buyers. How do you avoid selling 1,001 (inventory reservation, locking)?</li>
+<li>How do flash sales work technically (queues, tokens, "coming soon" pages)?</li>
+<li>Which features do you switch off on sale day so the core checkout survives (graceful degradation)?</li>
+<li>How does a pricing and offers engine handle bank offers, coupons and exchange offers for millions of products?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Why run sales that look like losses? Who really pays for the discounts (brands, banks, Flipkart)?</li>
+<li>How does Flipkart earn: commission, ads, fulfilment fees, Flipkart Plus, fintech?</li>
+<li>Why do India's FDI rules stop Flipkart and Amazon from owning inventory themselves, and how do they work around it?</li>
+<li>Moat: what does Flipkart have that a new marketplace can't buy?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-10">
+<summary><span class="lc-num">Day 10</span><span class="lc-title">Amazon: recommendations and the marketplace</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does "customers who bought this also bought" work? What is item-to-item collaborative filtering?</li>
+<li>Many sellers sell the same product. How does Amazon keep one product page for it?</li>
+<li>How does Amazon decide which seller wins the "Buy Box"?</li>
+<li>What are "two-pizza teams" and service-oriented architecture, and how did they help Amazon scale?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>First-party (Amazon buys and sells stock) vs third-party (marketplace): which earns better margins, and why?</li>
+<li>Where does Amazon really make its profit: AWS, ads, Prime, or retail?</li>
+<li>What is Amazon's "flywheel", and why does Prime pay for itself?</li>
+<li>Moat: why is it so hard to compete with Amazon on delivery speed?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-11">
+<summary><span class="lc-num">Day 11</span><span class="lc-title">Zepto / Blinkit: 10-minute delivery with dark stores</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What is a dark store? How do you decide where to place one and how big an area it serves?</li>
+<li>How do you forecast demand for every product, in every store, for every hour?</li>
+<li>How do pickers pack an order in under 2 minutes (store layout, picker app)?</li>
+<li>How is a rider assigned, and how does the app know it can promise 10 minutes before you even order?</li>
+<li>How is stock kept in sync between the app and the actual shelves?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Unit economics: what are average order value, delivery cost per order and contribution margin? When does a dark store become profitable?</li>
+<li>How do they earn: margin on goods, ads from brands, delivery / handling / small-cart fees, private labels?</li>
+<li>Why does profit depend so much on orders per store per day?</li>
+<li>Moat: is speed defensible? What is the effect on local kirana stores?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12">
+<summary><span class="lc-num">Day 12</span><span class="lc-title">Nykaa: beauty commerce driven by content</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How are content (reviews, tutorials, influencer videos) and shopping connected in the app?</li>
+<li>How does Nykaa guarantee products are genuine, and how does its inventory model help?</li>
+<li>How would you build shade matching or personalised beauty recommendations?</li>
+<li>How is stock shared between the website and offline stores (omnichannel)?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Why did Nykaa choose to own inventory rather than run a pure marketplace?</li>
+<li>How do private labels (Kay Beauty, Nykaa Cosmetics) change its margins?</li>
+<li>Which earns more, beauty or fashion, and why?</li>
+<li>Moat: why is trust worth so much in beauty products?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-13">
+<summary><span class="lc-num">Day 13</span><span class="lc-title">Shopify: one platform, millions of stores</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What does multi-tenant mean? How do millions of stores share the same servers and databases?</li>
+<li>How does Shopify split stores across "pods" (sharding by shop)?</li>
+<li>One celebrity store runs a flash sale. How do you stop it from slowing down every other store (the noisy-neighbour problem)?</li>
+<li>How do themes, the app store and APIs let merchants extend their store?</li>
+<li>Why is checkout run centrally rather than by each store?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>What earns more: subscription plans or merchant solutions like Shopify Payments?</li>
+<li>What does "arm the rebels" mean, and how is Shopify's strategy different from Amazon's?</li>
+<li>Moat: why is it hard for a merchant to leave Shopify once they're on it?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-14">
+<summary><span class="lc-num">Day 14</span><span class="lc-title">Shiprocket / Delhivery: routing parcels across 19,000+ pin codes</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does pin-code serviceability work: which courier delivers where, and how fast?</li>
+<li>How does Shiprocket pick the best courier for each order (cost, speed, past RTO rate)?</li>
+<li>How does Delhivery's hub-and-spoke network route a parcel from Surat to a small town in Assam?</li>
+<li>How is tracking combined from many different couriers into one timeline?</li>
+<li>How is COD cash collected, reconciled and paid back to sellers?</li>
+<li>How would you predict which COD orders are likely to be returned (RTO risk)?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Aggregator (no trucks, asset-light) vs own network (asset-heavy): how do the margins differ?</li>
+<li>How does Shiprocket earn: margin per shipment, early COD payouts, software tools?</li>
+<li>Why is RTO one of the biggest costs in Indian e-commerce, and who pays for it?</li>
+<li>Moat: what stops a seller from going directly to the courier?</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="w3" class="rm-sec">
+<div class="part">Part 3 — Ride-Hailing &amp; Food Delivery</div>
+<p class="topic-intro">Week 5, days 15–19. Matching moving people to moving drivers in real time. This week is all about location data, ETAs and marketplace pricing.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-15">
+<summary><span class="lc-num">Day 15</span><span class="lc-title">Uber: matching riders and drivers with H3</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does Uber find nearby drivers quickly? Compare H3 hexagons, geohash and quadtrees.</li>
+<li>How often does the driver app send its location, and where is that stored?</li>
+<li>Should a rider get the nearest driver or the best overall match? What is batched matching?</li>
+<li>How is ETA calculated before and during a trip?</li>
+<li>How does surge pricing work: supply and demand per hexagon?</li>
+<li>The rider's phone loses network in the middle of a trip. How does the trip stay correct?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>What is Uber's "take rate", and how did Uber finally become profitable?</li>
+<li>How do Uber Eats, freight and ads add to the business?</li>
+<li>Network effects in ride-hailing: are they weaker than they look? Why can a new local rival still compete?</li>
+<li>Moat: what does Uber have that a new app doesn't?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-16">
+<summary><span class="lc-num">Day 16</span><span class="lc-title">Ola / Rapido: commission vs subscription</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How is bike-taxi matching different from car matching (traffic, short trips, more riders)?</li>
+<li>How does Rapido's subscription model work technically (daily or weekly passes for drivers, zero commission)?</li>
+<li>Why might a subscription model change how the app is classified legally (software platform vs aggregator) and taxed?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Commission vs subscription: who earns more, and what changes for drivers?</li>
+<li>How did Rapido overtake Ola and Uber in bike taxis and autos?</li>
+<li>Why did Ola branch out into Ola Electric and Krutrim AI?</li>
+<li>Moat: is there any lock-in for drivers or riders?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-17">
+<summary><span class="lc-num">Day 17</span><span class="lc-title">Swiggy / Zomato delivery: assigning riders and predicting ETAs</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>When should a delivery partner be assigned: when the order is placed, or when the food is nearly ready?</li>
+<li>How is ETA predicted (restaurant prep time, travel time, ML models)?</li>
+<li>How does order batching (one rider, two orders) work, and when is it worth it?</li>
+<li>How is live rider tracking built (location updates, WebSockets, map rendering)?</li>
+<li>How do restaurant menus, prices and "item out of stock" stay in sync?</li>
+<li>Rainy Friday night: demand doubles, riders drop. What does the system do (surge fees, rider incentives, wider radius)?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>What does each order cost Swiggy to deliver, and what does it earn from the same order?</li>
+<li>Why do rider incentives matter so much to the business?</li>
+<li>Moat: why is rider density in a city hard to copy?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-18">
+<summary><span class="lc-num">Day 18</span><span class="lc-title">Zomato (Eternal) business: how the money is made</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does restaurant ranking and ad placement work in the listing page?</li>
+<li>How would you build Zomato Gold / membership benefits (eligibility, discounts at checkout)?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>List every revenue stream: commission, ads, delivery fee, platform fee, Gold, Hyperpure, Blinkit, District. Which ones are growing fastest?</li>
+<li>A platform fee of a few rupees per order: how much does that add up to in a year?</li>
+<li>Why did Zomato buy Blinkit, and why did the company rename itself Eternal?</li>
+<li>Compare Zomato and Swiggy on contribution margin per order.</li>
+<li>Moat: restaurant network, rider density, or brand?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-19">
+<summary><span class="lc-num">Day 19</span><span class="lc-title">Google Maps: routing and live traffic</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How is a road network stored as a graph (nodes, edges, weights)?</li>
+<li>Why is plain Dijkstra too slow for country-wide routes? What are A* and contraction hierarchies?</li>
+<li>How does live traffic come from millions of phones (crowd-sourced speeds)?</li>
+<li>How is ETA predicted from historical patterns plus live data?</li>
+<li>How are map tiles served quickly (vector tiles, CDN)?</li>
+<li>How does Maps notice that a road is closed?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Maps is free. How does it earn: local ads, the Maps API that Uber and Swiggy pay for, Google Business Profile?</li>
+<li>Why did Ola build its own Ola Maps? What did Google's API pricing have to do with it?</li>
+<li>Moat: why is data from billions of phones nearly impossible to copy?</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="w4" class="rm-sec">
+<div class="part">Part 4 — Search, Social &amp; Content</div>
+<p class="topic-intro">Week 6, days 20–28. The biggest consumer products on the internet: how they store, rank and deliver content, and why almost all of them are really ad businesses.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-20">
+<summary><span class="lc-num">Day 20</span><span class="lc-title">Google Search: crawling, indexing and answering in milliseconds</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does crawling work at web scale (URL frontier, politeness, how often to re-crawl)?</li>
+<li>What is an inverted index, and how is it split across thousands of machines?</li>
+<li>What is PageRank, explained in simple words?</li>
+<li>How does a query come back in under half a second (fan-out to many servers, caching)?</li>
+<li>How do ranking signals and ML models (like BERT) decide the order of results?</li>
+<li>How does Google fight spam and SEO tricks?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Search is free. What share of Google's revenue comes from search ads?</li>
+<li>Why does Google pay Apple billions of dollars a year to be the default search engine?</li>
+<li>How do AI Overviews and AI chatbots threaten the search-ads business?</li>
+<li>Moat: is it the index, the data from billions of searches, or the default deals?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-21">
+<summary><span class="lc-num">Day 21</span><span class="lc-title">Google Ads: real-time auctions</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What happens in the ~100 milliseconds between your search and the ads appearing?</li>
+<li>Ad Rank = bid × quality. Why doesn't the highest bid simply win?</li>
+<li>What is a second-price (generalised second-price) auction, and why use it?</li>
+<li>How are clicks counted and how is click fraud detected?</li>
+<li>Display ads: what are real-time bidding and ad exchanges?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>CPC, CPM, CPA: what does each mean, and who chooses which?</li>
+<li>Why do advertisers keep paying more every year?</li>
+<li>How do privacy changes (the end of third-party cookies, Apple's tracking rules) affect the business?</li>
+<li>Moat: why do Google and Meta take most of the world's digital ad money?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-22">
+<summary><span class="lc-num">Day 22</span><span class="lc-title">YouTube: upload, transcode, deliver</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What happens when you upload a video (resumable chunked upload, transcoding into many resolutions and codecs)?</li>
+<li>What is adaptive bitrate streaming (DASH / HLS)?</li>
+<li>How do videos reach you quickly (CDN, Google Global Cache servers inside ISPs)?</li>
+<li>How are view counts counted correctly at this scale?</li>
+<li>How does Content ID detect copyrighted music and video?</li>
+<li>How do recommendations decide what plays next?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How is ad money split between YouTube and creators? How is Shorts monetised differently?</li>
+<li>What do YouTube Premium, channel memberships and Super Chat add?</li>
+<li>Moat: why can't creators easily leave YouTube?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-23">
+<summary><span class="lc-num">Day 23</span><span class="lc-title">Instagram: feed ranking and billions of photos</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How are photos stored and served (blob storage, CDN, multiple sizes)?</li>
+<li>How is the feed built: candidate generation, then ranking?</li>
+<li>Why did Instagram move from a time-ordered feed to a ranked feed?</li>
+<li>How did a team of about 13 engineers serve 30 million users (Postgres sharding, Django)?</li>
+<li>How do Stories disappear after 24 hours?</li>
+<li>How does Instagram generate unique IDs across many database shards?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How do ads in the feed, Stories and Reels earn money?</li>
+<li>Why did Facebook buy Instagram for $1 billion in 2012, and was it worth it?</li>
+<li>Moat: social graph, creators, or habit?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-24">
+<summary><span class="lc-num">Day 24</span><span class="lc-title">WhatsApp: encrypted messaging with a tiny team</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does a message reach the other phone (persistent connection, server keeps it until delivered)?</li>
+<li>Single tick, double tick, blue tick: which event creates each one?</li>
+<li>How does end-to-end encryption with the Signal protocol work? What can the server see and not see?</li>
+<li>How are group messages encrypted (sender keys)?</li>
+<li>How did about 50 engineers serve 900 million users (Erlang, FreeBSD)?</li>
+<li>How are media files and chat backups handled and encrypted?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>WhatsApp is free for users. How does WhatsApp Business earn (per-conversation API pricing, click-to-WhatsApp ads)?</li>
+<li>Why did Facebook pay $19 billion for WhatsApp in 2014?</li>
+<li>Moat: why is it so hard to get your contacts to switch to another messenger?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-25">
+<summary><span class="lc-num">Day 25</span><span class="lc-title">Twitter / X: the timeline fan-out problem</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>Fan-out on write (push to every follower's timeline) vs fan-out on read (build it when asked): what are the trade-offs?</li>
+<li>A celebrity with 100 million followers tweets. Why does push break, and what is the hybrid fix?</li>
+<li>How does Snowflake generate unique, time-ordered tweet IDs?</li>
+<li>How are trending topics computed in real time?</li>
+<li>How does search over brand-new tweets work?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does X earn: ads, Premium subscriptions, API access?</li>
+<li>What happened to the platform and the team size after the 2022 acquisition?</li>
+<li>Moat: why is it still where news breaks first?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-26">
+<summary><span class="lc-num">Day 26</span><span class="lc-title">TikTok / Instagram Reels: the For You algorithm</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>Why does For You work without you following anyone (interest graph vs social graph)?</li>
+<li>Which signals matter most (watch time, rewatches, completion, skips, shares)?</li>
+<li>Cold start: how does a new user, or a brand-new video, get recommendations?</li>
+<li>How does real-time recommendation update the model within minutes of what you watch?</li>
+<li>How is content moderated at this scale?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does TikTok earn: ads, live gifts, TikTok Shop?</li>
+<li>Why did Instagram copy the format with Reels, and did it work?</li>
+<li>What happened after TikTok was banned in India, and who gained?</li>
+<li>Moat: is the algorithm the moat, or the content?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-27">
+<summary><span class="lc-num">Day 27</span><span class="lc-title">LinkedIn: People You May Know</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does People You May Know work (friends of friends, triangle closing, shared companies and schools)?</li>
+<li>How is a huge social graph stored and queried quickly?</li>
+<li>How is the feed ranked?</li>
+<li>Kafka was built at LinkedIn. What problem was it built to solve?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Which earns most: Talent Solutions (Recruiter), Premium, Marketing, or Sales Navigator?</li>
+<li>Why did Microsoft pay $26 billion for LinkedIn?</li>
+<li>Moat: why is your professional network hard to move elsewhere?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-28">
+<summary><span class="lc-num">Day 28</span><span class="lc-title">Reddit: voting, hot ranking and moderation</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does the "hot" ranking formula mix votes with time decay? How is "best" comment sorting different?</li>
+<li>How are votes counted at scale, and why are vote counts slightly fuzzed?</li>
+<li>How are deeply nested comment trees stored and loaded?</li>
+<li>How does moderation scale with volunteer moderators and AutoModerator?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does Reddit earn: ads, Premium, data licensing to AI companies?</li>
+<li>Why is Reddit's data so valuable to AI companies?</li>
+<li>Moat: communities, or years of searchable human answers?</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="w5" class="rm-sec">
+<div class="part">Part 5 — Streaming &amp; Entertainment</div>
+<p class="topic-intro">Week 7, days 29–32. Video and audio at scale, plus two Indian systems where the hard part is a few minutes of extreme demand.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-29">
+<summary><span class="lc-num">Day 29</span><span class="lc-title">Netflix: Open Connect, adaptive streaming and chaos</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What is Open Connect? Why does Netflix put its own servers inside ISPs and fill them overnight?</li>
+<li>You press Play. What runs on AWS (control plane) and what comes from Open Connect (data plane)?</li>
+<li>What is per-title encoding, and how does adaptive bitrate keep the video playing on a weak connection?</li>
+<li>What is chaos engineering (Chaos Monkey), and why break your own servers on purpose?</li>
+<li>How are thumbnails personalised for each viewer?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does the ad-supported plan change Netflix's business?</li>
+<li>Why did Netflix crack down on password sharing, and what happened to subscribers?</li>
+<li>Originals vs licensed shows: which is the better long-term bet?</li>
+<li>Moat: content library, recommendations, or global scale?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-30">
+<summary><span class="lc-num">Day 30</span><span class="lc-title">Spotify: Discover Weekly and freemium</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does Discover Weekly work (collaborative filtering, NLP on text about music, audio models)?</li>
+<li>How does audio streaming work (small files, caching on the device, offline downloads)?</li>
+<li>How are royalties per stream calculated (the pro-rata pool)?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does Spotify turn free users into paying ones?</li>
+<li>Why are Spotify's margins thin? How much goes to record labels?</li>
+<li>Why push podcasts and audiobooks?</li>
+<li>Moat: playlists and personal taste data, or nothing at all, since every app has the same songs?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-31">
+<summary><span class="lc-num">Day 31</span><span class="lc-title">BookMyShow: seat locking</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>You pick seats and get 10 minutes to pay. How is that temporary hold built (a lock with a timeout, for example a Redis key with a TTL)?</li>
+<li>Optimistic vs pessimistic locking: which fits seat booking, and why?</li>
+<li>How does the BookMyShow seat map stay in sync with the cinema's own ticketing system?</li>
+<li>A huge release or a concert (think Coldplay tickets): how do you handle the queue?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does BookMyShow earn: convenience fees, ads, live events?</li>
+<li>Why do cinemas let BookMyShow take a cut instead of selling everything themselves?</li>
+<li>Moat: aggregation of every cinema in one app?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-32">
+<summary><span class="lc-num">Day 32</span><span class="lc-title">Dream11: the minutes before a match starts</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>Most users create or edit teams in the last few minutes before the deadline. How do you handle that spike?</li>
+<li>How are live points calculated for crores of teams, and leaderboards updated during the match?</li>
+<li>How would you build a leaderboard (sorted sets, approximate ranks)?</li>
+<li>How do contest filling, entry payments and winnings withdrawals work?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How did real-money fantasy sports earn (platform fee / rake on each contest)?</li>
+<li>What did India's 2025 online gaming law do to Dream11's business model, and how did the company respond?</li>
+<li>Moat: brand, sponsorships, or user base?</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="w6" class="rm-sec">
+<div class="part">Part 6 — Fintech</div>
+<p class="topic-intro">Week 8, days 33–38. How money moves through gateways, brokers and lenders, and the clever ways free products make money.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-33">
+<summary><span class="lc-num">Day 33</span><span class="lc-title">Razorpay: payment gateway architecture</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>Trace one card payment: checkout → gateway → card network → issuing bank → back. Then trace a UPI payment.</li>
+<li>What are idempotency keys, and how do they stop a customer being charged twice?</li>
+<li>How do webhooks work, and why must they be retried?</li>
+<li>What is smart routing between acquiring banks, and how does it raise success rates?</li>
+<li>What are PCI DSS and card tokenisation, and why do they matter?</li>
+<li>How do settlement (paying the merchant, e.g. T+2) and reconciliation work?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does a gateway earn per transaction (MDR around 2%)? Why does zero-MDR UPI hurt?</li>
+<li>Which other products add revenue (RazorpayX, payroll, loans to merchants)?</li>
+<li>What is an RBI Payment Aggregator licence, and why is it important?</li>
+<li>Moat: developer experience, success rates, or switching cost?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-34">
+<summary><span class="lc-num">Day 34</span><span class="lc-title">CRED: earning when bill payment is free</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does credit card bill payment work behind the scenes (BBPS)?</li>
+<li>How does CRED read your card statements and spot hidden charges (email parsing with consent)?</li>
+<li>How would you build a rewards and coins engine that can't be gamed?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Paying bills on CRED is free. So how does it earn (CRED Cash loans, CRED Mint, store, brand offers)?</li>
+<li>Why does it only accept users with high credit scores? Why is that audience valuable to lenders and brands?</li>
+<li>Moat: an exclusive, high-income user base?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-35">
+<summary><span class="lc-num">Day 35</span><span class="lc-title">Zerodha: order matching and discount broking</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does an order travel from the Kite app to the exchange (order management system, risk management system)?</li>
+<li>How does an exchange match orders (order book, price-time priority)?</li>
+<li>How do you handle the spike at 9:15 AM market open?</li>
+<li>Kite goes down during a volatile market. What should the system do, and what does it cost the company?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Zero brokerage on delivery and a flat ₹20 on intraday and F&amp;O. Where does the money come from?</li>
+<li>How did SEBI's 2024 "true to label" rules and F&amp;O changes hit broker revenue?</li>
+<li>Why does Zerodha avoid ads and outside funding, and how does that shape its decisions?</li>
+<li>Moat: trust, low cost, or education (Varsity)?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-36">
+<summary><span class="lc-num">Day 36</span><span class="lc-title">Paytm: from wallet to super-app to soundbox</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How should a wallet ledger be designed (double-entry bookkeeping)?</li>
+<li>How does the Paytm Soundbox announce a payment within a second (IoT device, SIM, push messages)?</li>
+<li>How do static and dynamic QR codes work for payments?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How did UPI change Paytm's wallet business?</li>
+<li>What happened with RBI's action on Paytm Payments Bank in 2024, and what did it change?</li>
+<li>How does the soundbox earn (monthly rental), and why is it a strong merchant business?</li>
+<li>Moat: merchant network across small shops?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-37">
+<summary><span class="lc-num">Day 37</span><span class="lc-title">Stripe: developer-first API design</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What makes Stripe's API easy to use (consistent objects, idempotency, clear errors)?</li>
+<li>How does Stripe version its API without breaking old integrations (dated versions)?</li>
+<li>Why do test mode and great documentation matter so much?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>What does Stripe charge, and why do developers accept it?</li>
+<li>Why does "developer-first" work as a business strategy (developers choose, companies follow)?</li>
+<li>How do Atlas, Billing and Connect expand what each customer pays?</li>
+<li>Moat: switching cost once payments are built in?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-38">
+<summary><span class="lc-num">Day 38</span><span class="lc-title">Credit scoring (CIBIL) &amp; instant loans: deciding in seconds</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What goes into a credit score, and roughly how much does each factor count?</li>
+<li>How does data flow from banks to credit bureaus each month?</li>
+<li>How does an instant loan app decide in seconds (bureau pull, bank statement analysis, rules engine, ML model)?</li>
+<li>What is the Account Aggregator framework, and how does consent work?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How do credit bureaus earn money?</li>
+<li>How do lending apps earn, and what risks do they carry?</li>
+<li>What did RBI's digital lending guidelines change for loan apps?</li>
+<li>Moat: data no one else has?</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="w7" class="rm-sec">
+<div class="part">Part 7 — Infrastructure &amp; Developer Tools</div>
+<p class="topic-intro">Week 9, days 39–45. The platforms other companies build on. Learn how cloud, CDNs, sync and real-time collaboration work, and why freemium is so common here.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-39">
+<summary><span class="lc-num">Day 39</span><span class="lc-title">AWS: cloud pricing and Amazon's profit engine</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What are regions and availability zones, and why do they matter for outages?</li>
+<li>How does EC2 run many virtual machines on one server (the Nitro system)?</li>
+<li>S3 promises "11 nines" of durability. How?</li>
+<li>On-demand, reserved and spot pricing: why are spot instances so cheap?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Why does AWS make most of Amazon's operating profit?</li>
+<li>What are egress fees, and how do they create lock-in?</li>
+<li>How do Azure and Google Cloud compete?</li>
+<li>Moat: scale, breadth of services, or switching cost?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-40">
+<summary><span class="lc-num">Day 40</span><span class="lc-title">Cloudflare: CDN and DDoS protection</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What is Anycast? How can one IP address be served from 300+ cities?</li>
+<li>How does Cloudflare absorb a huge DDoS attack?</li>
+<li>How does CDN caching work, and what can't be cached?</li>
+<li>What are Workers, and why run code at the edge?</li>
+<li>How can one bad configuration change take down a big part of the internet? What safeguards stop it?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Why give a generous free plan, and how do free users help (attack data, word of mouth)?</li>
+<li>How does Cloudflare earn from enterprises?</li>
+<li>Moat: network size?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-41">
+<summary><span class="lc-num">Day 41</span><span class="lc-title">GitHub: Git storage at scale</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does Git store data (blobs, trees, commits, content addressing by hash)?</li>
+<li>How does GitHub store and replicate millions of repositories?</li>
+<li>How are forks stored without copying everything?</li>
+<li>How are GitHub Actions runners scaled?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Free for open source, paid for teams and enterprises: why does this work?</li>
+<li>How does Copilot change GitHub's revenue?</li>
+<li>Why did Microsoft buy GitHub for $7.5 billion?</li>
+<li>Moat: where developers already are?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-42">
+<summary><span class="lc-num">Day 42</span><span class="lc-title">Google Docs: real-time collaborative editing</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>Two people type in the same sentence at the same moment. How is it merged? What is Operational Transformation?</li>
+<li>What are CRDTs, and how are they different from OT?</li>
+<li>How are other people's cursors shown live (presence)?</li>
+<li>How are offline edits merged when you reconnect?</li>
+<li>How is version history stored without saving a full copy every second?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does Google Workspace earn, and why is the free consumer version useful to Google?</li>
+<li>Docs vs Microsoft 365: who wins where?</li>
+<li>Moat: real-time collaboration, or being bundled with Gmail?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-43">
+<summary><span class="lc-num">Day 43</span><span class="lc-title">Dropbox / Google Drive: file sync and deduplication</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>Why split files into blocks and hash each block?</li>
+<li>You edit one line of a 1 GB file. Why does only a small part upload?</li>
+<li>How does deduplication across users save storage, and what are the privacy risks?</li>
+<li>How are sync conflicts handled when two devices change the same file?</li>
+<li>How does a client learn that a file changed elsewhere (long polling, notifications)?</li>
+<li>Why did Dropbox move off AWS to its own storage (Magic Pocket)?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How did the referral programme ("get extra space") help Dropbox grow?</li>
+<li>What share of free users pay, and what makes them upgrade?</li>
+<li>Moat: why is file storage so hard to sell when Google and Apple bundle it?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-44">
+<summary><span class="lc-num">Day 44</span><span class="lc-title">Zoom / Google Meet: real-time video</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What is WebRTC? Compare peer-to-peer, SFU and MCU for group calls.</li>
+<li>Why does real-time video use UDP instead of TCP?</li>
+<li>How does a call survive a bad network (simulcast, jitter buffer, lowering resolution)?</li>
+<li>What are STUN and TURN, and why are they needed behind NAT?</li>
+<li>How do you scale to a webinar with thousands of viewers?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How did the 40-minute free limit drive Zoom's paid sign-ups?</li>
+<li>How does Meet compete by being bundled with Workspace?</li>
+<li>Moat: "it just works" quality, or nothing?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-45">
+<summary><span class="lc-num">Day 45</span><span class="lc-title">Slack: real-time messaging for companies</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How do messages reach everyone in a channel in real time (WebSockets)?</li>
+<li>How is message order kept consistent?</li>
+<li>How does search across all of a company's messages work?</li>
+<li>How are workspaces sharded?</li>
+<li>How do notifications avoid buzzing every device at once?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does per-seat SaaS pricing work, and what is Slack's "fair billing" policy?</li>
+<li>Why does bottom-up adoption (one team starts, the company follows) work?</li>
+<li>Why did Salesforce buy Slack, and how does Microsoft Teams' bundling compete?</li>
+<li>Moat: integrations, or company-wide habit?</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="w8" class="rm-sec">
+<div class="part">Part 8 — Travel, Marketplaces &amp; AI</div>
+<p class="topic-intro">Week 10, days 46–50. Two-sided marketplaces, dynamic pricing, LLM serving, and a classic revision problem to tie everything together.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-46">
+<summary><span class="lc-num">Day 46</span><span class="lc-title">Airbnb: two-sided marketplace and trust</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How are listings ranked in search (ML, location, price, quality, conversion)?</li>
+<li>How does geo search on a moving map work?</li>
+<li>How is the availability calendar kept correct so a room isn't double-booked?</li>
+<li>How do identity checks, reviews and fraud detection build trust between strangers?</li>
+<li>Why does Airbnb hold the guest's money until after check-in?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does Airbnb earn (guest and host service fees)?</li>
+<li>How did it solve the chicken-and-egg problem of getting both hosts and guests at the start?</li>
+<li>How do city regulations threaten the model?</li>
+<li>Moat: the supply of unique homes, or the brand?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-47">
+<summary><span class="lc-num">Day 47</span><span class="lc-title">MakeMyTrip: flight inventory and dynamic fares</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does MakeMyTrip get flight inventory (GDS like Amadeus and Sabre, airline APIs)?</li>
+<li>Fares change every minute. What do you cache, and when do you re-check the price?</li>
+<li>The price changed between search and payment. How do you handle it?</li>
+<li>How do airlines price tickets dynamically (fare buckets, seats left, days to departure)?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does MakeMyTrip earn from flights vs hotels? Which is more profitable, and why?</li>
+<li>Why do airlines push direct booking, and how do OTAs respond?</li>
+<li>Moat: hotel supply in small towns?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-48">
+<summary><span class="lc-num">Day 48</span><span class="lc-title">OLX / Quikr: classifieds and fraud</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How does listing search with location and category filters work?</li>
+<li>How do you detect fraud: fake listings, scam patterns, reused photos (image hashing)?</li>
+<li>How is buyer–seller chat built, and how can it warn about scam messages?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How do classifieds earn (featured listings, listing fees, ads)?</li>
+<li>Why did OLX try, and then exit, the used-car business in India?</li>
+<li>Why did Quikr fall behind?</li>
+<li>Moat: liquidity, meaning enough buyers and sellers in every city?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-49">
+<summary><span class="lc-num">Day 49</span><span class="lc-title">ChatGPT / Claude: serving LLM chat to millions</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>What happens after you send a prompt (tokenisation, inference on GPUs, streaming tokens back)?</li>
+<li>Why are LLMs expensive to serve (GPU memory, KV cache, long contexts)?</li>
+<li>How do batching, queues and rate limits keep GPUs busy and fair?</li>
+<li>How does the app remember the conversation (context window, summaries, memory features)?</li>
+<li>Where do safety filters sit in the request flow?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>Consumer subscriptions vs API pay-per-token vs enterprise deals: which earns most?</li>
+<li>How do compute costs shape pricing and free-tier limits?</li>
+<li>Moat: the model, the data, or distribution?</li>
+</ol>
+</div>
+</details>
+
+<details class="lc rm" id="rm-50">
+<summary><span class="lc-num">Day 50</span><span class="lc-title">URL shortener (bit.ly): revision day: hashing, databases and caching</span></summary>
+<div class="lc-body">
+<h4>System design</h4>
+<ol>
+<li>How do you generate a short code: hashing the URL, or a counter turned into base62? How do you handle collisions?</li>
+<li>How many characters do you need for billions of URLs?</li>
+<li>The system is read-heavy. How do you use caching?</li>
+<li>301 or 302 redirect: which one, and why does it matter for analytics?</li>
+<li>Which database fits, and why?</li>
+<li>How do you add click analytics, expiry, custom aliases and spam-link blocking?</li>
+</ol>
+<h4>Business</h4>
+<ol>
+<li>How does bit.ly earn (freemium, branded links, analytics)?</li>
+<li>Moat: is there any, for such a simple product?</li>
+</ol>
+</div>
+</details>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

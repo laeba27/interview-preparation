@@ -82,8 +82,6 @@ def card(p, outs):
          f'<div class="lc-box lc-problem"><span class="lc-label">The problem</span>\n{p["q"]}\n</div>']
     if p.get("hint"):
         h.append(f'<div class="lc-box hintbox"><span class="lc-label">Hint</span>\n<p>{p["hint"]}</p>\n</div>')
-    h.append('<details class="reveal"><summary><span class="when-closed">Show answer</span>'
-             '<span class="when-open">Hide answer</span></summary>')
     h.append(f'<h5 class="step optimal"><span class="n">1</span>The idea</h5>\n{p["idea"]}')
     h.append(f'<h5 class="step optimal"><span class="n">2</span>The code</h5>\n'
              f'<pre><code>{esc(p["code"].strip())}</code></pre>')
@@ -101,7 +99,7 @@ def card(p, outs):
         h.append(f'<div class="lc-box key"><span class="lc-label">Remember</span>\n<p>{p["key"]}</p>\n</div>')
     if p.get("trap"):
         h.append(f'<div class="lc-box trap"><span class="lc-label">Watch out</span>\n<p>{p["trap"]}</p>\n</div>')
-    h.append('</details>\n</div>\n</details>')
+    h.append('</div>\n</details>')
     return "\n".join(h)
 
 
@@ -194,7 +192,7 @@ PAGE = """<!DOCTYPE html>
 <div class="lc-box lc-problem"><span class="lc-label">How to use this page</span>
 <p>Each level builds on the one before. If you skip ahead and struggle, go back and do the level you skipped. The struggle is a sign, not bad luck.</p>
 <ul>
-<li><b>Solve each problem yourself first.</b> The answer stays hidden until you press <span class="hl">Show answer</span>.</li>
+<li><b>Solve each problem yourself first.</b> The answer is right below the problem, so try not to scroll down until you've had a go.</li>
 <li>Stuck for 20 minutes? Re-read the hint. Still stuck after 30? Read only <b>The idea</b>, then write the code yourself.</li>
 <li>After solving, compare with the answer and note what you could do better.</li>
 <li>Mark hard problems. Come back in 3 days and solve them again from scratch.</li>

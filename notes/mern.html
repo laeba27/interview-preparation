@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MERN Stack — Interview Notes</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Big Picture</h2>
+  <nav>
+    <a href="#s1">1 · What MERN Is &amp; Why</a>
+    <a href="#s2">2 · How a Request Flows</a>
+    <a href="#s3">3 · Project Structure</a>
+  </nav>
+  <h2>MongoDB</h2>
+  <nav>
+    <a href="#s4">4 · Documents &amp; BSON</a>
+    <a href="#s5">5 · CRUD &amp; Query Operators</a>
+    <a href="#s6">6 · Embed vs Reference</a>
+    <a href="#s7">7 · Indexes</a>
+    <a href="#s8">8 · Aggregation Pipeline</a>
+    <a href="#s9">9 · Transactions, Replicas, Sharding</a>
+  </nav>
+  <h2>Mongoose</h2>
+  <nav>
+    <a href="#s10">10 · Schemas, Models, Validation</a>
+    <a href="#s11">11 · Relations &amp; populate</a>
+    <a href="#s12">12 · Hooks, Virtuals, lean()</a>
+  </nav>
+  <h2>Express &amp; Node</h2>
+  <nav>
+    <a href="#s13">13 · Express API Structure</a>
+    <a href="#s14">14 · Middleware &amp; Errors</a>
+    <a href="#s15">15 · Validation</a>
+    <a href="#s16">16 · Node Essentials</a>
+  </nav>
+  <h2>React</h2>
+  <nav>
+    <a href="#s17">17 · React Refresher</a>
+    <a href="#s18">18 · Calling the API</a>
+    <a href="#s19">19 · Routing &amp; Protected Routes</a>
+    <a href="#s20">20 · State Management</a>
+  </nav>
+  <h2>Full-Stack Features</h2>
+  <nav>
+    <a href="#s21">21 · Authentication End to End</a>
+    <a href="#s22">22 · CORS, Cookies, Env</a>
+    <a href="#s23">23 · File Uploads</a>
+    <a href="#s24">24 · Real-time with Socket.IO</a>
+    <a href="#s25">25 · Pagination, Search, Filters</a>
+  </nav>
+  <h2>Production</h2>
+  <nav>
+    <a href="#s26">26 · Security Checklist</a>
+    <a href="#s27">27 · Performance</a>
+    <a href="#s28">28 · Testing</a>
+    <a href="#s29">29 · Deployment</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#explain">Explain Your Project</a>
+    <a href="#rev">Quick Revision</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>MERN Stack</span></li><li><span aria-current="page">Notes</span></li></ol></nav>
+<header class="top">
+  <h1>MERN Stack — Interview Notes</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="../interview-questions/mern.html">Interview Q&amp;A</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Interview-focused notes for MERN and full-stack roles (2–4 years). One example app, <b>TaskBoard</b> (users, projects, tasks), runs through the whole page, so you can see how MongoDB, Express, React and Node fit together. For more depth on each piece, see <a href="javascript.html">JavaScript</a>, <a href="react-nextjs.html">React &amp; Next.js</a>, <a href="node-express.html">Node.js &amp; Express</a> and <a href="databases.html">Databases</a>.</p>
+
+<!-- ================= BIG PICTURE ================= -->
+<div class="part">Part 1 — Big Picture</div>
+
+<section id="s1">
+<h3>1. What MERN Is &amp; Why</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>MERN</b> is four tools that together build a full web app, all in JavaScript: <b>M</b>ongoDB (the database), <b>E</b>xpress (the web server framework), <b>R</b>eact (the user interface) and <b>N</b>ode.js (runs JavaScript on the server).</p>
+<p class="analogy">Think of a restaurant. React is the dining room the customer sees. Express is the waiter who takes orders. Node is the kitchen building everything runs in. MongoDB is the storeroom where all the ingredients are kept.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>One language everywhere</b>: JavaScript (or TypeScript) on the frontend and the backend. Data travels as <b>JSON</b>, and MongoDB stores JSON-like documents, so there's almost no translation between layers.</li>
+<li>React runs in the <b>browser</b>. Express + Node run on the <b>server</b>. MongoDB runs as a separate database server (usually <b>MongoDB Atlas</b> in the cloud).</li>
+<li>The React app and the Express API are usually <b>two separate apps</b> that talk over HTTP (a REST API).</li>
+</ul>
+<div class="table-wrap">
+<table>
+<tr><th>Stack</th><th>Database</th><th>Frontend</th><th>Pick it when</th></tr>
+<tr><td><b>MERN</b></td><td>MongoDB (documents)</td><td>React</td><td>Flexible data, fast prototyping, JS everywhere</td></tr>
+<tr><td><b>MEAN</b></td><td>MongoDB</td><td>Angular</td><td>The team prefers Angular's structured framework</td></tr>
+<tr><td><b>PERN</b></td><td>PostgreSQL (tables)</td><td>React</td><td>Strongly related data: payments, orders, accounting</td></tr>
+<tr><td><b>Next.js full stack</b></td><td>Any</td><td>React (Next.js)</td><td>SEO, server rendering, one deploy for UI and API</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> MERN isn't "the best stack". It's a good fit when your data is document-shaped and you want one language across the whole app.</div>
+<p class="tip"><b>Interview line:</b> "MERN is MongoDB, Express, React and Node. It lets one team build the whole app in JavaScript, with JSON flowing from the database to the UI. I'd pick PostgreSQL instead if the data were highly relational, like payments."</p>
+</section>
+
+<section id="s2">
+<h3>2. How a Request Flows</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>When a user clicks "Create task", the data takes a round trip: React sends an HTTP request, Express checks it and saves it in MongoDB, and the response comes back to React, which updates the screen.</p>
+<p class="analogy">Like ordering food in an app: you tap the button (React), the restaurant gets the order (Express), the kitchen checks the storeroom (MongoDB), and you get a "your order is confirmed" message back.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 210" role="img" aria-label="React in the browser sends a POST request to the Express API. Express runs middleware, then the controller, which uses a Mongoose model to save into MongoDB. MongoDB returns the saved document, Express sends JSON back, and React updates the screen.">
+  <rect class="d-box-accent" x="16" y="50" width="150" height="70" rx="8"/>
+  <text class="d-accent-text" x="91" y="78" text-anchor="middle">React (browser)</text>
+  <text class="d-sub" x="91" y="98" text-anchor="middle">form → axios.post</text>
+
+  <rect class="d-fill-accent" x="245" y="50" width="150" height="70" rx="8"/>
+  <rect class="d-box-accent" x="245" y="50" width="150" height="70" rx="8"/>
+  <text class="d-accent-text" x="320" y="72" text-anchor="middle">Express on Node</text>
+  <text class="d-sub" x="320" y="91" text-anchor="middle">middleware → route</text>
+  <text class="d-sub" x="320" y="107" text-anchor="middle">→ controller</text>
+
+  <rect class="d-box" x="474" y="50" width="150" height="70" rx="8"/>
+  <text class="d-label" x="549" y="78" text-anchor="middle">MongoDB</text>
+  <text class="d-sub" x="549" y="98" text-anchor="middle">via Mongoose model</text>
+
+  <path class="d-line-accent" d="M166 70 H239"/><path class="d-arrow-accent" d="M245 70 l-9 -4.5 v9 z"/>
+  <text class="d-sub" x="205" y="36" text-anchor="middle">1. POST /api/tasks</text>
+  <path class="d-line" d="M395 70 H468"/><path class="d-arrow" d="M474 70 l-9 -4.5 v9 z"/>
+  <text class="d-sub" x="434" y="36" text-anchor="middle">2. Task.create()</text>
+  <path class="d-line" d="M474 102 H401"/><path class="d-arrow" d="M395 102 l9 -4.5 v9 z"/>
+  <text class="d-sub" x="434" y="138" text-anchor="middle">3. saved doc</text>
+  <path class="d-line-accent" d="M245 102 H172"/><path class="d-arrow-accent" d="M166 102 l9 -4.5 v9 z"/>
+  <text class="d-sub" x="205" y="138" text-anchor="middle">4. 201 + JSON</text>
+
+  <text class="d-label" x="320" y="176" text-anchor="middle">React asks · Express checks · MongoDB remembers</text>
+  <text class="d-sub" x="320" y="196" text-anchor="middle">Then React updates the screen with the new task.</text>
+</svg>
+<figcaption>One "Create task" click, end to end. Every MERN feature is some version of this round trip.</figcaption>
+</figure>
+<h4>Step by step</h4>
+<ol>
+<li><b>React</b>: the form calls <code>api.post("/tasks", { title })</code>. The browser sends the cookie or token with it.</li>
+<li><b>Express middleware</b>: parse JSON → CORS → auth (who is this?) → validate the body.</li>
+<li><b>Route → controller</b>: <code>POST /api/tasks</code> calls <code>createTask</code>.</li>
+<li><b>Service + Mongoose</b>: apply rules ("only project members can add tasks"), then <code>Task.create(...)</code>.</li>
+<li><b>MongoDB</b> saves the document and returns it with its new <code>_id</code>.</li>
+<li><b>Response</b>: <code>201 Created</code> with the task as JSON.</li>
+<li><b>React</b>: TanStack Query refetches the list (or adds the task), and the screen updates.</li>
+</ol>
+<p class="tip"><b>Interview line:</b> "The React form sends a POST with axios. Express runs auth and validation middleware, the controller calls a service, Mongoose saves the document, and the API returns 201 with JSON that React uses to update the list."</p>
+</section>
+
+<section id="s3">
+<h3>3. Project Structure</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A MERN project is usually one repository with two folders: <code>client/</code> (React, built with <b>Vite</b>) and <code>server/</code> (Express API). Each has its own <code>package.json</code> and its own <code>.env</code> file.</p>
+<p class="analogy">Like a shop with a front counter and a back office in the same building. Different rooms, different staff, one address.</p>
+</div>
+<pre><code>taskboard/
+├── client/                    React app (Vite)
+│   ├── src/
+│   │   ├── api/               axios instance + API functions
+│   │   ├── components/        reusable UI: Button, Modal, TaskCard
+│   │   ├── features/          tasks/, projects/, auth/ (hooks + components)
+│   │   ├── pages/             LoginPage, ProjectPage, …
+│   │   ├── routes/            router + ProtectedRoute
+│   │   ├── context/           AuthContext
+│   │   └── main.jsx
+│   ├── .env                   VITE_API_URL=…
+│   └── vite.config.js
+└── server/                    Express API
+    ├── src/
+    │   ├── config/            db.js, env.js
+    │   ├── models/            User.js, Project.js, Task.js
+    │   ├── routes/            task.routes.js
+    │   ├── controllers/       task.controller.js
+    │   ├── services/          task.service.js
+    │   ├── middleware/        auth.js, validate.js, error.js
+    │   ├── utils/             AppError.js
+    │   ├── app.js             builds the Express app (used by tests)
+    │   └── server.js          connects to MongoDB, starts listening
+    ├── .env                   MONGO_URI, JWT_SECRET, CLIENT_URL
+    └── package.json</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Use Vite</b> for new React apps. Create React App is deprecated.</li>
+<li><b>Never commit <code>.env</code></b>. Commit a <code>.env.example</code> with fake values instead.</li>
+<li>In Vite, only variables that start with <code>VITE_</code> reach the browser, and anything in them is public. Secrets stay in the server's <code>.env</code>.</li>
+<li>Split <code>app.js</code> (builds the app) from <code>server.js</code> (connects the DB and listens). Tests can then import the app without starting a server.</li>
+<li><b>Vite proxy in development</b>: React calls <code>/api/...</code> and Vite forwards it to Express. Same origin means no CORS headaches in dev.</li>
+</ul>
+<pre><code>// client/vite.config.js
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: { "/api": "http://localhost:5000" },   // /api/* → Express in dev
+  },
+});</code></pre>
+<pre><code>// server/package.json (scripts)
+"type": "module",
+"scripts": {
+  "dev": "node --watch --env-file=.env src/server.js",
+  "start": "node src/server.js",
+  "test": "vitest run"
+}</code></pre>
+<div class="note"><b>Remember:</b> group code by job: routes, controllers, services, models on the server; pages, features and components on the client. Interviewers ask "how did you structure your project?" all the time.</div>
+<p class="tip"><b>Interview line:</b> "It's a monorepo with client and server folders. The server is layered: routes, controllers, services, models, middleware. The client is organised by feature, with one axios instance for all API calls."</p>
+</section>
+
+<!-- ================= MONGODB ================= -->
+<div class="part">Part 2 — MongoDB</div>
+
+<section id="s4">
+<h3>4. Documents, Collections &amp; BSON</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>MongoDB stores data as <b>documents</b>: JSON-like objects. Similar documents live together in a <b>collection</b> (like a table). A <b>database</b> holds many collections. Internally MongoDB saves documents as <b>BSON</b> ("binary JSON"), which adds extra types like dates and ObjectIds.</p>
+<p class="analogy">A collection is a folder. Each document is one filled-in form in that folder. Forms in the same folder usually look alike, but one can have an extra field without breaking anything.</p>
+</div>
+<pre><code>// One document in the "tasks" collection
+{
+  _id: ObjectId("6650c1f2a1b2c3d4e5f60789"),
+  title: "Design login page",
+  status: "todo",
+  priority: 2,
+  tags: ["ui", "auth"],                      // arrays are normal
+  assignee: ObjectId("6650c0aa…"),           // reference to a user
+  checklist: [{ text: "Wireframe", done: true }],   // embedded sub-documents
+  dueDate: ISODate("2026-11-01T00:00:00Z"),
+  createdAt: ISODate("2026-10-20T09:15:00Z")
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Every document has a unique <code>_id</code>. By default it's an <b>ObjectId</b>: 12 bytes made of a timestamp, a random value and a counter. So it's unique without asking the database, and roughly sorted by creation time.</li>
+<li>BSON types JSON doesn't have: <code>ObjectId</code>, <code>Date</code>, <code>Decimal128</code> (exact money values), <code>Int32</code>/<code>Int64</code>, binary data.</li>
+<li><b>Flexible schema</b>: MongoDB itself doesn't force a shape. In practice, Mongoose (or MongoDB's built-in JSON Schema validation) adds the rules.</li>
+<li>Max document size is <b>16 MB</b>.</li>
+</ul>
+<div class="table-wrap">
+<table>
+<tr><th>SQL word</th><th>MongoDB word</th></tr>
+<tr><td>Database</td><td>Database</td></tr>
+<tr><td>Table</td><td>Collection</td></tr>
+<tr><td>Row</td><td>Document</td></tr>
+<tr><td>Column</td><td>Field</td></tr>
+<tr><td>JOIN</td><td><code>$lookup</code> / Mongoose <code>populate()</code></td></tr>
+<tr><td>Primary key</td><td><code>_id</code></td></tr>
+</table>
+</div>
+<p class="tip"><b>Interview line:</b> "MongoDB stores BSON documents in collections. Each has a unique <code>_id</code>, usually an ObjectId that encodes its creation time. The schema is flexible, so I add validation with Mongoose."</p>
+</section>
+
+<section id="s5">
+<h3>5. CRUD &amp; Query Operators</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>CRUD</b> means Create, Read, Update, Delete. In MongoDB you describe what you want with small objects called <b>filters</b>, and special keys starting with <code>$</code> are <b>operators</b> ("greater than", "in this list", "add to array").</p>
+<p class="analogy">A filter is like a search form on a shopping site: "price under 500, brand in [A, B], sorted by rating, show 10".</p>
+</div>
+<pre><code>// Create
+db.tasks.insertOne({ title: "Write tests", status: "todo", priority: 3 });
+
+// Read: filter, projection (which fields), sort, limit
+db.tasks.find(
+  { status: { $in: ["todo", "doing"] }, priority: { $gte: 2 } },   // filter
+  { title: 1, status: 1 }                                           // projection
+).sort({ priority: -1 }).limit(10);
+
+db.tasks.findOne({ _id: ObjectId("6650c1f2a1b2c3d4e5f60789") });
+db.tasks.find({ title: { $regex: "login", $options: "i" } });       // case-insensitive search
+
+// Update: always use an operator like $set, or you replace the whole document
+db.tasks.updateOne({ _id: id }, { $set: { status: "done" } });
+db.tasks.updateOne({ _id: id }, { $inc: { commentsCount: 1 } });     // add 1
+db.tasks.updateOne({ _id: id }, { $push: { tags: "urgent" } });      // add to array
+db.tasks.updateOne({ _id: id }, { $addToSet: { tags: "urgent" } });  // add only if missing
+db.tasks.updateOne({ _id: id }, { $pull: { tags: "urgent" } });      // remove from array
+
+// Delete
+db.tasks.deleteOne({ _id: id });
+db.tasks.deleteMany({ status: "archived" });</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td><code>$eq</code> <code>$ne</code></td><td>equal / not equal</td></tr>
+<tr><td><code>$gt</code> <code>$gte</code> <code>$lt</code> <code>$lte</code></td><td>greater / less than (or equal)</td></tr>
+<tr><td><code>$in</code> <code>$nin</code></td><td>value is (not) in a list</td></tr>
+<tr><td><code>$and</code> <code>$or</code></td><td>combine conditions</td></tr>
+<tr><td><code>$exists</code></td><td>field is present or not</td></tr>
+<tr><td><code>$regex</code></td><td>text pattern (slow without a suitable index)</td></tr>
+<tr><td><code>$set</code> <code>$unset</code> <code>$inc</code> <code>$push</code> <code>$pull</code> <code>$addToSet</code></td><td>update operators</td></tr>
+</table>
+</div>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>updateOne({ _id: id }, { status: "done" })</code> without <code>$set</code> is rejected by the driver, and <code>replaceOne</code> would wipe every other field. Always use update operators for partial updates. Also, <code>$inc</code> is <b>atomic</b>: two users adding a comment at once can't lose a count, unlike "read, add 1, save".</p></div>
+<p class="tip"><b>Interview line:</b> "I use <code>$set</code> for partial updates, <code>$inc</code> for counters because it's atomic, and <code>$addToSet</code> to avoid duplicates in arrays. Reads use projection to fetch only the fields I need."</p>
+</section>
+
+<section id="s6">
+<h3>6. Schema Design: Embed vs Reference</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The biggest MongoDB design question: put related data <b>inside</b> the document (<b>embed</b>), or store it in another collection and keep its <code>_id</code> (<b>reference</b>)? The rule: <b>design for how the data is read</b>.</p>
+<p class="analogy">Embedding is stapling the receipt to the invoice: one grab gets both. Referencing is writing "see file #42" on the invoice: neater when the other file is big or shared, but you need a second trip to fetch it.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Embed when…</th><th>Reference when…</th></tr>
+<tr><td>The data is always read together with the parent</td><td>The data is read on its own, or shared by many parents</td></tr>
+<tr><td>It's small and bounded (a few items)</td><td>It can grow without limit (comments, logs, tasks)</td></tr>
+<tr><td>It belongs to only one parent (a task's checklist)</td><td>It's updated often on its own (a user's profile)</td></tr>
+<tr><td>Example: address inside a user, checklist inside a task</td><td>Example: tasks → project, task → assignee user</td></tr>
+</table>
+</div>
+<pre><code>// TaskBoard design
+// users:    { _id, name, email, passwordHash, role }
+// projects: { _id, name, owner: userId, members: [userId, …] }     ← small, bounded array
+// tasks:    { _id, project: projectId, title, status, assignee: userId,
+//             checklist: [{ text, done }] }                          ← embedded, bounded
+// comments: { _id, task: taskId, author: userId, text, createdAt }  ← separate: grows forever</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Unbounded arrays are the classic mistake</b>: storing all of a task's comments inside the task. The document keeps growing towards the <b>16 MB</b> limit, and every read loads all of them.</li>
+<li>Referencing from the "many" side (each comment stores <code>task</code>) is usually better than a huge array of IDs on the "one" side.</li>
+<li><b>Denormalising</b> (copying a little data, like the author's name, into each comment) makes reads faster, but you must update the copies when the name changes. Do it only for data that rarely changes.</li>
+</ul>
+<div class="note"><b>Remember:</b> SQL designs around the data. MongoDB designs around the <b>queries</b>. Start from "which screens read what?"</div>
+<p class="tip"><b>Interview line:</b> "I embed small data that's always read with its parent, like a task's checklist, and reference anything that grows without limit or is shared, like comments and users. Unbounded arrays risk the 16 MB limit and slow reads."</p>
+</section>
+
+<section id="s7">
+<h3>7. Indexes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <b>index</b> is a sorted lookup list on one or more fields. Without one, MongoDB checks <b>every document</b> (a <b>collection scan</b>). With the right index, it jumps straight to the matches.</p>
+<p class="analogy">The index at the back of a book. Without it you flip every page to find "closures". With it, you go straight to page 214.</p>
+</div>
+<pre><code>// Mongoose schema indexes (or db.tasks.createIndex(...) in the shell)
+taskSchema.index({ project: 1, status: 1, dueDate: 1 });   // compound: the board query
+userSchema.index({ email: 1 }, { unique: true });          // no duplicate emails
+taskSchema.index({ title: "text", description: "text" });  // full-text search
+sessionSchema.index({ createdAt: 1 }, { expireAfterSeconds: 86400 });   // TTL: auto-delete after 1 day
+
+// Check whether a query uses an index
+db.tasks.find({ project: pid, status: "todo" }).sort({ dueDate: 1 }).explain("executionStats");
+// look for "IXSCAN" (good) vs "COLLSCAN" (scanning everything),
+// and totalDocsExamined close to nReturned</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Compound index field order matters.</b> Use the <b>ESR rule</b>: <b>E</b>quality fields first (<code>project</code>, <code>status</code>), then <b>S</b>ort fields (<code>dueDate</code>), then <b>R</b>ange fields (<code>priority &gt; 2</code>).</li>
+<li>A compound index on <code>{ project, status, dueDate }</code> also serves queries on just <code>{ project }</code> or <code>{ project, status }</code> (a <b>prefix</b>). It doesn't help a query on <code>status</code> alone.</li>
+<li><b>Unique</b> indexes enforce rules in the database itself, even if two requests race.</li>
+<li><b>TTL</b> indexes delete documents automatically after a time: sessions, OTPs, temporary tokens.</li>
+<li>Indexes aren't free: each one slows down writes and uses memory. Index the queries you actually run.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I add indexes for my real query patterns, using the ESR rule for compound indexes, and confirm with <code>explain()</code> that I get IXSCAN, not COLLSCAN. Unique indexes protect things like email, and TTL indexes clean up sessions."</p>
+</section>
+
+<section id="s8">
+<h3>8. Aggregation Pipeline</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The <b>aggregation pipeline</b> is how MongoDB does reports: a list of <b>stages</b>, where each stage transforms the documents and passes them to the next. It's MongoDB's version of SQL's <code>GROUP BY</code>, <code>JOIN</code> and computed columns.</p>
+<p class="analogy">An assembly line: the first station filters out the parts you don't need, the next groups them into boxes, the next labels the boxes, the last sorts them for shipping.</p>
+</div>
+<pre><code>// "For one project: how many tasks per status, and how many are overdue?"
+db.tasks.aggregate([
+  { $match: { project: projectId } },                       // 1. filter first (uses indexes)
+  { $group: {
+      _id: "$status",                                       // 2. one bucket per status
+      count: { $sum: 1 },
+      overdue: { $sum: { $cond: [{ $lt: ["$dueDate", new Date()] }, 1, 0] } },
+  } },
+  { $sort: { count: -1 } },                                 // 3. biggest first
+]);
+// → [ { _id: "todo", count: 12, overdue: 3 }, { _id: "done", count: 9, overdue: 0 }, … ]
+
+// Join users into tasks ($lookup) and keep only some fields ($project)
+db.tasks.aggregate([
+  { $match: { project: projectId } },
+  { $lookup: { from: "users", localField: "assignee", foreignField: "_id", as: "assignee" } },
+  { $unwind: { path: "$assignee", preserveNullAndEmptyArrays: true } },
+  { $project: { title: 1, status: 1, "assignee.name": 1 } },
+]);</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>Stage</th><th>Does</th></tr>
+<tr><td><code>$match</code></td><td>Filter (like <code>WHERE</code>). Put it first so indexes are used.</td></tr>
+<tr><td><code>$group</code></td><td>Group and calculate: <code>$sum</code>, <code>$avg</code>, <code>$max</code>, <code>$push</code></td></tr>
+<tr><td><code>$project</code> / <code>$addFields</code></td><td>Choose, rename or compute fields</td></tr>
+<tr><td><code>$lookup</code></td><td>Join another collection (a left outer join)</td></tr>
+<tr><td><code>$unwind</code></td><td>Turn an array into one document per item</td></tr>
+<tr><td><code>$sort</code> <code>$skip</code> <code>$limit</code></td><td>Order and paginate</td></tr>
+<tr><td><code>$facet</code></td><td>Run several sub-pipelines at once, e.g. results + total count in one query</td></tr>
+</table>
+</div>
+<p class="tip"><b>Interview line:</b> "For dashboards I use the aggregation pipeline: <code>$match</code> first to use indexes, then <code>$group</code> for counts, <code>$lookup</code> to join, and <code>$facet</code> when I need both the page of results and the total count."</p>
+</section>
+
+<section id="s9">
+<h3>9. Transactions, Replica Sets &amp; Sharding</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>replica set</b> is several copies of the same database for safety. A <b>transaction</b> makes several writes succeed or fail together. <b>Sharding</b> splits one huge collection across many servers.</p>
+<p class="analogy">Replica set: one main cashier and two backup cashiers who copy every receipt, ready to take over. Transaction: a bank transfer, where the money leaves one account and enters the other, or neither happens. Sharding: splitting a huge phone book into A–M and N–Z volumes on different shelves.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>Replica set</b>: one <b>primary</b> takes writes, <b>secondaries</b> copy it. If the primary dies, an election picks a new one within seconds. Atlas clusters are replica sets by default.</li>
+<li><b>Single-document writes are always atomic</b>. That's one reason to embed data that changes together.</li>
+<li><b>Multi-document transactions</b> work on replica sets (and sharded clusters). Use them when several documents must change together, e.g. moving a task and updating two project counters. They're slower, so keep them short.</li>
+<li><b>Sharding</b> spreads data by a <b>shard key</b> (e.g. <code>projectId</code>). A good key spreads writes evenly and matches common queries. You rarely need it before very large scale.</li>
+<li><b>Write concern</b> (<code>w: "majority"</code>) means "confirm once most copies have it". <b>Read preference</b> chooses whether reads go to the primary or to secondaries (which may be slightly behind).</li>
+</ul>
+<pre><code>// Mongoose transaction: create a task and bump the project's counter together
+const session = await mongoose.startSession();
+try {
+  await session.withTransaction(async () =&gt; {
+    const [task] = await Task.create([{ project: projectId, title }], { session });
+    await Project.updateOne({ _id: projectId }, { $inc: { taskCount: 1 } }, { session });
+  });
+} finally {
+  await session.endSession();
+}</code></pre>
+<p class="tip"><b>Interview line:</b> "Writes to one document are atomic, so I embed data that changes together. When several documents must change together, I use a transaction on a replica set. Sharding by a good shard key is for much later scale."</p>
+</section>
+
+<!-- ================= MONGOOSE ================= -->
+<div class="part">Part 3 — Mongoose</div>
+
+<section id="s10">
+<h3>10. Schemas, Models &amp; Validation</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Mongoose</b> is a library that sits between Express and MongoDB. A <b>schema</b> describes the shape of a document (fields, types, rules). A <b>model</b> is built from the schema and gives you methods like <code>find</code>, <code>create</code> and <code>updateOne</code>.</p>
+<p class="analogy">The schema is the blank form template with rules ("email required, must be unique"). The model is the office clerk who files and fetches forms using that template.</p>
+</div>
+<pre><code>// server/src/models/Task.js
+import mongoose from "mongoose";
+
+const taskSchema = new mongoose.Schema(
+  {
+    project:  { type: mongoose.Schema.Types.ObjectId, ref: "Project", required: true, index: true },
+    title:    { type: String, required: [true, "Title is required"], trim: true, maxlength: 200 },
+    status:   { type: String, enum: ["todo", "doing", "done"], default: "todo" },
+    priority: { type: Number, min: 1, max: 5, default: 3 },
+    assignee: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    dueDate:  Date,
+    checklist: [{ text: String, done: { type: Boolean, default: false } }],
+  },
+  { timestamps: true }   // adds createdAt and updatedAt automatically
+);
+
+taskSchema.index({ project: 1, status: 1, dueDate: 1 });
+
+export const Task = mongoose.model("Task", taskSchema);   // collection name: "tasks"</code></pre>
+<pre><code>// server/src/config/db.js — connect once at startup
+import mongoose from "mongoose";
+
+export async function connectDB(uri) {
+  await mongoose.connect(uri);   // the driver keeps a connection pool; reuse it everywhere
+  console.log("MongoDB connected");
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Built-in validators: <code>required</code>, <code>min</code>/<code>max</code>, <code>minlength</code>/<code>maxlength</code>, <code>enum</code>, <code>match</code> (regex), plus custom <code>validate</code> functions.</li>
+<li>Validation runs on <code>save()</code> and <code>create()</code>. For <code>updateOne</code>/<code>findByIdAndUpdate</code>, pass <code>{ runValidators: true }</code>, or update rules are skipped.</li>
+<li><code>unique: true</code> is <b>not a validator</b>. It creates a unique index, and a duplicate throws a MongoDB error with code <code>11000</code>. Handle that in your error middleware (send 409).</li>
+<li>By default Mongoose drops fields that aren't in the schema (<code>strict</code> mode). That protects against junk fields being saved.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><code>Task.findByIdAndUpdate(id, req.body)</code> skips validators and returns the <b>old</b> document by default. Use <code>{ new: true, runValidators: true }</code>, and never pass <code>req.body</code> straight in. Pick the allowed fields first.</p></div>
+<p class="tip"><b>Interview line:</b> "I define schemas with types, enums and length limits, enable timestamps, and add indexes in the schema. For updates I pass <code>runValidators</code> and <code>new: true</code>, and I map duplicate-key error 11000 to a 409."</p>
+</section>
+
+<section id="s11">
+<h3>11. Relations &amp; populate()</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>When a task stores an <code>assignee</code> user ID (a reference), <code>populate()</code> replaces that ID with the real user document. It's Mongoose's version of a JOIN, but it works by running <b>extra queries</b>.</p>
+<p class="analogy">Your task list says "assigned to employee #42". <code>populate</code> is asking HR for employee #42's details and writing their name next to the task.</p>
+</div>
+<pre><code>// Get a project's tasks with the assignee's name and avatar only
+const tasks = await Task.find({ project: projectId })
+  .populate("assignee", "name avatar")   // 2nd argument = which fields to fetch
+  .sort({ dueDate: 1 })
+  .lean();
+
+// → [{ _id, title, assignee: { _id, name: "Asha", avatar: "…" }, … }]</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><code>populate</code> runs <b>one extra query per populated path</b> (using <code>$in</code> over all the IDs), not one per document. That's fine for lists.</li>
+<li><b>N+1 trap</b>: calling <code>User.findById</code> inside a loop over tasks runs one query per task. Use <code>populate</code>, or collect the IDs and run one <code>find({ _id: { $in: ids } })</code>.</li>
+<li>Always <b>select only needed fields</b> when populating. Never send <code>passwordHash</code> to the client.</li>
+<li>Deep, nested <code>populate</code> chains (task → project → owner → company) get slow. Consider an aggregation with <code>$lookup</code>, or denormalise a few fields.</li>
+<li><b>Virtual populate</b> lets a project "see" its tasks without storing an array of task IDs on the project.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "References keep documents small. I use <code>populate</code> with a field selection to fetch related data in one extra <code>$in</code> query, avoid lookups inside loops (N+1), and switch to <code>$lookup</code> for heavy reports."</p>
+</section>
+
+<section id="s12">
+<h3>12. Hooks, Virtuals, lean() &amp; Timestamps</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Hooks</b> (middleware) run code automatically before or after something happens, like hashing a password before saving. <b>Virtuals</b> are computed fields that aren't stored. <code>lean()</code> returns plain JavaScript objects instead of full Mongoose documents, which is much faster for reading.</p>
+<p class="analogy">A hook is the automatic "spell-check before sending" in your email. A virtual is the "age" field calculated from a birth date. <code>lean()</code> is getting a photocopy instead of the original file with all its office machinery attached.</p>
+</div>
+<pre><code>// Hash the password before saving (pre-save hook)
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;       // only when it changed
+  this.password = await bcrypt.hash(this.password, 12);
+});
+
+// Instance method used at login
+userSchema.methods.checkPassword = function (plain) {
+  return bcrypt.compare(plain, this.password);
+};
+
+// Virtual: computed, not stored
+taskSchema.virtual("isOverdue").get(function () {
+  return this.status !== "done" &amp;&amp; this.dueDate &amp;&amp; this.dueDate &lt; new Date();
+});
+taskSchema.set("toJSON", { virtuals: true });     // include virtuals in API responses
+
+// Hide sensitive fields from every query by default
+// password: { type: String, required: true, select: false }
+// → at login: User.findOne({ email }).select("+password")</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Use a regular <code>function</code> in hooks and methods, not an arrow function, so <code>this</code> is the document.</li>
+<li><code>pre("save")</code> hooks don't run for <code>updateOne</code>/<code>findOneAndUpdate</code>. Those have their own query hooks. That's a common bug with password updates.</li>
+<li><code>lean()</code> skips getters, virtuals, defaults and hooks, but it's often <b>several times faster</b> and uses less memory. Use it for read-only API responses.</li>
+<li><code>timestamps: true</code> adds <code>createdAt</code> and <code>updatedAt</code>, kept up to date automatically.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I hash passwords in a pre-save hook, mark the password field <code>select: false</code>, use virtuals for computed fields, and use <code>lean()</code> on read-only queries because it skips hydrating full Mongoose documents."</p>
+</section>
+
+<!-- ================= EXPRESS & NODE ================= -->
+<div class="part">Part 4 — Express &amp; Node</div>
+
+<section id="s13">
+<h3>13. Express API Structure</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Split the API into layers, each with one job. <b>Routes</b> map URLs to controllers. <b>Controllers</b> read the request and send the response. <b>Services</b> hold the business rules. <b>Models</b> talk to MongoDB.</p>
+<p class="analogy">A hospital: reception (route) sends you to the right desk, the nurse (controller) takes your details, the doctor (service) decides the treatment, and the records room (model) stores your file.</p>
+</div>
+<pre><code>// server/src/app.js — builds the app, no listen() here
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import { taskRoutes } from "./routes/task.routes.js";
+import { authRoutes } from "./routes/auth.routes.js";
+import { notFound, errorHandler } from "./middleware/error.js";
+
+export const app = express();
+app.use(helmet());
+app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(express.json({ limit: "100kb" }));
+app.use(cookieParser());
+
+app.get("/api/health", (req, res) =&gt; res.json({ ok: true }));
+app.use("/api/auth", authRoutes);
+app.use("/api/tasks", taskRoutes);
+
+app.use(notFound);        // no route matched → 404
+app.use(errorHandler);    // must be last
+
+// server/src/server.js — connect, then listen
+import { app } from "./app.js";
+import { connectDB } from "./config/db.js";
+
+await connectDB(process.env.MONGO_URI);
+app.listen(process.env.PORT || 5000, () =&gt; console.log("API running"));</code></pre>
+<pre><code>// routes/task.routes.js
+import { Router } from "express";
+import { requireAuth } from "../middleware/auth.js";
+import { validate } from "../middleware/validate.js";
+import { createTaskSchema } from "../validation/task.schema.js";
+import * as c from "../controllers/task.controller.js";
+
+export const taskRoutes = Router();
+taskRoutes.use(requireAuth);                                // every task route needs login
+taskRoutes.get("/", c.listTasks);                           // GET /api/tasks?project=…
+taskRoutes.post("/", validate(createTaskSchema), c.createTask);
+taskRoutes.patch("/:id", c.updateTask);
+taskRoutes.delete("/:id", c.deleteTask);
+
+// controllers/task.controller.js — HTTP only
+import * as taskService from "../services/task.service.js";
+
+export async function createTask(req, res) {
+  const task = await taskService.create(req.user.id, req.body);
+  res.status(201).json(task);
+}
+
+// services/task.service.js — rules + database
+import { Task } from "../models/Task.js";
+import { Project } from "../models/Project.js";
+import { AppError } from "../utils/AppError.js";
+
+export async function create(userId, data) {
+  const project = await Project.findOne({ _id: data.project, members: userId });
+  if (!project) throw new AppError(404, "Project not found");   // not a member → looks like 404
+  return Task.create({ ...data, createdBy: userId });
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>REST naming: nouns in URLs, HTTP methods for actions: <code>GET /api/tasks</code>, <code>POST /api/tasks</code>, <code>PATCH /api/tasks/:id</code>, <code>DELETE /api/tasks/:id</code>.</li>
+<li>Status codes: 200 OK, 201 Created, 204 No Content, 400 bad input, 401 not logged in, 403 not allowed, 404 not found, 409 conflict, 500 server error.</li>
+<li>Controllers stay thin. Business rules live in services, which can be tested without HTTP.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "Routes map URLs to controllers, controllers only handle req and res, services hold the rules, and models talk to MongoDB. <code>app.js</code> is separate from <code>server.js</code> so Supertest can test the app directly."</p>
+</section>
+
+<section id="s14">
+<h3>14. Middleware &amp; Error Handling</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Middleware</b> is a function <code>(req, res, next)</code> that runs before your route. It can change the request, stop it, or pass it on with <code>next()</code>. An <b>error handler</b> is a special middleware with <b>four</b> arguments that catches every error in one place.</p>
+<p class="analogy">Airport checkpoints: ticket check, security scan, passport control. Each checkpoint either lets you through (<code>next()</code>) or stops you. The error handler is the help desk that deals with anyone who got stopped.</p>
+</div>
+<pre><code>// utils/AppError.js — an error that carries an HTTP status
+export class AppError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+// middleware/error.js
+export function notFound(req, res, next) {
+  next(new AppError(404, `Route ${req.originalUrl} not found`));
+}
+
+export function errorHandler(err, req, res, next) {      // 4 args = error handler
+  if (err.name === "ValidationError") err = new AppError(400, err.message);            // Mongoose
+  if (err.name === "CastError") err = new AppError(400, "Invalid id");                 // bad ObjectId
+  if (err.code === 11000) err = new AppError(409, "Already exists");                   // duplicate key
+  const status = err.status || 500;
+  if (status === 500) console.error(err);                 // log real bugs
+  res.status(status).json({ message: status === 500 ? "Something went wrong" : err.message });
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Order matters</b>: <code>express.json()</code> before routes, auth before protected routes, <code>notFound</code> after all routes, <code>errorHandler</code> last.</li>
+<li><b>Express 5</b> passes errors thrown in <code>async</code> handlers to the error handler automatically. In <b>Express 4</b> you needed a wrapper (<code>asyncHandler</code>) or <code>express-async-errors</code>, otherwise the request hung.</li>
+<li>A middleware must do one of three things: call <code>next()</code>, send a response, or throw. If it does none, the request hangs.</li>
+<li>Never send stack traces to the client in production. Log them on the server.</li>
+</ul>
+<pre><code>// Express 4 only: wrap async handlers so errors reach errorHandler
+export const asyncHandler = (fn) =&gt; (req, res, next) =&gt; Promise.resolve(fn(req, res, next)).catch(next);</code></pre>
+<p class="tip"><b>Interview line:</b> "I throw an AppError with a status anywhere, and one error middleware turns it into JSON. It also maps Mongoose ValidationError, CastError and duplicate key 11000 to 400 and 409. On Express 5, async errors reach it automatically."</p>
+</section>
+
+<section id="s15">
+<h3>15. Validation</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Check every request body <b>at the door</b>, before it reaches your service or Mongoose. Use a schema library like <b>Zod</b> or <b>Joi</b>. Mongoose validation is your second safety net, not the first.</p>
+<p class="analogy">A bouncer checks IDs at the entrance, not once people are already at the bar.</p>
+</div>
+<pre><code>// validation/task.schema.js
+import { z } from "zod";
+
+export const createTaskSchema = z.object({
+  project:  z.string().regex(/^[a-f\d]{24}$/i, "Invalid project id"),
+  title:    z.string().trim().min(1).max(200),
+  priority: z.number().int().min(1).max(5).optional(),
+  dueDate:  z.coerce.date().optional(),
+});
+
+// middleware/validate.js
+export const validate = (schema) =&gt; (req, res, next) =&gt; {
+  const result = schema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(400).json({ message: "Invalid input", errors: result.error.issues });
+  }
+  req.body = result.data;   // cleaned data, unknown keys removed
+  next();
+};</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Zod's <code>z.object</code> <b>strips unknown keys</b>, so a user can't sneak in <code>role: "admin"</code> or <code>createdBy</code>.</li>
+<li>Validating the shape (strings, not objects) also blocks <b>NoSQL injection</b> like <code>{"email": {"$gt": ""}}</code> (topic 26).</li>
+<li>The same Zod schema can validate the React form too, so the rules match on both sides.</li>
+<li>Validate <code>req.params</code> and <code>req.query</code> too, e.g. that <code>:id</code> is a valid ObjectId.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I validate every body with Zod in a middleware before the controller. It returns 400 with clear errors, strips unknown fields, and blocks operator injection. Mongoose validation is the last line of defence."</p>
+</section>
+
+<section id="s16">
+<h3>16. Node Essentials for MERN</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Node runs your JavaScript on <b>one main thread</b> with an <b>event loop</b>. It's great at waiting for many things at once (database, network), as long as you never <b>block</b> that thread with heavy work.</p>
+<p class="analogy">One very fast waiter. While the kitchen cooks (MongoDB answers), the waiter takes other orders. If the waiter stops to peel 100 potatoes (heavy CPU work), every table waits.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><b>async/await</b> for every database or network call. Use <code>Promise.all</code> for independent calls that can run at the same time.</li>
+<li><b>Don't block</b>: no <code>fs.readFileSync</code> in requests, no huge loops, no image resizing or PDF generation inside a request. Use a background job (BullMQ) or worker threads.</li>
+<li><b>Environment variables</b>: load them with <code>node --env-file=.env</code> (Node 20.6+) or the <code>dotenv</code> package. Read them through one config file, and fail fast at startup if one is missing.</li>
+<li><b>ES modules</b> (<code>import</code>/<code>export</code>) with <code>"type": "module"</code> in <code>package.json</code>. Older code uses CommonJS (<code>require</code>).</li>
+<li>Use an <b>LTS</b> version of Node (22 or 24) in production.</li>
+<li>One Node process uses one CPU core for your JavaScript. To use more cores, run more processes (PM2 cluster mode, or more containers).</li>
+</ul>
+<pre><code>// Run independent queries in parallel, not one after another
+const [project, tasks, members] = await Promise.all([
+  Project.findById(id).lean(),
+  Task.find({ project: id }).lean(),
+  User.find({ projects: id }).select("name avatar").lean(),
+]);
+
+// config/env.js — fail fast if something is missing
+const required = ["MONGO_URI", "JWT_SECRET", "CLIENT_URL"];
+for (const key of required) {
+  if (!process.env[key]) throw new Error(`Missing env var ${key}`);
+}</code></pre>
+<p class="tip"><b>Interview line:</b> "Node is single-threaded with an event loop, so it handles many I/O requests well. I keep handlers async, run independent queries with <code>Promise.all</code>, and move CPU-heavy work to background jobs."</p>
+</section>
+
+<!-- ================= REACT ================= -->
+<div class="part">Part 5 — React</div>
+
+<section id="s17">
+<h3>17. React Refresher</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>React builds the UI from <b>components</b>: functions that return JSX. Data flows <b>down</b> as <b>props</b>. Data that changes lives in <b>state</b>. When state changes, React re-renders the component and updates only what changed on screen.</p>
+<p class="analogy">Components are LEGO bricks. Props are instructions handed to a brick ("be red"). State is the brick's own memory ("I'm switched on").</p>
+</div>
+<pre><code>function TaskCard({ task, onToggle }) {                 // props come from the parent
+  return (
+    &lt;li className={task.status === "done" ? "done" : ""}&gt;
+      &lt;input type="checkbox" checked={task.status === "done"} onChange={() =&gt; onToggle(task._id)} /&gt;
+      {task.title}
+    &lt;/li&gt;
+  );
+}
+
+function TaskList({ tasks, onToggle }) {
+  const [filter, setFilter] = useState("all");          // local state
+  const visible = filter === "all" ? tasks : tasks.filter((t) =&gt; t.status === filter);
+  return (
+    &lt;&gt;
+      &lt;select value={filter} onChange={(e) =&gt; setFilter(e.target.value)}&gt;
+        &lt;option value="all"&gt;All&lt;/option&gt;
+        &lt;option value="todo"&gt;To do&lt;/option&gt;
+        &lt;option value="done"&gt;Done&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;ul&gt;
+        {visible.map((t) =&gt; &lt;TaskCard key={t._id} task={t} onToggle={onToggle} /&gt;)}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>Hook</th><th>Use it for</th></tr>
+<tr><td><code>useState</code></td><td>Values that change and should re-render the UI</td></tr>
+<tr><td><code>useEffect</code></td><td>Side effects after render: subscriptions, timers, syncing with outside systems (always clean up)</td></tr>
+<tr><td><code>useRef</code></td><td>A DOM element, or a value that changes without re-rendering</td></tr>
+<tr><td><code>useContext</code></td><td>Read shared data (the logged-in user, theme) without passing props down</td></tr>
+<tr><td><code>useMemo</code> / <code>useCallback</code></td><td>Remember an expensive value / a function between renders</td></tr>
+<tr><td>Custom hooks</td><td>Reuse logic: <code>useAuth()</code>, <code>useDebounce()</code></td></tr>
+</table>
+</div>
+<ul>
+<li><b>Keys</b>: use a stable, unique id (<code>task._id</code>), never the array index, for lists that can reorder or change.</li>
+<li><b>Never mutate state</b>: <code>setTasks([...tasks, newTask])</code>, not <code>tasks.push(newTask)</code>.</li>
+<li>If the new state depends on the old one, use the function form: <code>setCount(c =&gt; c + 1)</code>.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "React re-renders a component when its state or props change. I keep state minimal, derive the rest during render, update state immutably, and use stable ids as keys."</p>
+</section>
+
+<section id="s18">
+<h3>18. Calling the API</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Make <b>one axios instance</b> with the base URL and settings, and use it everywhere. Let <b>TanStack Query</b> (React Query) handle fetching, caching, loading states and refetching, instead of hand-written <code>useEffect</code> + <code>useState</code> code.</p>
+<p class="analogy">The axios instance is your one phone line to the server, with the number saved. TanStack Query is a smart assistant who remembers recent answers, so you don't call again for the same thing.</p>
+</div>
+<pre><code>// client/src/api/client.js
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL ?? "/api",
+  withCredentials: true,            // send cookies (needed for httpOnly auth cookies)
+});
+
+// Interceptor: if the access token expired, refresh once and retry (see topic 21)
+api.interceptors.response.use(
+  (res) =&gt; res,
+  async (error) =&gt; {
+    const original = error.config;
+    if (error.response?.status === 401 &amp;&amp; !original._retry &amp;&amp; !original.url.includes("/auth/")) {
+      original._retry = true;
+      await api.post("/auth/refresh");
+      return api(original);
+    }
+    return Promise.reject(error);
+  }
+);</code></pre>
+<pre><code>// client/src/features/tasks/hooks.js
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { api } from "../../api/client";
+
+export function useTasks(projectId) {
+  return useQuery({
+    queryKey: ["tasks", projectId],
+    queryFn: ({ signal }) =&gt; api.get("/tasks", { params: { project: projectId }, signal }).then((r) =&gt; r.data),
+  });
+}
+
+export function useCreateTask(projectId) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =&gt; api.post("/tasks", body).then((r) =&gt; r.data),
+    onSuccess: () =&gt; qc.invalidateQueries({ queryKey: ["tasks", projectId] }),   // refetch the list
+  });
+}
+
+// In a component: handle all four states
+function ProjectTasks({ projectId }) {
+  const { data: tasks, isPending, isError, error } = useTasks(projectId);
+  if (isPending) return &lt;Spinner /&gt;;
+  if (isError) return &lt;p role="alert"&gt;{error.message}&lt;/p&gt;;
+  if (tasks.length === 0) return &lt;p&gt;No tasks yet.&lt;/p&gt;;
+  return &lt;TaskList tasks={tasks} /&gt;;
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Every screen has <b>4 states</b>: loading, error, empty, success.</li>
+<li><b>AbortController</b> cancels a request when the component unmounts or the input changes. TanStack Query passes a <code>signal</code> for you. With plain <code>useEffect</code>, abort in the cleanup function.</li>
+<li>Without a library, the <code>useEffect</code> fetch pattern needs: a loading flag, error handling, cleanup/abort, and protection against race conditions (an old response arriving after a newer one).</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I use one axios instance with <code>withCredentials</code> and a 401 interceptor, and TanStack Query for server data: caching, loading and error states, and invalidating queries after mutations."</p>
+</section>
+
+<section id="s19">
+<h3>19. Routing &amp; Protected Routes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>React Router</b> shows different components for different URLs without reloading the page. A <b>protected route</b> is a wrapper that sends you to the login page if you aren't logged in, or to a "not allowed" page if your role is wrong.</p>
+<p class="analogy">A building with a reception desk: anyone can enter the lobby (public pages), but you need a badge for the offices (protected routes), and only managers get into the boardroom (role-based routes).</p>
+</div>
+<pre><code>// client/src/routes/ProtectedRoute.jsx
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+export function ProtectedRoute({ roles }) {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+  if (loading) return &lt;Spinner /&gt;;                                   // still checking the session
+  if (!user) return &lt;Navigate to="/login" replace state={{ from: location }} /&gt;;
+  if (roles &amp;&amp; !roles.includes(user.role)) return &lt;Navigate to="/403" replace /&gt;;
+  return &lt;Outlet /&gt;;                                                 // render the child route
+}
+
+// client/src/routes/router.jsx
+import { createBrowserRouter } from "react-router-dom";
+
+export const router = createBrowserRouter([
+  { path: "/login", element: &lt;LoginPage /&gt; },
+  {
+    element: &lt;ProtectedRoute /&gt;,                          // everything below needs login
+    children: [
+      { path: "/", element: &lt;Dashboard /&gt; },
+      { path: "/projects/:projectId", element: &lt;ProjectPage /&gt; },
+      { element: &lt;ProtectedRoute roles={["admin"]} /&gt;,    // admins only
+        children: [{ path: "/admin", element: &lt;AdminPage /&gt; }] },
+    ],
+  },
+  { path: "*", element: &lt;NotFound /&gt; },
+]);</code></pre>
+<ul>
+<li>Read URL params with <code>useParams()</code>, and navigate in code with <code>useNavigate()</code>.</li>
+<li>After login, send the user back to where they were (<code>location.state.from</code>).</li>
+<li>Lazy-load big pages with <code>React.lazy</code> + <code>Suspense</code> to shrink the first download.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>A protected route only hides screens. It is <b>not security</b>. Anyone can call the API directly, so every API route must check the token and the role on the server.</p></div>
+<p class="tip"><b>Interview line:</b> "I wrap private routes in a ProtectedRoute component that checks the auth context and redirects to login, with an optional roles check. The real authorization still happens on the API."</p>
+</section>
+
+<section id="s20">
+<h3>20. State Management</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Different kinds of state belong in different places. The most important split: <b>server state</b> (data from the API) goes in TanStack Query. <b>Client state</b> (UI choices) goes in <code>useState</code>, Context, or a small store.</p>
+<p class="analogy">Your fridge (local state) for things only you use, the family noticeboard (Context) for things everyone reads, and the supermarket (server) for the real stock, with TanStack Query as your shopping list that remembers what you bought recently.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Tool</th><th>Use it for</th><th>TaskBoard example</th></tr>
+<tr><td><code>useState</code></td><td>State used by one component (or a parent and its children)</td><td>Is the "new task" modal open?</td></tr>
+<tr><td><b>Context</b></td><td>Rarely changing data many components need</td><td>Logged-in user, theme</td></tr>
+<tr><td><b>TanStack Query</b></td><td>Anything that comes from the API</td><td>Projects, tasks, comments</td></tr>
+<tr><td><b>Redux Toolkit</b></td><td>Large apps with complex shared client state, strict patterns, devtools</td><td>A big drag-and-drop board editor with undo</td></tr>
+<tr><td><b>Zustand</b></td><td>Simple global client state without boilerplate</td><td>Sidebar collapsed, selected filters</td></tr>
+<tr><td>URL params</td><td>Filters, page number, search text</td><td><code>?status=todo&amp;page=2</code></td></tr>
+</table>
+</div>
+<ul>
+<li>Context re-renders <b>every consumer</b> when its value changes. Keep it for slow-changing data, or split it into smaller contexts.</li>
+<li>Putting API data in Redux means writing caching, loading and refetch logic yourself. That's why most teams moved server data to TanStack Query or RTK Query.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "Server data lives in TanStack Query, auth user and theme in Context, local UI state in useState, and filters in the URL. I'd add Redux Toolkit or Zustand only for genuinely complex shared client state."</p>
+</section>
+
+<!-- ================= FULL-STACK FEATURES ================= -->
+<div class="part">Part 6 — Full-Stack Features</div>
+
+<section id="s21">
+<h3>21. Authentication End to End</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Authentication</b> = "who are you?" (login). <b>Authorization</b> = "what may you do?" (roles, ownership). A common MERN setup: hash passwords with <b>bcrypt</b>, give a short-lived <b>access token</b> (JWT, ~15 minutes) and a long-lived <b>refresh token</b> (~7 days), both in <b>httpOnly cookies</b>.</p>
+<p class="analogy">The access token is a day pass to an office building: quick to check at every door, but it expires soon. The refresh token is your ID card kept in your wallet: you show it at reception only to get a new day pass.</p>
+</div>
+<div class="flow">Login   : POST /auth/login {email, password}
+          → find user → bcrypt.compare → sign access JWT (15 min) + refresh JWT (7 days)
+          → Set-Cookie: accessToken (httpOnly) ; refreshToken (httpOnly, path=/api/auth)
+Request : browser sends cookies automatically → requireAuth verifies access JWT → req.user
+Expired : API returns 401 → axios interceptor → POST /auth/refresh
+          → verify refresh token (and that it's still valid in the DB) → new access token → retry
+Logout  : POST /auth/logout → delete/revoke refresh token → clear both cookies</div>
+<pre><code>// server: login controller
+import jwt from "jsonwebtoken";
+
+const cookieOpts = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" };
+
+export async function login(req, res) {
+  const { email, password } = req.body;
+  const user = await User.findOne({ email }).select("+password");
+  if (!user || !(await user.checkPassword(password))) {
+    throw new AppError(401, "Wrong email or password");     // same message for both cases
+  }
+  const access = jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "15m" });
+  const refresh = jwt.sign({ sub: user.id }, process.env.JWT_REFRESH_SECRET, { expiresIn: "7d" });
+  res.cookie("accessToken", access, { ...cookieOpts, maxAge: 15 * 60 * 1000 });
+  res.cookie("refreshToken", refresh, { ...cookieOpts, path: "/api/auth", maxAge: 7 * 24 * 3600 * 1000 });
+  res.json({ user: { id: user.id, name: user.name, role: user.role } });
+}
+
+// server: middleware/auth.js
+export function requireAuth(req, res, next) {
+  const token = req.cookies.accessToken;
+  if (!token) throw new AppError(401, "Not logged in");
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = { id: payload.sub, role: payload.role };
+    next();
+  } catch {
+    throw new AppError(401, "Session expired");
+  }
+}
+
+export const requireRole = (...roles) =&gt; (req, res, next) =&gt; {
+  if (!roles.includes(req.user.role)) throw new AppError(403, "Not allowed");
+  next();
+};</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>Where to keep the token</th><th>Risk</th><th>Verdict</th></tr>
+<tr><td><code>localStorage</code></td><td>Any injected script (XSS) can read and steal it</td><td>Simple, but riskier</td></tr>
+<tr><td><b>httpOnly cookie</b></td><td>JavaScript can't read it. Needs CSRF care (SameSite, origin checks)</td><td><b>Preferred for web apps</b></td></tr>
+<tr><td>Memory only (a JS variable)</td><td>Lost on refresh, so it needs a refresh-token cookie</td><td>Good with a refresh cookie</td></tr>
+</table>
+</div>
+<ul>
+<li>Hash passwords with <b>bcrypt</b> (cost 10–12) or argon2. Never store plain text.</li>
+<li>Put only small, non-secret data in a JWT (<code>sub</code>, <code>role</code>). Anyone can <b>decode</b> a JWT. The signature only stops them from <b>changing</b> it.</li>
+<li>A JWT can't be "cancelled" before it expires. That's why access tokens are short-lived and refresh tokens are stored or tracked in the DB, so logout can revoke them. <b>Rotate</b> the refresh token on every refresh.</li>
+<li>Authorization also means <b>ownership</b>: a user may edit only tasks in projects they belong to. Check it in the service.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "Passwords are hashed with bcrypt. On login I issue a 15-minute access JWT and a 7-day refresh token, both in httpOnly cookies. An axios interceptor refreshes on 401, and logout revokes the refresh token. Roles and ownership are checked on the server."</p>
+</section>
+
+<section id="s22">
+<h3>22. CORS, Cookies &amp; Environment</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>CORS</b> is a browser rule: a page from one origin (like <code>app.taskboard.com</code>) can't read responses from another origin (like <code>api.taskboard.com</code>) unless the server says it's allowed. With cookies, both sides must also opt in to sending credentials.</p>
+<p class="analogy">A guest list at a party. The server (host) keeps a list of allowed websites. If your site's name isn't on it, the browser (bouncer) doesn't let the answer through.</p>
+</div>
+<pre><code>// server: allow exactly your frontend, with cookies
+app.use(cors({
+  origin: process.env.CLIENT_URL,      // e.g. https://app.taskboard.com — NOT "*" when using cookies
+  credentials: true,                   // allow cookies
+}));
+
+// client: send cookies with every request
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL, withCredentials: true });
+// fetch() equivalent: fetch(url, { credentials: "include" })</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Origin</b> = protocol + domain + port. <code>localhost:5173</code> and <code>localhost:5000</code> are different origins.</li>
+<li>With <code>credentials: true</code> you can't use <code>origin: "*"</code>. List the exact origin(s).</li>
+<li><b>SameSite</b> cookie setting: <code>lax</code> works when frontend and API share a site (e.g. <code>app.x.com</code> and <code>api.x.com</code>). If they're on <b>different sites</b> (e.g. <code>x.vercel.app</code> and <code>y.onrender.com</code>), cookies need <code>sameSite: "none"</code> + <code>secure: true</code>, and some browsers block third-party cookies anyway. Best fix: serve both from your own domain, or proxy <code>/api</code> through the frontend host.</li>
+<li>In development, the <b>Vite proxy</b> (topic 3) makes the API same-origin, so CORS doesn't get in the way.</li>
+<li>CORS is enforced by browsers only. Postman and curl ignore it, so CORS is <b>not</b> a security feature for your API.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I allow only the frontend origin with <code>credentials: true</code>, send requests with <code>withCredentials</code>, and use a Vite proxy in development. In production I keep frontend and API on the same site so httpOnly cookies work with SameSite=Lax."</p>
+</section>
+
+<section id="s23">
+<h3>23. File Uploads</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Files (avatars, attachments) don't go in MongoDB. Store them in <b>cloud storage</b> (Cloudinary, AWS S3) and save only the <b>URL</b> and metadata in the document. <b>multer</b> is the Express middleware that reads uploaded files from a <code>multipart/form-data</code> request.</p>
+<p class="analogy">A library catalogue card (MongoDB) says which shelf the book is on (the URL). The book itself sits on the shelf (S3), not glued to the card.</p>
+</div>
+<pre><code>// server: accept one image up to 2 MB, keep it in memory, push it to Cloudinary
+import multer from "multer";
+import { v2 as cloudinary } from "cloudinary";
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 2 * 1024 * 1024 },
+  fileFilter: (req, file, cb) =&gt;
+    cb(null, ["image/png", "image/jpeg", "image/webp"].includes(file.mimetype)),
+});
+
+router.post("/me/avatar", requireAuth, upload.single("avatar"), async (req, res) =&gt; {
+  if (!req.file) throw new AppError(400, "Image required (PNG, JPG or WebP, max 2 MB)");
+  const result = await new Promise((resolve, reject) =&gt;
+    cloudinary.uploader.upload_stream({ folder: "avatars" }, (err, r) =&gt; (err ? reject(err) : resolve(r)))
+      .end(req.file.buffer)
+  );
+  await User.updateOne({ _id: req.user.id }, { $set: { avatar: result.secure_url } });
+  res.json({ avatar: result.secure_url });
+});
+
+// client: send FormData (the browser sets the multipart Content-Type itself)
+const form = new FormData();
+form.append("avatar", fileInput.files[0]);
+await api.post("/users/me/avatar", form);</code></pre>
+<ul>
+<li>Always set <b>size limits</b> and check the <b>file type</b>. Never trust the file name.</li>
+<li>For big files, use <b>presigned URLs</b>: the API gives the browser a short-lived upload link, and the browser uploads straight to S3. Your server never handles the bytes.</li>
+<li>Don't save uploads on the server's disk in production. Most hosts wipe it on every deploy, and it breaks when you run several servers.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "multer parses the upload with size and type limits, the file goes to Cloudinary or S3, and MongoDB stores only the URL. For large files I'd use presigned URLs so the browser uploads directly to storage."</p>
+</section>
+
+<section id="s24">
+<h3>24. Real-time with Socket.IO</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Normal HTTP is "ask, then get an answer". For live updates (a teammate moves a task and your board updates instantly), you need a connection that stays open. <b>Socket.IO</b> keeps a WebSocket open so the server can <b>push</b> events to the browser.</p>
+<p class="analogy">HTTP is sending letters back and forth. A WebSocket is an open phone call: either side can speak at any time.</p>
+</div>
+<pre><code>// server: attach Socket.IO to the same HTTP server
+import { createServer } from "node:http";
+import { Server } from "socket.io";
+
+const httpServer = createServer(app);
+const io = new Server(httpServer, { cors: { origin: process.env.CLIENT_URL, credentials: true } });
+
+io.use((socket, next) =&gt; {                       // auth on connect
+  try {
+    const token = parseCookie(socket.handshake.headers.cookie).accessToken;
+    socket.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch {
+    next(new Error("unauthorized"));
+  }
+});
+
+io.on("connection", (socket) =&gt; {
+  socket.on("join-project", async (projectId) =&gt; {
+    if (await isMember(socket.user.sub, projectId)) socket.join(`project:${projectId}`);   // a room per project
+  });
+});
+
+// after a task is updated in the service:
+io.to(`project:${task.project}`).emit("task:updated", task);
+
+httpServer.listen(5000);
+
+// client
+import { io } from "socket.io-client";
+const socket = io(import.meta.env.VITE_API_URL, { withCredentials: true });
+socket.emit("join-project", projectId);
+socket.on("task:updated", () =&gt; queryClient.invalidateQueries({ queryKey: ["tasks", projectId] }));</code></pre>
+<ul>
+<li><b>Rooms</b> send events only to the right people (everyone in one project).</li>
+<li><b>Authenticate on connect</b>, and check permissions before joining a room.</li>
+<li>With <b>several servers</b>, add the Redis adapter so an event from server A reaches users connected to server B.</li>
+<li>Always clean up listeners in <code>useEffect</code> (<code>socket.off(...)</code>) to avoid duplicate handlers.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I use Socket.IO with authentication on connect and a room per project. After a task update, the server emits to that room, and the client invalidates its React Query cache. With more servers, I'd add the Redis adapter."</p>
+</section>
+
+<section id="s25">
+<h3>25. Pagination, Search &amp; Filtering</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Never return all documents. Send one <b>page</b> at a time, and let the client pass <b>filters</b> and a <b>search</b> term as query parameters: <code>GET /api/tasks?status=todo&amp;q=login&amp;page=2&amp;limit=20</code>.</p>
+<p class="analogy">Google shows 10 results per page, not a billion. Filters are the "Images / News / Past week" buttons.</p>
+</div>
+<pre><code>// GET /api/tasks?project=…&amp;status=todo&amp;q=login&amp;page=2&amp;limit=20
+export async function listTasks(req, res) {
+  const { project, status, q } = req.query;
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const limit = Math.min(100, Number(req.query.limit) || 20);       // cap the page size
+
+  const filter = { project };
+  if (typeof status === "string") filter.status = status;            // strings only (blocks injection)
+  if (typeof q === "string" &amp;&amp; q) filter.$text = { $search: q };     // needs a text index
+
+  const [items, total] = await Promise.all([
+    Task.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    Task.countDocuments(filter),
+  ]);
+  res.json({ items, page, total, pages: Math.ceil(total / limit) });
+}
+
+// Cursor pagination: "give me 20 tasks older than the last one I saw"
+const items = await Task.find({ project, ...(cursor &amp;&amp; { _id: { $lt: cursor } }) })
+  .sort({ _id: -1 }).limit(20).lean();
+const nextCursor = items.length === 20 ? items.at(-1)._id : null;</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>skip / limit (page numbers)</th><th>Cursor (after this id)</th></tr>
+<tr><td>Easy to build</td><td>✅ Yes</td><td>A little more work</td></tr>
+<tr><td>"Jump to page 7"</td><td>✅ Yes</td><td>❌ No</td></tr>
+<tr><td>Speed on deep pages</td><td>❌ Slow: MongoDB still walks past every skipped document</td><td>✅ Fast with an index</td></tr>
+<tr><td>New items while paging</td><td>Can show duplicates or skip items</td><td>Stable</td></tr>
+<tr><td>Best for</td><td>Admin tables</td><td>Infinite scroll, feeds</td></tr>
+</table>
+</div>
+<ul>
+<li>On the client, keep filters in the <b>URL</b> (<code>useSearchParams</code>) so links can be shared, and <b>debounce</b> the search box (wait ~300 ms after typing stops).</li>
+<li>Use TanStack Query's <code>useInfiniteQuery</code> for infinite scroll with cursors.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "Lists take page, limit, filters and q as query params. I cap the limit, run find and countDocuments in parallel, use a text index for search, and switch to cursor pagination for infinite scroll because skip gets slow on deep pages."</p>
+</section>
+
+<!-- ================= PRODUCTION ================= -->
+<div class="part">Part 7 — Production</div>
+
+<section id="s26">
+<h3>26. Security Checklist</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Most MERN security bugs come from <b>trusting user input</b>. Validate everything, hide secrets, and check permissions on the server for every request.</p>
+<p class="analogy">Locking your house: the front door (auth), the windows (input validation), the safe (hashed passwords and secrets), and the alarm (rate limits and logs). One open window is enough for a burglar.</p>
+</div>
+<h4>NoSQL injection: the MongoDB-specific one</h4>
+<pre><code>// ❌ Vulnerable login: the attacker sends JSON { "email": "admin@x.com", "password": { "$ne": "" } }
+const user = await User.findOne({ email: req.body.email, password: req.body.password });
+// the password filter becomes "password is not empty" → matches → logged in without a password!
+
+// ✅ Fixes:
+// 1. Validate types with Zod: z.string() rejects objects like { "$ne": "" }
+// 2. Never compare passwords in a query: fetch by email, then bcrypt.compare()
+// 3. Mongoose's sanitizeFilter option (or a sanitiser) strips $ operators from user input
+mongoose.set("sanitizeFilter", true);</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th>Risk</th><th>Fix</th></tr>
+<tr><td>NoSQL injection</td><td>Zod validation, cast query params to strings, <code>sanitizeFilter</code></td></tr>
+<tr><td>XSS (injected scripts)</td><td>React escapes text by default. Avoid <code>dangerouslySetInnerHTML</code>, or clean HTML with DOMPurify first. Add a Content Security Policy.</td></tr>
+<tr><td>Stolen tokens</td><td>httpOnly + Secure cookies, short-lived access tokens</td></tr>
+<tr><td>CSRF</td><td><code>SameSite=Lax</code> cookies, check the <code>Origin</code> header on writes, or a CSRF token</td></tr>
+<tr><td>Brute-force login</td><td><code>express-rate-limit</code> on <code>/auth</code> routes, bcrypt</td></tr>
+<tr><td>Accessing other users' data (IDOR)</td><td>Always filter by owner or membership: <code>Task.findOne({ _id, project: { $in: myProjects } })</code></td></tr>
+<tr><td>Mass assignment</td><td>Zod strips unknown fields. Never <code>Model.create(req.body)</code> blindly.</td></tr>
+<tr><td>Leaked secrets</td><td><code>.env</code> in <code>.gitignore</code>, platform env vars, no secrets in <code>VITE_*</code></td></tr>
+<tr><td>Missing security headers</td><td><code>helmet()</code></td></tr>
+<tr><td>Data leaks in responses</td><td><code>select: false</code> on passwords, send only the fields you need</td></tr>
+<tr><td>Vulnerable packages</td><td><code>npm audit</code>, Dependabot</td></tr>
+</table>
+</div>
+<p class="tip"><b>Interview line:</b> "The MongoDB-specific risk is operator injection like <code>{"$ne": ""}</code>. I validate types with Zod and enable <code>sanitizeFilter</code>. Beyond that: bcrypt, httpOnly cookies, helmet, rate limits on auth, and ownership checks on every query."</p>
+</section>
+
+<section id="s27">
+<h3>27. Performance</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Speed problems are usually in three places: slow <b>queries</b>, too much <b>data</b> sent, or too much <b>JavaScript</b> on the frontend. Measure first, then fix the slowest part.</p>
+<p class="analogy">A slow delivery service: maybe the warehouse search is slow (query), the parcels are too big (payload), or the delivery van is overloaded (bundle size).</p>
+</div>
+<h4>Backend</h4>
+<ul>
+<li><b>Indexes</b> for every common filter and sort (topic 7). Check with <code>explain()</code>.</li>
+<li><b>lean()</b> for read-only queries, and <b>projection</b> (<code>.select("title status")</code>) to fetch fewer fields.</li>
+<li>Avoid N+1 queries. Use <code>populate</code> or <code>$in</code>, and <code>Promise.all</code> for independent queries.</li>
+<li><b>Paginate</b> every list and cap the page size.</li>
+<li><b>Cache</b> hot, rarely changing data in <b>Redis</b> (e.g. dashboard stats for 60 seconds). Delete the cache key when the data changes.</li>
+<li><code>compression()</code> middleware gzips responses.</li>
+<li>Move slow work (emails, reports, image processing) to a background queue like BullMQ.</li>
+</ul>
+<h4>Frontend</h4>
+<ul>
+<li><b>Code splitting</b>: <code>React.lazy(() =&gt; import("./AdminPage"))</code> loads big pages only when visited.</li>
+<li><b>Memoisation</b>: <code>React.memo</code>, <code>useMemo</code> and <code>useCallback</code>, only where a profiler shows real re-render cost.</li>
+<li><b>Virtualise</b> very long lists (react-window), and debounce search inputs.</li>
+<li>TanStack Query <b>caching</b> (<code>staleTime</code>) avoids refetching the same data.</li>
+<li>Optimise images (WebP, the right size, lazy loading), and serve the built app from a CDN (Vercel/Netlify do this).</li>
+</ul>
+<pre><code>// Redis cache-aside for a dashboard
+const key = `stats:project:${projectId}`;
+const cached = await redis.get(key);
+if (cached) return JSON.parse(cached);
+const stats = await Task.aggregate([/* … */]);
+await redis.set(key, JSON.stringify(stats), "EX", 60);   // keep for 60 s
+return stats;
+// on task create/update: await redis.del(key);</code></pre>
+<p class="tip"><b>Interview line:</b> "On the backend: indexes, lean and projection, no N+1, pagination, and Redis for hot data. On the frontend: code splitting, memoisation where profiling shows it helps, virtualised long lists, and React Query caching."</p>
+</section>
+
+<section id="s28">
+<h3>28. Testing</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Test the API with <b>Supertest</b> against a real (in-memory) MongoDB, test React components the way a user uses them with <b>React Testing Library</b>, and keep a few <b>end-to-end</b> tests for the main flows.</p>
+<p class="analogy">Checking a car: test parts on the bench (unit), the engine with the gearbox (API integration), then a short real drive (end-to-end).</p>
+</div>
+<pre><code>// server/tests/tasks.test.js — Vitest (or Jest) + Supertest + mongodb-memory-server
+import request from "supertest";
+import mongoose from "mongoose";
+import { MongoMemoryServer } from "mongodb-memory-server";
+import { beforeAll, afterAll, afterEach, it, expect } from "vitest";
+import { app } from "../src/app.js";
+
+let mongo;
+beforeAll(async () =&gt; {
+  mongo = await MongoMemoryServer.create();            // a throwaway MongoDB
+  await mongoose.connect(mongo.getUri());
+});
+afterEach(async () =&gt; {
+  await mongoose.connection.db.dropDatabase();         // clean slate per test
+});
+afterAll(async () =&gt; {
+  await mongoose.disconnect();
+  await mongo.stop();
+});
+
+it("rejects creating a task without login", async () =&gt; {
+  await request(app).post("/api/tasks").send({ title: "x" }).expect(401);
+});
+
+it("does not show another user's project tasks", async () =&gt; {
+  const alice = request.agent(app);                    // agent keeps cookies between requests
+  const bob = request.agent(app);
+  await signup(alice, "alice@test.dev");
+  await signup(bob, "bob@test.dev");
+  const project = (await alice.post("/api/projects").send({ name: "Secret" })).body;
+  await bob.get(`/api/tasks?project=${project._id}`).expect(404);
+});</code></pre>
+<pre><code>// client: React Testing Library — test what the user sees
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+
+it("shows an error when the title is empty", async () =&gt; {
+  render(&lt;NewTaskForm onSubmit={() =&gt; {}} /&gt;);
+  await userEvent.click(screen.getByRole("button", { name: /add task/i }));
+  expect(screen.getByText(/title is required/i)).toBeInTheDocument();
+});</code></pre>
+<ul>
+<li>Test the important things: auth, permissions (another user's data), validation errors, and business rules.</li>
+<li>Mock external services (email, payments, Cloudinary), not your own database.</li>
+<li>End-to-end tests with <b>Playwright</b> or Cypress for sign-up → create project → add task.</li>
+<li>Run all tests in CI (GitHub Actions) on every pull request.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "API tests use Supertest with mongodb-memory-server, so they hit a real Mongo without touching my dev data. Components are tested with React Testing Library by role and text. I always test that one user can't read another's data."</p>
+</section>
+
+<section id="s29">
+<h3>29. Deployment</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Three pieces go to three places: the <b>database</b> to <b>MongoDB Atlas</b>, the <b>Express API</b> to a Node host (<b>Render</b>, <b>Railway</b>, a VPS or containers), and the <b>React build</b> to a static host (<b>Vercel</b>, <b>Netlify</b>). Environment variables connect them.</p>
+<p class="analogy">Moving a shop into a mall: the stock goes to the warehouse (Atlas), the staff to the back office (Render), and the shop window to the front of the mall (Vercel). The phone numbers between them are the env vars.</p>
+</div>
+<div class="flow">1. Atlas   : create a cluster → database user → network access (host's IPs) → copy MONGO_URI
+2. API     : push to GitHub → Render/Railway "Node web service"
+             build: npm ci   start: node src/server.js
+             env  : MONGO_URI, JWT_SECRET, JWT_REFRESH_SECRET, CLIENT_URL, NODE_ENV=production
+3. Frontend: Vercel/Netlify → root: client/ → build: npm run build → output: dist/
+             env  : VITE_API_URL=https://api.taskboard.com/api   (baked in at BUILD time)
+4. Connect : CORS origin = the frontend URL ; cookies secure ; custom domains for both
+5. Check   : GET /api/health returns { ok: true } ; sign up → create task works end to end</div>
+<h4>Key points</h4>
+<ul>
+<li><code>VITE_*</code> variables are baked into the bundle <b>at build time</b>. Changing them needs a rebuild and redeploy.</li>
+<li><b>SPA routing</b>: the static host must send every unknown path to <code>index.html</code> (a rewrite rule), or refreshing <code>/projects/42</code> gives a 404.</li>
+<li>Free tiers "sleep" when idle, so the first request is slow. Fine for portfolios, not for real users.</li>
+<li>Add a <b>health check</b> endpoint, a process manager or container restarts, logs, and error tracking (Sentry).</li>
+<li>Use <b>Docker</b> if you need the same setup everywhere. A multi-stage build keeps the image small.</li>
+<li>Restrict Atlas network access, use a separate DB user per environment, and turn on Atlas backups.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "MongoDB is on Atlas, the API on Render with env vars for secrets, and the React build on Vercel with VITE_API_URL set at build time. CORS allows only the frontend domain, and a health endpoint lets the host restart the API if it fails."</p>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="explain">
+<h3>How to Explain Your MERN Project</h3>
+<p>"Tell me about your project" comes up in almost every MERN interview. Prepare a <b>2-minute answer</b> with this template, then be ready to go deeper on any part.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Step</th><th>Say</th></tr>
+<tr><td>1. Problem</td><td>What it does and who it's for, in one sentence</td></tr>
+<tr><td>2. Stack</td><td>MongoDB, Express, React, Node, plus key libraries (TanStack Query, Zod, Socket.IO…)</td></tr>
+<tr><td>3. Architecture</td><td>Client and server folders, layered API, main collections and how they relate</td></tr>
+<tr><td>4. Auth</td><td>How login works and where tokens are stored</td></tr>
+<tr><td>5. One hard problem</td><td>A real bug or challenge, what you tried, how you fixed it</td></tr>
+<tr><td>6. Numbers</td><td>Users, data size, response times, anything measurable</td></tr>
+<tr><td>7. Improvement</td><td>What you'd do next with more time</td></tr>
+</table>
+</div>
+<h4>Sample answer (TaskBoard)</h4>
+<div class="plain">
+<p>"TaskBoard is a project management app where small teams create projects and track tasks on a board. I built it with React and Vite on the frontend, Express on Node for the API, and MongoDB Atlas with Mongoose.</p>
+<p>The API is layered into routes, controllers, services and models. There are three main collections: users, projects with a members array, and tasks that reference their project and assignee. Comments live in their own collection because they grow without limit.</p>
+<p>For auth, passwords are hashed with bcrypt, and I issue a short-lived access token and a refresh token in httpOnly cookies, with an axios interceptor that refreshes automatically. Every task query is filtered by the user's project membership, so nobody can read another team's tasks.</p>
+<p>The hardest problem was the board getting slow at around 2,000 tasks. Using <code>explain()</code>, I found the board query was doing a collection scan. I added a compound index on project, status and due date, switched to <code>lean()</code> with projection, and the response time dropped from about 900 ms to under 80 ms.</p>
+<p>I also added live updates with Socket.IO rooms per project. Next, I'd add cursor pagination for the activity feed and move email notifications to a BullMQ queue."</p>
+</div>
+<div class="note"><b>Remember:</b> use real numbers from <b>your</b> project. Interviewers will ask follow-ups on anything you mention, so only mention what you can explain.</div>
+</section>
+
+<section id="rev">
+<h3>Quick Revision</h3>
+<p>The most-asked MERN questions, with short answers. Say these in your own words.</p>
+<h4>MongoDB</h4>
+<ul>
+<li><b>SQL vs MongoDB?</b> Tables and joins vs flexible JSON-like documents. Pick by data shape and query patterns.</li>
+<li><b>What is an ObjectId?</b> A 12-byte unique id containing a timestamp, so ids sort roughly by creation time.</li>
+<li><b>Embed or reference?</b> Embed small data always read together. Reference anything large, shared, or growing without limit.</li>
+<li><b>Why indexes?</b> Avoid scanning every document. Compound index order follows ESR (equality, sort, range).</li>
+<li><b>Aggregation?</b> A pipeline of stages: <code>$match</code> → <code>$group</code> → <code>$lookup</code> → <code>$project</code> → <code>$sort</code>.</li>
+<li><b>Transactions?</b> Single-document writes are atomic. Multi-document transactions need a replica set.</li>
+</ul>
+<h4>Mongoose</h4>
+<ul>
+<li><b>Schema vs model?</b> A schema defines the shape and rules. A model is the class you query with.</li>
+<li><b>populate?</b> Replaces reference ids with documents using one extra <code>$in</code> query.</li>
+<li><b>lean()?</b> Returns plain objects: faster, but no virtuals, getters or document methods.</li>
+<li><b>Why runValidators?</b> Update queries skip schema validation unless you pass it.</li>
+<li><b>Error 11000?</b> Duplicate key from a unique index. Return 409.</li>
+</ul>
+<h4>Express &amp; Node</h4>
+<ul>
+<li><b>Middleware?</b> <code>(req, res, next)</code> functions that run in order before the route.</li>
+<li><b>Error handling?</b> One 4-argument error middleware, registered last. Express 5 catches async errors.</li>
+<li><b>Why validate with Zod?</b> Reject bad input early, strip unknown fields, block operator injection.</li>
+<li><b>Event loop?</b> One thread handles many I/O operations by not waiting. Never block it with heavy CPU work.</li>
+</ul>
+<h4>React</h4>
+<ul>
+<li><b>Props vs state?</b> Props come from the parent (read-only). State is the component's own changing data.</li>
+<li><b>Why keys?</b> So React can match list items between renders. Use stable ids, not indexes.</li>
+<li><b>useEffect cleanup?</b> Runs before the next effect and on unmount. Clear timers, abort fetches, remove listeners.</li>
+<li><b>Server state?</b> API data. Use TanStack Query for caching, loading states and refetching.</li>
+<li><b>Protected route?</b> A wrapper that redirects to login. It's UX only: the API does the real check.</li>
+</ul>
+<h4>Full stack</h4>
+<ul>
+<li><b>JWT in localStorage or cookie?</b> An httpOnly cookie, because XSS can't read it.</li>
+<li><b>Access vs refresh token?</b> Short-lived for each request. Long-lived only to get new access tokens, and revocable.</li>
+<li><b>CORS error?</b> The API must allow the frontend origin. With cookies, it needs <code>credentials: true</code> and an exact origin.</li>
+<li><b>File uploads?</b> multer → Cloudinary/S3, and store only the URL in MongoDB.</li>
+<li><b>NoSQL injection?</b> <code>{"$ne": ""}</code> in input. Prevent it with type validation and <code>sanitizeFilter</code>.</li>
+<li><b>Deploy?</b> Atlas + Render/Railway + Vercel/Netlify, connected by env vars, with CORS set to the frontend domain.</li>
+</ul>
+<div class="note"><b>Next:</b> practise with the <a href="../interview-questions/mern.html">MERN interview questions</a>, and revise JavaScript fast with the <a href="javascript-last-minute.html">Last-Minute Prep</a>.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

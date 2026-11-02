@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Stack Roadmap — Every Concept, Phase by Phase</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+/* one-line meaning under each concept, readable without opening the card */
+details.rm .rm-sub{flex-basis:100%;margin-left:50px;color:var(--muted);font-size:13.6px;font-weight:400;line-height:1.45;}
+details.rm.done .rm-sub{text-decoration:none;}
+details.rm summary .solved{order:2;}          /* Done stays on the title row */
+details.rm .rm-sub{order:3;}
+@media (max-width:560px){details.rm .rm-sub{margin-left:0}}
+</style>
+</head>
+<body data-roadmap="fullstack">
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Start</h2>
+  <nav>
+    <a href="#start">How to Use This Roadmap</a>
+  </nav>
+  <h2>Every Serious App</h2>
+  <nav>
+    <a href="#s1">1 · Foundation <span class="rm-n"></span></a>
+    <a href="#s2">2 · Core Infrastructure <span class="rm-n"></span></a>
+    <a href="#s3">3 · Quality &amp; Testing <span class="rm-n"></span></a>
+    <a href="#s4">4 · Security <span class="rm-n"></span></a>
+    <a href="#s5">5 · Deployment <span class="rm-n"></span></a>
+    <a href="#s6">6 · Observability <span class="rm-n"></span></a>
+  </nav>
+  <h2>Growing Big</h2>
+  <nav>
+    <a href="#s7">7 · Performance &amp; Scaling <span class="rm-n"></span></a>
+    <a href="#s8">8 · Advanced Scale <span class="rm-n"></span></a>
+  </nav>
+  <h2>Always</h2>
+  <nav>
+    <a href="#s9">★ · Core Principles <span class="rm-n"></span></a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>Full Stack Development</span></li><li><span aria-current="page">Roadmap</span></li></ol></nav>
+<header class="top">
+  <h1>Full Stack Roadmap</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="fullstack-javascript-build.html">JavaScript Guide</a>
+    <a class="ghost-link" href="fullstack-python-build.html">Python Guide</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">The big picture, phase by phase: every concept a production app needs, with what it does in one line. It works for any language. Open a card for why it matters, when you need it, the usual tools, and a link to where the <a href="fullstack-javascript-build.html">JavaScript</a> or <a href="fullstack-python-build.html">Python</a> guide teaches it.</p>
+
+<section id="start">
+<div class="plain">
+<span class="plain-label">How to use this roadmap</span>
+<p>There are <b>8 phases</b> plus the <b>core principles</b>, 76 concepts in all. Each line under a concept tells you what it does, so you can skim the whole page in a few minutes.</p>
+<p>Tick <b>Done</b> when you can explain the concept and have used it at least once. Your ticks are saved in this browser.</p>
+<p class="analogy">Think of building a house. Phase 1 is the foundation and walls, phases 2–6 make it safe and liveable (wiring, locks, smoke alarms), phase 7 is the extension when the family grows, and phase 8 is turning it into an apartment block. You don't pour the apartment-block foundation for a family of four.</p>
+</div>
+<h4>Which phases do you need?</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Phases</th><th>Who needs them</th></tr>
+<tr><td><b>1–6</b></td><td>Every serious app, even with 100 users: foundation, core infrastructure, tests, security, deployment, observability.</td></tr>
+<tr><td><b>7</b></td><td>What gets you to roughly a <b>million users</b>. Do the cheap fixes (indexes, N+1, caching) first.</td></tr>
+<tr><td><b>8</b></td><td>Only when you're well beyond that, or have many teams. Each item adds real cost.</td></tr>
+<tr><td><b>Principles</b></td><td>Always, in every phase.</td></tr>
+</table>
+</div>
+<div class="note"><b>Interview tip:</b> when asked "how would you build X?", walk through this order: requirements and data model, API, auth, tests and CI, deploy, monitor, then scale only what the monitoring shows is slow.</div>
+</section>
+
+<div class="progress rm-total"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+<div class="qa-tools rm-tools">
+  <button class="ghost" id="rmExpand">Expand all</button>
+  <button class="ghost" id="rmHideDone" aria-pressed="false">Hide done</button>
+  <button class="ghost" id="rmReset">Reset ticks</button>
+</div>
+<div class="rm-map" id="rmMap"></div>
+
+<section id="s1" class="rm-sec">
+<div class="part">Phase 1 — Foundation</div>
+<p class="topic-intro">Day 1 essentials. Most of these are hard to change later, so get them right before anything else.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-1-1">
+<summary><span class="lc-num">1.1</span><span class="lc-title">Requirements &amp; scope</span><span class="rm-sub">Defines what you're building and what version 1 includes.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Defines what you're building and what version 1 includes.</p>
+<ul>
+<li><b>Why it matters:</b> It stops you building features nobody needs. It also gives you the numbers (users, requests, data size) that decide the architecture.</li>
+<li><b>When you need it:</b> Before writing any code.</li>
+<li><b>Typical tools:</b> A one-page doc: who the users are, the must-have features, and targets like speed and uptime.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s3">JavaScript guide §3</a> · <a href="fullstack-python-build.html#s3">Python guide §3</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-2">
+<summary><span class="lc-num">1.2</span><span class="lc-title">Data modeling (ER diagram)</span><span class="rm-sub">Plans your tables and relationships. It's the hardest thing to change later.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Plans your tables and relationships. It's the hardest thing to change later.</p>
+<ul>
+<li><b>Why it matters:</b> Every feature reads and writes data. A bad model means painful migrations and slow queries for years.</li>
+<li><b>When you need it:</b> Right after requirements, before the API.</li>
+<li><b>Typical tools:</b> dbdiagram.io, draw.io, or straight into a Prisma / SQLAlchemy schema.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s3">JavaScript guide §3</a> · <a href="fullstack-python-build.html#s3">Python guide §3</a> · <a href="relational-databases.html">Relational DB notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-3">
+<summary><span class="lc-num">1.3</span><span class="lc-title">Frontend framework (React / Next.js)</span><span class="rm-sub">Builds the user interface.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Builds the user interface.</p>
+<ul>
+<li><b>Why it matters:</b> Components, routing and state management, instead of wiring up the page by hand.</li>
+<li><b>Typical tools:</b> React, Next.js, Vue/Nuxt, Svelte, Angular.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s14">JavaScript guide §14</a> · <a href="fullstack-python-build.html#s15">Python guide §15</a> · <a href="react-nextjs.html">React &amp; Next.js notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-4">
+<summary><span class="lc-num">1.4</span><span class="lc-title">Backend framework (Node / FastAPI / Django / Spring / Go)</span><span class="rm-sub">Handles business logic and APIs.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Handles business logic and APIs.</p>
+<ul>
+<li><b>Why it matters:</b> Routing, middleware, validation and a project structure out of the box.</li>
+<li><b>Typical tools:</b> Express or NestJS, FastAPI or Django, Spring Boot, Go (Gin / Echo), Laravel.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s4">JavaScript guide §4</a> · <a href="fullstack-python-build.html#s4">Python guide §4</a> · <a href="node-express.html">Node &amp; Express notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-5">
+<summary><span class="lc-num">1.5</span><span class="lc-title">Relational DB (PostgreSQL / MySQL)</span><span class="rm-sub">Stores your core data reliably, with transactions.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Stores your core data reliably, with transactions.</p>
+<ul>
+<li><b>Why it matters:</b> ACID transactions, joins and constraints make it the safe default for users, orders, payments and most app data.</li>
+<li><b>Typical tools:</b> PostgreSQL, MySQL.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s10">JavaScript guide §10</a> · <a href="fullstack-python-build.html#s10">Python guide §10</a> · <a href="relational-databases.html">Relational DB notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-6">
+<summary><span class="lc-num">1.6</span><span class="lc-title">ORM (Prisma / SQLAlchemy / Hibernate)</span><span class="rm-sub">Lets you query the DB with code instead of raw SQL.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Lets you query the DB with code instead of raw SQL.</p>
+<ul>
+<li><b>Why it matters:</b> You get type-safe queries, fewer typos and easy migrations. Still learn SQL, because you need it to read slow queries.</li>
+<li><b>Typical tools:</b> Prisma, Drizzle, TypeORM, SQLAlchemy, Hibernate / JPA, Eloquent.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s10">JavaScript guide §10</a> · <a href="fullstack-python-build.html#s10">Python guide §10</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-7">
+<summary><span class="lc-num">1.7</span><span class="lc-title">Migrations</span><span class="rm-sub">Versions every database schema change, so it's repeatable.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Versions every database schema change, so it's repeatable.</p>
+<ul>
+<li><b>Why it matters:</b> Every environment (laptop, CI, staging, production) gets exactly the same schema, and schema changes are reviewed in pull requests.</li>
+<li><b>When you need it:</b> From the very first table.</li>
+<li><b>Typical tools:</b> Prisma Migrate, drizzle-kit, Alembic, Flyway / Liquibase, Laravel migrations.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s10">JavaScript guide §10</a> · <a href="fullstack-python-build.html#s10">Python guide §10</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-8">
+<summary><span class="lc-num">1.8</span><span class="lc-title">REST or GraphQL API</span><span class="rm-sub">The contract between frontend and backend.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> The contract between frontend and backend.</p>
+<ul>
+<li><b>Why it matters:</b> Frontend and backend can be built in parallel against an agreed shape, and mobile apps can use the same API.</li>
+<li><b>When you need it:</b> REST by default. GraphQL when many clients need different shapes of the same data.</li>
+<li><b>Typical tools:</b> REST + OpenAPI, GraphQL (Apollo, GraphQL Yoga).</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s8">JavaScript guide §8</a> · <a href="fullstack-python-build.html#s8">Python guide §8</a> · <a href="backend.html#s13">REST API design</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-9">
+<summary><span class="lc-num">1.9</span><span class="lc-title">Git + GitHub</span><span class="rm-sub">Version control and collaboration.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Version control and collaboration.</p>
+<ul>
+<li><b>Why it matters:</b> You get history and safe experiments on branches. Pull requests are where code review and CI/CD start.</li>
+<li><b>When you need it:</b> Day 1, before the first line of code.</li>
+<li><b>Typical tools:</b> Git, GitHub / GitLab, short-lived feature branches.</li>
+</ul>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-10">
+<summary><span class="lc-num">1.10</span><span class="lc-title">Environment variables (.env)</span><span class="rm-sub">Keeps secrets and config out of code.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Keeps secrets and config out of code.</p>
+<ul>
+<li><b>Why it matters:</b> The same code runs in dev, staging and production with different settings, and secrets never land in git.</li>
+<li><b>Typical tools:</b> .env plus validation at startup (Zod, pydantic-settings), and a committed .env.example.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s6">JavaScript guide §6</a> · <a href="fullstack-python-build.html#s6">Python guide §6</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-11">
+<summary><span class="lc-num">1.11</span><span class="lc-title">Linting &amp; formatting (ESLint, Prettier)</span><span class="rm-sub">Keeps code consistent and catches mistakes early.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Keeps code consistent and catches mistakes early.</p>
+<ul>
+<li><b>Why it matters:</b> Bugs are caught before the code runs, and there are no style arguments in code review.</li>
+<li><b>Typical tools:</b> ESLint + Prettier, Ruff (Python), Checkstyle / Spotless (Java), run on save and in CI.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s6">JavaScript guide §6</a> · <a href="fullstack-python-build.html#s6">Python guide §6</a></p>
+</div>
+</details>
+</section>
+<section id="s2" class="rm-sec">
+<div class="part">Phase 2 — Dev Environment &amp; Core Infrastructure</div>
+<p class="topic-intro">The pieces almost every real app needs once it has users, logins and files.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-2-1">
+<summary><span class="lc-num">2.1</span><span class="lc-title">Docker</span><span class="rm-sub">Packages your app so it runs the same everywhere.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Packages your app so it runs the same everywhere.</p>
+<ul>
+<li><b>Why it matters:</b> No more "works on my machine". The same image goes from your laptop to CI to production.</li>
+<li><b>Typical tools:</b> Docker, multi-stage Dockerfiles, running as a non-root user.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s23">JavaScript guide §23</a> · <a href="fullstack-python-build.html#s23">Python guide §23</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-2">
+<summary><span class="lc-num">2.2</span><span class="lc-title">Docker Compose</span><span class="rm-sub">Runs app + DB + Redis together locally with one command.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Runs app + DB + Redis together locally with one command.</p>
+<ul>
+<li><b>Why it matters:</b> A new teammate runs <code>docker compose up</code> and is working in minutes.</li>
+<li><b>Typical tools:</b> docker-compose.yml with your app, Postgres/MySQL and Redis.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s23">JavaScript guide §23</a> · <a href="fullstack-python-build.html#s23">Python guide §23</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-3">
+<summary><span class="lc-num">2.3</span><span class="lc-title">Redis</span><span class="rm-sub">In-memory store for caching, sessions and rate limiting.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> In-memory store for caching, sessions and rate limiting.</p>
+<ul>
+<li><b>Why it matters:</b> Very fast memory that every one of your servers shares.</li>
+<li><b>When you need it:</b> Your first slow read, or your first time running more than one server.</li>
+<li><b>Typical tools:</b> Redis, Valkey, Upstash, ElastiCache.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s18">JavaScript guide §18</a> · <a href="fullstack-python-build.html#s18">Python guide §18</a> · <a href="nosql-databases.html">NoSQL notes (Redis tab)</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-4">
+<summary><span class="lc-num">2.4</span><span class="lc-title">Object storage (S3 / Cloudinary)</span><span class="rm-sub">Stores images and files outside your server.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Stores images and files outside your server.</p>
+<ul>
+<li><b>Why it matters:</b> Servers stay stateless, storage is cheap and almost unlimited, and files can be served through a CDN.</li>
+<li><b>When you need it:</b> As soon as users upload anything.</li>
+<li><b>Typical tools:</b> AWS S3, Cloudflare R2, Cloudinary, with presigned upload URLs.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s20">JavaScript guide §20</a> · <a href="fullstack-python-build.html#s20">Python guide §20</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-5">
+<summary><span class="lc-num">2.5</span><span class="lc-title">Authentication (JWT / sessions / OAuth)</span><span class="rm-sub">Verifies who the user is.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Verifies who the user is.</p>
+<ul>
+<li><b>Why it matters:</b> Every private feature depends on it, so it must be done right.</li>
+<li><b>When you need it:</b> Sessions for web apps, JWT for mobile and service-to-service, OAuth for "Login with Google".</li>
+<li><b>Typical tools:</b> Auth.js, Passport, Better Auth, Clerk / Auth0, Django auth, Spring Security.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s11">JavaScript guide §11</a> · <a href="fullstack-python-build.html#s11">Python guide §11</a> · <a href="backend-easy.html#s4-cookies">Cookies notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-6">
+<summary><span class="lc-num">2.6</span><span class="lc-title">Authorization (RBAC)</span><span class="rm-sub">Controls what each user is allowed to do.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Controls what each user is allowed to do.</p>
+<ul>
+<li><b>Why it matters:</b> It stops users reading or changing other people's data (IDOR, the most common real-world bug).</li>
+<li><b>Typical tools:</b> Role middleware / guards, policies, CASL; always check ownership on the server.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s11">JavaScript guide §11</a> · <a href="fullstack-python-build.html#s11">Python guide §11</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-7">
+<summary><span class="lc-num">2.7</span><span class="lc-title">Input validation (Zod / Pydantic / Joi)</span><span class="rm-sub">Rejects bad or malicious data at the API boundary.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Rejects bad or malicious data at the API boundary.</p>
+<ul>
+<li><b>Why it matters:</b> Code deeper in the app can trust its data, and injection and mass-assignment attacks get blocked at the door.</li>
+<li><b>Typical tools:</b> Zod, Joi, Pydantic, class-validator, Bean Validation.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s12">JavaScript guide §12</a> · <a href="fullstack-python-build.html#s12">Python guide §12</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-8">
+<summary><span class="lc-num">2.8</span><span class="lc-title">Layered architecture (controller → service → repository)</span><span class="rm-sub">Keeps code organized and testable.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Keeps code organized and testable.</p>
+<ul>
+<li><b>Why it matters:</b> Business rules don't depend on HTTP or SQL, so each layer can be tested and changed on its own.</li>
+<li><b>Typical tools:</b> Feature folders with routes / controller / service / repo files.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s7">JavaScript guide §7</a> · <a href="fullstack-python-build.html#s7">Python guide §7</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-9">
+<summary><span class="lc-num">2.9</span><span class="lc-title">Modular monolith</span><span class="rm-sub">One app, split internally into clean modules you can separate later.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> One app, split internally into clean modules you can separate later.</p>
+<ul>
+<li><b>Why it matters:</b> Simple to build and deploy now, and ready to split into services if you ever truly need to.</li>
+<li><b>When you need it:</b> The default for new products and small to medium teams.</li>
+<li><b>Typical tools:</b> Feature modules with one public interface each.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s4">JavaScript guide §4</a> · <a href="fullstack-python-build.html#s4">Python guide §4</a></p>
+</div>
+</details>
+</section>
+<section id="s3" class="rm-sec">
+<div class="part">Phase 3 — Quality, Testing &amp; Automation</div>
+<p class="topic-intro">How you change code on a Friday without fear.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-3-1">
+<summary><span class="lc-num">3.1</span><span class="lc-title">Unit tests</span><span class="rm-sub">Test individual functions in isolation.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Test individual functions in isolation.</p>
+<ul>
+<li><b>Why it matters:</b> Very fast feedback on business rules like prices, limits and permissions.</li>
+<li><b>Typical tools:</b> Jest, Vitest, pytest, JUnit, PHPUnit.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s21">JavaScript guide §21</a> · <a href="fullstack-python-build.html#s21">Python guide §21</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-2">
+<summary><span class="lc-num">3.2</span><span class="lc-title">Integration tests</span><span class="rm-sub">Test API endpoints with a real DB.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Test API endpoints with a real DB.</p>
+<ul>
+<li><b>Why it matters:</b> They catch the bugs that hurt: wrong SQL, missing permission checks, broken transactions.</li>
+<li><b>Typical tools:</b> Supertest, httpx, Testcontainers, a test database in CI.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s21">JavaScript guide §21</a> · <a href="fullstack-python-build.html#s21">Python guide §21</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-3">
+<summary><span class="lc-num">3.3</span><span class="lc-title">End-to-end tests (Playwright / Cypress)</span><span class="rm-sub">Test full user flows in a browser.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Test full user flows in a browser.</p>
+<ul>
+<li><b>Why it matters:</b> They prove that sign-up, checkout and other money paths work from start to end.</li>
+<li><b>When you need it:</b> Only for 5–20 critical journeys, because they're slow.</li>
+<li><b>Typical tools:</b> Playwright, Cypress.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s21">JavaScript guide §21</a> · <a href="fullstack-python-build.html#s21">Python guide §21</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-4">
+<summary><span class="lc-num">3.4</span><span class="lc-title">CI/CD (GitHub Actions / GitLab CI)</span><span class="rm-sub">Automatically tests and deploys on every push.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Automatically tests and deploys on every push.</p>
+<ul>
+<li><b>Why it matters:</b> No more manual deploys from a laptop, and broken code never reaches the main branch.</li>
+<li><b>Typical tools:</b> GitHub Actions, GitLab CI, CircleCI.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s24">JavaScript guide §24</a> · <a href="fullstack-python-build.html#s24">Python guide §24</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-5">
+<summary><span class="lc-num">3.5</span><span class="lc-title">Staging environment</span><span class="rm-sub">A production copy for safe testing.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> A production copy for safe testing.</p>
+<ul>
+<li><b>Why it matters:</b> Config, migration and integration problems show up there, before real users see them.</li>
+<li><b>When you need it:</b> Once you have real users.</li>
+<li><b>Typical tools:</b> A smaller copy of production with fake data.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s24">JavaScript guide §24</a> · <a href="fullstack-python-build.html#s24">Python guide §24</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-6">
+<summary><span class="lc-num">3.6</span><span class="lc-title">Code reviews / pull requests</span><span class="rm-sub">A second pair of eyes before code is merged.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> A second pair of eyes before code is merged.</p>
+<ul>
+<li><b>Why it matters:</b> Reviews catch bugs and security issues, and they spread knowledge across the team.</li>
+<li><b>Typical tools:</b> GitHub pull requests, branch protection, CODEOWNERS, small PRs.</li>
+</ul>
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-7">
+<summary><span class="lc-num">3.7</span><span class="lc-title">API documentation (Swagger / OpenAPI)</span><span class="rm-sub">Auto-generated docs for your endpoints.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Auto-generated docs for your endpoints.</p>
+<ul>
+<li><b>Why it matters:</b> Frontend, mobile and partner teams know exactly how to call you, without asking.</li>
+<li><b>Typical tools:</b> OpenAPI / Swagger UI, FastAPI <code>/docs</code>, NestJS Swagger, Postman collections.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s8">JavaScript guide §8</a> · <a href="fullstack-python-build.html#s8">Python guide §8</a></p>
+</div>
+</details>
+</section>
+<section id="s4" class="rm-sec">
+<div class="part">Phase 4 — Security</div>
+<p class="topic-intro">The baseline that keeps users and data safe. None of this is optional.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-4-1">
+<summary><span class="lc-num">4.1</span><span class="lc-title">HTTPS / TLS</span><span class="rm-sub">Encrypts traffic between user and server.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Encrypts traffic between user and server.</p>
+<ul>
+<li><b>Why it matters:</b> It stops snooping and tampering, and it's required for Secure cookies.</li>
+<li><b>Typical tools:</b> Let's Encrypt, Cloudflare, managed certificates, plus the HSTS header.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s13">JavaScript guide §13</a> · <a href="fullstack-python-build.html#s14">Python guide §14</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-2">
+<summary><span class="lc-num">4.2</span><span class="lc-title">Password hashing (bcrypt / argon2)</span><span class="rm-sub">Stores passwords safely.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Stores passwords safely.</p>
+<ul>
+<li><b>Why it matters:</b> A database leak doesn't expose real passwords. Hashing is deliberately slow, so guessing is slow too.</li>
+<li><b>Typical tools:</b> argon2id, bcrypt. Never MD5 or SHA-1.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s11">JavaScript guide §11</a> · <a href="fullstack-python-build.html#s11">Python guide §11</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-3">
+<summary><span class="lc-num">4.3</span><span class="lc-title">Rate limiting</span><span class="rm-sub">Blocks abuse and brute-force attacks.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Blocks abuse and brute-force attacks.</p>
+<ul>
+<li><b>Why it matters:</b> It protects login and expensive endpoints, and stops one client hogging the API.</li>
+<li><b>Typical tools:</b> express-rate-limit + Redis, Nginx <code>limit_req</code>, API gateway limits.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s18">JavaScript guide §18</a> · <a href="fullstack-python-build.html#s18">Python guide §18</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-4">
+<summary><span class="lc-num">4.4</span><span class="lc-title">CORS</span><span class="rm-sub">Controls which websites can call your API from a browser.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Controls which websites can call your API from a browser.</p>
+<ul>
+<li><b>Why it matters:</b> Without it, the browser blocks your own frontend. Remember it's a browser rule, not authentication.</li>
+<li><b>When you need it:</b> When frontend and API are on different origins.</li>
+<li><b>Typical tools:</b> The <code>cors</code> middleware, or the same domain plus a proxy.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s9">JavaScript guide §9</a> · <a href="fullstack-python-build.html#s9">Python guide §9</a> · <a href="backend-easy.html#s4-cors">CORS notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-5">
+<summary><span class="lc-num">4.5</span><span class="lc-title">SQL injection &amp; XSS prevention</span><span class="rm-sub">Protects against the most common attacks.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Protects against the most common attacks.</p>
+<ul>
+<li><b>Why it matters:</b> Parameterised queries stop SQL injection. Escaping output and a Content-Security-Policy header stop XSS.</li>
+<li><b>Typical tools:</b> ORMs / prepared statements, React's escaping, DOMPurify, helmet.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s13">JavaScript guide §13</a> · <a href="fullstack-python-build.html#s14">Python guide §14</a> · <a href="backend.html#s24">Attacks &amp; defences</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-6">
+<summary><span class="lc-num">4.6</span><span class="lc-title">Secrets manager (AWS Secrets Manager / Vault)</span><span class="rm-sub">Stores keys securely in production.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Stores keys securely in production.</p>
+<ul>
+<li><b>Why it matters:</b> Secrets are central, audited and easy to rotate, instead of .env files copied onto servers.</li>
+<li><b>When you need it:</b> Once you have production servers or a team.</li>
+<li><b>Typical tools:</b> AWS Secrets Manager, HashiCorp Vault, Doppler, Kubernetes External Secrets.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s13">JavaScript guide §13</a> · <a href="fullstack-python-build.html#s14">Python guide §14</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-7">
+<summary><span class="lc-num">4.7</span><span class="lc-title">Dependency scanning (Dependabot / Snyk)</span><span class="rm-sub">Flags vulnerable libraries.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Flags vulnerable libraries.</p>
+<ul>
+<li><b>Why it matters:</b> Most of your app is third-party code, and new holes are found in it every week.</li>
+<li><b>Typical tools:</b> Dependabot, Renovate, Snyk, npm audit, pip-audit, Trivy for images.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s24">JavaScript guide §24</a> · <a href="fullstack-python-build.html#s24">Python guide §24</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-8">
+<summary><span class="lc-num">4.8</span><span class="lc-title">OWASP Top 10</span><span class="rm-sub">Industry checklist of common security risks.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Industry checklist of common security risks.</p>
+<ul>
+<li><b>Why it matters:</b> It's the list security reviews and interviewers use: access control, injection, auth failures and more.</li>
+<li><b>Typical tools:</b> owasp.org Top 10, plus the security checklist in the guides.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s13">JavaScript guide §13</a> · <a href="fullstack-python-build.html#s14">Python guide §14</a></p>
+</div>
+</details>
+</section>
+<section id="s5" class="rm-sec">
+<div class="part">Phase 5 — Deployment &amp; Production</div>
+<p class="topic-intro">Getting the app online and keeping its data safe.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-5-1">
+<summary><span class="lc-num">5.1</span><span class="lc-title">Cloud provider or PaaS</span><span class="rm-sub">Where your app runs.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Where your app runs.</p>
+<ul>
+<li><b>Why it matters:</b> It decides cost, how much you manage yourself, and how easily you scale.</li>
+<li><b>When you need it:</b> A PaaS (Render, Railway, Vercel) to start. AWS / GCP / Azure when you need more control or scale.</li>
+<li><b>Typical tools:</b> Vercel, Render, Railway, Fly.io, AWS, GCP, Azure.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s25">JavaScript guide §25</a> · <a href="fullstack-python-build.html#s25">Python guide §25</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-2">
+<summary><span class="lc-num">5.2</span><span class="lc-title">Managed database (RDS / Cloud SQL / Supabase)</span><span class="rm-sub">A DB with automatic backups and updates.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> A DB with automatic backups and updates.</p>
+<ul>
+<li><b>Why it matters:</b> Backups, patches and failover become the provider's job instead of yours.</li>
+<li><b>Typical tools:</b> AWS RDS / Aurora, Cloud SQL, Supabase, Neon, MongoDB Atlas.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s25">JavaScript guide §25</a> · <a href="fullstack-python-build.html#s25">Python guide §25</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-3">
+<summary><span class="lc-num">5.3</span><span class="lc-title">Reverse proxy (Nginx)</span><span class="rm-sub">Routes traffic to your app and handles SSL.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Routes traffic to your app and handles SSL.</p>
+<ul>
+<li><b>Why it matters:</b> One front door that handles HTTPS, compression, static files and routing to several apps.</li>
+<li><b>When you need it:</b> When you run your own servers. PaaS platforms do this for you.</li>
+<li><b>Typical tools:</b> Nginx, Caddy, Traefik.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="backend.html#s29">Deployment notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-4">
+<summary><span class="lc-num">5.4</span><span class="lc-title">Load balancer</span><span class="rm-sub">Spreads traffic across multiple app servers.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Spreads traffic across multiple app servers.</p>
+<ul>
+<li><b>Why it matters:</b> No single server is a bottleneck or a single point of failure. Health checks take sick servers out.</li>
+<li><b>When you need it:</b> When you run 2+ app servers.</li>
+<li><b>Typical tools:</b> AWS ALB, Google Cloud Load Balancing, Nginx, Cloudflare.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s27">JavaScript guide §27</a> · <a href="fullstack-python-build.html#s27">Python guide §27</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-5">
+<summary><span class="lc-num">5.5</span><span class="lc-title">CDN (Cloudflare / CloudFront)</span><span class="rm-sub">Serves static files fast from locations near users.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Serves static files fast from locations near users.</p>
+<ul>
+<li><b>Why it matters:</b> Pages load faster everywhere, and most of the traffic never reaches your servers.</li>
+<li><b>Typical tools:</b> Cloudflare, CloudFront, Vercel's built-in CDN.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s20">JavaScript guide §20</a> · <a href="fullstack-python-build.html#s20">Python guide §20</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-6">
+<summary><span class="lc-num">5.6</span><span class="lc-title">Domain &amp; DNS</span><span class="rm-sub">Points your domain name to your servers.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Points your domain name to your servers.</p>
+<ul>
+<li><b>Why it matters:</b> Users type a name, and DNS turns it into your server's address.</li>
+<li><b>Typical tools:</b> Cloudflare DNS, Route 53; A, CNAME and TXT records; TTL.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="backend.html#s2">How the internet works</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-7">
+<summary><span class="lc-num">5.7</span><span class="lc-title">Backups &amp; disaster recovery</span><span class="rm-sub">Lets you restore data if something breaks.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Lets you restore data if something breaks.</p>
+<ul>
+<li><b>Why it matters:</b> Point-in-time recovery plus <b>tested</b> restores. Know how much data you can lose (RPO) and how fast you must recover (RTO).</li>
+<li><b>When you need it:</b> Before launch.</li>
+<li><b>Typical tools:</b> Managed DB PITR, S3 versioning, a quarterly restore drill.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s29">JavaScript guide §29</a> · <a href="fullstack-python-build.html#s29">Python guide §29</a></p>
+</div>
+</details>
+</section>
+<section id="s6" class="rm-sec">
+<div class="part">Phase 6 — Observability</div>
+<p class="topic-intro">Knowing what production is doing before users tell you.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-6-1">
+<summary><span class="lc-num">6.1</span><span class="lc-title">Logging (structured logs, ELK / Loki)</span><span class="rm-sub">Records what your app is doing.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Records what your app is doing.</p>
+<ul>
+<li><b>Why it matters:</b> JSON logs with a request ID let you trace any user's problem in seconds.</li>
+<li><b>Typical tools:</b> pino, winston, structlog, then ELK, Loki or CloudWatch.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s28">JavaScript guide §28</a> · <a href="fullstack-python-build.html#s28">Python guide §28</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-2">
+<summary><span class="lc-num">6.2</span><span class="lc-title">Error tracking (Sentry)</span><span class="rm-sub">Captures and alerts on crashes, with stack traces.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Captures and alerts on crashes, with stack traces.</p>
+<ul>
+<li><b>Why it matters:</b> You see every crash, which release caused it and how many users it hit.</li>
+<li><b>Typical tools:</b> Sentry, Rollbar, Bugsnag.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s28">JavaScript guide §28</a> · <a href="fullstack-python-build.html#s28">Python guide §28</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-3">
+<summary><span class="lc-num">6.3</span><span class="lc-title">Metrics &amp; dashboards (Prometheus + Grafana / Datadog)</span><span class="rm-sub">Tracks CPU, memory, response times and error rates.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Tracks CPU, memory, response times and error rates.</p>
+<ul>
+<li><b>Why it matters:</b> Graphs show trends and problems that single log lines can't.</li>
+<li><b>Typical tools:</b> Prometheus + Grafana, Datadog, New Relic. Watch RED: rate, errors, duration.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s28">JavaScript guide §28</a> · <a href="fullstack-python-build.html#s28">Python guide §28</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-4">
+<summary><span class="lc-num">6.4</span><span class="lc-title">Alerting (PagerDuty / Slack alerts)</span><span class="rm-sub">Notifies you when something goes wrong.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Notifies you when something goes wrong.</p>
+<ul>
+<li><b>Why it matters:</b> You find out in minutes, not when a customer complains.</li>
+<li><b>Typical tools:</b> PagerDuty, Opsgenie, Slack alerts. Alert on symptoms (errors, latency), not every CPU spike.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s28">JavaScript guide §28</a> · <a href="fullstack-python-build.html#s28">Python guide §28</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-5">
+<summary><span class="lc-num">6.5</span><span class="lc-title">Distributed tracing (OpenTelemetry / Jaeger)</span><span class="rm-sub">Follows a request across services to find slowness.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Follows a request across services to find slowness.</p>
+<ul>
+<li><b>Why it matters:</b> It shows exactly which query or service made a request slow.</li>
+<li><b>When you need it:</b> Once you have several services or slow requests you can't explain.</li>
+<li><b>Typical tools:</b> OpenTelemetry, Jaeger, Grafana Tempo, Honeycomb.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s28">JavaScript guide §28</a> · <a href="fullstack-python-build.html#s28">Python guide §28</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-6">
+<summary><span class="lc-num">6.6</span><span class="lc-title">Uptime monitoring (UptimeRobot / Better Stack)</span><span class="rm-sub">Checks if your site is up.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Checks if your site is up.</p>
+<ul>
+<li><b>Why it matters:</b> An outside check that keeps working even when your whole server is down.</li>
+<li><b>When you need it:</b> From launch day.</li>
+<li><b>Typical tools:</b> UptimeRobot, Better Stack, Checkly.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s28">JavaScript guide §28</a> · <a href="fullstack-python-build.html#s28">Python guide §28</a></p>
+</div>
+</details>
+</section>
+<section id="s7" class="rm-sec">
+<div class="part">Phase 7 — Performance &amp; Scaling</div>
+<p class="topic-intro">What gets you from thousands to roughly a million users. Do them roughly in this order: cheap fixes first.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-7-1">
+<summary><span class="lc-num">7.1</span><span class="lc-title">Database indexing</span><span class="rm-sub">Makes queries fast. It's the cheapest big win.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Makes queries fast. It's the cheapest big win.</p>
+<ul>
+<li><b>Why it matters:</b> One missing index can turn a 5 ms query into 5 seconds. Add indexes on columns you filter and sort by.</li>
+<li><b>Typical tools:</b> <code>EXPLAIN ANALYZE</code>, composite indexes, slow-query logs.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s10">JavaScript guide §10</a> · <a href="fullstack-python-build.html#s10">Python guide §10</a> · <a href="backend.html#s17">Indexes &amp; query tuning</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-2">
+<summary><span class="lc-num">7.2</span><span class="lc-title">Query optimization (fixing N+1)</span><span class="rm-sub">Reduces unnecessary DB calls.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Reduces unnecessary DB calls.</p>
+<ul>
+<li><b>Why it matters:</b> Loading 20 items and then running 20 more queries is the most common hidden slowness.</li>
+<li><b>Typical tools:</b> Joins / eager loading (<code>include</code>, <code>selectinload</code>, <code>populate</code>), batching, DataLoader.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s10">JavaScript guide §10</a> · <a href="fullstack-python-build.html#s10">Python guide §10</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-3">
+<summary><span class="lc-num">7.3</span><span class="lc-title">Pagination</span><span class="rm-sub">Returns data in chunks instead of all at once.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Returns data in chunks instead of all at once.</p>
+<ul>
+<li><b>Why it matters:</b> Lists stay fast and small however much data you have.</li>
+<li><b>When you need it:</b> Every list endpoint.</li>
+<li><b>Typical tools:</b> Cursor pagination for big or infinite lists; limit/offset for small admin tables.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s8">JavaScript guide §8</a> · <a href="fullstack-python-build.html#s8">Python guide §8</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-4">
+<summary><span class="lc-num">7.4</span><span class="lc-title">Caching strategy (Redis, HTTP cache)</span><span class="rm-sub">Avoids recomputing or refetching the same data.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Avoids recomputing or refetching the same data.</p>
+<ul>
+<li><b>Why it matters:</b> Hot reads come from memory or a CDN instead of the database.</li>
+<li><b>When you need it:</b> When the same data is read often and changes rarely.</li>
+<li><b>Typical tools:</b> Redis cache-aside + TTL, Cache-Control, ETag, CDN.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s18">JavaScript guide §18</a> · <a href="fullstack-python-build.html#s18">Python guide §18</a> · <a href="backend-easy.html#s4-cache">Caching notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-5">
+<summary><span class="lc-num">7.5</span><span class="lc-title">Stateless servers</span><span class="rm-sub">Lets you add more servers without code changes.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Lets you add more servers without code changes.</p>
+<ul>
+<li><b>Why it matters:</b> Any request can hit any server, because sessions, files and schedules live outside the server.</li>
+<li><b>When you need it:</b> Before your second server.</li>
+<li><b>Typical tools:</b> Sessions in Redis, files in S3, cron in a job queue.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s27">JavaScript guide §27</a> · <a href="fullstack-python-build.html#s27">Python guide §27</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-6">
+<summary><span class="lc-num">7.6</span><span class="lc-title">Horizontal scaling / auto-scaling</span><span class="rm-sub">Adds servers automatically as traffic grows.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Adds servers automatically as traffic grows.</p>
+<ul>
+<li><b>Why it matters:</b> You handle peaks without paying for idle servers the rest of the time.</li>
+<li><b>When you need it:</b> When one server isn't enough, and only after the fixes above.</li>
+<li><b>Typical tools:</b> AWS ECS / auto-scaling groups, Cloud Run, Kubernetes HPA.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s27">JavaScript guide §27</a> · <a href="fullstack-python-build.html#s27">Python guide §27</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-7">
+<summary><span class="lc-num">7.7</span><span class="lc-title">Connection pooling (PgBouncer)</span><span class="rm-sub">Prevents the DB from being overwhelmed by connections.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Prevents the DB from being overwhelmed by connections.</p>
+<ul>
+<li><b>Why it matters:</b> Many app servers each opening many connections can exhaust the database. A pooler shares a few connections between them.</li>
+<li><b>When you need it:</b> Many app instances or serverless functions.</li>
+<li><b>Typical tools:</b> PgBouncer, RDS Proxy, Prisma Accelerate, the Neon / Supabase poolers.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s27">JavaScript guide §27</a> · <a href="fullstack-python-build.html#s27">Python guide §27</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-8">
+<summary><span class="lc-num">7.8</span><span class="lc-title">Read replicas</span><span class="rm-sub">Copies of the DB that handle read traffic.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Copies of the DB that handle read traffic.</p>
+<ul>
+<li><b>Why it matters:</b> The primary database focuses on writes, and reads scale out. Watch for slightly stale reads.</li>
+<li><b>When you need it:</b> When reads overload the primary.</li>
+<li><b>Typical tools:</b> Postgres / MySQL replication, Aurora replicas.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s27">JavaScript guide §27</a> · <a href="fullstack-python-build.html#s27">Python guide §27</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-9">
+<summary><span class="lc-num">7.9</span><span class="lc-title">Message queues (RabbitMQ / Kafka / SQS / BullMQ)</span><span class="rm-sub">Moves slow work to the background.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Moves slow work to the background.</p>
+<ul>
+<li><b>Why it matters:</b> The user waits only for the database write. Emails, PDFs and webhooks happen later, with retries.</li>
+<li><b>Typical tools:</b> BullMQ, Celery, RabbitMQ, SQS, Kafka.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s19">JavaScript guide §19</a> · <a href="fullstack-python-build.html#s19">Python guide §19</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-10">
+<summary><span class="lc-num">7.10</span><span class="lc-title">Background workers / cron jobs</span><span class="rm-sub">Processes emails, reports and scheduled tasks.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Processes emails, reports and scheduled tasks.</p>
+<ul>
+<li><b>Why it matters:</b> Slow or scheduled work runs in its own process, so it never slows down API responses.</li>
+<li><b>Typical tools:</b> BullMQ workers + job schedulers, Celery + beat, Kubernetes CronJobs.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s19">JavaScript guide §19</a> · <a href="fullstack-python-build.html#s19">Python guide §19</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-11">
+<summary><span class="lc-num">7.11</span><span class="lc-title">Load testing (k6 / Locust / JMeter)</span><span class="rm-sub">Finds your breaking point before users do.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Finds your breaking point before users do.</p>
+<ul>
+<li><b>Why it matters:</b> You learn what breaks first (DB, CPU, connections) and fix it calmly.</li>
+<li><b>When you need it:</b> Before big launches and after big changes.</li>
+<li><b>Typical tools:</b> k6, Locust, JMeter, Artillery.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s22">JavaScript guide §22</a> · <a href="fullstack-python-build.html#s22">Python guide §22</a></p>
+</div>
+</details>
+</section>
+<section id="s8" class="rm-sec">
+<div class="part">Phase 8 — Advanced Scale</div>
+<p class="topic-intro">Only when truly needed. Each of these adds real cost and complexity.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-8-1">
+<summary><span class="lc-num">8.1</span><span class="lc-title">Microservices</span><span class="rm-sub">Splits the app into independent services that scale separately.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Splits the app into independent services that scale separately.</p>
+<ul>
+<li><b>Why it matters:</b> Teams deploy independently, and hot parts scale alone. The cost is network failures, distributed data and more operations work.</li>
+<li><b>When you need it:</b> Many teams, or one part with very different needs.</li>
+<li><b>Typical tools:</b> Strangler pattern, outbox pattern, sagas.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s30">JavaScript guide §30</a> · <a href="fullstack-python-build.html#s30">Python guide §30</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-2">
+<summary><span class="lc-num">8.2</span><span class="lc-title">Kubernetes</span><span class="rm-sub">Orchestrates many containers across many machines.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Orchestrates many containers across many machines.</p>
+<ul>
+<li><b>Why it matters:</b> Self-healing, rolling deploys and autoscaling for many services.</li>
+<li><b>When you need it:</b> Many services and a team to run it. Otherwise ECS or Cloud Run.</li>
+<li><b>Typical tools:</b> EKS, GKE, AKS, Helm, Argo CD.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s26">JavaScript guide §26</a> · <a href="fullstack-python-build.html#s26">Python guide §26</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-3">
+<summary><span class="lc-num">8.3</span><span class="lc-title">API gateway</span><span class="rm-sub">Single entry point handling routing, auth and rate limits for services.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Single entry point handling routing, auth and rate limits for services.</p>
+<ul>
+<li><b>Why it matters:</b> Clients see one API, and cross-cutting rules live in one place.</li>
+<li><b>When you need it:</b> Once you have several services.</li>
+<li><b>Typical tools:</b> Kong, AWS API Gateway, Envoy, Traefik.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s30">JavaScript guide §30</a> · <a href="fullstack-python-build.html#s30">Python guide §30</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-4">
+<summary><span class="lc-num">8.4</span><span class="lc-title">Database sharding</span><span class="rm-sub">Splits data across multiple databases.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Splits data across multiple databases.</p>
+<ul>
+<li><b>Why it matters:</b> Writes and storage scale past what one machine can handle.</li>
+<li><b>When you need it:</b> Last resort, after indexes, caching, replicas and partitioning.</li>
+<li><b>Typical tools:</b> Shard by tenant / user ID, Citus, Vitess, MongoDB sharding.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s27">JavaScript guide §27</a> · <a href="fullstack-python-build.html#s27">Python guide §27</a> · <a href="nosql-databases.html">NoSQL notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-5">
+<summary><span class="lc-num">8.5</span><span class="lc-title">NoSQL databases (MongoDB / Cassandra / DynamoDB)</span><span class="rm-sub">For huge, flexible or write-heavy data.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> For huge, flexible or write-heavy data.</p>
+<ul>
+<li><b>Why it matters:</b> They scale out easily for specific access patterns. Most apps still keep core data in SQL.</li>
+<li><b>Typical tools:</b> MongoDB, Cassandra, DynamoDB, Firestore.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="nosql-databases.html">NoSQL notes</a> · <a href="mern.html">MERN notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-6">
+<summary><span class="lc-num">8.6</span><span class="lc-title">Search engine (Elasticsearch / Meilisearch)</span><span class="rm-sub">Fast full-text search.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Fast full-text search.</p>
+<ul>
+<li><b>Why it matters:</b> Typo tolerance, ranking and filters at a speed SQL <code>LIKE</code> can't match.</li>
+<li><b>When you need it:</b> When Postgres full-text search isn't enough.</li>
+<li><b>Typical tools:</b> Elasticsearch / OpenSearch, Meilisearch, Typesense, Algolia.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="nosql-databases.html">NoSQL notes (Others tab)</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-7">
+<summary><span class="lc-num">8.7</span><span class="lc-title">Event-driven architecture</span><span class="rm-sub">Services communicate through events instead of direct calls.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Services communicate through events instead of direct calls.</p>
+<ul>
+<li><b>Why it matters:</b> Services are loosely coupled: one publishes "OrderPlaced", and many react without knowing each other.</li>
+<li><b>Typical tools:</b> Kafka, RabbitMQ, SNS + SQS, EventBridge.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s30">JavaScript guide §30</a> · <a href="fullstack-python-build.html#s30">Python guide §30</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-8">
+<summary><span class="lc-num">8.8</span><span class="lc-title">Infrastructure as Code (Terraform)</span><span class="rm-sub">Defines your cloud setup in code.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Defines your cloud setup in code.</p>
+<ul>
+<li><b>Why it matters:</b> Infrastructure becomes reviewable and repeatable, and you can recreate it after a disaster.</li>
+<li><b>When you need it:</b> When clicking around the cloud console stops being safe.</li>
+<li><b>Typical tools:</b> Terraform / OpenTofu, Pulumi, AWS CDK.</li>
+</ul>
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-9">
+<summary><span class="lc-num">8.9</span><span class="lc-title">Multi-region deployment</span><span class="rm-sub">Runs in multiple geographic locations for speed and reliability.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Runs in multiple geographic locations for speed and reliability.</p>
+<ul>
+<li><b>Why it matters:</b> Users everywhere get low latency, and one region going down doesn't stop you.</li>
+<li><b>When you need it:</b> Global users or very strict uptime targets.</li>
+<li><b>Typical tools:</b> Multi-region DBs (Aurora Global, Spanner, CockroachDB), geo DNS, a global CDN.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="system-design.html">System Design notes</a></p>
+</div>
+</details>
+</section>
+<section id="s9" class="rm-sec">
+<div class="part">Core Principles — Apply Throughout</div>
+<p class="topic-intro">Rules that apply in every phase, in every language.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-9-1">
+<summary><span class="lc-num">9.1</span><span class="lc-title">Keep it simple (KISS)</span><span class="rm-sub">Don't add complexity before you need it.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Don't add complexity before you need it.</p>
+<ul>
+<li><b>Why it matters:</b> Simple systems are easier to change, debug and scale later.</li>
+<li><b>Typical tools:</b> Boring, popular tools; one service until there's a reason for two.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s2">JavaScript guide §2</a> · <a href="fullstack-python-build.html#s2">Python guide §2</a> · <a href="backend-easy.html#principles">Backend principles</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-2">
+<summary><span class="lc-num">9.2</span><span class="lc-title">YAGNI</span><span class="rm-sub">Don't build features "just in case".</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Don't build features "just in case".</p>
+<ul>
+<li><b>Why it matters:</b> Every unused feature still costs testing, maintenance and attention.</li>
+<li><b>Typical tools:</b> Build for today's requirements; design so you <i>can</i> extend later.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s2">JavaScript guide §2</a> · <a href="fullstack-python-build.html#s2">Python guide §2</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-3">
+<summary><span class="lc-num">9.3</span><span class="lc-title">DRY</span><span class="rm-sub">Avoid duplicating logic.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Avoid duplicating logic.</p>
+<ul>
+<li><b>Why it matters:</b> One place to fix each rule. But don't merge things too early: wait until the duplication is real.</li>
+<li><b>Typical tools:</b> Shared helpers, shared validation schemas.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s2">JavaScript guide §2</a> · <a href="fullstack-python-build.html#s2">Python guide §2</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-4">
+<summary><span class="lc-num">9.4</span><span class="lc-title">SOLID</span><span class="rm-sub">Design principles for clean, maintainable code.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Design principles for clean, maintainable code.</p>
+<ul>
+<li><b>Why it matters:</b> Single responsibility, Open/closed, Liskov, Interface segregation, Dependency inversion: code that's easy to extend and test.</li>
+<li><b>Typical tools:</b> Small classes and modules, depend on interfaces, inject dependencies.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="backend-easy.html#principles">SOLID in one line each</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-5">
+<summary><span class="lc-num">9.5</span><span class="lc-title">Separation of concerns</span><span class="rm-sub">Each part of the code does one job.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Each part of the code does one job.</p>
+<ul>
+<li><b>Why it matters:</b> You can change the database or the UI without breaking the business rules.</li>
+<li><b>Typical tools:</b> Layers, feature modules, separate frontend and API.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s7">JavaScript guide §7</a> · <a href="fullstack-python-build.html#s7">Python guide §7</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-6">
+<summary><span class="lc-num">9.6</span><span class="lc-title">Fail gracefully</span><span class="rm-sub">Handle errors without crashing the whole app.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Handle errors without crashing the whole app.</p>
+<ul>
+<li><b>Why it matters:</b> One failing dependency shouldn't take everything down.</li>
+<li><b>Typical tools:</b> Central error handler, timeouts, retries with backoff, circuit breakers, fallbacks.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s29">JavaScript guide §29</a> · <a href="fullstack-python-build.html#s29">Python guide §29</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-7">
+<summary><span class="lc-num">9.7</span><span class="lc-title">Measure before optimizing</span><span class="rm-sub">Scale what monitoring shows is slow, not what you guess.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Scale what monitoring shows is slow, not what you guess.</p>
+<ul>
+<li><b>Why it matters:</b> Guess-based optimisation wastes weeks on the wrong part.</li>
+<li><b>Typical tools:</b> Traces, slow-query logs, load tests, profilers.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s27">JavaScript guide §27</a> · <a href="fullstack-python-build.html#s27">Python guide §27</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-8">
+<summary><span class="lc-num">9.8</span><span class="lc-title">Automate repetitive work</span><span class="rm-sub">Testing, deploying and backups should be automatic.</span></summary>
+<div class="lc-body">
+<p><b>What it does:</b> Testing, deploying and backups should be automatic.</p>
+<ul>
+<li><b>Why it matters:</b> Machines don't forget steps at 2 a.m.</li>
+<li><b>Typical tools:</b> CI/CD, scheduled backups, Dependabot, IaC.</li>
+</ul>
+<p class="tip"><b>Learn it:</b> <a href="fullstack-javascript-build.html#s24">JavaScript guide §24</a> · <a href="fullstack-python-build.html#s24">Python guide §24</a></p>
+</div>
+</details>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

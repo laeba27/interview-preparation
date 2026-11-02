@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoSQL Databases — MongoDB, Redis &amp; More</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body data-store="nosqldb">
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2 data-tab="nosql">NoSQL Basics</h2>
+  <nav data-tab="nosql">
+    <a href="#nosql-1">1 · What NoSQL Means</a>
+    <a href="#nosql-2">2 · The Main Types</a>
+    <a href="#nosql-3">3 · Schema &amp; Denormalization</a>
+    <a href="#nosql-4">4 · Scaling &amp; Sharding</a>
+    <a href="#nosql-5">5 · CAP, BASE &amp; Consistency</a>
+    <a href="#nosql-6">6 · Quick Interview Answers</a>
+  </nav>
+
+  <h2 data-tab="mongo">MongoDB</h2>
+  <nav data-tab="mongo">
+    <a href="#mongo-1">1 · What Makes It Different</a>
+    <a href="#mongo-2">2 · Embed vs Reference</a>
+    <a href="#mongo-3">3 · Queries &amp; Updates</a>
+    <a href="#mongo-4">4 · Indexes</a>
+    <a href="#mongo-5">5 · Aggregation</a>
+    <a href="#mongo-6">6 · Transactions, Replicas, Sharding</a>
+    <a href="#mongo-7">7 · When to Use It</a>
+    <a href="#mongo-8">8 · Build It: A Blog API</a>
+    <a href="#mongo-9">9 · Quick Interview Answers</a>
+  </nav>
+
+  <h2 data-tab="redis">Redis</h2>
+  <nav data-tab="redis">
+    <a href="#redis-1">1 · What Makes It Different</a>
+    <a href="#redis-2">2 · Data Types</a>
+    <a href="#redis-3">3 · Expiry &amp; Persistence</a>
+    <a href="#redis-4">4 · What It's Used For</a>
+    <a href="#redis-5">5 · When Not to Use It</a>
+    <a href="#redis-6">6 · Build It: Cache, Limiter, Leaderboard</a>
+    <a href="#redis-7">7 · Quick Interview Answers</a>
+  </nav>
+
+  <h2 data-tab="others">Others</h2>
+  <nav data-tab="others">
+    <a href="#others-1">1 · Cassandra</a>
+    <a href="#others-2">2 · DynamoDB</a>
+    <a href="#others-3">3 · Firebase Firestore</a>
+    <a href="#others-4">4 · Neo4j</a>
+    <a href="#others-5">5 · Elasticsearch</a>
+  </nav>
+
+  <h2 data-tab="pick">SQL vs NoSQL</h2>
+  <nav data-tab="pick">
+    <a href="#pick-1">1 · Side by Side</a>
+    <a href="#pick-2">2 · How to Choose</a>
+    <a href="#pick-3">3 · Using Both Together</a>
+    <a href="#pick-4">4 · Trick Questions</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="databases.html">Databases</a></li><li><span aria-current="page">NoSQL</span></li></ol></nav>
+<header class="top">
+  <h1>NoSQL Databases</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="databases.html">Full DB Notes</a>
+    <a class="ghost-link" href="relational-databases.html">Relational</a>
+    <a class="ghost-link" href="../interview-questions/databases.html">Interview Q&amp;A</a>
+    <a class="ghost-link" href="mern.html">MERN Notes</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Short notes on non-relational databases. Each tab covers only what makes that database <b>different</b>, the basics every interview asks, when to pick it, and how to build a small project with it. Simple words, small examples.</p>
+
+<div class="tabs" role="tablist" aria-label="Database">
+  <button class="tab" role="tab" id="tab-nosql" aria-controls="panel-nosql">NoSQL Basics</button>
+  <button class="tab" role="tab" id="tab-mongo" aria-controls="panel-mongo">MongoDB</button>
+  <button class="tab" role="tab" id="tab-redis" aria-controls="panel-redis">Redis</button>
+  <button class="tab" role="tab" id="tab-others" aria-controls="panel-others">Others</button>
+  <button class="tab" role="tab" id="tab-pick" aria-controls="panel-pick">SQL vs NoSQL</button>
+</div>
+
+<!-- ================= NOSQL BASICS ================= -->
+<div class="panel" id="panel-nosql" role="tabpanel" aria-labelledby="tab-nosql">
+
+<section id="nosql-1">
+<h3>1. What NoSQL Means</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>NoSQL</b> means "not only SQL". It's a family of databases that <b>don't store data in tables with fixed columns</b>. Instead they store documents, key–value pairs, wide rows or graphs.</p>
+<p class="analogy">A relational database is a spreadsheet: every row has the same columns. A NoSQL document database is a folder of forms: each form can have different fields, and everything about one thing sits on one form.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>"Non-relational" doesn't mean "no relationships". It means relationships aren't handled with tables, foreign keys and JOINs.</li>
+<li>NoSQL databases were built for <b>huge scale</b> (spread across many machines), <b>flexible data</b>, and <b>very fast simple lookups</b>.</li>
+<li>Each NoSQL type is good at <b>one access pattern</b>. You pick it for how you read and write, not just for what you store.</li>
+<li>Most still have a query language, just not standard SQL (MongoDB uses JSON-like queries, Neo4j uses Cypher).</li>
+</ul>
+<div class="note"><b>Remember:</b> NoSQL is not "better" than SQL. It's a different trade-off: flexibility and scale in exchange for weaker joins and, often, weaker guarantees.</div>
+</section>
+
+<section id="nosql-2">
+<h3>2. The Main Types</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>"NoSQL" covers four big families, plus search engines. Interviewers often ask you to <b>name the types with one example each</b>.</p>
+<p class="analogy">Think of storage at home: a filing cabinet of forms (document), a key rack where each key opens one box (key–value), a huge ledger with flexible columns per row (wide-column), and a pinboard with strings between photos (graph).</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Type</th><th>Stores data as</th><th>Examples</th><th>Typical use</th></tr>
+<tr><td><b>Document</b></td><td>JSON-like documents</td><td>MongoDB, Firestore, Couchbase</td><td>Web apps, catalogs, content, user profiles</td></tr>
+<tr><td><b>Key–value</b></td><td>A key pointing to a value</td><td>Redis, DynamoDB, Memcached</td><td>Cache, sessions, counters, carts</td></tr>
+<tr><td><b>Wide-column</b></td><td>Rows grouped by a partition key, flexible columns</td><td>Cassandra, ScyllaDB, HBase</td><td>Huge write-heavy data: logs, IoT, messages</td></tr>
+<tr><td><b>Graph</b></td><td>Nodes and the edges between them</td><td>Neo4j, Amazon Neptune</td><td>Social networks, recommendations, fraud detection</td></tr>
+<tr><td><b>Search engine</b></td><td>Documents + an inverted index</td><td>Elasticsearch, OpenSearch</td><td>Full-text search, log analysis</td></tr>
+</table>
+</div>
+<p class="tip"><b>Interview line:</b> "There are four main NoSQL types: document like MongoDB, key–value like Redis, wide-column like Cassandra, and graph like Neo4j. I'd pick based on the access pattern."</p>
+</section>
+
+<section id="nosql-3">
+<h3>3. Schema &amp; Denormalization</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>In SQL you define the table structure first (<b>schema-on-write</b>). In most NoSQL databases you can save documents with different shapes, and your <b>code decides</b> how to read them (<b>schema-on-read</b>).</p>
+<p class="analogy">SQL is a printed form: you can only fill in the boxes that exist. NoSQL is a blank notebook page: write what you need, but you must remember how you wrote it.</p>
+</div>
+<pre><code>// Two documents in the same "products" collection — different fields, both allowed
+{ name: "T-shirt", price: 499, sizes: ["S", "M", "L"] }
+{ name: "Laptop",  price: 55000, ram: "16GB", cpu: "i7" }</code></pre>
+<h4>Denormalization: why NoSQL avoids joins</h4>
+<ul>
+<li><b>Normalization</b> (SQL): store each fact once, connect tables with JOINs.</li>
+<li><b>Denormalization</b> (NoSQL): copy or embed data where it's read, so one read gets everything.</li>
+<li>The cost: when copied data changes, you must update it in several places.</li>
+<li>Rule: <b>design for your queries</b>. Ask "what screen loads this?" and store the data shaped like that screen.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>"Schemaless" doesn't mean "no schema". The schema just lives in your code (or in Mongoose / JSON Schema validation). Without it, messy data creeps in fast.</p></div>
+</section>
+
+<section id="nosql-4">
+<h3>4. Scaling &amp; Sharding</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Vertical scaling</b> = a bigger machine. <b>Horizontal scaling</b> = more machines. Many NoSQL databases were designed to scale horizontally by <b>sharding</b>: splitting data across machines by a key.</p>
+<p class="analogy">One librarian with a bigger desk (vertical) vs. many librarians, each handling surnames A–F, G–M and so on (horizontal sharding).</p>
+</div>
+<ul>
+<li><b>Shard key / partition key</b>: the field that decides which machine stores a record, e.g. <code>userId</code>.</li>
+<li>A good key spreads data <b>evenly</b> and lets common queries hit <b>one shard</b>.</li>
+<li>A bad key (e.g. a date, so all of today's writes go to one machine) creates a <b>hot spot</b>.</li>
+<li><b>Replication</b> is different: copies of the same data on several machines, for safety and more reads.</li>
+</ul>
+<div class="note"><b>Remember:</b> sharding splits data (scale). Replication copies data (availability). Big systems use both.</div>
+</section>
+
+<section id="nosql-5">
+<h3>5. CAP, BASE &amp; Consistency</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The <b>CAP theorem</b> says: when the network between servers breaks (a <b>partition</b>), a distributed database must choose between <b>Consistency</b> (everyone sees the latest data, or gets an error) and <b>Availability</b> (everyone gets an answer, maybe slightly old).</p>
+<p class="analogy">Two shop branches lose their phone line. Either they stop selling the last item until they can talk again (consistency), or both keep selling and fix the double sale later (availability).</p>
+</div>
+<ul>
+<li><b>C</b>onsistency, <b>A</b>vailability, <b>P</b>artition tolerance. Partitions will happen, so the real choice is <b>C or A during a partition</b>. When the network is fine, you can have both.</li>
+<li><b>CP</b> leaning: MongoDB (default settings), HBase. <b>AP</b> leaning: Cassandra, DynamoDB (default reads). Many let you tune this per query.</li>
+<li><b>ACID</b> (SQL style): Atomic, Consistent, Isolated, Durable. Strict and safe.</li>
+<li><b>BASE</b> (NoSQL style): <b>B</b>asically <b>A</b>vailable, <b>S</b>oft state, <b>E</b>ventually consistent. Relaxed, built for scale.</li>
+<li><b>Eventual consistency</b>: all copies become the same <i>soon</i>, not instantly. Example: you like a post, and a friend sees the count go up a second later.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "CAP says during a network partition you choose consistency or availability. Banking needs consistency. A like counter is fine with eventual consistency."</p>
+</section>
+
+<section id="nosql-6">
+<h3>6. Quick Interview Answers</h3>
+<ul>
+<li><b>What is NoSQL?</b> Databases that don't use fixed tables: document, key–value, wide-column, graph.</li>
+<li><b>Why use NoSQL?</b> Flexible data, horizontal scale, very fast simple reads and writes.</li>
+<li><b>Schema-on-write vs schema-on-read?</b> SQL checks shape when saving. NoSQL lets the app interpret shape when reading.</li>
+<li><b>What is denormalization?</b> Copying or embedding data so one read gets everything, at the cost of harder updates.</li>
+<li><b>Sharding vs replication?</b> Sharding splits data across machines. Replication copies it.</li>
+<li><b>ACID vs BASE?</b> ACID is strict and safe. BASE is available and eventually consistent.</li>
+<li><b>What is eventual consistency?</b> All copies agree after a short delay, not instantly.</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ================= MONGODB ================= -->
+<div class="panel" id="panel-mongo" role="tabpanel" aria-labelledby="tab-mongo">
+
+<section id="mongo-1">
+<h3>1. What Makes MongoDB Different</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>MongoDB</b> is a <b>document database</b>. Data is stored as JSON-like <b>documents</b> inside <b>collections</b>. One document holds everything about one thing, including nested objects and arrays.</p>
+<p class="analogy">A collection is a drawer. Each document is a form in that drawer. Forms in the same drawer can have slightly different fields.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>SQL word</th><th>MongoDB word</th></tr>
+<tr><td>Database</td><td>Database</td></tr>
+<tr><td>Table</td><td>Collection</td></tr>
+<tr><td>Row</td><td>Document</td></tr>
+<tr><td>Column</td><td>Field</td></tr>
+<tr><td>JOIN</td><td>Embedding, or <code>$lookup</code> / <code>populate</code></td></tr>
+<tr><td>Primary key</td><td><code>_id</code> (an ObjectId by default)</td></tr>
+</table>
+</div>
+<pre><code>{
+  _id: ObjectId("665f1c2e9b1e8a3d4c5b6a7f"),
+  title: "Learning MongoDB",
+  author: { name: "Asha", id: ObjectId("665f...") },
+  tags: ["db", "nosql"],
+  comments: [{ by: "Ravi", text: "Nice!", at: ISODate("2026-10-01") }],
+  views: 120
+}</code></pre>
+<ul>
+<li><b>BSON</b>: MongoDB stores documents as Binary JSON. It adds types JSON doesn't have: dates, ObjectId, Decimal128, binary data.</li>
+<li><b>ObjectId</b>: a 12-byte ID. Its first 4 bytes are a timestamp, so IDs created later sort later, and you can read the creation time from an ID.</li>
+<li><b>Flexible schema</b>: no <code>ALTER TABLE</code>. Add a field to new documents whenever you need it.</li>
+<li>A single document can be at most <b>16 MB</b>.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "MongoDB stores JSON-like documents in collections. Related data is usually embedded, so one read returns the whole object."</p>
+</section>
+
+<section id="mongo-2">
+<h3>2. Embed vs Reference</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>This is <b>the</b> MongoDB design question. <b>Embed</b> = put the related data inside the document. <b>Reference</b> = store only the other document's <code>_id</code> and look it up separately.</p>
+<p class="analogy">Embedding is stapling the receipt to the order form. Referencing is writing "see receipt #42" and keeping receipts in another drawer.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Embed when…</th><th>Reference when…</th></tr>
+<tr><td>The data is always read together (order + its items)</td><td>The data is read on its own too (users, products)</td></tr>
+<tr><td>It belongs to only one parent</td><td>Many documents point to it (one author, many posts)</td></tr>
+<tr><td>The list stays small and bounded (a few addresses)</td><td>The list can grow without limit (all comments ever, all logs)</td></tr>
+<tr><td>It rarely changes</td><td>It changes often and is shared</td></tr>
+</table>
+</div>
+<pre><code>// Embed: address lives inside the user
+{ _id: 1, name: "Asha", addresses: [{ city: "Delhi", pin: "110001" }] }
+
+// Reference: posts store the author's id
+{ _id: 101, title: "Hello", authorId: 1 }</code></pre>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p><b>Unbounded arrays</b>: pushing every comment of a viral post into one document makes it slow and can hit the 16 MB limit. Put comments in their own collection with a <code>postId</code>.</p></div>
+<p class="tip"><b>Interview line:</b> "I embed data that's small, owned by one parent and read together. I reference data that's shared, large or growing without limit."</p>
+</section>
+
+<section id="mongo-3">
+<h3>3. Queries &amp; Updates</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>MongoDB queries are JSON objects. Special keys starting with <code>$</code> are <b>operators</b>: <code>$gt</code> means "greater than", <code>$set</code> means "change this field".</p>
+</div>
+<pre><code>// Find: price over 1000, in two categories, newest first, only 2 fields
+db.products.find(
+  { price: { $gt: 1000 }, category: { $in: ["laptop", "phone"] } },
+  { name: 1, price: 1 }               // projection: return only these fields
+).sort({ createdAt: -1 }).limit(10);
+
+// Update operators
+db.products.updateOne({ _id: id }, { $set: { price: 899 } });      // change a field
+db.posts.updateOne({ _id: id }, { $inc: { views: 1 } });           // add to a number
+db.posts.updateOne({ _id: id }, { $push: { tags: "mongodb" } });   // add to an array
+db.users.updateOne({ email: "a@x.com" }, { $set: { name: "A" } }, { upsert: true }); // insert if missing</code></pre>
+<ul>
+<li>Query operators: <code>$eq $ne $gt $gte $lt $lte $in $nin $exists $regex $and $or</code>.</li>
+<li>Update operators: <code>$set $unset $inc $push $pull $addToSet</code>.</li>
+<li><code>updateOne</code> with <code>$set</code> changes some fields. <code>replaceOne</code> replaces the whole document.</li>
+<li><b>Upsert</b> = update if found, insert if not.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Forgetting <code>$set</code>: <code>updateOne(filter, { price: 899 })</code> is rejected by modern drivers, and in old code it replaced the whole document. Always use an update operator.</p></div>
+</section>
+
+<section id="mongo-4">
+<h3>4. Indexes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <b>index</b> is a sorted list of one field's values pointing to the documents, like a book's index. Without one, MongoDB reads <b>every</b> document (a <b>COLLSCAN</b>). With one, it jumps straight to the matches (an <b>IXSCAN</b>).</p>
+</div>
+<pre><code>db.users.createIndex({ email: 1 }, { unique: true });          // single field, also blocks duplicates
+db.orders.createIndex({ userId: 1, status: 1, createdAt: -1 }); // compound
+db.sessions.createIndex({ createdAt: 1 }, { expireAfterSeconds: 3600 }); // TTL: auto-delete after 1 h
+db.posts.createIndex({ title: "text", body: "text" });          // text search
+
+db.orders.find({ userId: 7, status: "paid" }).explain("executionStats"); // check: IXSCAN or COLLSCAN?</code></pre>
+<ul>
+<li><b>ESR rule</b> for compound indexes: put <b>E</b>quality fields first, then <b>S</b>ort fields, then <b>R</b>ange fields.</li>
+<li>A compound index on <code>(a, b, c)</code> also serves queries on <code>a</code> and <code>a, b</code>, but not on <code>b</code> alone.</li>
+<li>Indexes speed up reads but slow down writes a little and use memory. Only index what you query.</li>
+<li>The <code>_id</code> field always has an index.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I check slow queries with explain(). If I see COLLSCAN, I add a compound index following the ESR rule."</p>
+</section>
+
+<section id="mongo-5">
+<h3>5. Aggregation</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The <b>aggregation pipeline</b> is a list of steps (stages). Documents flow through each stage, getting filtered, grouped or reshaped, like water through a series of filters. It's MongoDB's version of <code>GROUP BY</code> and <code>JOIN</code>.</p>
+</div>
+<pre><code>// Number of published posts per tag, top 5
+db.posts.aggregate([
+  { $match: { status: "published" } },        // 1. filter first (can use an index)
+  { $unwind: "$tags" },                        // 2. one document per tag
+  { $group: { _id: "$tags", count: { $sum: 1 } } },  // 3. count per tag
+  { $sort: { count: -1 } },                    // 4. biggest first
+  { $limit: 5 }
+]);
+// → [{ _id: "javascript", count: 42 }, { _id: "db", count: 30 }, ...]</code></pre>
+<ul>
+<li>Common stages: <code>$match $group $sort $project $unwind $lookup $limit $skip $facet</code>.</li>
+<li><code>$lookup</code> joins another collection (a left outer join). It works, but if you use it on every request, rethink the schema.</li>
+<li>Put <code>$match</code> as early as possible, so later stages handle fewer documents.</li>
+</ul>
+</section>
+
+<section id="mongo-6">
+<h3>6. Transactions, Replicas &amp; Sharding</h3>
+<ul>
+<li><b>Single-document writes are always atomic</b>. Because related data is often embedded, many apps never need more than that.</li>
+<li><b>Multi-document transactions</b> exist since MongoDB 4.0 (replica sets) and 4.2 (sharded clusters). They're slower, so design to need them rarely. Example use: moving money between two account documents.</li>
+<li><b>Replica set</b>: one <b>primary</b> takes writes, <b>secondaries</b> copy it. If the primary dies, the others <b>elect</b> a new one in seconds.</li>
+<li><b>Sharding</b>: splits a collection across machines by a <b>shard key</b>. Choose a key with many different values that most queries include, e.g. <code>userId</code>.</li>
+</ul>
+<pre><code>// Transaction with the Node driver
+const session = client.startSession();
+await session.withTransaction(async () =&gt; {
+  await accounts.updateOne({ _id: from }, { $inc: { balance: -500 } }, { session });
+  await accounts.updateOne({ _id: to },   { $inc: { balance:  500 } }, { session });
+});            // both changes happen, or neither does
+await session.endSession();</code></pre>
+</section>
+
+<section id="mongo-7">
+<h3>7. When to Use It</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Good fit</th><th>Poor fit</th></tr>
+<tr><td>Data shapes that vary (products with different attributes)</td><td>Lots of relationships and complex joins (accounting, ERP)</td></tr>
+<tr><td>Content: blogs, CMS, user profiles</td><td>Many multi-record transactions (banking core)</td></tr>
+<tr><td>Fast-changing products and MVPs</td><td>Heavy ad-hoc reporting across many entities</td></tr>
+<tr><td>Chat history, activity feeds, event logs, IoT readings</td><td>Strict, stable schemas where SQL constraints help</td></tr>
+<tr><td>JavaScript stacks (MERN): JSON end to end</td><td></td></tr>
+</table>
+</div>
+<h4>Project ideas that suit MongoDB</h4>
+<ul>
+<li><b>Blog / content platform</b>: posts with tags and embedded metadata.</li>
+<li><b>Product catalog</b>: a phone and a T-shirt need different fields. No empty columns.</li>
+<li><b>Chat app history</b>: messages per conversation, append-only.</li>
+<li><b>IoT or event logging</b>: lots of inserts with time-based queries.</li>
+<li>Any <b>MERN</b> project. See the <a href="mern.html">MERN notes</a>.</li>
+</ul>
+</section>
+
+<section id="mongo-8">
+<h3>8. Build It: A Blog API</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A small blog API: users write posts, posts have tags and comments. It's a good first MongoDB project because it shows embed vs reference, indexes and one aggregation.</p>
+</div>
+<h4>Step 1: run MongoDB</h4>
+<pre><code># local, with Docker
+docker run -d --name mongo -p 27017:27017 mongo:8
+
+# or create a free cluster on MongoDB Atlas and copy its connection string
+npm i express mongoose</code></pre>
+<h4>Step 2: design (the decisions to explain in the interview)</h4>
+<ul>
+<li><b>users</b>: their own collection (shared across many posts).</li>
+<li><b>posts</b>: <b>reference</b> the author (<code>author: ObjectId</code>), <b>embed</b> the tags (small array).</li>
+<li><b>comments</b>: their own collection with <code>postId</code>, because they can grow without limit.</li>
+</ul>
+<h4>Step 3: schema with Mongoose</h4>
+<pre><code>// models/Post.js
+import mongoose from "mongoose";
+
+const postSchema = new mongoose.Schema({
+  title:  { type: String, required: true, trim: true, maxlength: 200 },
+  body:   { type: String, required: true },
+  author: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+  tags:   { type: [String], default: [] },
+  status: { type: String, enum: ["draft", "published"], default: "draft" },
+}, { timestamps: true });                       // adds createdAt + updatedAt
+
+postSchema.index({ status: 1, createdAt: -1 }); // the home-page query
+postSchema.index({ tags: 1 });
+
+export const Post = mongoose.model("Post", postSchema);</code></pre>
+<h4>Step 4: connect and build routes</h4>
+<pre><code>// server.js
+import express from "express";
+import mongoose from "mongoose";
+import { Post } from "./models/Post.js";
+
+await mongoose.connect(process.env.MONGO_URL ?? "mongodb://localhost:27017/blog");
+const app = express();
+app.use(express.json());
+
+app.post("/posts", async (req, res) =&gt; {
+  const post = await Post.create({ ...req.body, author: req.body.authorId });
+  res.status(201).json(post);
+});
+
+app.get("/posts", async (req, res) =&gt; {
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const posts = await Post.find({ status: "published" })
+    .sort({ createdAt: -1 }).skip((page - 1) * 10).limit(10)
+    .populate("author", "name")                 // fetch only the author's name
+    .lean();                                    // plain objects: faster for reads
+  res.json(posts);
+});
+
+app.get("/stats/tags", async (req, res) =&gt; {    // the aggregation
+  const stats = await Post.aggregate([
+    { $match: { status: "published" } },
+    { $unwind: "$tags" },
+    { $group: { _id: "$tags", count: { $sum: 1 } } },
+    { $sort: { count: -1 } },
+  ]);
+  res.json(stats);
+});
+
+app.listen(3000, () =&gt; console.log("Blog API on :3000"));</code></pre>
+<h4>Step 5: add next</h4>
+<ul>
+<li>Auth with JWT, validation with Zod, an error handler.</li>
+<li>Comments collection + an endpoint to load a post's comments with pagination.</li>
+<li>Text search: <code>postSchema.index({ title: "text", body: "text" })</code> and <code>Post.find({ $text: { $search: q } })</code>.</li>
+</ul>
+<div class="note"><b>Remember:</b> in the interview, explain <b>why</b> you embedded tags but referenced authors and split out comments. That one sentence shows you understand MongoDB design.</div>
+</section>
+
+<section id="mongo-9">
+<h3>9. Quick Interview Answers</h3>
+<ul>
+<li><b>Document vs collection?</b> A document is one JSON-like record. A collection is a group of documents.</li>
+<li><b>What's inside an ObjectId?</b> A timestamp, a random value and a counter: 12 bytes, roughly sortable by creation time.</li>
+<li><b>Embed or reference?</b> Embed small data owned by one parent and read together. Reference shared or unbounded data.</li>
+<li><b>populate vs $lookup?</b> <code>populate</code> is Mongoose running a second query. <code>$lookup</code> is a join inside the database.</li>
+<li><b>How do you speed up a slow query?</b> <code>explain()</code>, then add the right (compound) index, and use projection and <code>lean()</code>.</li>
+<li><b>Does MongoDB support transactions?</b> Yes, multi-document since 4.0. Single-document writes are always atomic.</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ================= REDIS ================= -->
+<div class="panel" id="panel-redis" role="tabpanel" aria-labelledby="tab-redis">
+
+<section id="redis-1">
+<h3>1. What Makes Redis Different</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Redis</b> is an <b>in-memory key–value store</b>. Data lives in RAM, so reads and writes take well under a millisecond. Values aren't just strings. They can be lists, sets, hashes and sorted sets.</p>
+<p class="analogy">Your database is a warehouse: big and safe, but slow to walk to. Redis is the counter by the shop door. Small, but everything on it is within arm's reach.</p>
+</div>
+<ul>
+<li>Usually sits <b>next to</b> a main database (Postgres, MySQL, MongoDB), not instead of it.</li>
+<li>It runs each command <b>one at a time on a single main thread</b>, so every single command is atomic. Newer versions use extra threads for network I/O, but commands still run one by one.</li>
+<li>Every key can have an <b>expiry (TTL)</b>, which is perfect for caches and sessions.</li>
+<li>Talks a simple text protocol. Clients exist for every language (<code>ioredis</code> or <code>redis</code> for Node).</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "Redis is an in-memory key–value store. I use it next to the main database for caching, sessions, rate limiting and queues, because it's sub-millisecond and every key can expire."</p>
+</section>
+
+<section id="redis-2">
+<h3>2. Data Types</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Type</th><th>What it is</th><th>Example command</th><th>Used for</th></tr>
+<tr><td><b>String</b></td><td>Text, number or JSON</td><td><code>SET user:1 '{"name":"Asha"}' EX 60</code></td><td>Cache, counters (<code>INCR</code>)</td></tr>
+<tr><td><b>Hash</b></td><td>Field → value map</td><td><code>HSET user:1 name Asha city Delhi</code></td><td>Objects, sessions</td></tr>
+<tr><td><b>List</b></td><td>Ordered list</td><td><code>LPUSH feed:1 post9</code></td><td>Recent items, simple queues</td></tr>
+<tr><td><b>Set</b></td><td>Unique values, no order</td><td><code>SADD online u1 u2</code></td><td>Tags, "who's online", unique visitors</td></tr>
+<tr><td><b>Sorted set</b></td><td>Unique values with a score, kept sorted</td><td><code>ZADD board 980 asha</code></td><td>Leaderboards, rankings, time-ordered items</td></tr>
+<tr><td><b>Stream</b></td><td>Append-only log</td><td><code>XADD events * type signup</code></td><td>Event logs, message queues</td></tr>
+</table>
+</div>
+<p>There's also <b>pub/sub</b> (<code>PUBLISH</code>/<code>SUBSCRIBE</code>): send a message to everyone listening on a channel, e.g. to broadcast chat messages across several servers.</p>
+</section>
+
+<section id="redis-3">
+<h3>3. Expiry &amp; Persistence</h3>
+<ul>
+<li><b>TTL</b>: <code>SET key value EX 300</code> deletes the key after 5 minutes. <code>TTL key</code> shows the seconds left.</li>
+<li><b>Eviction</b>: when memory is full, Redis can remove keys by a policy, e.g. <code>allkeys-lru</code> (remove the least recently used). Good for a cache. For queues and sessions use <code>noeviction</code>.</li>
+<li><b>Persistence</b>: Redis is in memory, but it can save to disk:
+  <ul>
+  <li><b>RDB</b>: a snapshot every few minutes. Small and fast to restart, but you can lose the last few minutes.</li>
+  <li><b>AOF</b>: logs every write. Safer (lose about a second at most with the default setting), but bigger files.</li>
+  <li>Many setups use both.</li>
+  </ul>
+</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>"Redis is only a cache" is wrong (it can persist), but "Redis is my main database" is risky. Keep data you can't lose in a real database unless you've planned persistence and backups carefully.</p></div>
+</section>
+
+<section id="redis-4">
+<h3>4. What It's Used For</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Use</th><th>How</th></tr>
+<tr><td><b>Cache</b></td><td>Cache-aside: check Redis → on a miss, read the DB → save in Redis with a TTL</td></tr>
+<tr><td><b>Sessions</b></td><td>Session ID → user data, with a TTL. Every server can read it.</td></tr>
+<tr><td><b>Rate limiting</b></td><td><code>INCR</code> a counter per user per minute, with <code>EXPIRE</code></td></tr>
+<tr><td><b>Leaderboards</b></td><td>Sorted sets: <code>ZINCRBY</code>, <code>ZREVRANGE</code></td></tr>
+<tr><td><b>Job queues</b></td><td>Libraries like <b>BullMQ</b> store jobs in Redis</td></tr>
+<tr><td><b>Locks</b></td><td><code>SET lock:x me NX EX 30</code>: only one server gets it</td></tr>
+<tr><td><b>Real-time</b></td><td>Pub/sub for chat or live notifications across servers</td></tr>
+</table>
+</div>
+</section>
+
+<section id="redis-5">
+<h3>5. When Not to Use It</h3>
+<ul>
+<li>As the <b>only</b> store for important data (orders, payments) without careful persistence and backups.</li>
+<li>For data <b>bigger than your RAM</b>. Memory is expensive.</li>
+<li>For <b>complex queries</b>: no joins, no "find users where city = X and age &gt; 30" unless you build the index yourself.</li>
+<li>For huge single values (big files, large blobs).</li>
+</ul>
+<h4>Project ideas that suit Redis</h4>
+<ul>
+<li><b>Quiz or game leaderboard</b> (sorted sets).</li>
+<li><b>Caching layer</b> in front of a slow API or heavy DB query.</li>
+<li><b>Rate-limited public API</b>.</li>
+<li><b>Real-time counters</b>: page views, likes, online users.</li>
+<li><b>URL shortener</b>: short code → long URL, with click counts.</li>
+</ul>
+</section>
+
+<section id="redis-6">
+<h3>6. Build It: Cache, Rate Limiter &amp; Leaderboard</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Three small features you can add to any Express app in an afternoon. Together they show the main Redis ideas: TTL, atomic counters and sorted sets.</p>
+</div>
+<pre><code># run Redis locally
+docker run -d --name redis -p 6379:6379 redis:8
+npm i ioredis express</code></pre>
+<h4>1. Cache-aside with TTL and invalidation</h4>
+<pre><code>import Redis from "ioredis";
+export const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379");
+
+app.get("/products/:id", async (req, res) =&gt; {
+  const key = `product:${req.params.id}`;
+  const hit = await redis.get(key);
+  if (hit) return res.json(JSON.parse(hit));               // cache hit: no DB call
+
+  const product = await db.products.findById(req.params.id); // cache miss
+  if (!product) return res.status(404).end();
+  await redis.set(key, JSON.stringify(product), "EX", 300);  // keep for 5 minutes
+  res.json(product);
+});
+
+app.put("/products/:id", async (req, res) =&gt; {
+  const product = await db.products.update(req.params.id, req.body);
+  await redis.del(`product:${req.params.id}`);              // invalidate on write
+  res.json(product);
+});</code></pre>
+<h4>2. Rate limiter: 100 requests per minute per IP</h4>
+<pre><code>export async function rateLimit(req, res, next) {
+  const key = `rl:${req.ip}:${Math.floor(Date.now() / 60000)}`;  // one key per IP per minute
+  const count = await redis.incr(key);                           // atomic +1
+  if (count === 1) await redis.expire(key, 60);                  // first hit starts the window
+  if (count &gt; 100) return res.status(429).json({ error: "Too many requests" });
+  next();
+}</code></pre>
+<h4>3. Leaderboard with a sorted set</h4>
+<pre><code>app.post("/scores", async (req, res) =&gt; {
+  await redis.zincrby("leaderboard", req.body.points, req.body.player);  // add points
+  res.status(204).end();
+});
+
+app.get("/leaderboard", async (req, res) =&gt; {
+  const top = await redis.zrevrange("leaderboard", 0, 9, "WITHSCORES");  // top 10, highest first
+  // top = ["asha", "980", "ravi", "870", ...] → turn pairs into objects
+  const rows = [];
+  for (let i = 0; i &lt; top.length; i += 2) rows.push({ player: top[i], score: Number(top[i + 1]) });
+  res.json(rows);
+});</code></pre>
+<div class="note"><b>Remember:</b> name keys like <code>type:id:detail</code> (<code>product:42</code>, <code>rl:1.2.3.4:28911</code>). Always set a TTL on cache keys, so a missed invalidation fixes itself.</div>
+</section>
+
+<section id="redis-7">
+<h3>7. Quick Interview Answers</h3>
+<ul>
+<li><b>Why is Redis fast?</b> Data is in RAM, the data structures are simple, and commands run one at a time without lock overhead.</li>
+<li><b>Is Redis single-threaded?</b> Command execution is, so each command is atomic. Newer versions use extra threads for network I/O.</li>
+<li><b>RDB vs AOF?</b> RDB = periodic snapshots. AOF = log of every write. AOF loses less data.</li>
+<li><b>What is cache-aside?</b> The app checks the cache, reads the DB on a miss, then fills the cache with a TTL.</li>
+<li><b>How do you keep cache and DB in sync?</b> Delete the key on every write, plus a TTL as a safety net.</li>
+<li><b>Which data type for a leaderboard?</b> A sorted set.</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ================= OTHERS ================= -->
+<div class="panel" id="panel-others" role="tabpanel" aria-labelledby="tab-others">
+<p class="topic-intro">You don't need deep knowledge of these for most interviews. Know <b>what each one is</b>, the <b>one idea that makes it unique</b>, and <b>when you'd pick it</b>.</p>
+
+<section id="others-1">
+<h3>1. Cassandra</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>wide-column</b> database built for <b>massive write volumes</b> across many servers, with no single master. Every node is equal, so there's no single point of failure.</p>
+<p class="analogy">A chain of post offices with no head office. Any branch can accept a letter, and they copy it to each other.</p>
+</div>
+<ul>
+<li><b>Unique idea</b>: data is grouped by a <b>partition key</b>. You design one table per query, and you can only query efficiently by that key.</li>
+<li><b>Pick it when</b>: billions of writes, e.g. sensor readings, message history, activity logs.</li>
+<li><b>Avoid when</b>: you need joins, ad-hoc queries or strong transactions.</li>
+<li><b>Example project</b>: an IoT dashboard storing readings by <code>(deviceId, day)</code>.</li>
+</ul>
+</section>
+
+<section id="others-2">
+<h3>2. DynamoDB</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>AWS's <b>fully managed</b> key–value and document database. No servers to manage, and it scales automatically with predictable, fast responses.</p>
+</div>
+<ul>
+<li><b>Unique idea</b>: every item has a <b>partition key</b> (and an optional <b>sort key</b>). You must design around your <b>access patterns</b> first, often putting many entity types in one table ("single-table design").</li>
+<li>One item can be at most <b>400 KB</b>.</li>
+<li><b>Pick it when</b>: serverless apps on AWS (Lambda), carts, user sessions, high-traffic simple lookups.</li>
+<li><b>Avoid when</b>: you don't know your queries yet, or you need flexible reporting.</li>
+<li><b>Example project</b>: a serverless to-do or URL-shortener API with Lambda + API Gateway + DynamoDB.</li>
+</ul>
+</section>
+
+<section id="others-3">
+<h3>3. Firebase Firestore</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Google's managed <b>document database</b> that apps can talk to <b>directly from the browser or phone</b>, with <b>real-time updates</b> pushed to every connected user.</p>
+</div>
+<ul>
+<li><b>Unique idea</b>: no backend needed for simple apps. <b>Security rules</b> decide who can read or write each document.</li>
+<li><b>Pick it when</b>: mobile apps, prototypes, real-time features (chat, live dashboards) with a small team.</li>
+<li><b>Avoid when</b>: complex queries, heavy server-side logic, or costs at very high read volumes.</li>
+<li><b>Example project</b>: a real-time group chat or a shared to-do list app.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>The client talks to the database directly, so <b>security rules are your backend</b>. Leaving them open ("allow read, write: if true") exposes all data.</p></div>
+</section>
+
+<section id="others-4">
+<h3>4. Neo4j</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>graph database</b>: data is stored as <b>nodes</b> (people, products) and <b>relationships</b> (FOLLOWS, BOUGHT) between them. Following relationships is fast, even many steps deep.</p>
+<p class="analogy">A detective's pinboard: photos connected with strings. "Who knows someone who knows Ravi?" is just following strings.</p>
+</div>
+<pre><code>// Cypher: friends of friends of Asha
+MATCH (a:Person {name: "Asha"})-[:FRIEND]-&gt;()-[:FRIEND]-&gt;(fof)
+RETURN DISTINCT fof.name;</code></pre>
+<ul>
+<li><b>Pick it when</b>: social networks, recommendations ("people who bought this…"), fraud rings, access-control graphs.</li>
+<li><b>Example project</b>: a movie recommender based on what similar users liked.</li>
+</ul>
+</section>
+
+<section id="others-5">
+<h3>5. Elasticsearch / OpenSearch</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>search engine</b> that stores documents and builds an <b>inverted index</b>: for every word, a list of the documents that contain it. That makes full-text search with typo tolerance and relevance ranking fast.</p>
+<p class="analogy">The index at the back of a textbook: look up a word, get the page numbers.</p>
+</div>
+<ul>
+<li><b>Unique idea</b>: relevance scoring, fuzzy matching, filters and facets ("brand: X, price: 1k–5k").</li>
+<li><b>Not a primary database</b>: keep the truth in Postgres or MongoDB and <b>sync</b> data into the search index.</li>
+<li><b>Pick it when</b>: product search, site search, log analysis (the ELK stack).</li>
+<li><b>Example project</b>: e-commerce search with autocomplete and filters.</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ================= SQL VS NOSQL ================= -->
+<div class="panel" id="panel-pick" role="tabpanel" aria-labelledby="tab-pick">
+
+<section id="pick-1">
+<h3>1. Side by Side</h3>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>SQL (MySQL, PostgreSQL)</th><th>NoSQL (MongoDB, Redis, …)</th></tr>
+<tr><td>Data model</td><td>Tables with rows and columns</td><td>Documents, key–value, wide-column, graph</td></tr>
+<tr><td>Schema</td><td>Fixed, defined first</td><td>Flexible, enforced by the app</td></tr>
+<tr><td>Relationships</td><td>Foreign keys + JOINs</td><td>Embedding / denormalizing, limited joins</td></tr>
+<tr><td>Transactions</td><td>Strong ACID, multi-table, mature</td><td>Varies: single-record atomic always, multi-record in some</td></tr>
+<tr><td>Scaling</td><td>Mostly vertical + read replicas (sharding is harder)</td><td>Often built for horizontal scaling</td></tr>
+<tr><td>Consistency</td><td>Strong by default</td><td>Often tunable, eventual by default in some</td></tr>
+<tr><td>Query language</td><td>Standard SQL</td><td>Different for each database</td></tr>
+<tr><td>Best for</td><td>Payments, orders, inventory, reporting</td><td>Flexible content, caching, huge write volume, real-time</td></tr>
+</table>
+</div>
+</section>
+
+<section id="pick-2">
+<h3>2. How to Choose</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Start with SQL unless you have a clear reason not to. Most apps have related data that needs to stay correct. Reach for NoSQL when its specific strength matches your problem.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Choose SQL if…</th><th>Choose NoSQL if…</th></tr>
+<tr><td>Data is clearly related (users → orders → payments)</td><td>Data shapes vary a lot between records</td></tr>
+<tr><td>You need multi-row transactions (money, stock)</td><td>You need a very fast cache, sessions or counters (Redis)</td></tr>
+<tr><td>You'll run reports and ad-hoc queries</td><td>Write volume is enormous (logs, IoT → Cassandra)</td></tr>
+<tr><td>Correctness matters more than raw scale</td><td>You read whole objects at once and rarely join</td></tr>
+<tr><td>The schema is fairly stable</td><td>You need real-time sync to clients (Firestore)</td></tr>
+</table>
+</div>
+</section>
+
+<section id="pick-3">
+<h3>3. Using Both Together</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Real systems often use several databases, each for what it does best. This is called <b>polyglot persistence</b>.</p>
+</div>
+<div class="flow">E-commerce app
+
+  PostgreSQL     → users, orders, payments, stock        (the source of truth, ACID)
+  Redis          → cart, sessions, cached product pages, rate limits
+  Elasticsearch  → product search with filters           (synced from PostgreSQL)
+  MongoDB        → reviews or product attributes that vary a lot (optional)
+
+  Write an order:  PostgreSQL transaction → then clear Redis cache → queue a job to update search</div>
+<div class="lc-box trap"><span class="lc-label">Trap</span><p>Every extra database is more to run, back up and keep in sync. Add one only when it solves a real problem you have now.</p></div>
+</section>
+
+<section id="pick-4">
+<h3>4. Trick Questions</h3>
+<ul>
+<li><b>"Is NoSQL faster than SQL?"</b> Not by itself. Each is fast for the queries it was designed for. A key lookup in Redis is faster than anything on disk, but a complex report is easier and often faster in SQL.</li>
+<li><b>"Can MongoDB do transactions?"</b> Yes. Multi-document ACID transactions since 4.0, and single-document writes are always atomic.</li>
+<li><b>"Is NoSQL really schemaless?"</b> The database may not enforce one, but your app always assumes a shape. Validate it (Mongoose, JSON Schema).</li>
+<li><b>"Can SQL scale?"</b> Yes: bigger machines, read replicas, partitioning, and sharding tools. Many huge companies run on MySQL and PostgreSQL.</li>
+<li><b>"Does NoSQL mean no relations?"</b> No. Relations are handled by embedding or references instead of foreign keys.</li>
+<li><b>"PostgreSQL has JSON. Do I still need MongoDB?"</b> Often not. <code>JSONB</code> covers many flexible-data needs inside a relational database. See <a href="relational-databases.html">Relational notes</a>.</li>
+</ul>
+<p class="tip"><b>Interview line:</b> "I'd use PostgreSQL as the source of truth for related, transactional data, add Redis for caching and sessions, and use a document database only where data shapes really vary. The choice follows the access pattern."</p>
+</section>
+
+</div>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

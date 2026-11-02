@@ -76,6 +76,7 @@
   <h2>Craft</h2>
   <nav>
     <a href="#s32">32 · Performance</a>
+    <a href="#optimize">★ Optimization Checklist</a>
     <a href="#s33">33 · Accessibility</a>
     <a href="#s34">34 · Security</a>
     <a href="#s35">35 · Testing</a>
@@ -1236,6 +1237,109 @@ async function processAll(items) {
 <li>Batch DOM reads and writes; prefer <code>IntersectionObserver</code> over scroll math.</li>
 </ul>
 <div class="note"><b>Measure before optimising.</b> Lighthouse for a lab score, the Performance panel for long tasks, the Network panel for waterfalls, and real-user (field) data for what users actually get. An optimisation you can't measure is a guess.</div>
+</section>
+
+<section id="optimize">
+<h3>Frontend Optimization (Simple Checklist)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Frontend optimization means the page <b>shows up fast</b>, <b>reacts instantly</b> when you click or type, and <b>doesn't jump around</b> while loading. Most of it comes down to three ideas: <b>send less</b>, <b>send it later</b> (only when needed), and <b>do less work</b> in the browser.</p>
+<p class="analogy">Think of moving into a new flat. You carry the bed and kettle in first (what you need tonight), and the boxes of books can come next week (lazy loading). You don't carry furniture you'll never use (unused JavaScript). And you don't rearrange the whole room every time you add one chair (re-rendering everything).</p>
+</div>
+
+<h4>1. Load less JavaScript and CSS (the biggest win)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Way</th><th>What it means</th></tr>
+<tr><td><b>Code splitting</b></td><td>Split the app into chunks per page, so users download only the page they open.</td></tr>
+<tr><td><b>Lazy loading</b></td><td>Load heavy parts (charts, editors, modals) only when they're needed.</td></tr>
+<tr><td><b>Tree shaking</b></td><td>The bundler removes code you never import. Import only what you use: <code>import { debounce } from "lodash-es"</code>, not the whole library.</td></tr>
+<tr><td><b>Remove heavy libraries</b></td><td>moment → date-fns or <code>Intl</code>, lodash → native methods. Check sizes with a bundle analyzer.</td></tr>
+<tr><td><b>Minify + compress</b></td><td>Build tools minify. The server or CDN sends Brotli/gzip.</td></tr>
+<tr><td><b><code>defer</code> scripts</b></td><td>Scripts load without blocking the page from showing.</td></tr>
+</table>
+</div>
+<pre><code>// React: load the chart only when this component is first shown
+import { lazy, Suspense } from "react";
+const SalesChart = lazy(() =&gt; import("./SalesChart"));
+
+export function Dashboard() {
+  return (
+    &lt;Suspense fallback={&lt;p&gt;Loading chart…&lt;/p&gt;}&gt;
+      &lt;SalesChart /&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+
+<h4>2. Images and fonts (often most of the page weight)</h4>
+<ul>
+<li>Use <b>modern formats</b> (WebP, AVIF). They're often 30–50% smaller than JPEG/PNG.</li>
+<li>Serve the <b>right size</b>: don't send a 4000px photo for a 300px box. Use <code>srcset</code>, or <code>next/image</code> in Next.js.</li>
+<li><b>Lazy-load</b> images below the fold: <code>&lt;img loading="lazy"&gt;</code>. But <b>don't</b> lazy-load the main hero image. Preload that one instead.</li>
+<li>Always set <code>width</code> and <code>height</code> (or <code>aspect-ratio</code>) so the layout doesn't jump.</li>
+<li>Fonts: use few weights, <code>font-display: swap</code>, self-host or preload the main font.</li>
+</ul>
+
+<h4>3. Show content sooner</h4>
+<ul>
+<li><b>Server rendering / static pages</b> (SSR, SSG with Next.js) send ready HTML, so users see content before the JavaScript finishes loading.</li>
+<li><b>Cache static files</b>: hashed file names (<code>app.9f2c.js</code>) plus a long cache time, served from a <b>CDN</b>.</li>
+<li><code>&lt;link rel="preconnect"&gt;</code> to your API or font server, and <code>&lt;link rel="preload"&gt;</code> for the hero image.</li>
+<li>Show <b>skeletons</b> while data loads, so the page feels fast even while it's waiting.</li>
+</ul>
+
+<h4>4. Keep the page smooth (runtime)</h4>
+<pre><code>// Debounce: search runs once, 300 ms after the user stops typing (not on every key)
+function debounce(fn, ms) {
+  let t;
+  return (...args) =&gt; { clearTimeout(t); t = setTimeout(() =&gt; fn(...args), ms); };
+}
+input.addEventListener("input", debounce(e =&gt; search(e.target.value), 300));</code></pre>
+<ul>
+<li><b>Debounce</b> search and resize. <b>Throttle</b> scroll and mousemove.</li>
+<li><b>Virtualize long lists</b>: render only the ~20 rows on screen, not all 10,000 (react-window, TanStack Virtual).</li>
+<li>Animate only <code>transform</code> and <code>opacity</code>. Animating <code>width</code>, <code>top</code> or <code>margin</code> makes the browser recalculate the layout every frame.</li>
+<li>Avoid <b>layout thrashing</b>: don't read (<code>offsetHeight</code>) and write (<code>style.height</code>) the DOM over and over in a loop. Read everything first, then write.</li>
+<li>Move heavy calculations off the main thread with a <b>Web Worker</b>.</li>
+</ul>
+
+<h4>5. React-specific</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Way</th><th>When it helps</th></tr>
+<tr><td><b>Keep state close</b> to where it's used</td><td>A change re-renders only that small part, not the whole page.</td></tr>
+<tr><td><b>Stable <code>key</code></b> on list items (an id, not the index)</td><td>React reuses rows instead of rebuilding them.</td></tr>
+<tr><td><b><code>React.memo</code></b></td><td>A child that gets the same props often but is expensive to render.</td></tr>
+<tr><td><b><code>useMemo</code> / <code>useCallback</code></b></td><td>Expensive calculations, or functions passed to memoized children. Not on everything.</td></tr>
+<tr><td><b>React Compiler</b></td><td>Newer React setups can memoize automatically, so you write fewer manual <code>useMemo</code>s.</td></tr>
+<tr><td><b>Don't store derived data in state</b></td><td>Calculate <code>total</code> from <code>items</code> during render instead of syncing it with an effect.</td></tr>
+</table>
+</div>
+
+<h4>6. Data fetching</h4>
+<ul>
+<li><b>Cache API data</b> with TanStack Query or SWR: no repeat requests when you come back to a page.</li>
+<li><b>Paginate or infinite-scroll</b>: never load thousands of items at once.</li>
+<li><b>Fetch in parallel</b>, not in a waterfall (parent loads, then child starts loading).</li>
+<li><b>Cancel stale requests</b> with <code>AbortController</code> when the user types again.</li>
+<li><b>Optimistic UI</b>: update the screen at once, then confirm with the server. It feels instant.</li>
+<li><b>Prefetch</b> the next page on hover. Next.js <code>&lt;Link&gt;</code> does this for you.</li>
+</ul>
+
+<h4>7. Measure it</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Tool</th><th>Use it for</th></tr>
+<tr><td><b>Lighthouse</b> (Chrome DevTools)</td><td>A quick score plus a to-do list</td></tr>
+<tr><td><b>Core Web Vitals</b>: LCP, INP, CLS</td><td>Load speed (under 2.5 s), click response (under 200 ms), layout jumps (under 0.1). See topic 32.</td></tr>
+<tr><td><b>Network tab</b></td><td>Big files, too many requests, slow API calls</td></tr>
+<tr><td><b>Performance tab</b></td><td>Long tasks that freeze the page</td></tr>
+<tr><td><b>React DevTools Profiler</b></td><td>Which components re-render, and how long they take</td></tr>
+<tr><td><b>Bundle analyzer</b></td><td>Which libraries make your JavaScript big</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> <b>send less → load later → do less work → measure</b>. Shipping less JavaScript and optimising images usually beats any clever trick.</div>
+<p class="tip"><b>Interview line:</b> "I start with Lighthouse and the Web Vitals to see what's slow. For loading I code-split by route, lazy-load heavy components, optimise images (WebP/AVIF, the right size, lazy below the fold) and cache static files on a CDN. For runtime I debounce inputs, virtualize long lists and only animate transform and opacity. In React I keep state local, use stable keys, and add memo where the profiler shows wasted renders. Data is cached and paginated with TanStack Query."</p>
 </section>
 
 <section id="s33">

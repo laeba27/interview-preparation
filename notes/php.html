@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP — Easy Notes</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Foundations</h2>
+  <nav>
+    <a href="#s1">1 · What PHP Is</a>
+    <a href="#s2">2 · How PHP Runs</a>
+    <a href="#s3">3 · Syntax Basics</a>
+    <a href="#s4">4 · Types &amp; Comparisons</a>
+    <a href="#s5">5 · Strings</a>
+    <a href="#s6">6 · Arrays</a>
+    <a href="#s7">7 · Control Flow &amp; match</a>
+    <a href="#s8">8 · Functions</a>
+  </nav>
+  <h2>OOP</h2>
+  <nav>
+    <a href="#s9">9 · Classes &amp; Objects</a>
+    <a href="#s10">10 · Inheritance, Interfaces, Traits</a>
+    <a href="#s11">11 · Enums &amp; Modern OOP</a>
+    <a href="#s12">12 · Namespaces &amp; Autoloading</a>
+    <a href="#s13">13 · Magic Methods</a>
+    <a href="#s14">14 · Errors &amp; Exceptions</a>
+  </nav>
+  <h2>PHP on the Web</h2>
+  <nav>
+    <a href="#s15">15 · Requests &amp; Superglobals</a>
+    <a href="#s16">16 · Forms &amp; Validation</a>
+    <a href="#s17">17 · Sessions &amp; Cookies</a>
+    <a href="#s18">18 · File Uploads</a>
+    <a href="#s19">19 · Databases with PDO</a>
+    <a href="#s20">20 · Security</a>
+  </nav>
+  <h2>Ecosystem</h2>
+  <nav>
+    <a href="#s21">21 · Composer &amp; PSR Standards</a>
+    <a href="#s22">22 · Laravel Basics</a>
+    <a href="#s23">23 · Symfony &amp; Other Choices</a>
+    <a href="#s24">24 · Building a REST API</a>
+  </nav>
+  <h2>Production</h2>
+  <nav>
+    <a href="#s25">25 · Testing</a>
+    <a href="#s26">26 · Performance</a>
+    <a href="#s27">27 · Long-running Runtimes</a>
+    <a href="#s28">28 · Deployment</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#rev">Quick Revision</a>
+    <a href="#road">Learning Path</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>PHP</span></li><li><span aria-current="page">Easy Notes</span></li></ol></nav>
+<header class="top">
+  <h1>PHP — Easy Notes</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="../interview-questions/php.html">Interview Q&amp;A</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">PHP from the first line to a deployed app, in simple words. Every topic has a plain explanation, an everyday example, and small code samples with the output shown in comments. Written for modern PHP 8.x.</p>
+
+<!-- ================= FOUNDATIONS ================= -->
+<div class="part">Part 1 — Foundations</div>
+
+<section id="s1">
+<h3>1. What PHP Is</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>PHP</b> is a programming language made for the <b>web</b>. It runs on the <b>server</b>, builds a web page or JSON answer, and sends it to the browser. The browser never sees your PHP code, only the result.</p>
+<p class="analogy">Think of a pizza shop. You order at the counter (the browser sends a request). The cook in the back (PHP) makes your pizza fresh from the recipe (your code). You only get the pizza (HTML or JSON). You never see the recipe.</p>
+</div>
+<h4>Key points</h4>
+<ul>
+<li>PHP is <b>server-side</b>: it runs on your server, not in the user's browser.</li>
+<li>It powers a huge part of the web: WordPress, Wikipedia, Facebook's early years, and many shops and SaaS apps built with <b>Laravel</b> and <b>Symfony</b>.</li>
+<li>Modern PHP (version 8 and later) is fast, has <b>types</b>, <b>classes</b>, <b>enums</b> and good tools. It is very different from old PHP 5 code you may see in tutorials.</li>
+<li>PHP is <b>interpreted</b>: you don't compile it yourself. PHP turns your code into bytecode and runs it. <b>OPcache</b> keeps that bytecode in memory so the next request is faster.</li>
+<li>Releases come once a year, in November. PHP 8.5 came out in November 2025.</li>
+</ul>
+<h4>What each PHP 8 version added (the famous parts)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Version</th><th>Big additions</th></tr>
+<tr><td>8.0</td><td><code>match</code>, named arguments, nullsafe <code>?-&gt;</code>, constructor promotion, union types, attributes, <code>str_contains()</code>, JIT</td></tr>
+<tr><td>8.1</td><td>Enums, readonly properties, fibers, <code>never</code> return type, first-class callables <code>strlen(...)</code></td></tr>
+<tr><td>8.2</td><td>Readonly classes, dynamic properties deprecated</td></tr>
+<tr><td>8.3</td><td>Typed class constants, <code>#[\Override]</code>, <code>json_validate()</code></td></tr>
+<tr><td>8.4</td><td>Property hooks, asymmetric visibility, <code>array_find()</code>, <code>new Foo()-&gt;bar()</code> without extra brackets</td></tr>
+<tr><td>8.5</td><td>Pipe operator <code>|&gt;</code>, <code>array_first()</code> and <code>array_last()</code></td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> PHP's job is simple: take a request, run some code, send back a response. Everything else on this page is detail on top of that.</div>
+</section>
+
+<section id="s2">
+<h3>2. How PHP Runs</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>web server</b> (Nginx or Apache) receives the request. It passes PHP requests to <b>PHP-FPM</b>, a pool of PHP worker processes. One worker runs your script from the top, builds the response, and then <b>forgets everything</b>. The next request starts fresh.</p>
+<p class="analogy">It's like a whiteboard in a classroom. Each lesson (request) starts with a clean board. The teacher writes, explains, then wipes it clean. Nothing from the last lesson is left over, so one class can never mess up the next.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 200" role="img" aria-label="The browser sends a request to Nginx. Nginx passes it to PHP-FPM, which picks a free worker. The worker runs index.php, which may query the database. The response goes back through Nginx to the browser. After the request, the worker's memory is cleared.">
+  <rect class="d-box-accent" x="10" y="50" width="110" height="56" rx="8"/>
+  <text class="d-accent-text" x="65" y="76" text-anchor="middle">Browser</text>
+  <text class="d-sub" x="65" y="94" text-anchor="middle">request</text>
+
+  <rect class="d-box" x="160" y="50" width="110" height="56" rx="8"/>
+  <text class="d-label" x="215" y="76" text-anchor="middle">Nginx</text>
+  <text class="d-sub" x="215" y="94" text-anchor="middle">web server</text>
+
+  <rect class="d-fill-accent" x="310" y="40" width="160" height="76" rx="8"/>
+  <rect class="d-box-accent" x="310" y="40" width="160" height="76" rx="8"/>
+  <text class="d-accent-text" x="390" y="64" text-anchor="middle">PHP-FPM</text>
+  <text class="d-sub" x="390" y="84" text-anchor="middle">pool of workers</text>
+  <text class="d-sub" x="390" y="102" text-anchor="middle">one runs index.php</text>
+
+  <rect class="d-box" x="510" y="50" width="120" height="56" rx="8"/>
+  <text class="d-label" x="570" y="76" text-anchor="middle">Database</text>
+  <text class="d-sub" x="570" y="94" text-anchor="middle">MySQL / Postgres</text>
+
+  <path class="d-line-accent" d="M120 70 H154"/><path class="d-arrow-accent" d="M160 70 l-9 -4.5 v9 z"/>
+  <path class="d-line-accent" d="M270 70 H304"/><path class="d-arrow-accent" d="M310 70 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M470 70 H504"/><path class="d-arrow" d="M510 70 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M510 92 H476"/><path class="d-arrow" d="M470 92 l9 -4.5 v9 z"/>
+  <path class="d-line" d="M310 92 H276"/><path class="d-arrow" d="M270 92 l9 -4.5 v9 z"/>
+  <path class="d-line" d="M160 92 H126"/><path class="d-arrow" d="M120 92 l9 -4.5 v9 z"/>
+
+  <text class="d-label" x="320" y="152" text-anchor="middle">Request in → run the script → response out → memory wiped</text>
+  <text class="d-sub" x="320" y="174" text-anchor="middle">This is called "shared-nothing": requests never share variables.</text>
+</svg>
+<figcaption>The classic PHP setup. Each request gets a clean start, so one user's data can't leak into another's request.</figcaption>
+</figure>
+<h4>Key points</h4>
+<ul>
+<li><b>Shared-nothing</b>: variables live only for one request. To remember something between requests, use a <b>session</b>, a <b>database</b> or a <b>cache</b> like Redis.</li>
+<li><b>PHP-FPM</b> (FastCGI Process Manager) keeps a fixed number of workers ready. If all are busy, new requests wait in a queue.</li>
+<li>Because nothing is shared, a crash or memory leak in one request doesn't hurt the others. That's a big reason PHP is easy to run.</li>
+<li>Other ways to run PHP: Apache with <code>mod_php</code> (older), the <b>CLI</b> (<code>php script.php</code>) for scripts and cron jobs, and long-running servers like <b>FrankenPHP</b> (topic 27).</li>
+<li>For local practice: <code>php -S localhost:8000</code> starts a tiny built-in server. Never use it in production.</li>
+</ul>
+<div class="note"><b>Remember:</b> every PHP request starts from zero. Load config, connect to the DB, do the work, reply, forget.</div>
+</section>
+
+<section id="s3">
+<h3>3. Syntax Basics</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>PHP code lives between <code>&lt;?php</code> tags. Variables start with a <code>$</code>. Every statement ends with a semicolon. <code>echo</code> prints something.</p>
+<p class="analogy">The <code>$</code> sign is like a name tag on a box. <code>$price</code> is a box with the label "price". You can put a value in it and read it back later.</p>
+</div>
+<pre><code>&lt;?php
+declare(strict_types=1);          // be strict about types in this file (recommended)
+
+$name = "Asha";                   // a variable
+$age = 25;
+const SITE = "Notely";            // a constant: can't change
+
+echo "Hello, $name!\n";           // Hello, Asha!
+echo "Next year you'll be " . ($age + 1) . "\n";   // Next year you'll be 26
+print_r([1, 2, 3]);               // prints an array in a readable way
+var_dump($age);                   // int(25)  ← type and value, great for debugging
+
+// This is a comment
+# This is also a comment
+/* This is a
+   multi-line comment */</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>A file with only PHP code should start with <code>&lt;?php</code> and <b>leave out</b> the closing <code>?&gt;</code>. That stops stray spaces from being sent to the browser by accident.</li>
+<li><code>declare(strict_types=1);</code> must be the very first statement. With it, passing <code>"5"</code> to a function that wants an <code>int</code> is an error instead of a silent conversion.</li>
+<li><code>.</code> joins strings. <code>+</code> is only for numbers.</li>
+<li>Variable names are case-sensitive: <code>$name</code> and <code>$Name</code> are different. Function names are not.</li>
+<li><code>var_dump()</code> shows type + value. <code>print_r()</code> is shorter. <code>dd()</code> in Laravel means "dump and die".</li>
+</ul>
+<div class="note"><b>Remember:</b> start every file with <code>&lt;?php</code> and <code>declare(strict_types=1);</code>. It catches many bugs early.</div>
+</section>
+
+<section id="s4">
+<h3>4. Types &amp; Comparisons</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>PHP has types like <code>int</code>, <code>float</code>, <code>string</code>, <code>bool</code>, <code>array</code>, <code>null</code> and objects. PHP sometimes <b>converts</b> one type to another for you. This is called <b>type juggling</b>. It's handy, but it causes surprises, so use strict comparisons.</p>
+<p class="analogy"><code>==</code> is a relaxed security guard: "that looks like a ticket, come in". <code>===</code> is a strict guard: it checks the ticket <b>and</b> that it's really the right kind of ticket.</p>
+</div>
+<pre><code>&lt;?php
+var_dump(1 == "1");      // bool(true)   loose: "1" is turned into 1
+var_dump(1 === "1");     // bool(false)  strict: int vs string
+var_dump(0 == "a");      // bool(false)  (it was TRUE before PHP 8!)
+var_dump("10" == "1e1"); // bool(true)   both look like the number 10
+var_dump(null == false); // bool(true)
+var_dump(null === false);// bool(false)
+
+// Type declarations: say what goes in and what comes out
+function add(int $a, int $b): int {
+    return $a + $b;
+}
+echo add(2, 3);          // 5
+// add("2", 3);          // TypeError with strict_types=1
+
+function findUser(int $id): ?string {      // ?string = string OR null
+    return $id === 1 ? "Asha" : null;
+}
+
+function show(int|string $value): void {   // union type: int OR string
+    echo $value;
+}</code></pre>
+<h4>Common types</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Type</th><th>Example</th><th>Note</th></tr>
+<tr><td><code>int</code></td><td><code>42</code></td><td>Whole numbers</td></tr>
+<tr><td><code>float</code></td><td><code>3.14</code></td><td>Decimals. Don't use for money: use whole cents (int).</td></tr>
+<tr><td><code>string</code></td><td><code>"hi"</code></td><td>Text (really bytes)</td></tr>
+<tr><td><code>bool</code></td><td><code>true</code></td><td></td></tr>
+<tr><td><code>array</code></td><td><code>[1, 2]</code></td><td>List or key → value map</td></tr>
+<tr><td><code>null</code></td><td><code>null</code></td><td>"No value"</td></tr>
+<tr><td><code>?T</code></td><td><code>?int</code></td><td>T or null</td></tr>
+<tr><td><code>A|B</code></td><td><code>int|string</code></td><td>Union type</td></tr>
+<tr><td><code>mixed</code>, <code>void</code>, <code>never</code></td><td></td><td>Anything / returns nothing / never returns (always throws or exits)</td></tr>
+</table>
+</div>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p><code>in_array("1e1", ["10"])</code> is <b>true</b> because it uses loose comparison. Pass <code>true</code> as the third argument to make it strict: <code>in_array($x, $list, true)</code>.</p></div>
+<div class="note"><b>Remember:</b> use <code>===</code> and <code>!==</code> by default. Use type declarations on every function.</div>
+</section>
+
+<section id="s5">
+<h3>5. Strings</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A string is text. <b>Double quotes</b> replace variables inside them with their values. <b>Single quotes</b> keep the text exactly as written.</p>
+<p class="analogy">Double quotes are a form letter: "Dear <i>[name]</i>" gets filled in. Single quotes are a photocopy: whatever is written is exactly what you get.</p>
+</div>
+<pre><code>&lt;?php
+$name = "Asha";
+$user = ['city' =&gt; 'Pune'];
+
+echo "Hi $name";                 // Hi Asha
+echo 'Hi $name';                 // Hi $name   (no replacement)
+echo "City: {$user['city']}";    // City: Pune  (use { } for arrays and objects)
+
+// Heredoc: long text WITH variables. Nowdoc (quotes around the label): no variables.
+$html = &lt;&lt;&lt;HTML
+    &lt;h1&gt;Welcome, $name&lt;/h1&gt;
+    &lt;p&gt;Have a nice day.&lt;/p&gt;
+    HTML;
+
+// Useful functions
+echo strlen("hello");                        // 5
+echo strtoupper("hi");                       // HI
+echo str_contains("hello world", "world");   // 1 (true)
+echo str_starts_with("photo.jpg", "photo");  // 1 (true)
+echo trim("  hi  ");                         // hi
+echo str_replace("cat", "dog", "my cat");    // my dog
+print_r(explode(",", "a,b,c"));              // [a, b, c]
+echo implode(" - ", ["a", "b"]);             // a - b
+echo sprintf("%s has %d notes", "Asha", 3);  // Asha has 3 notes
+echo number_format(1234567.891, 2);          // 1,234,567.89
+
+// Non-English text: use mb_ functions
+echo strlen("héllo");         // 6  ← counts BYTES (é is 2 bytes)
+echo mb_strlen("héllo");      // 5  ← counts characters
+echo mb_strtoupper("héllo");  // HÉLLO</code></pre>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p>Normal string functions count <b>bytes</b>, not letters. For names, Hindi, emoji or any non-English text, use the <code>mb_</code> versions (<code>mb_strlen</code>, <code>mb_substr</code>, <code>mb_strtolower</code>).</p></div>
+<div class="note"><b>Remember:</b> single quotes = text as-is. Double quotes = variables filled in. <code>.</code> joins strings.</div>
+</section>
+
+<section id="s6">
+<h3>6. Arrays</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An array holds many values. It can be a <b>list</b> (keys 0, 1, 2…) or a <b>map</b> with your own keys (<code>'name' =&gt; 'Asha'</code>). In PHP, one array type does both jobs.</p>
+<p class="analogy">A list is a row of numbered lockers: locker 0, locker 1, locker 2. An associative array is a cupboard with labelled drawers: "socks", "shirts", "keys".</p>
+</div>
+<pre><code>&lt;?php
+$fruits = ["apple", "banana", "mango"];          // list
+$user = ["name" =&gt; "Asha", "age" =&gt; 25];          // associative array (map)
+
+echo $fruits[1];          // banana
+echo $user["name"];       // Asha
+$fruits[] = "kiwi";       // add to the end
+echo count($fruits);      // 4
+
+foreach ($user as $key =&gt; $value) {
+    echo "$key: $value\n";       // name: Asha   then   age: 25
+}
+
+// Transform, filter, total
+$prices = [100, 250, 40];
+$withTax = array_map(fn($p) =&gt; $p * 1.18, $prices);         // [118, 295, 47.2]
+$cheap   = array_filter($prices, fn($p) =&gt; $p &lt; 200);       // [0 =&gt; 100, 2 =&gt; 40]  keys kept!
+$cheap   = array_values($cheap);                            // [100, 40]  re-numbered
+$total   = array_reduce($prices, fn($sum, $p) =&gt; $sum + $p, 0);   // 390
+$first   = array_find($prices, fn($p) =&gt; $p &gt; 200);         // 250  (PHP 8.4)
+
+// Destructuring: unpack into variables
+[$a, $b] = [1, 2];                          // $a = 1, $b = 2
+["name" =&gt; $n, "age" =&gt; $g] = $user;        // $n = "Asha", $g = 25
+
+// Spread: join arrays
+$all = [...$fruits, ...["grape"]];
+
+// Check and sort
+var_dump(isset($user["email"]));            // bool(false)
+var_dump(in_array("mango", $fruits, true)); // bool(true)
+sort($prices);                              // sorts in place: [40, 100, 250]
+usort($people, fn($x, $y) =&gt; $x["age"] &lt;=&gt; $y["age"]);   // sort by a field</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Arrays are <b>copied</b> when you assign them to another variable or pass them to a function. Changing the copy doesn't change the original. (Objects are different, see topic 9.)</li>
+<li><code>array_filter</code> keeps the <b>original keys</b>. Wrap it in <code>array_values()</code> to get a clean list for JSON.</li>
+<li><code>isset($a['k'])</code> is false if the value is <code>null</code>. <code>array_key_exists('k', $a)</code> checks only whether the key is there.</li>
+</ul>
+<div class="note"><b>Remember:</b> <code>array_map</code> transforms, <code>array_filter</code> keeps some, <code>array_reduce</code> combines into one value.</div>
+</section>
+
+<section id="s7">
+<h3>7. Control Flow &amp; match</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Control flow decides <b>which code runs</b>: <code>if</code>, loops, <code>switch</code> and the newer <code>match</code>. PHP also has handy short operators for "use this, or else that" and for safely reading from something that might be null.</p>
+<p class="analogy"><code>match</code> is like a vending machine: you press exactly one button and get exactly one item. <code>switch</code> is an older machine that sometimes drops the next item too if you forget <code>break</code>.</p>
+</div>
+<pre><code>&lt;?php
+$status = 404;
+
+// match: strict (===), returns a value, no break needed
+$message = match ($status) {
+    200, 201 =&gt; "OK",
+    404      =&gt; "Not found",
+    500      =&gt; "Server error",
+    default  =&gt; "Unknown",
+};
+echo $message;                    // Not found
+
+// match(true) for ranges
+$grade = match (true) {
+    $score &gt;= 90 =&gt; "A",
+    $score &gt;= 75 =&gt; "B",
+    default      =&gt; "C",
+};
+
+// ?? (null coalescing): use the left side unless it's null or missing
+$page = $_GET["page"] ?? 1;       // 1 if ?page= is not in the URL
+$config["theme"] ??= "light";     // set only if not set yet
+
+// ?-&gt; (nullsafe): stop and return null instead of crashing
+$city = $user?-&gt;getAddress()?-&gt;city;    // null if user or address is null
+
+// &lt;=&gt; (spaceship): -1, 0 or 1. Perfect for sorting
+echo 1 &lt;=&gt; 2;    // -1
+echo 2 &lt;=&gt; 2;    // 0
+echo 3 &lt;=&gt; 2;    // 1
+
+// Loops
+for ($i = 1; $i &lt;= 3; $i++) { echo $i; }       // 123
+while ($row = $stmt-&gt;fetch()) { /* ... */ }
+foreach ($items as $i =&gt; $item) { /* ... */ }</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th></th><th><code>switch</code></th><th><code>match</code> (PHP 8.0+)</th></tr>
+<tr><td>Comparison</td><td>Loose <code>==</code></td><td>Strict <code>===</code></td></tr>
+<tr><td>Returns a value</td><td>No</td><td>Yes</td></tr>
+<tr><td>Falls through without <code>break</code></td><td>Yes (common bug)</td><td>No</td></tr>
+<tr><td>No case matches</td><td>Nothing happens</td><td>Throws <code>UnhandledMatchError</code></td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> prefer <code>match</code> over <code>switch</code>. Use <code>??</code> for defaults and <code>?-&gt;</code> when something might be null.</div>
+</section>
+
+<section id="s8">
+<h3>8. Functions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A function is a named, reusable block of code. You give it inputs (<b>parameters</b>) and it can give back an output (<b>return value</b>). PHP functions can have default values, named arguments, any number of arguments, and can be stored in variables.</p>
+<p class="analogy">A function is a recipe card. "Make tea (sugar: 1 spoon, milk: yes)". You can reuse the card any time and change only the parts you care about.</p>
+</div>
+<pre><code>&lt;?php
+// Defaults and named arguments
+function makeTea(int $sugar = 1, bool $milk = true, string $size = "small"): string {
+    return "$size tea, $sugar sugar" . ($milk ? ", with milk" : "");
+}
+echo makeTea();                          // small tea, 1 sugar, with milk
+echo makeTea(size: "large", milk: false);// large tea, 1 sugar   ← skip the ones you don't need
+
+// Variadic: any number of arguments
+function sum(int ...$nums): int {
+    return array_sum($nums);
+}
+echo sum(1, 2, 3);                       // 6
+echo sum(...[4, 5]);                     // 9   ← spread an array into arguments
+
+// Closures (anonymous functions). `use` copies outside variables in.
+$tax = 0.18;
+$addTax = function (float $price) use ($tax): float {
+    return $price * (1 + $tax);
+};
+echo $addTax(100);                       // 118
+
+// Arrow functions: short, and they see outside variables automatically
+$addTax = fn(float $price): float =&gt; $price * (1 + $tax);
+
+// First-class callable: turn a function into a value
+$upper = strtoupper(...);
+echo $upper("hi");                       // HI
+
+// Pipe operator (PHP 8.5): pass a value through functions, left to right
+$slug = "  Hello World  " |&gt; trim(...) |&gt; strtolower(...);   // "hello world"
+
+// Pass by reference: &amp; lets the function change the caller's variable
+function addItem(array &amp;$cart, string $item): void {
+    $cart[] = $item;
+}
+$cart = [];
+addItem($cart, "pen");
+print_r($cart);                          // [0 =&gt; pen]</code></pre>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p>A normal closure's <code>use ($x)</code> copies the value <b>at the moment the closure is created</b>. Later changes to <code>$x</code> outside aren't seen. Use <code>use (&amp;$x)</code> if you really need the live variable.</p></div>
+<div class="note"><b>Remember:</b> type every parameter and return value. Use named arguments when a function has many options.</div>
+</section>
+
+<!-- ================= OOP ================= -->
+<div class="part">Part 2 — Object-Oriented PHP</div>
+
+<section id="s9">
+<h3>9. Classes &amp; Objects</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>class</b> is a blueprint. An <b>object</b> is one thing built from that blueprint. A class groups <b>data</b> (properties) and <b>actions</b> (methods) that belong together.</p>
+<p class="analogy">A class is the design of a car. Each object is one real car built from that design: same shape, but each has its own colour and its own fuel level.</p>
+</div>
+<pre><code>&lt;?php
+class BankAccount
+{
+    private static int $count = 0;                    // shared by ALL accounts
+
+    // Constructor promotion (PHP 8.0): declares AND sets the properties in one go
+    public function __construct(
+        public readonly string $owner,               // readonly: set once, never changed
+        private int $balance = 0,                    // private: only this class can touch it
+    ) {
+        self::$count++;
+    }
+
+    public function deposit(int $amount): void
+    {
+        if ($amount &lt;= 0) {
+            throw new InvalidArgumentException("Amount must be positive");
+        }
+        $this-&gt;balance += $amount;                   // $this = "the current object"
+    }
+
+    public function balance(): int
+    {
+        return $this-&gt;balance;
+    }
+
+    public static function count(): int
+    {
+        return self::$count;
+    }
+}
+
+$acc = new BankAccount("Asha");
+$acc-&gt;deposit(500);
+echo $acc-&gt;balance();          // 500
+echo $acc-&gt;owner;              // Asha
+// $acc-&gt;balance = 1000000;    // Error: private
+// $acc-&gt;owner = "Ravi";       // Error: readonly
+echo BankAccount::count();     // 1</code></pre>
+<h4>Visibility</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Keyword</th><th>Who can use it</th></tr>
+<tr><td><code>public</code></td><td>Everyone</td></tr>
+<tr><td><code>protected</code></td><td>This class and its child classes</td></tr>
+<tr><td><code>private</code></td><td>Only this class</td></tr>
+</table>
+</div>
+<h4>Key points</h4>
+<ul>
+<li><code>-&gt;</code> reaches into an object: <code>$acc-&gt;deposit()</code>. <code>::</code> reaches into the class itself: <code>BankAccount::count()</code>.</li>
+<li>Objects are passed as <b>handles</b>. If you pass <code>$acc</code> to a function and it deposits money, the original account changes too. Use <code>clone</code> to get a real copy.</li>
+<li><b>Encapsulation</b>: keep data private and change it only through methods, so rules (like "no negative deposits") can't be skipped.</li>
+<li>PHP 8.4 lets you call a method straight after <code>new</code>: <code>new BankAccount("Asha")-&gt;balance()</code>.</li>
+</ul>
+<div class="note"><b>Remember:</b> make properties <code>private</code> or <code>readonly</code> by default. Open them up only when there's a reason.</div>
+</section>
+
+<section id="s10">
+<h3>10. Inheritance, Interfaces, Traits</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>There are three ways to share behaviour between classes. <b>Inheritance</b> (<code>extends</code>): a child class gets everything from one parent. <b>Interfaces</b> (<code>implements</code>): a promise that a class has certain methods. <b>Traits</b> (<code>use</code>): copy-paste a set of methods into a class.</p>
+<p class="analogy">Inheritance is "a puppy is a dog". An interface is a job description: "anyone who can <i>drive</i> can apply". A trait is a skill certificate you add to any person: "first aid".</p>
+</div>
+<pre><code>&lt;?php
+interface Notifier                       // a promise: "I can send"
+{
+    public function send(string $to, string $message): void;
+}
+
+abstract class BaseNotifier implements Notifier   // abstract: can't be created directly
+{
+    protected function log(string $text): void
+    {
+        echo "[log] $text\n";
+    }
+}
+
+trait Retries                            // reusable methods, pasted into any class
+{
+    public int $maxTries = 3;
+}
+
+final class EmailNotifier extends BaseNotifier    // final: nobody can extend it
+{
+    use Retries;
+
+    #[\Override]                          // PHP 8.3: error if the parent has no such method
+    public function send(string $to, string $message): void
+    {
+        $this-&gt;log("email to $to");
+        // ... send the email
+    }
+}
+
+class SmsNotifier extends BaseNotifier
+{
+    public function send(string $to, string $message): void
+    {
+        $this-&gt;log("sms to $to");
+    }
+}
+
+// Code depends on the INTERFACE, so any notifier works
+function alert(Notifier $n): void {
+    $n-&gt;send("asha@example.com", "Your report is ready");
+}
+alert(new EmailNotifier());    // [log] email to asha@example.com
+alert(new SmsNotifier());      // [log] sms to asha@example.com</code></pre>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>Abstract class</th><th>Interface</th><th>Trait</th></tr>
+<tr><td>How many per class</td><td>One parent</td><td>Many</td><td>Many</td></tr>
+<tr><td>Can hold code</td><td>Yes</td><td>No (only method signatures and constants)</td><td>Yes</td></tr>
+<tr><td>Can hold properties</td><td>Yes</td><td>No (except hooked properties, PHP 8.4)</td><td>Yes</td></tr>
+<tr><td>Use it for</td><td>A shared base with some common code</td><td>A contract many unrelated classes follow</td><td>Small reusable helpers</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> "program to an interface". Functions should ask for <code>Notifier</code>, not <code>EmailNotifier</code>, so you can swap the real thing for a fake in tests.</div>
+</section>
+
+<section id="s11">
+<h3>11. Enums &amp; Modern OOP</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <b>enum</b> is a fixed list of allowed values, like order statuses. Modern PHP also has <b>readonly classes</b> (objects that never change after creation) and <b>property hooks</b> (small rules that run when a property is read or written).</p>
+<p class="analogy">An enum is a traffic light: it can be red, yellow or green, nothing else. You can't accidentally set it to "purple".</p>
+</div>
+<pre><code>&lt;?php
+// Enum (PHP 8.1). A "backed" enum has a value, handy for the database.
+enum OrderStatus: string
+{
+    case Pending = 'pending';
+    case Paid    = 'paid';
+    case Shipped = 'shipped';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending =&gt; 'Waiting for payment',
+            self::Paid    =&gt; 'Paid',
+            self::Shipped =&gt; 'On its way',
+        };
+    }
+}
+
+$s = OrderStatus::from('paid');        // from the DB value
+echo $s-&gt;label();                      // Paid
+echo $s-&gt;value;                        // paid
+var_dump(OrderStatus::tryFrom('lost'));// NULL  (from() would throw)
+count(OrderStatus::cases());           // 3
+
+// Readonly class (PHP 8.2): every property is readonly
+final readonly class Money
+{
+    public function __construct(public int $cents, public string $currency) {}
+
+    public function add(Money $other): Money
+    {
+        return new Money($this-&gt;cents + $other-&gt;cents, $this-&gt;currency);  // new object, never edit
+    }
+}
+
+// Property hooks + asymmetric visibility (PHP 8.4)
+class User
+{
+    public private(set) int $loginCount = 0;      // anyone can READ, only the class can WRITE
+
+    public string $email {
+        set =&gt; strtolower(trim($value));           // runs on every write
+    }
+
+    public string $fullName {
+        get =&gt; "$this-&gt;first $this-&gt;last";         // computed on every read
+    }
+
+    public function __construct(public string $first, public string $last) {}
+}
+
+$u = new User("Asha", "Rao");
+$u-&gt;email = "  ASHA@Example.com ";
+echo $u-&gt;email;       // asha@example.com
+echo $u-&gt;fullName;    // Asha Rao</code></pre>
+<div class="note"><b>Remember:</b> use enums instead of magic strings like <code>'paid'</code> scattered around the code. Use readonly objects for values like money and dates.</div>
+</section>
+
+<section id="s12">
+<h3>12. Namespaces &amp; Autoloading</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A <b>namespace</b> is a folder-like name for your classes, so two classes called <code>User</code> don't clash. <b>Autoloading</b> means PHP loads a class's file automatically the first time you use it. You never write <code>require</code> for every file.</p>
+<p class="analogy">Namespaces are like surnames: there can be many "Asha"s in a school, but "Asha Rao" and "Asha Shah" are clearly different. Autoloading is a librarian who fetches the right book the moment you ask for it by name.</p>
+</div>
+<pre><code>// composer.json — PSR-4 rule: namespace "App\" lives in the folder "src/"
+{
+    "autoload": {
+        "psr-4": { "App\\": "src/" }
+    }
+}
+
+// src/Models/User.php   →   class App\Models\User
+&lt;?php
+namespace App\Models;
+
+final class User
+{
+    public function __construct(public string $name) {}
+}
+
+// public/index.php
+&lt;?php
+require __DIR__ . '/../vendor/autoload.php';    // the ONLY require you need
+
+use App\Models\User;                            // short name for App\Models\User
+
+$u = new User("Asha");                          // autoloader loads src/Models/User.php</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>PSR-4</b>: the namespace matches the folder path, and the class name matches the file name. <code>App\Models\User</code> → <code>src/Models/User.php</code>.</li>
+<li>After changing the <code>autoload</code> section, run <code>composer dump-autoload</code>.</li>
+<li>Built-in classes live in the global namespace. Inside a namespace, write <code>\DateTime</code> or add <code>use DateTime;</code>.</li>
+</ul>
+<div class="note"><b>Remember:</b> one class per file, namespace = folder, class name = file name. Composer does the rest.</div>
+</section>
+
+<section id="s13">
+<h3>13. Magic Methods</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Magic methods</b> start with two underscores (<code>__</code>). PHP calls them automatically at special moments: when an object is created, printed as text, called like a function, or when someone reads a property that doesn't exist.</p>
+<p class="analogy">They're like automatic doors. You don't press a button. The door opens by itself when someone walks up. PHP "walks up" and calls <code>__toString</code> when you try to print an object.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Method</th><th>Runs when…</th></tr>
+<tr><td><code>__construct</code> / <code>__destruct</code></td><td>The object is created / destroyed</td></tr>
+<tr><td><code>__toString</code></td><td>The object is used as a string (<code>echo $obj</code>)</td></tr>
+<tr><td><code>__get</code> / <code>__set</code></td><td>Reading / writing a property that doesn't exist or isn't visible</td></tr>
+<tr><td><code>__isset</code> / <code>__unset</code></td><td><code>isset()</code> / <code>unset()</code> on such a property</td></tr>
+<tr><td><code>__call</code> / <code>__callStatic</code></td><td>Calling a method that doesn't exist</td></tr>
+<tr><td><code>__invoke</code></td><td>The object is called like a function: <code>$obj()</code></td></tr>
+<tr><td><code>__clone</code></td><td>After <code>clone $obj</code></td></tr>
+<tr><td><code>__serialize</code> / <code>__unserialize</code></td><td>Turning the object into a string and back</td></tr>
+</table>
+</div>
+<pre><code>&lt;?php
+class Price
+{
+    public function __construct(private int $cents) {}
+
+    public function __toString(): string
+    {
+        return "₹" . number_format($this-&gt;cents / 100, 2);
+    }
+}
+echo new Price(12550);           // ₹125.50
+
+class Config
+{
+    private array $data = ['debug' =&gt; true];
+
+    public function __get(string $key): mixed
+    {
+        return $this-&gt;data[$key] ?? null;
+    }
+}
+$c = new Config();
+var_dump($c-&gt;debug);             // bool(true)   ← no real "debug" property
+
+class Greeter
+{
+    public function __invoke(string $name): string { return "Hi $name"; }
+}
+$greet = new Greeter();
+echo $greet("Asha");             // Hi Asha
+echo implode(",", array_map($greet, ["A", "B"]));   // Hi A,Hi B</code></pre>
+<div class="note"><b>Remember:</b> frameworks use magic methods a lot (Laravel's Eloquent uses <code>__get</code> for columns). In your own code, prefer real properties and methods: they're clearer and your editor can autocomplete them.</div>
+</section>
+
+<section id="s14">
+<h3>14. Errors &amp; Exceptions</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>When something goes wrong, PHP <b>throws</b> an object. You can <b>catch</b> it and decide what to do. Everything that can be thrown is a <code>Throwable</code>. There are two families: <b>Error</b> (usually a bug in code) and <b>Exception</b> (something expected that can go wrong, like a missing file).</p>
+<p class="analogy">Throwing an exception is pulling the emergency cord on a train. The train stops at once and the guard (your <code>catch</code> block) comes to handle it. <code>finally</code> is the cleanup crew that comes every time, cord pulled or not.</p>
+</div>
+<pre><code>Throwable
+├── Error                       ← bugs: usually don't catch these one by one
+│   ├── TypeError               wrong type passed
+│   ├── ValueError              right type, bad value
+│   ├── ArgumentCountError
+│   ├── DivisionByZeroError
+│   └── UnhandledMatchError
+└── Exception                   ← expected problems: catch and handle
+    ├── RuntimeException
+    ├── InvalidArgumentException
+    ├── JsonException
+    └── PDOException</code></pre>
+<pre><code>&lt;?php
+// A custom exception: a clear name for a clear problem
+final class InsufficientFunds extends RuntimeException
+{
+    public static function for(int $needed): self
+    {
+        return new self("Need $needed more");
+    }
+}
+
+function withdraw(int $balance, int $amount): int
+{
+    if ($amount &gt; $balance) {
+        throw InsufficientFunds::for($amount - $balance);
+    }
+    return $balance - $amount;
+}
+
+try {
+    withdraw(100, 150);
+} catch (InsufficientFunds $e) {
+    echo "Sorry: " . $e-&gt;getMessage();      // Sorry: Need 50 more
+} catch (InvalidArgumentException | TypeError $e) {   // catch several types
+    echo "Bad input";
+} finally {
+    echo " (done)";                          // always runs
+}
+
+// JSON: make failures throw instead of silently returning null
+$data = json_decode('{bad json', true, flags: JSON_THROW_ON_ERROR);   // throws JsonException</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Throw <b>specific</b> exceptions with clear names. Catch only what you can actually handle. Let the rest go up to one global handler that logs it and shows a friendly error page.</li>
+<li>Never show error details to users in production: set <code>display_errors=Off</code> and <code>log_errors=On</code>.</li>
+<li>In PHP 8, many old "warnings" became real errors. For example, <code>1 / 0</code> now throws <code>DivisionByZeroError</code>.</li>
+<li>Don't use empty <code>catch</code> blocks. Swallowing an error hides the bug.</li>
+</ul>
+<div class="note"><b>Remember:</b> <code>Exception</code> = "this can happen, handle it". <code>Error</code> = "the code is wrong, fix it".</div>
+</section>
+
+<!-- ================= WEB ================= -->
+<div class="part">Part 3 — PHP on the Web</div>
+
+<section id="s15">
+<h3>15. Requests &amp; Superglobals</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>PHP puts everything about the incoming request into special arrays called <b>superglobals</b>. They're available everywhere: <code>$_GET</code> (URL query), <code>$_POST</code> (form data), <code>$_SERVER</code> (method, path, headers), <code>$_COOKIE</code>, <code>$_FILES</code>, <code>$_SESSION</code>. You answer by <b>echoing</b> output and setting <b>headers</b>.</p>
+<p class="analogy">Superglobals are the envelope of a letter. <code>$_GET</code> is what's written on the outside, <code>$_POST</code> is the letter inside, and <code>$_SERVER</code> is the postmark: when it was sent and how.</p>
+</div>
+<pre><code>&lt;?php
+// GET /search.php?q=php&amp;page=2
+$q    = $_GET['q'] ?? '';                       // "php"
+$page = (int) ($_GET['page'] ?? 1);             // 2
+
+$method = $_SERVER['REQUEST_METHOD'];           // "GET", "POST"...
+$path   = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);   // "/search.php"
+$agent  = $_SERVER['HTTP_USER_AGENT'] ?? '';    // headers become HTTP_*
+
+// A small JSON API endpoint
+if ($method === 'POST') {
+    $body = json_decode(file_get_contents('php://input'), true, flags: JSON_THROW_ON_ERROR);
+    // php://input = the raw request body (JSON isn't put into $_POST)
+
+    $note = ['id' =&gt; 7, 'title' =&gt; $body['title'] ?? 'Untitled'];
+
+    http_response_code(201);                    // 201 Created
+    header('Content-Type: application/json');
+    echo json_encode($note);                    // {"id":7,"title":"..."}
+    exit;
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><code>$_POST</code> only fills for HTML form posts. For JSON bodies, read <code>php://input</code> and <code>json_decode</code> it.</li>
+<li><code>header()</code> must be called <b>before any output</b>. Even one space before <code>&lt;?php</code> causes the "headers already sent" error.</li>
+<li>Avoid <code>$_REQUEST</code>. It mixes GET, POST and cookies, so you never know where a value came from.</li>
+<li>Everything in superglobals comes from the user. <b>Never trust it</b>: validate it (topic 16) and escape it (topic 20).</li>
+<li>Frameworks wrap all of this in a <b>Request object</b> (<code>$request-&gt;input('q')</code> in Laravel), which is easier to test.</li>
+</ul>
+<div class="note"><b>Remember:</b> read input from superglobals, reply with <code>http_response_code()</code>, <code>header()</code> and <code>echo</code>.</div>
+</section>
+
+<section id="s16">
+<h3>16. Forms &amp; Validation</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Validation</b> means checking input before using it: is the email really an email, is the age a number between 1 and 120? <b>Escaping</b> means making text safe before showing it in HTML. Validate on the way <b>in</b>, escape on the way <b>out</b>.</p>
+<p class="analogy">Validation is the airport check-in desk: wrong passport, you don't board. Escaping is putting a fragile item in bubble wrap before it goes into the suitcase, so it can't break anything else.</p>
+</div>
+<pre><code>&lt;?php
+declare(strict_types=1);
+
+function e(string $text): string        // escape for HTML: use it on EVERY output
+{
+    return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+}
+
+$errors = [];
+$name  = trim($_POST['name'] ?? '');
+$email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
+$age   = filter_var($_POST['age'] ?? '', FILTER_VALIDATE_INT,
+                    ['options' =&gt; ['min_range' =&gt; 1, 'max_range' =&gt; 120]]);
+
+if ($name === '' || mb_strlen($name) &gt; 50) $errors['name']  = 'Name is required (max 50).';
+if ($email === false)                      $errors['email'] = 'Enter a valid email.';
+if ($age === false)                        $errors['age']   = 'Age must be 1–120.';
+
+if ($errors === []) {
+    // save, then redirect so a page refresh doesn't submit again
+    header('Location: /thanks', true, 303);
+    exit;
+}
+?&gt;
+&lt;form method="post"&gt;
+  &lt;input name="name" value="&lt;?= e($name) ?&gt;"&gt;
+  &lt;?php if (isset($errors['name'])): ?&gt;
+    &lt;p class="error"&gt;&lt;?= e($errors['name']) ?&gt;&lt;/p&gt;
+  &lt;?php endif; ?&gt;
+  &lt;button&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><code>filter_var</code> returns the clean value, or <code>false</code> if it's invalid.</li>
+<li><code>&lt;?= ... ?&gt;</code> is short for <code>&lt;?php echo ... ?&gt;</code>. Always wrap user data in <code>e()</code> / <code>htmlspecialchars</code>.</li>
+<li><b>Post/Redirect/Get</b>: after a successful POST, redirect. Then refreshing the page doesn't send the form twice.</li>
+<li>Browser checks (<code>required</code>, <code>type="email"</code>) are only for convenience. Anyone can skip them, so the server must check again.</li>
+</ul>
+<div class="note"><b>Remember:</b> validate input, escape output. In Laravel: <code>$request-&gt;validate([...])</code> in, Blade's <code>{{ }}</code> out.</div>
+</section>
+
+<section id="s17">
+<h3>17. Sessions &amp; Cookies</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>HTTP forgets you after each request. A <b>cookie</b> is a small note the browser keeps and sends back on every request. A <b>session</b> stores your data <b>on the server</b>, and the browser only keeps a cookie with a random session ID to find it.</p>
+<p class="analogy">A session is a coat check. You get a small ticket (the session ID cookie). Your coat (the data, like "logged in as Asha") stays safely behind the counter. Only the ticket travels with you.</p>
+</div>
+<pre><code>&lt;?php
+// Safe cookie settings, BEFORE session_start()
+session_set_cookie_params([
+    'lifetime' =&gt; 0,          // until the browser closes
+    'path'     =&gt; '/',
+    'secure'   =&gt; true,       // HTTPS only
+    'httponly' =&gt; true,       // JavaScript can't read it → XSS can't steal it
+    'samesite' =&gt; 'Lax',      // not sent on cross-site POSTs → helps against CSRF
+]);
+session_start();
+
+// Login
+if (password_verify($_POST['password'], $user['password_hash'])) {
+    session_regenerate_id(true);       // NEW session ID after login → stops session fixation
+    $_SESSION['user_id'] = $user['id'];
+}
+
+// Any later request
+$userId = $_SESSION['user_id'] ?? null;   // null = not logged in
+
+// Logout
+$_SESSION = [];
+session_destroy();
+
+// A plain cookie (e.g. a theme preference — never secrets)
+setcookie('theme', 'dark', [
+    'expires' =&gt; time() + 60 * 60 * 24 * 365,
+    'path' =&gt; '/', 'secure' =&gt; true, 'httponly' =&gt; true, 'samesite' =&gt; 'Lax',
+]);</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Sessions are stored in files by default. With <b>several servers</b>, store them in <b>Redis</b> or the database, so every server can read them.</li>
+<li>Always call <code>session_regenerate_id(true)</code> right after login.</li>
+<li>Cookies can be read and changed by the user. Never store prices, roles or user IDs in a plain cookie and trust them.</li>
+</ul>
+<div class="note"><b>Remember:</b> cookie = note in the user's pocket. Session = data in your safe, with a ticket in their pocket.</div>
+</section>
+
+<section id="s18">
+<h3>18. File Uploads</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An uploaded file lands in a <b>temporary folder</b> first. PHP tells you about it in <code>$_FILES</code>. You check it, then move it to its final place. If you don't move it, PHP deletes it when the request ends.</p>
+<p class="analogy">An upload is a parcel at the building's reception. Security checks it (size, type) before it's carried up to your flat. A suspicious parcel never leaves reception.</p>
+</div>
+<pre><code>&lt;?php
+// &lt;form method="post" enctype="multipart/form-data"&gt;&lt;input type="file" name="avatar"&gt;
+$file = $_FILES['avatar'] ?? null;
+
+if (!$file || $file['error'] !== UPLOAD_ERR_OK) {
+    exit('Upload failed');
+}
+if ($file['size'] &gt; 2 * 1024 * 1024) {
+    exit('Max 2 MB');
+}
+
+// Check the REAL type from the file's content, not the name or the browser's claim
+$type = (new finfo(FILEINFO_MIME_TYPE))-&gt;file($file['tmp_name']);
+$allowed = ['image/jpeg' =&gt; 'jpg', 'image/png' =&gt; 'png', 'image/webp' =&gt; 'webp'];
+if (!isset($allowed[$type])) {
+    exit('Only JPG, PNG or WebP');
+}
+
+// Our own random name: the user's file name is never trusted
+$name = bin2hex(random_bytes(16)) . '.' . $allowed[$type];
+move_uploaded_file($file['tmp_name'], __DIR__ . '/../storage/avatars/' . $name);</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>The form needs <code>enctype="multipart/form-data"</code>.</li>
+<li>Limits live in <code>php.ini</code>: <code>upload_max_filesize</code> and <code>post_max_size</code> (and the web server's body limit).</li>
+<li>Store uploads <b>outside</b> the public web folder, or in cloud storage like S3. Then nobody can upload a <code>.php</code> file and run it.</li>
+<li>For big files, let the browser upload straight to S3 with a signed URL, so your PHP workers stay free.</li>
+</ul>
+<div class="note"><b>Remember:</b> check size, check the real type, rename randomly, store outside the web root.</div>
+</section>
+
+<section id="s19">
+<h3>19. Databases with PDO</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>PDO</b> (PHP Data Objects) is PHP's built-in way to talk to databases like MySQL, PostgreSQL and SQLite. The most important feature is <b>prepared statements</b>: you send the SQL and the user's values <b>separately</b>, so input can never change the meaning of your query.</p>
+<p class="analogy">A prepared statement is a printed form with blank boxes. The user can only write <b>inside</b> the boxes. They can't scribble new instructions on the form itself.</p>
+</div>
+<pre><code>&lt;?php
+$pdo = new PDO(
+    'mysql:host=127.0.0.1;dbname=notely;charset=utf8mb4',
+    getenv('DB_USER'), getenv('DB_PASS'),
+    [
+        PDO::ATTR_ERRMODE            =&gt; PDO::ERRMODE_EXCEPTION,  // errors throw (default since PHP 8)
+        PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,        // rows as ['col' =&gt; value]
+        PDO::ATTR_EMULATE_PREPARES   =&gt; false,                   // real prepared statements
+    ],
+);
+
+// ✅ Prepared statement: values are sent separately
+$stmt = $pdo-&gt;prepare('SELECT id, title FROM notes WHERE user_id = :uid AND title LIKE :q');
+$stmt-&gt;execute(['uid' =&gt; $userId, 'q' =&gt; "%$search%"]);
+$notes = $stmt-&gt;fetchAll();             // [['id' =&gt; 1, 'title' =&gt; '...'], ...]
+
+$one = $pdo-&gt;prepare('SELECT * FROM notes WHERE id = ?');
+$one-&gt;execute([$id]);
+$note = $one-&gt;fetch();                  // one row, or false if none
+
+// ❌ NEVER build SQL with user input
+// $pdo-&gt;query("SELECT * FROM notes WHERE id = $_GET[id]");   ← SQL injection
+
+// Transaction: all or nothing
+$pdo-&gt;beginTransaction();
+try {
+    $pdo-&gt;prepare('UPDATE accounts SET balance = balance - ? WHERE id = ?')-&gt;execute([100, 1]);
+    $pdo-&gt;prepare('UPDATE accounts SET balance = balance + ? WHERE id = ?')-&gt;execute([100, 2]);
+    $pdo-&gt;commit();
+} catch (Throwable $e) {
+    $pdo-&gt;rollBack();                   // undo both
+    throw $e;
+}
+
+$newId = $pdo-&gt;lastInsertId();          // id of the last INSERT</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Use <code>utf8mb4</code> with MySQL. Plain <code>utf8</code> can't store emoji.</li>
+<li>Placeholders (<code>?</code> or <code>:name</code>) work for <b>values only</b>. Table and column names can't be placeholders, so pick them from a fixed allowlist.</li>
+<li>Fetch modes: <code>FETCH_ASSOC</code> (array), <code>FETCH_OBJ</code> (stdClass), <code>FETCH_CLASS</code> (your class).</li>
+<li>In frameworks you'll mostly use an <b>ORM</b> (Laravel's Eloquent, Doctrine in Symfony). They use prepared statements underneath.</li>
+</ul>
+<div class="note"><b>Remember:</b> PDO + prepared statements + <code>ERRMODE_EXCEPTION</code>. Never put user input directly into a SQL string.</div>
+</section>
+
+<section id="s20">
+<h3>20. Security</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Most PHP security problems come from <b>trusting user input</b>. The fixes are standard, and PHP has built-in functions for almost all of them. Learn the attack and its fix as a pair.</p>
+<p class="analogy">Your app is a house. Each attack is a different way in: the front door (login), a window (forms), the letterbox (uploads). Security means locking each one, not just the front door.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Attack</th><th>What happens</th><th>Fix in PHP</th></tr>
+<tr><td><b>SQL injection</b></td><td>Input changes your SQL query</td><td>PDO prepared statements, or an ORM</td></tr>
+<tr><td><b>XSS</b> (cross-site scripting)</td><td>User's text contains a <code>&lt;script&gt;</code> that runs in other users' browsers</td><td><code>htmlspecialchars()</code> on every output (Blade/Twig do it for you), plus a Content-Security-Policy header</td></tr>
+<tr><td><b>CSRF</b> (cross-site request forgery)</td><td>Another site makes the user's browser submit your form</td><td>A random token in every form, checked with <code>hash_equals</code>, plus <code>SameSite</code> cookies</td></tr>
+<tr><td><b>Weak passwords storage</b></td><td>Stolen DB reveals passwords</td><td><code>password_hash()</code> and <code>password_verify()</code>. Never md5 or sha1.</td></tr>
+<tr><td><b>Session fixation / hijacking</b></td><td>Attacker uses someone else's session ID</td><td><code>session_regenerate_id(true)</code> on login, <code>httponly</code> + <code>secure</code> cookies, HTTPS</td></tr>
+<tr><td><b>Malicious uploads</b></td><td>Uploading a <code>.php</code> file and running it</td><td>Check the real type, random names, store outside the web root</td></tr>
+<tr><td><b>Code injection</b></td><td>User input runs as code</td><td>Never <code>eval()</code>, never <code>unserialize()</code> user input (use JSON), never <code>include</code> a user-given path</td></tr>
+<tr><td><b>Command injection</b></td><td>Input runs shell commands</td><td>Avoid <code>exec</code>/<code>shell_exec</code>. If needed, <code>escapeshellarg()</code> every argument.</td></tr>
+<tr><td><b>Info leaks</b></td><td>Error pages show paths and SQL</td><td><code>display_errors=Off</code> in production, log errors instead</td></tr>
+</table>
+</div>
+<pre><code>&lt;?php
+// Passwords
+$hash = password_hash($password, PASSWORD_DEFAULT);      // salted bcrypt; ~60 chars, store as-is
+if (password_verify($attempt, $hash)) {
+    if (password_needs_rehash($hash, PASSWORD_DEFAULT)) {
+        // save a fresh hash (when PHP's default algorithm gets stronger)
+    }
+}
+
+// CSRF token
+session_start();
+$_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+// in the form:  &lt;input type="hidden" name="csrf" value="&lt;?= $_SESSION['csrf'] ?&gt;"&gt;
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    &amp;&amp; !hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+    http_response_code(403);
+    exit('Invalid form token');
+}</code></pre>
+<div class="note"><b>Remember:</b> prepared statements, escape output, CSRF tokens, <code>password_hash</code>, regenerate the session on login. Those five stop most real-world PHP attacks.</div>
+</section>
+
+<!-- ================= ECOSYSTEM ================= -->
+<div class="part">Part 4 — Ecosystem</div>
+
+<section id="s21">
+<h3>21. Composer &amp; PSR Standards</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Composer</b> is PHP's package manager. It downloads libraries, keeps their versions locked, and sets up autoloading. <b>Packagist</b> is the website where those packages live. <b>PSRs</b> are shared rules (PHP Standards Recommendations) that let packages from different authors work together.</p>
+<p class="analogy">Composer is a shopping list plus a delivery service. You write "I need a logger and an HTTP client". Composer fetches the exact versions and puts them in your pantry (<code>vendor/</code>). PSRs are like standard plug sockets: any appliance (library) that follows them fits any house (framework).</p>
+</div>
+<pre><code>composer init                         # create composer.json
+composer require monolog/monolog      # add a library (updates composer.json + composer.lock)
+composer require --dev phpunit/phpunit pestphp/pest   # dev-only tools
+composer install                      # install exactly what composer.lock says
+composer update monolog/monolog       # move one package to a newer allowed version
+composer dump-autoload                # rebuild the autoloader after changing "autoload"
+composer audit                        # check installed packages for known security holes</code></pre>
+<h4>Key files</h4>
+<ul>
+<li><code>composer.json</code>: what you need, with version ranges like <code>"^3.5"</code> (any 3.x from 3.5 up).</li>
+<li><code>composer.lock</code>: the <b>exact</b> versions installed. <b>Commit it</b> for apps, so every machine gets the same code.</li>
+<li><code>vendor/</code>: downloaded code. <b>Don't commit it</b>. Add it to <code>.gitignore</code>.</li>
+</ul>
+<h4>PSRs you should know</h4>
+<div class="table-wrap">
+<table>
+<tr><th>PSR</th><th>What it standardises</th></tr>
+<tr><td>PSR-1, PSR-12 / PER Coding Style</td><td>How code is formatted (braces, spacing, naming)</td></tr>
+<tr><td><b>PSR-4</b></td><td>Autoloading: namespace ↔ folder (topic 12)</td></tr>
+<tr><td>PSR-3</td><td>Logger interface (<code>$logger-&gt;error(...)</code>)</td></tr>
+<tr><td>PSR-7 / PSR-17</td><td>HTTP request and response objects / factories for them</td></tr>
+<tr><td>PSR-15</td><td>HTTP middleware and request handlers</td></tr>
+<tr><td>PSR-11</td><td>Dependency injection container interface</td></tr>
+<tr><td>PSR-18</td><td>HTTP client interface</td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> <code>composer install</code> in CI and production (uses the lock file), <code>composer update</code> only when you choose to upgrade.</div>
+</section>
+
+<section id="s22">
+<h3>22. Laravel Basics</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Laravel</b> is the most popular PHP framework. It gives you routing, a database ORM (<b>Eloquent</b>), templates (<b>Blade</b>), migrations, validation, authentication, queues and more, all working together. <b>Artisan</b> is its command-line helper.</p>
+<p class="analogy">Plain PHP is cooking from raw ingredients. Laravel is a fully equipped kitchen: the oven, knives and spice rack are all there and labelled, so you can focus on the dish.</p>
+</div>
+<pre><code>composer create-project laravel/laravel notely
+cd notely
+php artisan serve                              # local server on :8000
+php artisan make:model Note -m                 # model + migration
+php artisan make:controller NoteController --resource
+php artisan migrate                            # run migrations
+php artisan route:list                         # see every route</code></pre>
+<pre><code>&lt;?php
+// database/migrations/xxxx_create_notes_table.php
+Schema::create('notes', function (Blueprint $table) {
+    $table-&gt;id();
+    $table-&gt;foreignId('user_id')-&gt;constrained()-&gt;cascadeOnDelete();
+    $table-&gt;string('title');
+    $table-&gt;text('body')-&gt;nullable();
+    $table-&gt;timestamps();                      // created_at, updated_at
+});
+
+// app/Models/Note.php — Eloquent model: one class = one table
+class Note extends Model
+{
+    protected $fillable = ['title', 'body'];   // only these can be mass-assigned
+
+    public function user(): BelongsTo
+    {
+        return $this-&gt;belongsTo(User::class);
+    }
+}
+
+// routes/web.php
+Route::middleware('auth')-&gt;group(function () {
+    Route::get('/notes', [NoteController::class, 'index'])-&gt;name('notes.index');
+    Route::post('/notes', [NoteController::class, 'store'])-&gt;name('notes.store');
+});
+
+// app/Http/Controllers/NoteController.php
+class NoteController extends Controller
+{
+    public function index(Request $request)
+    {
+        $notes = $request-&gt;user()-&gt;notes()-&gt;latest()-&gt;paginate(20);
+        return view('notes.index', ['notes' =&gt; $notes]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request-&gt;validate([                     // fails → redirect back with errors
+            'title' =&gt; ['required', 'string', 'max:200'],
+            'body'  =&gt; ['nullable', 'string'],
+        ]);
+        $request-&gt;user()-&gt;notes()-&gt;create($data);
+        return redirect()-&gt;route('notes.index');
+    }
+}</code></pre>
+<pre><code>{{-- resources/views/notes/index.blade.php --}}
+@foreach ($notes as $note)
+  &lt;h2&gt;{{ $note-&gt;title }}&lt;/h2&gt;            {{-- {{ }} escapes HTML automatically --}}
+@endforeach
+{{ $notes-&gt;links() }}                    {{-- pagination links --}}
+
+&lt;form method="POST" action="{{ route('notes.store') }}"&gt;
+  @csrf                                   {{-- CSRF token, built in --}}
+  &lt;input name="title"&gt;
+&lt;/form&gt;</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Request flow</b>: route → middleware (auth, CSRF) → controller → model → view or JSON.</li>
+<li><b>Eloquent</b>: <code>Note::where('user_id', $id)-&gt;get()</code>, <code>Note::find(1)</code>, <code>$note-&gt;update([...])</code>. Use <code>with('user')</code> to avoid N+1 queries.</li>
+<li><b>Blade</b>: <code>{{ }}</code> escapes output. <code>{!! !!}</code> does not, so use it only for HTML you trust.</li>
+<li><b>Queues</b>: <code>SendWelcomeEmail::dispatch($user)</code> puts a job in the queue. <code>php artisan queue:work</code> runs it in the background.</li>
+<li>Starter kits and packages add login, API tokens (Sanctum), admin panels and more.</li>
+</ul>
+<div class="note"><b>Remember:</b> Laravel's flow is route → middleware → controller → model → view. Learn that, and the rest is details.</div>
+</section>
+
+<section id="s23">
+<h3>23. Symfony &amp; Other Choices</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Laravel isn't the only option. <b>Symfony</b> is a strict, very configurable framework used for large enterprise apps, and Laravel itself uses many Symfony components. Smaller frameworks exist for small APIs, and <b>WordPress</b> is a CMS (a ready-made site builder) rather than a framework.</p>
+<p class="analogy">Laravel is an automatic car: comfortable and quick to drive. Symfony is a manual car: more controls to learn, but more control on difficult roads. Slim is a bicycle: light and simple for short trips.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Choice</th><th>Style</th><th>Good for</th></tr>
+<tr><td><b>Laravel</b></td><td>Batteries included, easy, "convention over configuration"</td><td>Startups, SaaS, most new web apps</td></tr>
+<tr><td><b>Symfony</b></td><td>Reusable components, explicit config, Doctrine ORM, Twig templates</td><td>Large, long-lived enterprise apps</td></tr>
+<tr><td><b>Slim</b></td><td>Micro-framework: routing + PSR-7/15 middleware</td><td>Small APIs and services</td></tr>
+<tr><td><b>CodeIgniter</b></td><td>Lightweight, simple</td><td>Small apps, older codebases</td></tr>
+<tr><td><b>WordPress</b></td><td>CMS with plugins and themes</td><td>Blogs, marketing sites, WooCommerce shops</td></tr>
+<tr><td><b>API Platform</b></td><td>Built on Symfony, generates REST/GraphQL APIs</td><td>API-first projects</td></tr>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Concept</th><th>Laravel</th><th>Symfony</th></tr>
+<tr><td>ORM</td><td>Eloquent (Active Record: the model saves itself)</td><td>Doctrine (Data Mapper: a separate manager saves entities)</td></tr>
+<tr><td>Templates</td><td>Blade</td><td>Twig</td></tr>
+<tr><td>CLI</td><td><code>php artisan</code></td><td><code>bin/console</code></td></tr>
+<tr><td>Config</td><td>PHP files + <code>.env</code></td><td>YAML/PHP/attributes + <code>.env</code></td></tr>
+</table>
+</div>
+<div class="note"><b>Remember:</b> in interviews, "Active Record (Eloquent) vs Data Mapper (Doctrine)" is a classic comparison. Active Record is simpler. Data Mapper keeps entities free of database code.</div>
+</section>
+
+<section id="s24">
+<h3>24. Building a REST API</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A REST API answers with <b>JSON</b> instead of HTML. URLs name <b>things</b> (<code>/notes</code>, <code>/notes/7</code>), and HTTP methods say <b>what to do</b> (GET reads, POST creates, PATCH updates, DELETE removes). All requests go through one file, the <b>front controller</b>, which picks the right code.</p>
+<p class="analogy">The front controller is a hotel receptionist. Every guest comes to the same desk, and the receptionist sends each one to the right room based on what they ask for.</p>
+</div>
+<h4>Plain PHP: a tiny router</h4>
+<pre><code>&lt;?php
+// public/index.php — the web server sends EVERY request here
+declare(strict_types=1);
+require __DIR__ . '/../vendor/autoload.php';
+
+$repo = new App\NoteRepository(require __DIR__ . '/../config/db.php');   // returns a PDO (topic 19)
+
+header('Content-Type: application/json');
+$method = $_SERVER['REQUEST_METHOD'];
+$path   = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+function respond(mixed $data, int $status = 200): never {
+    http_response_code($status);
+    echo json_encode($data);
+    exit;
+}
+
+try {
+    if ($method === 'GET' &amp;&amp; $path === '/api/notes') {
+        respond($repo-&gt;all());
+    }
+    if ($method === 'GET' &amp;&amp; preg_match('#^/api/notes/(\d+)$#', $path, $m)) {
+        $note = $repo-&gt;find((int) $m[1]);
+        $note ? respond($note) : respond(['error' =&gt; 'Not found'], 404);
+    }
+    if ($method === 'POST' &amp;&amp; $path === '/api/notes') {
+        $body = json_decode(file_get_contents('php://input'), true, flags: JSON_THROW_ON_ERROR);
+        if (!is_string($body['title'] ?? null) || $body['title'] === '') {
+            respond(['error' =&gt; 'title is required'], 422);
+        }
+        respond($repo-&gt;create($body['title']), 201);
+    }
+    respond(['error' =&gt; 'Route not found'], 404);
+} catch (JsonException) {
+    respond(['error' =&gt; 'Invalid JSON'], 400);
+} catch (Throwable $e) {
+    error_log((string) $e);                         // log details, hide them from the client
+    respond(['error' =&gt; 'Server error'], 500);
+}</code></pre>
+<h4>Laravel: the same API in a few lines</h4>
+<pre><code>php artisan install:api          # sets up routes/api.php and API tokens (Sanctum)
+php artisan make:controller Api/NoteController --api
+php artisan make:resource NoteResource</code></pre>
+<pre><code>&lt;?php
+// routes/api.php → URLs start with /api
+Route::middleware('auth:sanctum')-&gt;apiResource('notes', NoteController::class);
+// GET /api/notes, POST /api/notes, GET /api/notes/{note}, PUT/PATCH /api/notes/{note}, DELETE /api/notes/{note}
+
+// app/Http/Controllers/Api/NoteController.php
+class NoteController extends Controller
+{
+    public function index(Request $request)
+    {
+        return NoteResource::collection($request-&gt;user()-&gt;notes()-&gt;paginate(20));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request-&gt;validate(['title' =&gt; 'required|string|max:200']);   // fails → 422 JSON
+        $note = $request-&gt;user()-&gt;notes()-&gt;create($data);
+        return (new NoteResource($note))-&gt;response()-&gt;setStatusCode(201);
+    }
+
+    public function show(Request $request, Note $note)      // route model binding: 404 if missing
+    {
+        abort_unless($note-&gt;user_id === $request-&gt;user()-&gt;id, 404);   // not yours → 404
+        return new NoteResource($note);
+    }
+}</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Status codes: 200 OK, 201 Created, 204 No Content, 400 bad request, 401 not logged in, 403 not allowed, 404 not found, 422 validation failed, 500 server error.</li>
+<li><b>API Resources</b> (Laravel) control exactly which fields go out, so you never leak <code>password</code> or internal columns.</li>
+<li>Always check <b>ownership</b>: a logged-in user must not read another user's note by changing the ID.</li>
+<li>Paginate lists, version the API (<code>/api/v1</code>), and rate-limit it (Laravel's <code>throttle</code> middleware).</li>
+</ul>
+<div class="note"><b>Remember:</b> nouns in URLs, verbs in HTTP methods, JSON in and out, correct status codes, and an ownership check on every record.</div>
+</section>
+
+<!-- ================= PRODUCTION ================= -->
+<div class="part">Part 5 — Production</div>
+
+<section id="s25">
+<h3>25. Testing</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Tests are small programs that check your code does what you expect. <b>PHPUnit</b> is the classic PHP test tool. <b>Pest</b> is built on top of it with shorter, friendlier syntax. You run them before every deploy, and the CI server runs them on every push.</p>
+<p class="analogy">Tests are a checklist a pilot runs before take-off. It takes a minute, and it catches the problem on the ground instead of in the air.</p>
+</div>
+<pre><code>&lt;?php
+// src/Cart.php
+final class Cart
+{
+    private array $items = [];
+
+    public function add(string $name, int $priceCents, int $qty = 1): void
+    {
+        if ($qty &lt; 1) throw new InvalidArgumentException('Quantity must be at least 1');
+        $this-&gt;items[] = ['price' =&gt; $priceCents, 'qty' =&gt; $qty];
+    }
+
+    public function total(): int
+    {
+        return array_sum(array_map(fn($i) =&gt; $i['price'] * $i['qty'], $this-&gt;items));
+    }
+}
+
+// tests/CartTest.php — PHPUnit
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+final class CartTest extends TestCase
+{
+    #[Test]
+    public function it_adds_up_the_total(): void
+    {
+        $cart = new Cart();
+        $cart-&gt;add('Pen', 1000, 2);
+        $cart-&gt;add('Book', 25000);
+        $this-&gt;assertSame(27000, $cart-&gt;total());
+    }
+
+    #[Test]
+    public function it_rejects_zero_quantity(): void
+    {
+        $this-&gt;expectException(InvalidArgumentException::class);
+        (new Cart())-&gt;add('Pen', 1000, 0);
+    }
+}
+
+// tests/CartTest.php — the same in Pest
+test('adds up the total', function () {
+    $cart = new Cart();
+    $cart-&gt;add('Pen', 1000, 2);
+    $cart-&gt;add('Book', 25000);
+    expect($cart-&gt;total())-&gt;toBe(27000);
+});
+
+test('rejects zero quantity', fn () =&gt; (new Cart())-&gt;add('Pen', 1000, 0))
+    -&gt;throws(InvalidArgumentException::class);</code></pre>
+<pre><code>&lt;?php
+// A Laravel feature test: a real HTTP request against your app + a test database
+it('does not show another user\'s note', function () {
+    $alice = User::factory()-&gt;create();
+    $bob   = User::factory()-&gt;create();
+    $note  = Note::factory()-&gt;for($alice)-&gt;create();
+
+    $this-&gt;actingAs($bob)
+        -&gt;getJson("/api/notes/{$note-&gt;id}")
+        -&gt;assertNotFound();                        // 404: Bob can't see Alice's note
+});</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>Run with <code>vendor/bin/phpunit</code> or <code>vendor/bin/pest</code>.</li>
+<li><b>Unit tests</b> check one class. <b>Feature tests</b> send real requests through routes, middleware and the database.</li>
+<li>Test the important things first: permissions, money, validation and every bug you fix.</li>
+<li><b>Static analysis</b> (<b>PHPStan</b> or <b>Psalm</b>) finds type bugs without running the code. Run it in CI too.</li>
+</ul>
+<div class="note"><b>Remember:</b> a test for "user B can't see user A's data" is the most valuable test in any multi-user app.</div>
+</section>
+
+<section id="s26">
+<h3>26. Performance</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>PHP is fast enough for almost every website. Slow PHP apps are nearly always slow because of the <b>database</b> or because they do too much work <b>during the request</b>. Turn on OPcache, fix the queries, cache what you can, and move slow jobs to a queue.</p>
+<p class="analogy">A slow restaurant is rarely slow because the chef chops slowly. It's slow because the waiter walks to the storeroom for every single item (N+1 queries) or cooks a 3-hour dish while the customer waits (no queue).</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Tool / fix</th><th>What it does</th><th>Impact</th></tr>
+<tr><td><b>OPcache</b></td><td>Keeps compiled bytecode in memory, so PHP doesn't re-read and re-compile files every request</td><td>Huge. Always on in production.</td></tr>
+<tr><td><b>JIT</b> (8.0+)</td><td>Compiles hot code to machine code</td><td>Helps CPU-heavy maths and image work. Little gain for normal web apps, which mostly wait on the DB.</td></tr>
+<tr><td><b>Fix N+1 queries</b></td><td>Load related rows in one query (<code>Note::with('user')</code>)</td><td>Often the biggest win</td></tr>
+<tr><td><b>Indexes</b></td><td>Make <code>WHERE</code> and <code>ORDER BY</code> fast</td><td>Big</td></tr>
+<tr><td><b>Cache</b> (Redis)</td><td>Keep results of slow queries for a while</td><td>Big for hot pages</td></tr>
+<tr><td><b>Queues</b></td><td>Emails, PDFs and image resizing happen in the background</td><td>Faster responses</td></tr>
+<tr><td><b>PHP-FPM tuning</b></td><td><code>pm.max_children</code> = how many requests run at once. Too low → queueing, too high → out of memory.</td><td>Stability</td></tr>
+<tr><td><b>Composer optimisation</b></td><td><code>--optimize-autoloader</code> builds a class map</td><td>Small but free</td></tr>
+</table>
+</div>
+<pre><code>; php.ini for production
+opcache.enable=1
+opcache.memory_consumption=256
+opcache.validate_timestamps=0     ; don't check files for changes → restart PHP-FPM on deploy
+realpath_cache_size=4096K
+
+&lt;?php
+// Laravel cache: compute once, reuse for 10 minutes
+$stats = Cache::remember("dashboard:{$user-&gt;id}", 600, fn () =&gt; $this-&gt;buildStats($user));
+
+// Find N+1 problems early: make lazy loading throw in development
+Model::preventLazyLoading(! app()-&gt;isProduction());</code></pre>
+<div class="note"><b>Remember:</b> OPcache on, queries fixed, Redis cache, queues for slow work. Measure before you optimise anything else.</div>
+</section>
+
+<section id="s27">
+<h3>27. Long-running Runtimes</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Normal PHP boots your whole app (config, framework, services) on <b>every request</b>, then throws it away. <b>Long-running runtimes</b> boot the app <b>once</b> and keep it in memory, then feed it request after request. That saves the boot time and makes apps much faster, but variables can now <b>leak</b> from one request to the next.</p>
+<p class="analogy">Normal PHP is a food stall that sets up its tent, cooks one meal, then packs everything away. A long-running runtime is a restaurant that stays open: much faster, but someone has to clean each table between customers.</p>
+</div>
+<div class="table-wrap">
+<table>
+<tr><th>Runtime</th><th>What it is</th></tr>
+<tr><td><b>FrankenPHP</b></td><td>A modern PHP app server built on the Caddy web server. Has a "worker mode" that keeps your app in memory, plus automatic HTTPS.</td></tr>
+<tr><td><b>Swoole</b> / OpenSwoole</td><td>A PHP extension with coroutines (async I/O) and a built-in server</td></tr>
+<tr><td><b>RoadRunner</b></td><td>An app server written in Go that runs PHP workers</td></tr>
+<tr><td><b>Laravel Octane</b></td><td>Runs a Laravel app on FrankenPHP, Swoole or RoadRunner</td></tr>
+</table>
+</div>
+<pre><code>&lt;?php
+// ❌ The state-leak trap in worker mode
+class CurrentUser
+{
+    public static ?User $user = null;      // static = lives as long as the PROCESS
+}
+
+// request 1 (Asha):  CurrentUser::$user = $asha;
+// request 2 (guest): nobody resets it → the guest is treated as Asha!
+
+// ✅ Keep per-request data in the request (or reset it at the end of every request)
+$user = $request-&gt;user();</code></pre>
+<h4>Key points</h4>
+<ul>
+<li>The "shared-nothing" safety net from topic 2 is <b>gone</b> in worker mode. Statics, singletons and global arrays survive between requests.</li>
+<li>Memory leaks add up over time. Restart workers after N requests (all these runtimes support that).</li>
+<li>Database connections stay open, which is good for speed, but they must be checked and reconnected if they drop.</li>
+<li>Start with normal PHP-FPM. Move to worker mode when you've measured that boot time really matters.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Watch out</span><p>Code that "works fine" on PHP-FPM can show one user's data to another under worker mode. Before switching, search for <code>static</code> properties and singletons that hold per-user data.</p></div>
+<div class="note"><b>Remember:</b> boot once, serve many = fast. But you must clean up between requests yourself.</div>
+</section>
+
+<section id="s28">
+<h3>28. Deployment</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Deploying means putting your app on a server so users can reach it. The modern way is a <b>Docker image</b>: your code, PHP, extensions and settings packed together, so production runs exactly what you tested.</p>
+<p class="analogy">A Docker image is a sealed lunchbox. Whatever you packed at home is exactly what you open at the office. Nothing gets swapped on the way.</p>
+</div>
+<h4>Option 1: Nginx + PHP-FPM</h4>
+<pre><code># Dockerfile
+FROM php:8.5-fpm-alpine
+
+RUN docker-php-ext-install pdo_mysql opcache
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY docker/php.ini /usr/local/etc/php/conf.d/app.ini      # OPcache settings from topic 26
+
+WORKDIR /var/www/html
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interaction
+COPY . .
+RUN composer dump-autoload --optimize &amp;&amp; chown -R www-data:www-data storage bootstrap/cache
+
+USER www-data
+# A separate nginx container serves static files and passes *.php to this container on port 9000</code></pre>
+<h4>Option 2: FrankenPHP (one container, no separate web server)</h4>
+<pre><code>FROM dunglas/frankenphp
+RUN install-php-extensions pdo_mysql opcache
+COPY . /app
+# serves /app/public with automatic HTTPS; worker mode is optional (topic 27)</code></pre>
+<h4>Every deploy (Laravel example)</h4>
+<pre><code>composer install --no-dev --optimize-autoloader   # no test tools in production
+php artisan migrate --force                        # update the database
+php artisan config:cache                           # cache config, routes, views
+php artisan route:cache
+php artisan view:cache
+php artisan queue:restart                          # workers pick up the new code</code></pre>
+<h4>Key points</h4>
+<ul>
+<li><b>Config in environment variables</b> (<code>.env</code> locally, real env vars or a secret manager in production). Never commit passwords.</li>
+<li>Set <code>APP_DEBUG=false</code> / <code>display_errors=Off</code> in production.</li>
+<li>Only the <code>public/</code> folder should be reachable from the web. Everything else (<code>vendor</code>, <code>.env</code>, <code>storage</code>) must not be.</li>
+<li>Run the queue worker (<code>php artisan queue:work</code>) and the scheduler (<code>php artisan schedule:run</code> every minute) as separate processes.</li>
+<li>Simpler hosting: <b>Laravel Forge</b> or <b>Laravel Cloud</b> for Laravel, any container platform (Render, Fly.io, AWS ECS) for Docker images, and managed WordPress hosts for WordPress.</li>
+<li>CI pipeline: <code>composer install</code> → PHPStan → tests → build image → migrate → deploy.</li>
+</ul>
+<div class="note"><b>Remember:</b> <code>--no-dev --optimize-autoloader</code>, OPcache on, debug off, config cached, migrations run, queue workers restarted.</div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="rev">
+<h3>Quick Revision</h3>
+<p>The most-asked questions, with short and simple answers. Say these in your own words.</p>
+<h4>Basics</h4>
+<ul>
+<li><b>What is PHP?</b> A server-side language for the web. It runs on the server and sends back HTML or JSON.</li>
+<li><b>How does a PHP request run?</b> Web server → PHP-FPM worker → runs the script → response → memory is wiped.</li>
+<li><b>== vs ===?</b> <code>==</code> converts types first. <code>===</code> also checks the type. Use <code>===</code>.</li>
+<li><b>Single vs double quotes?</b> Double quotes fill in variables. Single quotes don't.</li>
+<li><b>What does strict_types do?</b> Stops PHP from silently converting arguments to the declared type.</li>
+<li><b>isset vs empty?</b> <code>isset</code>: exists and isn't null. <code>empty</code>: missing, null, 0, "", "0", [] or false.</li>
+<li><b>match vs switch?</b> <code>match</code> is strict, returns a value, has no fall-through, and throws if nothing matches.</li>
+<li><b>What is ?? and ?-&gt;?</b> <code>??</code> gives a default for null or missing. <code>?-&gt;</code> stops at null instead of crashing.</li>
+</ul>
+<h4>OOP</h4>
+<ul>
+<li><b>Abstract class vs interface?</b> Abstract class: one parent, can have code. Interface: a contract, a class can implement many.</li>
+<li><b>What is a trait?</b> A set of methods you can paste into any class with <code>use</code>.</li>
+<li><b>self vs static?</b> <code>self</code> means the class where the code is written. <code>static</code> means the class that was actually called (late static binding).</li>
+<li><b>What is constructor promotion?</b> Declaring and setting properties right in the constructor's parameters.</li>
+<li><b>What are enums for?</b> A fixed set of allowed values, like order statuses.</li>
+<li><b>What is PSR-4?</b> The autoloading rule: namespace matches folder, class name matches file name.</li>
+<li><b>Error vs Exception?</b> Error: usually a bug (TypeError). Exception: an expected problem you can handle.</li>
+</ul>
+<h4>Web &amp; security</h4>
+<ul>
+<li><b>Session vs cookie?</b> Cookie lives in the browser. Session data lives on the server, found by an ID cookie.</li>
+<li><b>How do you stop SQL injection?</b> PDO prepared statements, never string-built SQL.</li>
+<li><b>How do you stop XSS?</b> <code>htmlspecialchars</code> on every output (Blade's <code>{{ }}</code> does it).</li>
+<li><b>How do you stop CSRF?</b> A random token in each form, plus SameSite cookies.</li>
+<li><b>How do you store passwords?</b> <code>password_hash()</code> and <code>password_verify()</code>.</li>
+<li><b>Why regenerate the session ID on login?</b> To stop session fixation.</li>
+<li><b>How do you read a JSON body?</b> <code>json_decode(file_get_contents('php://input'), true)</code>.</li>
+</ul>
+<h4>Ecosystem &amp; production</h4>
+<ul>
+<li><b>composer.json vs composer.lock?</b> json = what you want (ranges). lock = exactly what's installed. Commit both.</li>
+<li><b>Laravel request flow?</b> Route → middleware → controller → model → view or JSON.</li>
+<li><b>Eloquent vs Doctrine?</b> Active Record (model saves itself) vs Data Mapper (a manager saves entities).</li>
+<li><b>What is the N+1 problem?</b> One query for a list, then one more per item. Fix with eager loading (<code>with()</code>).</li>
+<li><b>What is OPcache?</b> A cache of compiled PHP bytecode in memory. Always on in production.</li>
+<li><b>Does JIT make web apps faster?</b> Not much. It helps CPU-heavy code. Web apps mostly wait on the database.</li>
+<li><b>What's risky about FrankenPHP worker mode / Octane?</b> State (statics, singletons) leaks between requests.</li>
+</ul>
+</section>
+
+<section id="road">
+<h3>Learning Path</h3>
+<p>Go in this order. Build something small at every step.</p>
+<ol>
+<li><b>Syntax, types, strings, arrays, functions</b> (topics 3–8). Practise with small CLI scripts: <code>php script.php</code>.</li>
+<li><b>OOP</b>: classes, interfaces, traits, enums, namespaces (topics 9–14).</li>
+<li><b>Composer and autoloading</b> (topics 12, 21). Start every project with <code>composer init</code>.</li>
+<li><b>A plain-PHP mini app</b>: forms, sessions, PDO, a login page (topics 15–20). This teaches what frameworks do for you.</li>
+<li><b>A plain-PHP JSON API</b> with a tiny router (topic 24).</li>
+<li><b>Laravel</b>: rebuild the same app with routes, Eloquent, Blade, validation and auth (topic 22).</li>
+<li><b>Testing</b>: PHPUnit or Pest, plus PHPStan (topic 25).</li>
+<li><b>Production</b>: OPcache, Redis cache, queues, Docker, deploy (topics 26–28).</li>
+<li><b>Interview practice</b>: go through the <a href="../interview-questions/php.html">PHP interview questions</a>.</li>
+</ol>
+<div class="note"><b>Remember:</b> one deployed app with login, a database, validation, tests and a queue teaches more than ten tutorials.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>
