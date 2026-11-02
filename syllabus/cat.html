@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAT (MBA Entrance) — Syllabus</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 100px;}
+.wrap > header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+.wrap h1{font-size:28px;margin:0;letter-spacing:-.02em;}
+.lead{color:var(--muted);font-size:14.5px;margin:8px 0 18px;max-width:760px;}
+/* status tags */
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:20px;
+  white-space:nowrap;vertical-align:1px;border:1px solid transparent;}
+.tag.done{background:var(--code-bg);color:var(--muted);border-color:var(--line);}
+.tag.official{background:var(--sea);color:var(--sea-ink);border-color:var(--sea-ink);}
+.tag.expected{background:var(--sun);color:var(--sun-ink);border-color:var(--sun-ink);}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--muted);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 22px;}
+.legend b{color:var(--text);font-weight:600;}
+/* overview */
+.overview h2{font-size:17px;margin:0 0 8px;}
+.overview td:first-child a{font-weight:600;text-decoration:none;}
+.overview{margin-bottom:26px;}
+/* grouped tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 0 14px;border-bottom:1px solid var(--line);margin-bottom:24px;
+  position:sticky;top:0;background:var(--bg);z-index:5;}
+.tab-group{display:flex;align-items:center;gap:8px;}
+.tg-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+.tg-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.xtab{font:inherit;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;
+  background:var(--panel);color:var(--text);border:1.5px solid var(--line);}
+.xtab:hover{border-color:var(--sea-ink);}
+.xtab[aria-selected="true"]{background:var(--sea);color:var(--sea-ink);border-color:var(--sea-ink);}
+/* exam panel */
+.exam[hidden]{display:none;}
+.exam-head h2{font-size:24px;margin:0;letter-spacing:-.015em;}
+.exam-sub{color:var(--muted);margin:6px 0 10px;font-size:14.5px;}
+.exam-status .tag{font-size:12.5px;padding:4px 12px;}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:10px;margin:20px 0 6px;}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.fact.wide{grid-column:1/-1;}
+.fact .k{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.fact .v{font-size:14px;line-height:1.5;}
+.exam h3{font-size:18px;margin:30px 0 10px;padding-top:6px;border-top:1px solid var(--line);}
+.exam h4{margin:18px 0 6px;}
+table.timeline td:first-child{font-weight:600;}
+tr.total td{font-weight:700;background:var(--code-bg);}
+.stages{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:st;}
+.stages li{flex:1 1 180px;position:relative;background:var(--sky);border:1px solid var(--sky-ink);border-radius:10px;
+  padding:10px 12px 10px 42px;margin:0;counter-increment:st;}
+.stages li::before{content:counter(st);position:absolute;left:12px;top:11px;width:21px;height:21px;border-radius:50%;
+  background:var(--sky-ink);color:var(--panel);font-size:12px;font-weight:700;display:grid;place-items:center;}
+.stages b{display:block;color:var(--sky-ink);}
+.stages span{font-size:13.5px;color:var(--text);}
+.pattern-note{font-size:13.8px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--sun-ink);
+  border-radius:0 8px 8px 0;padding:8px 12px;}
+details.syl{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:8px 0;}
+details.syl summary{cursor:pointer;list-style:none;padding:11px 44px 11px 14px;font-weight:600;position:relative;}
+details.syl summary::-webkit-details-marker{display:none;}
+details.syl summary::after{content:"";position:absolute;right:18px;top:18px;width:7px;height:7px;border-right:1.8px solid var(--muted);
+  border-bottom:1.8px solid var(--muted);transform:rotate(45deg);transition:transform .18s;}
+details.syl[open] summary::after{transform:rotate(225deg);top:21px;}
+details.syl .w{font-weight:500;font-size:12.5px;color:var(--muted);margin-left:8px;}
+details.syl ul{margin:0;padding:4px 18px 14px 34px;border-top:1px solid var(--line);columns:2;column-gap:30px;}
+details.syl li{break-inside:avoid;font-size:14.2px;}
+.prep li{margin:6px 0;}
+.sources{margin-top:26px;font-size:13px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;line-height:1.7;}
+.expand-row{display:flex;justify-content:flex-end;margin:-4px 0 4px;}
+@media (max-width:860px){ .facts{grid-template-columns:repeat(2,1fr);} details.syl ul{columns:1;} }
+@media (max-width:520px){ .wrap{padding:24px 16px 80px;} .facts{grid-template-columns:1fr;} .tabbar{position:static;} }
+@media print{ .tabbar,.legend,.overview{display:none;} .exam[hidden]{display:block;} details.syl ul{display:block;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#syllabus">Syllabus</a></li><li><span aria-current="page">CAT</span></li></ol></nav>
+    <h1>CAT (MBA Entrance) — Syllabus</h1>
+  </div>
+  <button class="ghost" id="theme">Dark mode</button>
+</header>
+<p class="lead">The Common Admission Test (CAT) is the entrance test for MBA and PGP programmes at the IIMs and many other B-schools. This page has the CAT 2026 dates, an expected timeline for CAT 2027, the exam pattern, and a topic-wise syllabus for each of the three sections. Researched on 1 November 2026; always confirm dates on <a href="https://iimcat.ac.in/" target="_blank" rel="noopener">iimcat.ac.in</a>.</p>
+
+<div class="legend" role="note">
+  <b>Date labels:</b>
+  <span><span class="tag done">Completed</span> already held</span>
+  <span><span class="tag official">Official</span> announced by the conducting IIM</span>
+  <span><span class="tag expected">Expected</span> not announced yet; estimated, and the basis is always given</span>
+</div>
+
+<section class="overview" aria-labelledby="st26">
+<h2 id="st26">CAT 2026 status (conducted by IIM Indore)</h2>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>CAT 2026 date</th><th>Notes</th></tr>
+<tr><td>Notification</td><td>25 Jul 2026 <span class="tag done">Completed</span></td><td>Released on iimcat.ac.in; some sites date it 26 Jul</td></tr>
+<tr><td>Registration</td><td>3 Aug – 22 Sep 2026, 5 pm <span class="tag done">Completed</span></td><td>First set to close 15 Sep, then extended to 22 Sep; fee payment allowed till 24 Sep for those registered by 22 Sep. About 2.84 lakh registered, 3.7% fewer than in 2025 (Careers360)</td></tr>
+<tr><td>Admit card</td><td>4 – 29 Nov 2026 <span class="tag official">Official</span></td><td>Download from iimcat.ac.in; it shows your slot, reporting time and test centre</td></tr>
+<tr><td>Official mock test</td><td>Early to mid Nov 2026 <span class="tag expected">Expected</span></td><td>Based on 2025, when the official mock came out on 12 Nov 2025 (per prep sites)</td></tr>
+<tr><td>Exam date and slots</td><td>Sunday 29 Nov 2026, 3 slots <span class="tag official">Official</span></td><td>Slot 1: 8:30–10:30 am · Slot 2: 12:30–2:30 pm · Slot 3: 4:30–6:30 pm (timings as reported by Careers360; your admit card is final)</td></tr>
+<tr><td>Answer key and objections</td><td>First half of Dec 2026 <span class="tag expected">Expected</span></td><td>Based on 2025: provisional key in early Dec, objection window 8–10 Dec 2025, final key about 17–18 Dec 2025</td></tr>
+<tr><td>Result</td><td>By the first week of Jan 2027 <span class="tag official">Official</span><br>Likely late Dec 2026 <span class="tag expected">Expected</span></td><td>The notification says "first week of January 2027". In the last two cycles the result came earlier than the notified date: 19 Dec 2024 and 24 Dec 2025</td></tr>
+<tr><td>Score validity</td><td>Till 31 Dec 2027 <span class="tag official">Official</span></td><td>Used for admissions to the 2027–29 batch</td></tr>
+</table></div>
+</section>
+
+<section class="overview" aria-labelledby="tl27">
+<h2 id="tl27">CAT 2027 expected timeline</h2>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>CAT 2024 (IIM Calcutta)</th><th>CAT 2025 (IIM Kozhikode)</th><th>CAT 2026 (IIM Indore)</th><th>CAT 2027</th></tr>
+<tr><td>Notification</td><td>Not checked</td><td>Not checked</td><td>25 Jul 2026</td><td>Late Jul 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Registration</td><td>Closed 20 Sep 2024 (extended from 13 Sep)</td><td>1 Aug – 20 Sep 2025 (extended from 13 Sep)</td><td>3 Aug – 22 Sep 2026 (extended from 15 Sep)</td><td>Early Aug – mid/late Sep 2027; a one-week extension has happened every year <span class="tag expected">Expected</span></td></tr>
+<tr><td>Admit card</td><td>Not checked</td><td>Nov 2025 (sites give 5 Nov or 12 Nov)</td><td>4 Nov 2026</td><td>Early Nov 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Exam</td><td>Sun 24 Nov 2024</td><td>Sun 30 Nov 2025</td><td>Sun 29 Nov 2026</td><td>A Sunday in late Nov 2027 (21 or 28 Nov fall in that window) <span class="tag expected">Expected</span></td></tr>
+<tr><td>Result</td><td>19 Dec 2024</td><td>24 Dec 2025</td><td>By first week of Jan 2027</td><td>Late Dec 2027 – early Jan 2028 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Conducting IIM</td><td>IIM Calcutta</td><td>IIM Kozhikode</td><td>IIM Indore</td><td>Not announced; the IIMs take turns <span class="tag expected">Expected</span></td></tr>
+</table></div>
+<p class="pattern-note">The 2027 column is an estimate based only on how recent cycles ran: the 2026 notification came on 25 July; registration opened in early August in 2025 and 2026 and closed around 20–22 September after a one-week extension in 2024, 2025 and 2026; the exam was on the last or second-last Sunday of November in all three years; and the admit card came out in early to mid November in 2025 and 2026. Nothing for 2027 has been announced.</p>
+</section>
+
+<section aria-labelledby="facts-h" style="margin-bottom:26px">
+<h2 id="facts-h" style="font-size:17px;margin:0 0 8px">Key facts</h2>
+<div class="facts">
+<div class="fact"><span class="k">Conducting IIM (2026)</span><span class="v">IIM Indore, on behalf of the IIMs. A different IIM runs CAT each year</span></div>
+<div class="fact"><span class="k">Eligibility</span><span class="v">Bachelor&#39;s degree with 50% or equivalent CGPA (45% for SC, ST, PwBD). Final-year students can apply</span></div>
+<div class="fact"><span class="k">Fee (2026)</span><span class="v">₹2,700 for General, EWS, NC-OBC; ₹1,350 for SC, ST, PwBD. Non-refundable</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Computer-based test at test centres; choose 5 preferred cities (about 170 cities, per prep sites)</span></div>
+<div class="fact"><span class="k">Duration</span><span class="v">120 minutes (2 hours)</span></div>
+<div class="fact"><span class="k">Questions</span><span class="v">68: VARC 24, DILR 22, QA 22 (same in CAT 2024 and 2025)</span></div>
+<div class="fact"><span class="k">Marking scheme</span><span class="v">+3 for a correct answer; −1 for a wrong MCQ; 0 for a wrong TITA answer; 0 if unanswered. Maximum 204</span></div>
+<div class="fact"><span class="k">Sectional time limit</span><span class="v">40 minutes per section, in a fixed order (VARC, DILR, QA). You cannot go back to an earlier section. On-screen basic calculator is given</span></div>
+<div class="fact"><span class="k">Slots</span><span class="v">3 slots on one day; scores are normalised across slots before percentiles are worked out</span></div>
+<div class="fact"><span class="k">Attempts / age limit</span><span class="v">None. No upper age limit and no limit on the number of attempts</span></div>
+<div class="fact wide"><span class="k">How scores are used</span><span class="v"><b>IIMs:</b> each IIM shortlists using its own formula (CAT score plus Class 10, Class 12 and graduation marks, work experience, diversity), then calls candidates for a written ability test (WAT), group discussion and/or personal interview. <b>Other colleges:</b> many non-IIM B-schools also use CAT scores, for example FMS Delhi, MDI Gurgaon, SPJIMR Mumbai, the IIT management schools and IMI Delhi, each with its own cut-offs and selection rounds.</span></div>
+</div>
+</section>
+
+<section class="overview" aria-labelledby="pat-h">
+<h2 id="pat-h">Pattern at a glance</h2>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>MCQ / TITA (CAT 2025)</th><th>Time</th><th>Marks</th></tr>
+<tr><td><a href="#varc" data-go="varc">VARC</a></td><td>24</td><td>20–21 MCQ, 3–4 TITA</td><td>40 min</td><td>72</td></tr>
+<tr><td><a href="#dilr" data-go="dilr">DILR</a></td><td>22</td><td>11–12 MCQ, 10–11 TITA</td><td>40 min</td><td>66</td></tr>
+<tr><td><a href="#qa" data-go="qa">QA</a></td><td>22</td><td>14–16 MCQ, 6–8 TITA</td><td>40 min</td><td>66</td></tr>
+<tr class="total"><td>Total</td><td>68</td><td>About 18–20 TITA</td><td>120 min</td><td>204</td></tr>
+</table></div>
+<p class="pattern-note"><b>TITA</b> means "type in the answer": you type a number or sequence instead of picking an option, and there is no negative marking. The MCQ/TITA split changes a little from slot to slot, and the analysis sites do not fully agree, so the ranges come from the Hitbullseye and iQuanta analyses of the three CAT 2025 slots. The IIMs do not publish the section-wise question count in advance; 68 questions (24/22/22) is the pattern of CAT 2024 and CAT 2025, and no change has been announced for CAT 2026.</p>
+</section>
+
+<div class="tabbar" role="tablist" aria-label="Sections">
+<div class="tab-group" role="presentation"><span class="tg-label">Sections</span><div class="tg-tabs"><button class="xtab" role="tab" id="t-varc" aria-controls="ex-varc" aria-selected="false">VARC</button><button class="xtab" role="tab" id="t-dilr" aria-controls="ex-dilr" aria-selected="false">DILR</button><button class="xtab" role="tab" id="t-qa" aria-controls="ex-qa" aria-selected="false">QA</button></div></div>
+</div>
+
+<!-- ============ VARC ============ -->
+<div class="exam" role="tabpanel" aria-labelledby="t-varc" id="ex-varc" data-group="Sections" data-label="VARC">
+<div class="exam-head">
+<h2>VARC – Verbal Ability &amp; Reading Comprehension</h2>
+<p class="exam-sub">Section 1 of 3 · tests reading speed, understanding of dense passages, and the logic of how sentences fit together.</p>
+<div class="exam-status"><span class="tag official">CAT 2026 exam: 29 Nov 2026</span> <span class="tag expected">24 Q · based on CAT 2024–25 papers</span></div>
+</div>
+
+<h3>Section pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>Questions</th><th>Type</th><th>Marks</th></tr>
+<tr><td>Reading comprehension (4 passages × 4 questions)</td><td>16</td><td>MCQ</td><td>48</td></tr>
+<tr><td>Verbal ability (para jumble, odd sentence out, para summary, para completion)</td><td>8</td><td>Para jumble and odd sentence out are usually TITA; summary and completion are MCQ</td><td>24</td></tr>
+<tr class="total"><td>Total · 40 minutes</td><td>24</td><td>20–21 MCQ, 3–4 TITA in CAT 2025</td><td>72</td></tr>
+</table></div>
+<p class="pattern-note"><b>Marking:</b> +3 correct, −1 wrong MCQ, no negative marking on TITA · <b>Time:</b> 40 minutes, no switching to other sections.</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on CAT 2026 pattern</span></h3>
+<p class="pattern-note"><b>CAT has no official syllabus.</b> The IIMs only name the three sections. The topics below are built from what has appeared in recent papers (CAT 2023–2025) as reported by coaching analyses. CAT 2026 is held on 29 Nov 2026; this list will be checked against its paper.</p>
+<details class="syl"><summary>Reading comprehension <span class="w">16 Q · about two-thirds of VARC</span></summary>
+<ul><li><b>Passage count:</b> 4 passages with 4 questions each in every CAT 2025 slot</li><li><b>Themes:</b> humanities, philosophy, psychology, sociology, economics, history, art and music, science and environment, technology</li><li><b>Question types:</b> main idea and central theme, inference, author&#39;s tone and attitude, specific detail, purpose of a paragraph, what the author would agree or disagree with, strengthen or weaken, best title, analogy to a new situation</li><li>CAT 2025 passages included topics such as mental disorders, electronic music, economics and complex systems (Slot 1)</li></ul></details>
+<details class="syl"><summary>Para jumbles <span class="w">about 2 Q · usually TITA</span></summary>
+<ul><li>4 or 5 jumbled sentences; type the correct order (for example 2413)</li><li>Find the opening sentence, link pronouns and connectors, look for pairs that must sit together</li><li>Sometimes a variant with one sentence that does not fit (overlaps with odd sentence out)</li></ul></details>
+<details class="syl"><summary>Para summary <span class="w">about 2–3 Q · MCQ</span></summary>
+<ul><li>Read a short paragraph and pick the option that best captures its main point</li><li>Wrong options are usually too narrow, too broad, or add an idea not in the paragraph</li></ul></details>
+<details class="syl"><summary>Odd sentence out <span class="w">about 2 Q · usually TITA</span></summary>
+<ul><li>4 or 5 sentences: 3 or 4 form a coherent paragraph; type the number of the one that does not fit</li><li>The odd one is often on the same topic but breaks the flow or changes focus</li></ul></details>
+<details class="syl"><summary>Para completion / sentence placement <span class="w">about 2–3 Q · MCQ</span></summary>
+<ul><li>Choose where a given sentence fits in a paragraph (options mark blanks 1–4), or which sentence best completes it</li><li>Analysis sites label this type differently ("para completion", "misfit", "sentence insertion")</li></ul></details>
+<details class="syl"><summary>Grammar and vocabulary <span class="w">not tested directly</span></summary>
+<ul><li>No separate grammar, fill-in-the-blank or vocabulary questions appeared in the 2024–25 papers analysed</li><li>They still matter: strong vocabulary and sentence sense speed up RC and VA</li></ul></details>
+
+<h3>Topic weightage (last 2–3 papers)</h3>
+<div class="table-wrap"><table>
+<tr><th>Question type</th><th>CAT 2024</th><th>CAT 2025 (each slot)</th></tr>
+<tr><td>Reading comprehension</td><td>16 (66.7%)</td><td>16 (4 passages × 4)</td></tr>
+<tr><td>Para summary</td><td>3 (12.5%)</td><td>2</td></tr>
+<tr><td>Para completion / sentence placement</td><td>3 (12.5%)</td><td>2</td></tr>
+<tr><td>Odd sentence out</td><td>2 (8.3%)</td><td>2</td></tr>
+<tr><td>Para jumbles</td><td>Not listed (about 12% of VARC in CAT 2023)</td><td>2</td></tr>
+<tr class="total"><td>Total</td><td>24</td><td>24</td></tr>
+</table></div>
+<p class="pattern-note"><b>Where this comes from:</b> CAT 2024 shares and the CAT 2023 para jumble share are from Careers360&#39;s section-wise analysis; CAT 2025 counts are from the Hitbullseye slot-wise analysis and iQuanta&#39;s Slot 1 analysis, which agree that VARC had 16 RC and 2 questions each of four VA types. Counts are approximate and can vary by slot.</p>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>RC is two-thirds of the section: read one or two long, dense articles every day (opinion pieces, essays on economics, philosophy, science) and write a two-line summary of each.</li>
+<li>Practise 2–3 RC passages daily with a timer (about 7–8 minutes per 4-question passage) and review every wrong answer: why your option was wrong and why the right one is right.</li>
+<li>For para jumbles and odd sentence out (TITA, no negative marks), always attempt; build the habit of finding the opening sentence and linked pairs.</li>
+<li>For para summary, practise eliminating options that add, narrow or exaggerate the main point.</li>
+<li>Use the Verbal Ability notes on this site to tighten sentence understanding, and past CAT papers (memory-based versions are on prep sites) for real practice.</li>
+<li>Plan the 40 minutes: a common approach is RC first and VA in the last 8–10 minutes, but test both orders in mocks.</li>
+</ul>
+</div>
+
+<!-- ============ DILR ============ -->
+<div class="exam" role="tabpanel" aria-labelledby="t-dilr" id="ex-dilr" data-group="Sections" data-label="DILR">
+<div class="exam-head">
+<h2>DILR – Data Interpretation &amp; Logical Reasoning</h2>
+<p class="exam-sub">Section 2 of 3 · sets of 4–5 questions built on one chart, table or puzzle; tests set selection, careful reading and organised working.</p>
+<div class="exam-status"><span class="tag official">CAT 2026 exam: 29 Nov 2026</span> <span class="tag expected">22 Q in 5 sets · based on CAT 2024–25 papers</span></div>
+</div>
+
+<h3>Section pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>Questions</th><th>Type</th><th>Marks</th></tr>
+<tr><td>3 sets of 4 questions</td><td>12</td><td rowspan="2">Mix of MCQ and TITA</td><td>36</td></tr>
+<tr><td>2 sets of 5 questions</td><td>10</td><td>30</td></tr>
+<tr class="total"><td>Total · 40 minutes</td><td>22 (5 sets)</td><td>11–12 MCQ, 10–11 TITA in CAT 2025</td><td>66</td></tr>
+</table></div>
+<p class="pattern-note"><b>Marking:</b> +3 correct, −1 wrong MCQ, no negative marking on TITA · <b>Set mix in CAT 2025:</b> Slot 1 had 4 LR + 1 DI set; Slots 2 and 3 had 3 LR + 2 DI sets (Hitbullseye). DILR had 20 questions in CAT 2023 and 22 in CAT 2024 and 2025.</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on CAT 2026 pattern</span></h3>
+<p class="pattern-note"><b>CAT has no official syllabus.</b> DILR has no fixed topic list; these are the set types that appear again and again in past papers. CAT often mixes types, for example a table set that is really a distribution puzzle.</p>
+<details class="syl"><summary>Data interpretation sets <span class="w">calculation and reading of data</span></summary>
+<ul><li>Tables (often with missing values to work out)</li><li>Bar graphs, line graphs, pie charts</li><li>Combination charts (bar + line, stacked bars)</li><li>Radar / radial charts (seen in CAT 2025)</li><li>Scatter plots and XY coordinate charts (seen in CAT 2025)</li><li>Caselets (data given only in a paragraph)</li><li>Import/export, trade and exchange-rate data (seen in CAT 2025)</li><li>Index-based and average-based data</li></ul></details>
+<details class="syl"><summary>Arrangement sets <span class="w">positions and order</span></summary>
+<ul><li>Linear arrangement (one or two rows)</li><li>Circular arrangement (seen in CAT 2025 Slots 1 and 3)</li><li>Floor, building and grid arrangements</li><li>Ranking, ordering and comparison</li></ul></details>
+<details class="syl"><summary>Distribution, matching and grouping <span class="w">who gets what</span></summary>
+<ul><li>Distribution of items among people (for example books to authors, students to teachers)</li><li>Selection and team formation with conditions</li><li>Matching multiple attributes (person, city, job, colour)</li><li>Transfers and movement between groups (seen in CAT 2025)</li></ul></details>
+<details class="syl"><summary>Games, tournaments and scheduling <span class="w">points and rounds</span></summary>
+<ul><li>Round-robin and knockout tournaments, points tables</li><li>Scoring games and quiz competitions (seen in CAT 2025)</li><li>Scheduling: timetables, meetings, train stops and timings (seen in CAT 2025)</li></ul></details>
+<details class="syl"><summary>Venn diagrams and set-based sets <span class="w">overlapping groups</span></summary>
+<ul><li>2-, 3- and 4-set Venn diagrams</li><li>Surveys and preference counts, maxima and minima of overlaps</li></ul></details>
+<details class="syl"><summary>Quant-based and other reasoning <span class="w">logic with numbers</span></summary>
+<ul><li>Quant-heavy reasoning (averages, ratios, maxima-minima with conditions)</li><li>Binary logic and truth-teller / liar puzzles</li><li>Coding and response-based puzzles (for example yes / no / maybe taps in CAT 2025 Slot 1)</li><li>Routes, networks and flow diagrams</li><li>Cubes and dice (rare)</li></ul></details>
+
+<h3>Topic weightage (last 2–3 papers)</h3>
+<div class="table-wrap"><table>
+<tr><th>Set type</th><th>CAT 2024 (share of DILR)</th><th>CAT 2025 (sets seen across 3 slots)</th></tr>
+<tr><td>Games and tournaments / competitions</td><td>About 23%</td><td>Basketball hoops (Slot 2), quiz competition (Slot 3)</td></tr>
+<tr><td>Distribution / matching</td><td>About 18%</td><td>Managers and transfers (S1), authors and books (S2), gurus and students (S2), phones and operators (S3)</td></tr>
+<tr><td>Venn diagram / set-based</td><td>About 18%</td><td>Not a main set in the analyses checked</td></tr>
+<tr><td>Line and bar graphs / charts</td><td>About 18%</td><td>Radial tariff chart (S1), XY chart (S2), import-export (S3), exchange rates (S3)</td></tr>
+<tr><td>Arrangement</td><td>Rest of the paper (not broken down)</td><td>Circular arrangement (S1, S3)</td></tr>
+<tr><td>Scheduling / quant-based reasoning</td><td>Rest of the paper (not broken down)</td><td>Train stops and occupancy (S1), tap-based coding puzzle (S1), state-city index (S2)</td></tr>
+</table></div>
+<p class="pattern-note"><b>Where this comes from:</b> CAT 2024 shares are from Careers360&#39;s section-wise analysis (they cover about 77% of the section); CAT 2025 set names are from the Hitbullseye slot-wise analysis. DILR changes the most from year to year, so no set type is guaranteed. Most candidates were reported to fully attempt only about 2 of the 5 sets in CAT 2025.</p>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>Set selection is the main skill: spend the first 3–4 minutes scanning all 5 sets and pick the 2–3 that look most doable.</li>
+<li>Solve 2–4 sets a day from past CAT papers and good mock series; after each, note why you chose or skipped it.</li>
+<li>Draw a clear table or grid before solving; most errors come from messy working, not hard logic.</li>
+<li>Many DILR questions are TITA with no negative marking, so once a set is solved, answer every question in it.</li>
+<li>Build calculation speed (percentages, ratios, averages) with the Calculation Practice page for DI sets.</li>
+<li>Use the Logical Reasoning notes on this site for arrangement, distribution and Venn basics, then move to CAT-level mixed sets.</li>
+</ul>
+</div>
+
+<!-- ============ QA ============ -->
+<div class="exam" role="tabpanel" aria-labelledby="t-qa" id="ex-qa" data-group="Sections" data-label="QA">
+<div class="exam-head">
+<h2>QA – Quantitative Ability</h2>
+<p class="exam-sub">Section 3 of 3 · school-level maths asked in a tricky, time-pressed way; Arithmetic and Algebra dominate.</p>
+<div class="exam-status"><span class="tag official">CAT 2026 exam: 29 Nov 2026</span> <span class="tag expected">22 Q · based on CAT 2024–25 papers</span></div>
+</div>
+
+<h3>Section pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>Questions</th><th>Type</th><th>Marks</th></tr>
+<tr><td>MCQ</td><td>14–16</td><td>4 options, −1 for a wrong answer</td><td>42–48</td></tr>
+<tr><td>TITA</td><td>6–8</td><td>Type a number, no negative marking</td><td>18–24</td></tr>
+<tr class="total"><td>Total · 40 minutes</td><td>22</td><td>CAT 2025 split (varies by slot and source)</td><td>66</td></tr>
+</table></div>
+<p class="pattern-note"><b>Marking:</b> +3 correct, −1 wrong MCQ, no negative marking on TITA · <b>Calculator:</b> on-screen basic calculator · QA had 24 questions in CAT 2023 and 22 in CAT 2024 and 2025.</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on CAT 2026 pattern</span></h3>
+<p class="pattern-note"><b>CAT has no official syllabus.</b> The list below is the standard topic list used by coaching institutes and matches what has appeared in recent papers.</p>
+<details class="syl"><summary>Arithmetic <span class="w">largest share · about 8–9 Q</span></summary>
+<ul><li>Percentages and successive change</li><li>Profit, loss and discount</li><li>Simple and compound interest</li><li>Ratio, proportion and variation</li><li>Averages and weighted averages</li><li>Mixtures and alligations</li><li>Time and work, pipes and cisterns</li><li>Time, speed and distance: trains, boats and streams, races, circular tracks</li><li>Partnership</li></ul></details>
+<details class="syl"><summary>Algebra <span class="w">second largest · about 5–9 Q</span></summary>
+<ul><li>Linear equations (two and three variables)</li><li>Quadratic equations, nature and sum/product of roots</li><li>Inequalities and modulus (absolute value)</li><li>Functions, graphs and transformations</li><li>Logarithms</li><li>Indices and surds</li><li>Progressions: AP, GP, HP, sum of series</li><li>Sequences and recursive series</li><li>Polynomials</li><li>Maxima and minima (using AM–GM and similar tricks)</li></ul></details>
+<details class="syl"><summary>Geometry &amp; Mensuration <span class="w">about 3–4 Q</span></summary>
+<ul><li>Lines, angles and parallel lines</li><li>Triangles: similarity, congruence, Pythagoras, area formulas, centres (centroid, incentre, circumcentre)</li><li>Circles: chords, tangents, arcs, cyclic quadrilaterals</li><li>Quadrilaterals and polygons</li><li>Coordinate geometry: distance, slope, lines, area of a triangle</li><li>Mensuration 2D: area and perimeter</li><li>Mensuration 3D: volume and surface area of cube, cuboid, cylinder, cone, sphere</li><li>Basic trigonometry (rare)</li></ul></details>
+<details class="syl"><summary>Number System <span class="w">about 1–3 Q</span></summary>
+<ul><li>Types of numbers, primes, factors</li><li>Divisibility rules</li><li>HCF and LCM</li><li>Remainders and remainder theorems</li><li>Unit digit and last two digits, cyclicity</li><li>Factorials: trailing zeros, highest power of a prime</li><li>Base systems</li><li>Digit-based problems</li></ul></details>
+<details class="syl"><summary>Modern Maths <span class="w">about 1–3 Q</span></summary>
+<ul><li>Permutations and combinations (1 question in every CAT 2025 slot)</li><li>Probability</li><li>Set theory and Venn diagrams</li><li>Binomial theorem (rare)</li></ul></details>
+
+<h3>Topic weightage (last 2–3 papers)</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>CAT 2024 (share of 22 Q)</th><th>CAT 2025 Slot 1</th><th>CAT 2025 Slots 2 and 3</th></tr>
+<tr><td>Arithmetic</td><td>About 41% (≈9 Q)</td><td>8–9</td><td>8–9</td></tr>
+<tr><td>Algebra</td><td>About 23% (≈5 Q)</td><td>5–9</td><td>8–9</td></tr>
+<tr><td>Geometry &amp; Mensuration</td><td>About 14% (≈3 Q)</td><td>3</td><td>3–4</td></tr>
+<tr><td>Number System</td><td>About 9% (≈2 Q)</td><td>0–3</td><td>Not reported separately</td></tr>
+<tr><td>Modern Maths</td><td>About 9% (≈2 Q)</td><td>1–3</td><td>1 (P&amp;C)</td></tr>
+</table></div>
+<p class="pattern-note"><b>Where this comes from:</b> CAT 2024 shares are from Careers360&#39;s section-wise analysis. CAT 2025 counts are from the Hitbullseye slot-wise analysis (Algebra 9, Arithmetic 9, Geometry 3, P&amp;C 1 in Slot 1) and iQuanta&#39;s Slot 1 analysis (Arithmetic 8, Algebra 5, Geometry 3, Numbers 3, Modern Maths 3). The two sources classify some questions differently, which is why ranges are shown. Careers360 reports that Arithmetic and Algebra together made up nearly 72% of QA across the three 2025 slots.</p>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>Master Arithmetic and Algebra first: together they were about two-thirds or more of QA in 2024 and 2025.</li>
+<li>Learn each topic from basics, then solve past CAT questions topic by topic before moving to full sectional tests.</li>
+<li>Keep a formula and trick sheet (percentage-fraction table, squares and cubes, AP/GP sums, triangle and circle properties) and revise it weekly; the Aptitude Tables and Quantitative Aptitude notes on this site help here.</li>
+<li>Attempt every TITA question you can solve, since there is no negative marking; be more selective with MCQs.</li>
+<li>In 40 minutes, aim to pick the 12–15 questions you can solve fastest instead of trying all 22; skip long calculations on the first pass.</li>
+<li>Use the Calculation Practice page daily; the on-screen calculator is slow, so mental maths saves time.</li>
+<li>Take full mocks weekly from August onwards, and analyse each one for at least as long as the mock itself.</li>
+</ul>
+</div>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://iimcat.ac.in/" target="_blank" rel="noopener">iimcat.ac.in (official)</a> · <a href="https://news.careers360.com/iim-cat-notification-out-iimcat-ac-in-registration-from-august-3-eligibility-exam-date-test-centres-reservation/amp" target="_blank" rel="noopener">Careers360 – CAT 2026 notification</a> · <a href="https://news.careers360.com/cat-2026-registration-last-date-extended-september-22-apply-iimcat-ac-in-mba-pg-management-admissions-iim-applications-deadline/amp" target="_blank" rel="noopener">Careers360 – registration extended to 22 Sep</a> · <a href="https://catking.in/blog/cat-2026-payment-deadline-extended" target="_blank" rel="noopener">CATKing – fee payment extended</a> · <a href="https://news.careers360.com/cat-admit-card-2026-download-link-iimcat-ac-in-november-4-exam-date-iim-indore-mba-admission-b-school/amp" target="_blank" rel="noopener">Careers360 – admit card 4 Nov, slot timings (27 Oct 2026)</a> · <a href="https://insideiim.com/exams/cat/important-dates" target="_blank" rel="noopener">InsideIIM – CAT 2026 dates</a> · <a href="https://www.iquanta.in/blog/cat-eligibility-criteria-2026" target="_blank" rel="noopener">iQuanta – eligibility 2026</a> · <a href="https://news.careers360.com/cat-2025-section-wise-analysis-shows-shift-in-difficulty-level-weightage-question-count-trends-outlined-varc-dilr-qa-pattern/amp" target="_blank" rel="noopener">Careers360 – section-wise weightage (2023–24)</a> · <a href="https://mba.hitbullseye.com/cat/cat-2025-analysis.php" target="_blank" rel="noopener">Hitbullseye – CAT 2025 slot-wise analysis</a> · <a href="https://www.iquanta.in/blog/cat-slot-1-exam-analysis/" target="_blank" rel="noopener">iQuanta – CAT 2025 Slot 1 analysis</a> · <a href="https://www.businesstoday.in/education/exams/story/cat-2025-final-answer-key-released-by-iim-kozhikode-heres-how-to-download-it-results-out-on-this-date-507169-2025-12-18" target="_blank" rel="noopener">Business Today – CAT 2025 final answer key</a> · <a href="https://news.careers360.com/cat-toppers-list-2025-iim-non-engineers-dominate-top-scores-12-candidates-perfect-100-percentile-99-cutoff-up-haryana-delhi/amp" target="_blank" rel="noopener">Careers360 – CAT 2025 result</a> · <a href="https://news.careers360.com/cat-registration-2025-extended-till-september-20-iim-kozhikode-mba-entrance-exam-top-business-schools-application-form/amp" target="_blank" rel="noopener">Careers360 – CAT 2025 registration</a> · <a href="https://www.businesstoday.in/education/exams/story/iim-cat-2024-results-declared-14-students-get-100-percentile-check-how-to-download-results-on-iimcatacin-457979-2024-12-19" target="_blank" rel="noopener">Business Today – CAT 2024 result</a>
+<br>Always confirm dates on the official website before applying.</div>
+
+</div>
+
+<script src="../assets/notes.js"></script>
+<script>
+(function examTabs(){
+  const tabs = [...document.querySelectorAll(".xtab")];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+  const slugOf = (t) => t.id.slice(2);
+  function show(slug, push) {
+    let i = tabs.findIndex(t => slugOf(t) === slug);
+    if (i < 0) i = 0;
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+    panels.forEach((p, j) => p.hidden = i !== j);
+    try { localStorage.setItem("exam-tab", slugOf(tabs[i])); } catch (e) {}
+    if (push) history.replaceState(null, "", "#" + slugOf(tabs[i]));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(slugOf(t), true));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      show(slugOf(tabs[n]), true); tabs[n].focus();
+    });
+  });
+  document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); show(a.dataset.go, true);
+    document.querySelector(".tabbar").scrollIntoView({ behavior: "smooth" });
+  }));
+  let start = location.hash.slice(1);
+  if (!start) { try { start = localStorage.getItem("exam-tab"); } catch (e) {} }
+  show(start, false);
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+  window.addEventListener("beforeprint", () => panels.forEach(p => p.hidden = false));
+})();
+</script>
+</body>
+</html>

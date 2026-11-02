@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govt Officer + CAT 2027 Roadmap</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+.exs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:auto;}
+.ex{font-size:10.5px;font-weight:650;padding:1px 7px;border-radius:20px;white-space:nowrap;letter-spacing:.02em;}
+.ex.maj{background:var(--sky);color:var(--sky-ink);border:1px solid var(--sky-ink);}
+.ex.also{color:var(--muted);border:1px dashed var(--line);}
+.phase-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:20px;
+  background:var(--sun);color:var(--sun-ink);margin-right:4px;vertical-align:1px;}
+.tag-exp{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px;background:var(--sun);color:var(--sun-ink);white-space:nowrap;}
+.exf{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:14px 0 6px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.exf-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-right:4px;}
+.exf-btn{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer;
+  background:var(--panel);color:var(--text);border:1.5px solid var(--line);}
+.exf-btn:hover{border-color:var(--sky-ink);}
+.exf-btn[aria-pressed="true"]{background:var(--sky);color:var(--sky-ink);border-color:var(--sky-ink);}
+.exf-major{margin-left:auto;}
+.exf-count{font-size:12.5px;color:var(--muted);width:100%;}
+details.rm.ex-hidden,section.rm-sec.ex-hidden{display:none;}
+.rm-link{font-size:14px;}
+.legend-ex{font-size:13px;color:var(--muted);line-height:1.8;}
+@media (max-width:520px){ .exf{position:static;} .exf-major{margin-left:0;} }
+</style>
+</head>
+<body data-roadmap="exam-2027">
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter parts…" autocomplete="off">
+  <h2>Start</h2>
+  <nav>
+    <a href="#start">How to Use This Roadmap</a>
+  </nav>
+  <h2>Quant</h2>
+  <nav>
+    <a href="#s1">1 · Foundations <span class="rm-n"></span></a>
+    <a href="#s2">2 · Advanced &amp; Data Interpretation <span class="rm-n"></span></a>
+    <a href="#s3">3 · Algebra, Geometry &amp; Modern Maths <span class="rm-n"></span></a>
+  </nav>
+  <h2>Reasoning &amp; DILR</h2>
+  <nav>
+    <a href="#s4">4 · Foundations <span class="rm-n"></span></a>
+    <a href="#s5">5 · Puzzles &amp; Critical Reasoning <span class="rm-n"></span></a>
+    <a href="#s6">6 · Set Types <span class="rm-n"></span></a>
+  </nav>
+  <h2>English &amp; VARC</h2>
+  <nav>
+    <a href="#s7">7 · English Language &amp; CAT VARC <span class="rm-n"></span></a>
+  </nav>
+  <h2>Awareness</h2>
+  <nav>
+    <a href="#s8">8 · General, Banking &amp; Financial Awareness <span class="rm-n"></span></a>
+  </nav>
+  <h2>Stream subjects</h2>
+  <nav>
+    <a href="#s9">9 · Economic &amp; Social Issues (ESI) <span class="rm-n"></span></a>
+    <a href="#s10">10 · Finance &amp; Management <span class="rm-n"></span></a>
+    <a href="#s11">11 · Agriculture &amp; Rural Development (ARD) <span class="rm-n"></span></a>
+    <a href="#s12">12 · IT Professional Knowledge <span class="rm-n"></span></a>
+  </nav>
+  <h2>Final stage</h2>
+  <nav>
+    <a href="#s13">13 · Mocks, Interviews &amp; Final Stage <span class="rm-n"></span></a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#govt">Government Exams</a></li><li><span aria-current="page">Officer + CAT 2027 Roadmap</span></li></ol></nav>
+<header class="top">
+  <h1>Govt Officer + CAT 2027 Roadmap</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Parts</button>
+    <a class="ghost-link" href="../syllabus/bank-exams.html">Bank syllabus</a>
+    <a class="ghost-link" href="../syllabus/cat.html">CAT syllabus</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">One combined checklist for officer-grade exams (SBI PO, IBPS PO, RBI Grade B, SEBI and NABARD Grade A, IT Officer, Insurance AO) and CAT 2027. 116 chapters, ordered from where to start, each tagged with the exams where it matters most.</p>
+
+<section id="start">
+<div class="plain">
+<span class="plain-label">How to use this roadmap</span>
+<p>Work through the parts <b>in order inside each subject</b>; chapters marked <span class="pill easy">Start here</span> come first. Subjects run in parallel: do some quant, reasoning, English and current affairs every day.</p>
+<p>Each chapter shows exam tags. A <span class="ex maj">filled</span> tag means the chapter is a <b>major scoring area</b> in that exam. A <span class="ex also">dashed</span> tag means it is asked, but only a little.</p>
+<p>Use the <b>exam filter</b> below to see only the chapters for one exam. Tick <b>Done</b> when you can solve the chapter's questions at the target speed. Ticks are saved in this browser.</p>
+<p class="analogy">Common chapters (arithmetic, DI, reading, grammar) count for almost every exam, including CAT, so they give the best return on your time. Stream subjects (ESI, F&amp;M, ARD, IT) are only for the exams that ask them.</p>
+</div>
+<p class="legend-ex"><b>SBI</b> = SBI PO · <b>IBPS</b> = IBPS PO · <b>RBI</b> = RBI Grade B · <b>SEBI</b> = SEBI Grade A · <b>NABARD</b> = NABARD Grade A · <b>IT</b> = IT Officer (IBPS SO / SBI SO) · <b>AO</b> = Insurance AO (LIC / NIACL / UIIC / NICL) · <b>CAT</b> = CAT</p>
+
+<h4>Year plan: Nov 2026 → Nov 2027</h4>
+<div class="table-wrap"><table>
+<tr><th>Phase</th><th>Focus</th><th>Parts</th></tr>
+<tr><td><b>Phase 1</b><br><small>Nov 2026 – Feb 2027</small></td><td><b>Foundations</b><br>Quant arithmetic, reasoning basics, grammar, the daily reading habit and daily current affairs. These are common to every exam on this page, including CAT.</td><td>Parts 1, 4, 7 (chapters 1–5) and 8 (daily)</td></tr><tr><td><b>Phase 2</b><br><small>Mar – May 2027</small></td><td><b>Depth + your stream</b><br>DI, puzzles, CAT algebra/geometry, DILR sets and RC. Start your stream subject: ESI and F&amp;M for RBI/SEBI, ARD for NABARD, or IT professional knowledge for IT Officer.</td><td>Parts 2, 3, 5, 6, then 9–12 as per your target</td></tr><tr><td><b>Phase 3</b><br><small>Jun – Aug 2027</small></td><td><b>Mocks for the first exams</b><br>RBI Grade B Phase I and SBI PO prelims usually fall here. Two sectional tests a day, one full mock every 2–3 days, and weekly descriptive writing. Register for CAT in August.</td><td>Revise all parts; finish Part 7 descriptive chapters</td></tr><tr><td><b>Phase 4</b><br><small>Sep – Nov 2027</small></td><td><b>Mains + CAT</b><br>IBPS PO prelims and mains, SBI PO mains and CAT (late November). CAT mocks twice a week; bank mains mocks on the other days. Prepare for interviews as soon as a mains is over.</td><td>Part 13, plus mock analysis</td></tr>
+</table></div>
+
+<h4>Exam calendar to plan around</h4>
+<div class="table-wrap"><table>
+<tr><th>Exam</th><th>Expected window</th></tr>
+<tr><td>SEBI / NABARD Grade A</td><td>Notification expected Nov 2026 – early 2027 <span class="tag-exp">Expected</span></td></tr><tr><td>RBI Grade B</td><td>Notification Apr–Jul 2027, Phase I Jun–Aug (expected) <span class="tag-exp">Expected</span></td></tr><tr><td>SBI PO</td><td>Notification mid-2027, prelims about Jul–Aug (expected) <span class="tag-exp">Expected</span></td></tr><tr><td>IBPS PO / IBPS SO (IT)</td><td>Notification July 2027, prelims Aug–Sep, mains Oct (expected) <span class="tag-exp">Expected</span></td></tr><tr><td>Insurance AO</td><td>Irregular; NICL / UIIC run in late 2026, next drives 2027 (expected) <span class="tag-exp">Expected</span></td></tr><tr><td>CAT 2027</td><td>Registration Aug–Sep, exam late November 2027 (expected) <span class="tag-exp">Expected</span></td></tr>
+</table></div>
+<p class="tip">Windows are estimates from the 2026 cycles. Check the <a href="../syllabus/bank-exams.html">Bank</a>, <a href="../syllabus/govt-exams.html">UPSC/Railway/PSU</a> and <a href="../syllabus/cat.html">CAT</a> syllabus pages for official dates.</p>
+
+<h4>Daily routine (4–5 hours)</h4>
+<ul>
+<li><b>Quant:</b> 1.5 h (Parts 1–3)</li>
+<li><b>Reasoning or DILR:</b> 1 h (Parts 4–6)</li>
+<li><b>English / RC:</b> 1 h, including the editorial (Part 7)</li>
+<li><b>Current affairs:</b> 30–45 min (Part 8)</li>
+<li><b>Stream subject:</b> 1 h from Phase 2 (Parts 9–12, only the ones your target exams need)</li>
+</ul>
+
+<div class="progress rm-total"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+<div class="qa-tools rm-tools">
+  <button class="ghost" id="rmExpand">Expand all</button>
+  <button class="ghost" id="rmHideDone" aria-pressed="false">Hide done</button>
+  <button class="ghost" id="rmReset">Reset ticks</button>
+</div>
+<div class="rm-map" id="rmMap"></div>
+
+<div class="exf" role="group" aria-label="Filter chapters by exam">
+  <span class="exf-label">Show chapters for</span>
+  <button type="button" class="exf-btn" data-ex="all" aria-pressed="true">All exams</button><button type="button" class="exf-btn" data-ex="sbi" aria-pressed="false" title="SBI PO">SBI</button><button type="button" class="exf-btn" data-ex="ibps" aria-pressed="false" title="IBPS PO">IBPS</button><button type="button" class="exf-btn" data-ex="rbi" aria-pressed="false" title="RBI Grade B">RBI</button><button type="button" class="exf-btn" data-ex="sebi" aria-pressed="false" title="SEBI Grade A">SEBI</button><button type="button" class="exf-btn" data-ex="nab" aria-pressed="false" title="NABARD Grade A">NABARD</button><button type="button" class="exf-btn" data-ex="it" aria-pressed="false" title="IT Officer (IBPS SO / SBI SO)">IT</button><button type="button" class="exf-btn" data-ex="ins" aria-pressed="false" title="Insurance AO (LIC / NIACL / UIIC / NICL)">AO</button><button type="button" class="exf-btn" data-ex="cat" aria-pressed="false" title="CAT">CAT</button>
+  <button type="button" class="exf-btn exf-major" id="exMajor" aria-pressed="false">Major only</button>
+  <span class="exf-count" id="exCount"></span>
+</div>
+</section>
+
+<section id="s1" class="rm-sec">
+<div class="part">Part 1 — Quantitative Aptitude — Foundations</div>
+<p class="topic-intro"><span class="phase-tag">Phase 1</span> Arithmetic is the base of every quant section here: bank prelims and mains, RBI/SEBI Phase I and CAT QA. Do these in order; later chapters reuse the earlier ones.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-1-1" data-maj="sbi ibps ins" data-also="rbi sebi nab cat">
+<summary><span class="lc-num">1.1</span><span class="lc-title">Calculation speed</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Tables to 30, squares to 50, cubes to 25, fraction ↔ percentage table, quick multiplication tricks</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B, SEBI Grade A, NABARD Grade A, CAT</p>
+<p class="tip"><b>Target:</b> 10 min every day for the whole year; 30 simplification questions in 15 min</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-tables.html">Aptitude Tables notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-2" data-maj="cat" data-also="sbi ibps rbi ins">
+<summary><span class="lc-num">1.2</span><span class="lc-title">Number system basics</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Divisibility rules, HCF/LCM, unit digit, basic remainders, types of numbers</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 3 days · 60 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-3" data-maj="sbi ibps ins" data-also="rbi">
+<summary><span class="lc-num">1.3</span><span class="lc-title">Simplification &amp; approximation</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> BODMAS, approximation to nearest whole, surds and powers in calculations</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B</p>
+<p class="tip"><b>Target:</b> 2 days, then 15 questions daily for speed</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-4" data-maj="sbi ibps rbi ins cat" data-also="sebi nab">
+<summary><span class="lc-num">1.4</span><span class="lc-title">Percentage</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Percentage change, successive change, base changes, population and expenditure problems</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL), CAT<br><b>Also asked in:</b> SEBI Grade A, NABARD Grade A</p>
+<p class="tip"><b>Target:</b> 3 days · 80 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-5" data-maj="sbi ibps cat" data-also="rbi sebi nab ins">
+<summary><span class="lc-num">1.5</span><span class="lc-title">Ratio, proportion &amp; variation</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Ratios, proportion, direct/inverse variation, dividing amounts</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, CAT<br><b>Also asked in:</b> RBI Grade B, SEBI Grade A, NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 2 days · 60 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-6" data-maj="cat" data-also="sbi ibps rbi ins">
+<summary><span class="lc-num">1.6</span><span class="lc-title">Averages</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Simple and weighted average, adding/removing members, average speed</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 1 day · 40 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-7" data-maj="sbi ibps cat" data-also="rbi ins sebi">
+<summary><span class="lc-num">1.7</span><span class="lc-title">Profit, loss &amp; discount</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Cost/selling/marked price, successive discount, false weights</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, CAT<br><b>Also asked in:</b> RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL), SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 2 days · 60 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-8" data-maj="sbi ibps ins" data-also="rbi cat">
+<summary><span class="lc-num">1.8</span><span class="lc-title">Simple &amp; compound interest</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> SI, CI yearly/half-yearly, difference between SI and CI, instalments</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B, CAT</p>
+<p class="tip"><b>Target:</b> 2 days · 50 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-9" data-maj="sbi ibps cat" data-also="rbi ins">
+<summary><span class="lc-num">1.9</span><span class="lc-title">Mixtures &amp; alligation</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Alligation rule, replacement problems, mixing three quantities</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, CAT<br><b>Also asked in:</b> RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 2 days · 50 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-10" data-maj="" data-also="sbi ibps rbi ins cat">
+<summary><span class="lc-num">1.10</span><span class="lc-title">Partnership &amp; ages</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Profit sharing by capital × time, age equations</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL), CAT</p>
+<p class="tip"><b>Target:</b> 1 day · 40 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-11" data-maj="sbi ibps cat" data-also="rbi ins">
+<summary><span class="lc-num">1.11</span><span class="lc-title">Time &amp; work, pipes &amp; cisterns</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Work rate (LCM method), efficiency, wages, leaks</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, CAT<br><b>Also asked in:</b> RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 2 days · 60 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-1-12" data-maj="sbi ibps cat" data-also="rbi ins">
+<summary><span class="lc-num">1.12</span><span class="lc-title">Time, speed &amp; distance</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Relative speed, trains, boats &amp; streams, races, circular tracks</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, CAT<br><b>Also asked in:</b> RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 3 days · 80 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+</section>
+<section id="s2" class="rm-sec">
+<div class="part">Part 2 — Quantitative Aptitude — Advanced &amp; Data Interpretation</div>
+<p class="topic-intro"><span class="phase-tag">Phase 1–2</span> DI is the single biggest block in bank mains quant and appears in CAT DILR too. Number series and quadratics are quick marks in prelims.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-2-1" data-maj="sbi ibps ins" data-also="rbi">
+<summary><span class="lc-num">2.1</span><span class="lc-title">Number series</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Missing number and wrong number series: difference, multiplication, squares/cubes, mixed</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B</p>
+<p class="tip"><b>Target:</b> 2 days, then 10 a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-2" data-maj="sbi ibps ins" data-also="rbi">
+<summary><span class="lc-num">2.2</span><span class="lc-title">Quadratic equations &amp; quantity comparison</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Solving by factorisation, comparing x and y, quantity I vs II</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B</p>
+<p class="tip"><b>Target:</b> 2 days · 60 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-3" data-maj="" data-also="sbi ibps ins rbi cat">
+<summary><span class="lc-num">2.3</span><span class="lc-title">Mensuration (2D &amp; 3D)</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Area and perimeter, cylinder, cone, sphere, cuboid; changes in dimensions</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL), RBI Grade B, CAT</p>
+<p class="tip"><b>Target:</b> 2 days · 50 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-4" data-maj="" data-also="sbi ibps ins rbi cat">
+<summary><span class="lc-num">2.4</span><span class="lc-title">Permutation, combination &amp; probability</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Arrangements, selections, cards/dice/balls probability</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL), RBI Grade B, CAT</p>
+<p class="tip"><b>Target:</b> 3 days · 60 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-quant.html">Aptitude Quant notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-5" data-maj="sbi ibps rbi sebi nab ins cat" data-also="">
+<summary><span class="lc-num">2.5</span><span class="lc-title">DI — tables &amp; bar graphs</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Reading data fast, percentage change, ratio and average from data</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL), CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days, then 2 sets a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="data-analysis.html">Data Analysis notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-6" data-maj="sbi ibps rbi sebi nab ins cat" data-also="">
+<summary><span class="lc-num">2.6</span><span class="lc-title">DI — line &amp; pie charts</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Multi-line graphs, pie with degrees/percentages, combined charts</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL), CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days, then 2 sets a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="data-analysis.html">Data Analysis notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-7" data-maj="sbi ibps rbi ins" data-also="cat">
+<summary><span class="lc-num">2.7</span><span class="lc-title">DI — caselets &amp; missing-data DI</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Paragraph-based data, fill-the-table DI, arithmetic-based DI</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> CAT</p>
+<p class="tip"><b>Target:</b> 4 days, then 1 set a day</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-8" data-maj="sbi ibps" data-also="rbi ins">
+<summary><span class="lc-num">2.8</span><span class="lc-title">Data sufficiency (quant)</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Is the data enough? Two- and three-statement DS</p>
+<p><b>Major in:</b> SBI PO, IBPS PO<br><b>Also asked in:</b> RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 2 days · 40 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-2-9" data-maj="sbi ibps" data-also="ins rbi">
+<summary><span class="lc-num">2.9</span><span class="lc-title">Mains-level mixed arithmetic</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Lengthy word problems mixing 2–3 chapters, as in SBI/IBPS mains</p>
+<p><b>Major in:</b> SBI PO, IBPS PO<br><b>Also asked in:</b> Insurance AO (LIC / NIACL / UIIC / NICL), RBI Grade B</p>
+<p class="tip"><b>Target:</b> Weekly: 1 timed set of 15</p>
+
+</div>
+</details>
+</section>
+<section id="s3" class="rm-sec">
+<div class="part">Part 3 — CAT Quant — Algebra, Geometry &amp; Modern Maths</div>
+<p class="topic-intro"><span class="phase-tag">Phase 2</span> Bank exams barely touch these, but in CAT, arithmetic and algebra together make up most of QA. Start after Part 1, because the word problems here reuse arithmetic.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-3-1" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.1</span><span class="lc-title">Linear &amp; quadratic equations</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Systems of equations, nature of roots, sum and product of roots</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days · 80 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-2" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.2</span><span class="lc-title">Inequalities &amp; modulus</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Linear/quadratic inequalities, |x| graphs, AM–GM</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days · 60 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-3" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.3</span><span class="lc-title">Functions &amp; graphs</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Domain/range, composite and inverse functions, graph shifts</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days · 50 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-4" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.4</span><span class="lc-title">Logarithms, surds &amp; indices</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Log rules, equations with logs, exponent tricks</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 2 days · 40 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-5" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.5</span><span class="lc-title">Progressions &amp; series</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> AP, GP, HP, sum of series, special series</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days · 50 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-6" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.6</span><span class="lc-title">Advanced number system</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Factors, remainder theorems, base systems, factorials, last digits</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days · 80 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-7" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.7</span><span class="lc-title">Triangles &amp; similarity</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Properties, similarity, Pythagoras, centres of a triangle</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days · 50 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-8" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.8</span><span class="lc-title">Circles &amp; polygons</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Chords, tangents, cyclic quadrilaterals, regular polygons</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days · 50 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-9" data-maj="" data-also="cat">
+<summary><span class="lc-num">3.9</span><span class="lc-title">Coordinate geometry</span><span class="exs"><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Lines, slopes, distance, area by coordinates, circles</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> CAT</p>
+<p class="tip"><b>Target:</b> 2 days · 30 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-10" data-maj="" data-also="cat">
+<summary><span class="lc-num">3.10</span><span class="lc-title">Set theory &amp; Venn diagrams (QA)</span><span class="exs"><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Two/three-set problems, maxima and minima of overlaps</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> CAT</p>
+<p class="tip"><b>Target:</b> 1 day · 25 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-3-11" data-maj="cat" data-also="">
+<summary><span class="lc-num">3.11</span><span class="lc-title">Maxima-minima &amp; algebra word problems</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Optimisation, integer solutions, tricky word problems</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> Weekly: 10 CAT past-paper questions</p>
+
+</div>
+</details>
+</section>
+<section id="s4" class="rm-sec">
+<div class="part">Part 4 — Reasoning — Foundations</div>
+<p class="topic-intro"><span class="phase-tag">Phase 1</span> Short topics that give fast marks in every bank and insurance prelims. Finish these before puzzles.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-4-1" data-maj="sbi ibps ins" data-also="rbi">
+<summary><span class="lc-num">4.1</span><span class="lc-title">Inequalities (direct &amp; coded)</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Direct, coded and either-or inequalities</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B</p>
+<p class="tip"><b>Target:</b> 2 days, then 5 a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-2" data-maj="sbi ibps ins" data-also="rbi">
+<summary><span class="lc-num">4.2</span><span class="lc-title">Coding-decoding (new pattern)</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Word-to-code, letter shifting, the new sentence-code pattern</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B</p>
+<p class="tip"><b>Target:</b> 2 days · 50 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-3" data-maj="" data-also="sbi ibps rbi ins">
+<summary><span class="lc-num">4.3</span><span class="lc-title">Blood relations</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Family trees, coded relations, puzzle-based relations</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 1 day · 30 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-4" data-maj="" data-also="sbi ibps rbi ins">
+<summary><span class="lc-num">4.4</span><span class="lc-title">Direction sense</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Distance and direction, shadow problems, coded directions</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 1 day · 30 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-5" data-maj="" data-also="sbi ibps rbi ins">
+<summary><span class="lc-num">4.5</span><span class="lc-title">Order, ranking &amp; alphanumeric series</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Position from both ends, letter/number/symbol series</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 1 day · 30 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-6" data-maj="sbi ibps ins" data-also="rbi">
+<summary><span class="lc-num">4.6</span><span class="lc-title">Syllogism</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Venn method, possibility cases, the &#x27;only a few&#x27; pattern</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B</p>
+<p class="tip"><b>Target:</b> 2 days · 60 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-4-7" data-maj="" data-also="sbi ibps rbi">
+<summary><span class="lc-num">4.7</span><span class="lc-title">Data sufficiency (reasoning)</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Deciding which statements are enough for a reasoning question</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B</p>
+<p class="tip"><b>Target:</b> 1 day · 25 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+</section>
+<section id="s5" class="rm-sec">
+<div class="part">Part 5 — Reasoning — Puzzles &amp; Critical Reasoning</div>
+<p class="topic-intro"><span class="phase-tag">Phase 2</span> Puzzles decide bank reasoning scores. Critical reasoning matters most in RBI and SEBI, and builds logic for CAT VARC.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-5-1" data-maj="sbi ibps rbi ins" data-also="cat">
+<summary><span class="lc-num">5.1</span><span class="lc-title">Linear seating arrangement</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Single and double row, facing north/south, variable count</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> CAT</p>
+<p class="tip"><b>Target:</b> 4 days, then 2 puzzles a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-2" data-maj="sbi ibps rbi ins" data-also="">
+<summary><span class="lc-num">5.2</span><span class="lc-title">Circular &amp; square seating</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Facing centre/outside, mixed facing, square and rectangular tables</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days, then 2 puzzles a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-3" data-maj="sbi ibps rbi ins" data-also="">
+<summary><span class="lc-num">5.3</span><span class="lc-title">Floor, flat &amp; box puzzles</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Floor-based, building/flat, box stacking</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days, then 1 a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-4" data-maj="sbi ibps rbi ins" data-also="">
+<summary><span class="lc-num">5.4</span><span class="lc-title">Scheduling puzzles</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Day, week, month and year based, with mixed variables</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days, then 1 a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-5" data-maj="sbi ibps rbi" data-also="ins">
+<summary><span class="lc-num">5.5</span><span class="lc-title">Comparison &amp; mixed puzzles</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Height/weight comparison, uncertain-number puzzles, combined puzzles</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B<br><b>Also asked in:</b> Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 3 days, then mains-level sets weekly</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-6" data-maj="" data-also="sbi ibps ins rbi">
+<summary><span class="lc-num">5.6</span><span class="lc-title">Input-output</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Machine input, step-wise rearrangement, word-number arrangements</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL), RBI Grade B</p>
+<p class="tip"><b>Target:</b> 2 days · 10 sets</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-reasoning.html">Aptitude Reasoning notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-7" data-maj="rbi sebi" data-also="sbi ibps ins cat">
+<summary><span class="lc-num">5.7</span><span class="lc-title">Statement &amp; assumption, course of action</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Implicit assumptions, logical course of action</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL), CAT</p>
+<p class="tip"><b>Target:</b> 2 days · 50 questions</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-5-8" data-maj="rbi sebi sbi" data-also="ibps ins cat">
+<summary><span class="lc-num">5.8</span><span class="lc-title">Inference, strengthen/weaken, cause &amp; effect</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Argument evaluation, inferences, conclusions</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A, SBI PO<br><b>Also asked in:</b> IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL), CAT</p>
+<p class="tip"><b>Target:</b> 3 days · 60 questions</p>
+
+</div>
+</details>
+</section>
+<section id="s6" class="rm-sec">
+<div class="part">Part 6 — CAT DILR — Set Types</div>
+<p class="topic-intro"><span class="phase-tag">Phase 2–3</span> CAT DILR gives you several sets per slot and you need only a few right. The skill is picking the right sets and solving them cleanly. Bank puzzles from Part 5 are a good warm-up.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-6-1" data-maj="cat" data-also="">
+<summary><span class="lc-num">6.1</span><span class="lc-title">Set selection strategy</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Scan all sets in 3–4 min, pick the 2–3 most doable, leave the rest</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> Practise on every sectional test</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-2" data-maj="cat" data-also="sbi ibps rbi">
+<summary><span class="lc-num">6.2</span><span class="lc-title">Arrangements with conditions</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Seating, ordering and ranking sets with multiple variables</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B</p>
+<p class="tip"><b>Target:</b> 1 set a day for 2 weeks</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-3" data-maj="cat" data-also="">
+<summary><span class="lc-num">6.3</span><span class="lc-title">Distributions &amp; allocation</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Distributing items/people under constraints</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 set a day for 2 weeks</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-4" data-maj="cat" data-also="">
+<summary><span class="lc-num">6.4</span><span class="lc-title">Games &amp; tournaments</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Round-robin, knockouts, points tables, scoring</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 10 sets</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-5" data-maj="cat" data-also="">
+<summary><span class="lc-num">6.5</span><span class="lc-title">Selection &amp; team formation</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Choosing groups with rules and restrictions</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 8 sets</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-6" data-maj="cat" data-also="">
+<summary><span class="lc-num">6.6</span><span class="lc-title">Scheduling &amp; timelines</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Calendars, meetings, slots, process timelines</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 8 sets</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-7" data-maj="cat" data-also="">
+<summary><span class="lc-num">6.7</span><span class="lc-title">Venn diagrams &amp; sets (DILR)</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Three- and four-set Venn sets, survey data</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 8 sets</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-8" data-maj="" data-also="cat">
+<summary><span class="lc-num">6.8</span><span class="lc-title">Networks, routes &amp; flows</span><span class="exs"><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Paths, flows, connected nodes, shortest route</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> CAT</p>
+<p class="tip"><b>Target:</b> 6 sets</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-9" data-maj="cat" data-also="sbi ibps rbi">
+<summary><span class="lc-num">6.9</span><span class="lc-title">Chart-based DI (bar, line, table, scatter)</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> CAT-style calculation-light DI with logic twists</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> SBI PO, IBPS PO, RBI Grade B</p>
+<p class="tip"><b>Target:</b> 10 sets</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-6-10" data-maj="cat" data-also="">
+<summary><span class="lc-num">6.10</span><span class="lc-title">Maximise/minimise &amp; spreadsheet sets</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Bounds, best/worst case, data in grids</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 8 sets</p>
+
+</div>
+</details>
+</section>
+<section id="s7" class="rm-sec">
+<div class="part">Part 7 — English Language &amp; CAT VARC</div>
+<p class="topic-intro"><span class="phase-tag">Phase 1–3</span> Grammar wins bank English. Reading comprehension wins CAT VARC and helps everywhere else. Descriptive writing is scored in SBI PO, IBPS PO, RBI, SEBI, NABARD and insurance mains.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-7-1" data-maj="sbi ibps rbi sebi nab it ins cat" data-also="">
+<summary><span class="lc-num">7.1</span><span class="lc-title">Daily reading habit</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj">All exams</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> One editorial (The Hindu / Indian Express) plus one long article every day; note 5 new words</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, IT Officer (IBPS SO / SBI SO), Insurance AO (LIC / NIACL / UIIC / NICL), CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> Every day from day 1, 30–40 min</p>
+<p class="rm-link"><b>Study from:</b> <a href="english-communication.html">English Communication notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-2" data-maj="sbi ibps ins" data-also="rbi sebi nab cat">
+<summary><span class="lc-num">7.2</span><span class="lc-title">Grammar basics</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Parts of speech, tenses, subject-verb agreement, voice, narration</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B, SEBI Grade A, NABARD Grade A, CAT</p>
+<p class="tip"><b>Target:</b> 1 week · 150 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-verbal.html">Aptitude Verbal notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-3" data-maj="sbi ibps ins" data-also="rbi sebi">
+<summary><span class="lc-num">7.3</span><span class="lc-title">Articles, prepositions, conditionals &amp; modifiers</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Common error areas tested in bank English</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B, SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 4 days · 100 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-verbal.html">Aptitude Verbal notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-4" data-maj="sbi ibps ins" data-also="rbi sebi nab">
+<summary><span class="lc-num">7.4</span><span class="lc-title">Error spotting &amp; sentence improvement</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Find the error, phrase replacement, sentence correction</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B, SEBI Grade A, NABARD Grade A</p>
+<p class="tip"><b>Target:</b> 3 days, then 10 a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-verbal.html">Aptitude Verbal notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-5" data-maj="sbi ibps ins" data-also="rbi cat">
+<summary><span class="lc-num">7.5</span><span class="lc-title">Vocabulary, fillers &amp; cloze test</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Word usage, single/double fillers, cloze passages</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> RBI Grade B, CAT</p>
+<p class="tip"><b>Target:</b> Daily 10 words + 10 questions</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-verbal.html">Aptitude Verbal notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-6" data-maj="sbi ibps rbi sebi nab ins" data-also="">
+<summary><span class="lc-num">7.6</span><span class="lc-title">Bank-style reading comprehension</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Economy/banking passages, inference, tone, vocabulary-in-context</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 RC a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-verbal.html">Aptitude Verbal notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-7" data-maj="sbi ibps cat" data-also="rbi ins">
+<summary><span class="lc-num">7.7</span><span class="lc-title">Para jumbles</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in CAT">CAT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Opening sentence, linking pairs, fixed-position jumbles, TITA jumbles</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, CAT<br><b>Also asked in:</b> RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 3 days, then 5 a day</p>
+<p class="rm-link"><b>Study from:</b> <a href="aptitude-verbal.html">Aptitude Verbal notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-8" data-maj="cat" data-also="">
+<summary><span class="lc-num">7.8</span><span class="lc-title">CAT reading comprehension</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Long abstract passages (philosophy, science, economics), main idea, inference</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 2 CAT RCs a day from Phase 2</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-9" data-maj="cat" data-also="">
+<summary><span class="lc-num">7.9</span><span class="lc-title">Para summary, odd sentence out &amp; para completion</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> CAT verbal ability question types</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 5 of each a week</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-10" data-maj="sbi ibps rbi sebi nab ins" data-also="cat">
+<summary><span class="lc-num">7.10</span><span class="lc-title">Descriptive: essay writing</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Structure (intro, 3 points, conclusion), 250–300 words, economy/social themes</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> CAT</p>
+<p class="tip"><b>Target:</b> 1 typed essay a week from Phase 2</p>
+<p class="rm-link"><b>Study from:</b> <a href="english-communication.html">English Communication notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-7-11" data-maj="sbi ibps rbi sebi nab ins" data-also="">
+<summary><span class="lc-num">7.11</span><span class="lc-title">Descriptive: letter, précis &amp; report</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Formal letter, email, précis to one-third, report writing</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 a week from Phase 2</p>
+<p class="rm-link"><b>Study from:</b> <a href="english-communication.html">English Communication notes</a></p>
+</div>
+</details>
+</section>
+<section id="s8" class="rm-sec">
+<div class="part">Part 8 — General, Banking &amp; Financial Awareness</div>
+<p class="topic-intro"><span class="phase-tag">Daily from Phase 1</span> Scored in every officer exam except CAT. Little and often: 30–45 minutes a day beats weekend cramming. Keep the last 6–8 months of current affairs fresh before each exam.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-8-1" data-maj="sbi ibps rbi sebi nab ins" data-also="it">
+<summary><span class="lc-num">8.1</span><span class="lc-title">Daily current affairs routine</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> One monthly PDF + daily news: appointments, awards, summits, reports, sports</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> IT Officer (IBPS SO / SBI SO)</p>
+<p class="tip"><b>Target:</b> 30 min every day; revise monthly</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-2" data-maj="sbi ibps ins it" data-also="rbi">
+<summary><span class="lc-num">8.2</span><span class="lc-title">Indian banking structure &amp; history</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Types of banks, nationalisation, mergers, RRBs, small finance and payments banks</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL), IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> RBI Grade B</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-3" data-maj="sbi ibps rbi sebi nab it" data-also="ins">
+<summary><span class="lc-num">8.3</span><span class="lc-title">RBI &amp; monetary policy</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> RBI functions, MPC, repo/reverse repo, CRR, SLR, OMO, LAF, MSF</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-4" data-maj="rbi sebi sbi ibps" data-also="nab ins it">
+<summary><span class="lc-num">8.4</span><span class="lc-title">Financial markets &amp; regulators</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex also" title="Also asked in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> SEBI, IRDAI, PFRDA, NABARD, SIDBI, NHB; money vs capital market</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A, SBI PO, IBPS PO<br><b>Also asked in:</b> NABARD Grade A, Insurance AO (LIC / NIACL / UIIC / NICL), IT Officer (IBPS SO / SBI SO)</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-5" data-maj="sbi ibps it" data-also="rbi ins">
+<summary><span class="lc-num">8.5</span><span class="lc-title">Banking terms &amp; payment systems</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span><span class="ex also" title="Also asked in RBI Grade B">RBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> NPA, KYC, Basel norms, CASA, NEFT/RTGS/IMPS/UPI, cheque types</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> RBI Grade B, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-6" data-maj="rbi sebi nab sbi ibps" data-also="ins">
+<summary><span class="lc-num">8.6</span><span class="lc-title">Government schemes, Budget &amp; Economic Survey</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Flagship schemes, budget numbers, survey highlights</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A, NABARD Grade A, SBI PO, IBPS PO<br><b>Also asked in:</b> Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 1 week after each Budget (Feb)</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-7" data-maj="ins" data-also="sbi ibps sebi">
+<summary><span class="lc-num">8.7</span><span class="lc-title">Insurance &amp; pension awareness</span><span class="exs"><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Life vs general insurance, IRDAI, types of policies, NPS, APY</p>
+<p><b>Major in:</b> Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> SBI PO, IBPS PO, SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-8" data-maj="" data-also="sbi ibps ins">
+<summary><span class="lc-num">8.8</span><span class="lc-title">Static GK</span><span class="exs"><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Capitals and currencies, HQs of organisations, national parks, dams, important days</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> SBI PO, IBPS PO, Insurance AO (LIC / NIACL / UIIC / NICL)</p>
+<p class="tip"><b>Target:</b> 15 min a day for a month</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-8-9" data-maj="ibps" data-also="sbi ins it">
+<summary><span class="lc-num">8.9</span><span class="lc-title">Computer awareness</span><span class="exs"><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span><span class="ex also" title="Also asked in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Hardware/software, MS Office, internet, networking basics, shortcuts, security basics</p>
+<p><b>Major in:</b> IBPS PO<br><b>Also asked in:</b> SBI PO, Insurance AO (LIC / NIACL / UIIC / NICL), IT Officer (IBPS SO / SBI SO)</p>
+<p class="tip"><b>Target:</b> 1 week</p>
+<p class="rm-link"><b>Study from:</b> <a href="govt-it-officer.html">Govt It Officer notes</a></p>
+</div>
+</details>
+</section>
+<section id="s9" class="rm-sec">
+<div class="part">Part 9 — Economic &amp; Social Issues (ESI)</div>
+<p class="topic-intro"><span class="phase-tag">Phase 2</span> Core of RBI Grade B Phase II and NABARD; part of SEBI. Read the Economic Survey chapters and write short answers as you go.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-9-1" data-maj="rbi nab" data-also="sebi">
+<summary><span class="lc-num">9.1</span><span class="lc-title">Growth, development &amp; national income</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> GDP/GNP/NNP, measuring growth, per capita income, HDI basics</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-2" data-maj="rbi nab" data-also="sebi">
+<summary><span class="lc-num">9.2</span><span class="lc-title">Poverty, unemployment &amp; inclusive growth</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Poverty lines, types of unemployment, employment schemes</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-3" data-maj="rbi nab" data-also="sebi sbi ibps">
+<summary><span class="lc-num">9.3</span><span class="lc-title">Inflation &amp; monetary policy</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> CPI/WPI, causes of inflation, inflation targeting</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A, SBI PO, IBPS PO</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-4" data-maj="rbi nab" data-also="sebi sbi ibps">
+<summary><span class="lc-num">9.4</span><span class="lc-title">Fiscal policy, public finance &amp; Budget</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Deficits, FRBM, taxation, GST, Finance Commission</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A, SBI PO, IBPS PO</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-5" data-maj="rbi nab" data-also="sebi">
+<summary><span class="lc-num">9.5</span><span class="lc-title">External sector: BoP, exchange rate &amp; trade</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Current/capital account, rupee, forex reserves, FTP</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-6" data-maj="rbi nab" data-also="sebi sbi ibps">
+<summary><span class="lc-num">9.6</span><span class="lc-title">Globalisation &amp; international institutions</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> IMF, World Bank, WTO, ADB, AIIB, BRICS NDB</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A, SBI PO, IBPS PO</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-7" data-maj="rbi nab" data-also="sebi">
+<summary><span class="lc-num">9.7</span><span class="lc-title">Indian economy: reforms, industry &amp; labour</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> 1991 reforms, industrial policy, labour codes, MSMEs</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-8" data-maj="rbi nab" data-also="">
+<summary><span class="lc-num">9.8</span><span class="lc-title">Social structure &amp; demographics</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Census trends, urbanisation, migration, gender issues, social justice</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-9" data-maj="rbi nab" data-also="">
+<summary><span class="lc-num">9.9</span><span class="lc-title">Human development, health &amp; education</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> HDI, health and education policies, NEP 2020</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 2 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-9-10" data-maj="rbi nab" data-also="sebi">
+<summary><span class="lc-num">9.10</span><span class="lc-title">Sustainable development &amp; climate change</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex also" title="Also asked in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> SDGs, Paris Agreement, COP outcomes, green finance</p>
+<p><b>Major in:</b> RBI Grade B, NABARD Grade A<br><b>Also asked in:</b> SEBI Grade A</p>
+<p class="tip"><b>Target:</b> 2 days</p>
+
+</div>
+</details>
+</section>
+<section id="s10" class="rm-sec">
+<div class="part">Part 10 — Finance &amp; Management</div>
+<p class="topic-intro"><span class="phase-tag">Phase 2–3</span> Paper III of RBI Grade B and a large part of SEBI Grade A. Finance changes with RBI circulars, so update notes monthly. Management is mostly stable theory.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-10-1" data-maj="rbi sebi" data-also="">
+<summary><span class="lc-num">10.1</span><span class="lc-title">Financial system &amp; markets</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Money, capital, forex and derivatives markets; instruments</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-2" data-maj="rbi sebi" data-also="sbi ibps">
+<summary><span class="lc-num">10.2</span><span class="lc-title">Banking regulation &amp; risk</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Basel III, NPA rules, IBC, credit/market/operational risk</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> SBI PO, IBPS PO</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-3" data-maj="rbi sebi" data-also="sbi ibps it">
+<summary><span class="lc-num">10.3</span><span class="lc-title">Financial inclusion, fintech &amp; payments</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span><span class="ex also" title="Also asked in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> PMJDY, digital payments, CBDC, account aggregators</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> SBI PO, IBPS PO, IT Officer (IBPS SO / SBI SO)</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-4" data-maj="rbi sebi" data-also="">
+<summary><span class="lc-num">10.4</span><span class="lc-title">Corporate finance basics</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Time value of money, ratios, valuation, cost of capital, CAPM</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-5" data-maj="sebi" data-also="">
+<summary><span class="lc-num">10.5</span><span class="lc-title">Accounting basics</span><span class="exs"><span class="ex maj" title="Major in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Journal, ledger, final accounts, depreciation, Ind AS overview</p>
+<p><b>Major in:</b> SEBI Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 week</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-6" data-maj="rbi sebi" data-also="">
+<summary><span class="lc-num">10.6</span><span class="lc-title">Management fundamentals</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Planning, organising, staffing, directing, controlling</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 2 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-7" data-maj="rbi sebi" data-also="">
+<summary><span class="lc-num">10.7</span><span class="lc-title">Leadership &amp; motivation theories</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Maslow, Herzberg, McGregor, Vroom; leadership styles</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-8" data-maj="rbi sebi" data-also="">
+<summary><span class="lc-num">10.8</span><span class="lc-title">Communication, HRM &amp; organisational behaviour</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Communication barriers, HR functions, OB concepts</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-10-9" data-maj="rbi sebi" data-also="">
+<summary><span class="lc-num">10.9</span><span class="lc-title">Corporate governance &amp; ethics</span><span class="exs"><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Board roles, SEBI LODR basics, ethics in business</p>
+<p><b>Major in:</b> RBI Grade B, SEBI Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 2 days</p>
+
+</div>
+</details>
+</section>
+<section id="s11" class="rm-sec">
+<div class="part">Part 11 — Agriculture &amp; Rural Development (ARD)</div>
+<p class="topic-intro"><span class="phase-tag">Phase 2–3</span> Only for NABARD Grade A, where ESI and ARD carry most of the merit marks. Use the official NABARD syllabus headings as your note structure.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-11-1" data-maj="nab" data-also="">
+<summary><span class="lc-num">11.1</span><span class="lc-title">Agronomy &amp; crops</span><span class="exs"><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Crop seasons, major crops, cropping systems, seeds, fertilisers</p>
+<p><b>Major in:</b> NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-11-2" data-maj="nab" data-also="">
+<summary><span class="lc-num">11.2</span><span class="lc-title">Soil &amp; water conservation</span><span class="exs"><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Soil types, erosion, watershed management, irrigation methods</p>
+<p><b>Major in:</b> NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-11-3" data-maj="nab" data-also="">
+<summary><span class="lc-num">11.3</span><span class="lc-title">Horticulture, animal husbandry &amp; fisheries</span><span class="exs"><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Allied sectors, dairy, poultry, fisheries schemes</p>
+<p><b>Major in:</b> NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-11-4" data-maj="nab" data-also="">
+<summary><span class="lc-num">11.4</span><span class="lc-title">Agricultural finance &amp; marketing</span><span class="exs"><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> KCC, priority sector lending, APMC, e-NAM, MSP</p>
+<p><b>Major in:</b> NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-11-5" data-maj="nab" data-also="">
+<summary><span class="lc-num">11.5</span><span class="lc-title">Rural development programmes</span><span class="exs"><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> MGNREGA, NRLM, PMAY-G, Panchayati Raj</p>
+<p><b>Major in:</b> NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-11-6" data-maj="nab" data-also="">
+<summary><span class="lc-num">11.6</span><span class="lc-title">Ecology &amp; climate change in agriculture</span><span class="exs"><span class="ex maj" title="Major in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Climate-smart agriculture, NAPCC, carbon credits</p>
+<p><b>Major in:</b> NABARD Grade A<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 2 days</p>
+
+</div>
+</details>
+</section>
+<section id="s12" class="rm-sec">
+<div class="part">Part 12 — IT Professional Knowledge</div>
+<p class="topic-intro"><span class="phase-tag">Phase 2–3</span> For IBPS SO (IT Officer) mains and SBI SO (IT) papers. These are standard CS subjects, so your existing notes cover most of it.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-12-1" data-maj="it" data-also="">
+<summary><span class="lc-num">12.1</span><span class="lc-title">DBMS &amp; SQL</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> ER model, normalisation, SQL queries, transactions, indexing</p>
+<p><b>Major in:</b> IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 week</p>
+<p class="rm-link"><b>Study from:</b> <a href="databases.html">Databases notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-2" data-maj="it" data-also="">
+<summary><span class="lc-num">12.2</span><span class="lc-title">Computer networks</span><span class="exs"><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> OSI/TCP-IP, IP addressing, subnetting, protocols, devices</p>
+<p><b>Major in:</b> IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 week</p>
+<p class="rm-link"><b>Study from:</b> <a href="computer-networks.html">Computer Networks notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-3" data-maj="it" data-also="">
+<summary><span class="lc-num">12.3</span><span class="lc-title">Operating systems</span><span class="exs"><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Processes, scheduling, deadlocks, memory management, file systems</p>
+<p><b>Major in:</b> IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 week</p>
+<p class="rm-link"><b>Study from:</b> <a href="operating-systems.html">Operating Systems notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-4" data-maj="it" data-also="">
+<summary><span class="lc-num">12.4</span><span class="lc-title">Data structures &amp; algorithms</span><span class="exs"><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Arrays, stacks, queues, trees, graphs, sorting, complexity</p>
+<p><b>Major in:</b> IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 1 week</p>
+<p class="rm-link"><b>Study from:</b> <a href="dsa-easy.html">Dsa Easy notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-5" data-maj="it" data-also="">
+<summary><span class="lc-num">12.5</span><span class="lc-title">Software engineering &amp; SDLC</span><span class="exs"><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Models, testing types, UML, project management basics</p>
+<p><b>Major in:</b> IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+<p class="rm-link"><b>Study from:</b> <a href="govt-it-officer.html">Govt It Officer notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-6" data-maj="it" data-also="sbi ibps">
+<summary><span class="lc-num">12.6</span><span class="lc-title">Cyber security &amp; cryptography</span><span class="exs"><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span><span class="ex also" title="Also asked in SBI PO">SBI</span><span class="ex also" title="Also asked in IBPS PO">IBPS</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Threats, malware, firewalls, encryption, digital signatures</p>
+<p><b>Major in:</b> IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> SBI PO, IBPS PO</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+<p class="rm-link"><b>Study from:</b> <a href="govt-it-officer.html">Govt It Officer notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-7" data-maj="it" data-also="">
+<summary><span class="lc-num">12.7</span><span class="lc-title">Programming &amp; web technologies</span><span class="exs"><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> C/Java basics, OOP, HTML, client-server, web services</p>
+<p><b>Major in:</b> IT Officer (IBPS SO / SBI SO)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4 days</p>
+<p class="rm-link"><b>Study from:</b> <a href="java.html">Java notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-8" data-maj="" data-also="it">
+<summary><span class="lc-num">12.8</span><span class="lc-title">Cloud, data warehousing &amp; emerging tech</span><span class="exs"><span class="ex also" title="Also asked in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Cloud models, data warehousing/mining, AI/ML, blockchain basics</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> IT Officer (IBPS SO / SBI SO)</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+<p class="rm-link"><b>Study from:</b> <a href="govt-it-officer.html">Govt It Officer notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-12-9" data-maj="" data-also="it">
+<summary><span class="lc-num">12.9</span><span class="lc-title">Computer organisation &amp; digital logic</span><span class="exs"><span class="ex also" title="Also asked in IT Officer (IBPS SO / SBI SO)">IT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Number systems, logic gates, memory hierarchy, CPU basics</p>
+<p><b>Major in:</b> —<br><b>Also asked in:</b> IT Officer (IBPS SO / SBI SO)</p>
+<p class="tip"><b>Target:</b> 3 days</p>
+<p class="rm-link"><b>Study from:</b> <a href="govt-it-officer.html">Govt It Officer notes</a></p>
+</div>
+</details>
+</section>
+<section id="s13" class="rm-sec">
+<div class="part">Part 13 — Mocks, Interviews &amp; Final Stage</div>
+<p class="topic-intro"><span class="phase-tag">Phase 3–4</span> Scores move most in the last months through mock analysis, not new chapters. Start interview preparation as soon as a mains is over.</p>
+<div class="progress"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>
+
+<details class="lc rm" id="rm-13-1" data-maj="sbi ibps rbi sebi nab it ins cat" data-also="">
+<summary><span class="lc-num">13.1</span><span class="lc-title">Mock test strategy &amp; analysis</span><span class="pill easy">Start here</span><span class="exs"><span class="ex maj">All exams</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Attempt, then spend twice as long analysing: weak chapters, time sinks, silly errors</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, IT Officer (IBPS SO / SBI SO), Insurance AO (LIC / NIACL / UIIC / NICL), CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> From Phase 3: 1 full mock every 2–3 days</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-13-2" data-maj="sbi ibps rbi sebi nab it ins" data-also="">
+<summary><span class="lc-num">13.2</span><span class="lc-title">Bank interview preparation</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex maj" title="Major in IBPS PO">IBPS</span><span class="ex maj" title="Major in RBI Grade B">RBI</span><span class="ex maj" title="Major in SEBI Grade A">SEBI</span><span class="ex maj" title="Major in NABARD Grade A">NABARD</span><span class="ex maj" title="Major in IT Officer (IBPS SO / SBI SO)">IT</span><span class="ex maj" title="Major in Insurance AO (LIC / NIACL / UIIC / NICL)">AO</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Why banking, your graduation subject, home state, current banking issues</p>
+<p><b>Major in:</b> SBI PO, IBPS PO, RBI Grade B, SEBI Grade A, NABARD Grade A, IT Officer (IBPS SO / SBI SO), Insurance AO (LIC / NIACL / UIIC / NICL)<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 2 weeks after each mains</p>
+<p class="rm-link"><b>Study from:</b> <a href="behavioural.html">Behavioural notes</a></p>
+</div>
+</details>
+
+<details class="lc rm" id="rm-13-3" data-maj="sbi" data-also="">
+<summary><span class="lc-num">13.3</span><span class="lc-title">Group exercise</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> SBI PO Phase III group exercise: speak early, add points, summarise</p>
+<p><b>Major in:</b> SBI PO<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> 4–5 practice GDs</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-13-4" data-maj="sbi" data-also="nab">
+<summary><span class="lc-num">13.4</span><span class="lc-title">Psychometric test</span><span class="exs"><span class="ex maj" title="Major in SBI PO">SBI</span><span class="ex also" title="Also asked in NABARD Grade A">NABARD</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Personality questionnaire; answer honestly and consistently</p>
+<p><b>Major in:</b> SBI PO<br><b>Also asked in:</b> NABARD Grade A</p>
+<p class="tip"><b>Target:</b> Read the format once</p>
+
+</div>
+</details>
+
+<details class="lc rm" id="rm-13-5" data-maj="cat" data-also="">
+<summary><span class="lc-num">13.5</span><span class="lc-title">CAT WAT-PI</span><span class="exs"><span class="ex maj" title="Major in CAT">CAT</span></span></summary>
+<div class="lc-body">
+<p><b>Cover:</b> Written ability test essays and IIM interviews: academics, work experience, current affairs</p>
+<p><b>Major in:</b> CAT<br><b>Also asked in:</b> —</p>
+<p class="tip"><b>Target:</b> Start right after CAT</p>
+<p class="rm-link"><b>Study from:</b> <a href="behavioural.html">Behavioural notes</a></p>
+</div>
+</details>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script>
+(function examFilter(){
+  const btns = [...document.querySelectorAll(".exf-btn[data-ex]")];
+  const major = document.getElementById("exMajor");
+  const count = document.getElementById("exCount");
+  const cards = [...document.querySelectorAll("details.rm")];
+  let sel = "all", majOnly = false;
+  try { sel = localStorage.getItem("exam-roadmap-filter") || "all"; majOnly = localStorage.getItem("exam-roadmap-major") === "1"; } catch (e) {}
+  function apply() {
+    let shown = 0;
+    cards.forEach(d => {
+      const maj = d.dataset.maj.split(" ").filter(Boolean), also = d.dataset.also.split(" ").filter(Boolean);
+      const ok = sel === "all" ? (!majOnly || maj.length > 0)
+        : maj.includes(sel) || (!majOnly && also.includes(sel));
+      d.classList.toggle("ex-hidden", !ok);
+      if (ok) shown++;
+    });
+    document.querySelectorAll("section.rm-sec").forEach(s =>
+      s.classList.toggle("ex-hidden", !s.querySelector("details.rm:not(.ex-hidden)")));
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ex === sel)));
+    major.setAttribute("aria-pressed", String(majOnly));
+    const label = sel === "all" ? "all exams" : btns.find(b => b.dataset.ex === sel).title;
+    count.textContent = shown + " of " + cards.length + " chapters shown for " + label + (majOnly ? " (major only)" : "");
+    try { localStorage.setItem("exam-roadmap-filter", sel); localStorage.setItem("exam-roadmap-major", majOnly ? "1" : "0"); } catch (e) {}
+  }
+  btns.forEach(b => b.addEventListener("click", () => { sel = b.dataset.ex; apply(); }));
+  major.addEventListener("click", () => { majOnly = !majOnly; apply(); });
+  if (!btns.some(b => b.dataset.ex === sel)) sel = "all";
+  apply();
+})();
+</script>
+</body>
+</html>

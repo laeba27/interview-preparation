@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC, Railway, Defence &amp; PSU Exams — Syllabus</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 100px;}
+.wrap > header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+.wrap h1{font-size:28px;margin:0;letter-spacing:-.02em;}
+.lead{color:var(--muted);font-size:14.5px;margin:8px 0 18px;max-width:760px;}
+/* status tags */
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:20px;
+  white-space:nowrap;vertical-align:1px;border:1px solid transparent;}
+.tag.done{background:var(--code-bg);color:var(--muted);border-color:var(--line);}
+.tag.official{background:var(--sea);color:var(--sea-ink);border-color:var(--sea-ink);}
+.tag.expected{background:var(--sun);color:var(--sun-ink);border-color:var(--sun-ink);}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--muted);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 22px;}
+.legend b{color:var(--text);font-weight:600;}
+/* overview */
+.overview h2{font-size:17px;margin:0 0 8px;}
+.overview td:first-child a{font-weight:600;text-decoration:none;}
+.overview{margin-bottom:26px;}
+/* grouped tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 0 14px;border-bottom:1px solid var(--line);margin-bottom:24px;
+  position:sticky;top:0;background:var(--bg);z-index:5;}
+.tab-group{display:flex;align-items:center;gap:8px;}
+.tg-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+.tg-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.xtab{font:inherit;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;
+  background:var(--panel);color:var(--text);border:1.5px solid var(--line);}
+.xtab:hover{border-color:var(--sea-ink);}
+.xtab[aria-selected="true"]{background:var(--sea);color:var(--sea-ink);border-color:var(--sea-ink);}
+/* exam panel */
+.exam[hidden]{display:none;}
+.exam-head h2{font-size:24px;margin:0;letter-spacing:-.015em;}
+.exam-sub{color:var(--muted);margin:6px 0 10px;font-size:14.5px;}
+.exam-status .tag{font-size:12.5px;padding:4px 12px;}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:10px;margin:20px 0 6px;}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.fact.wide{grid-column:1/-1;}
+.fact .k{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.fact .v{font-size:14px;line-height:1.5;}
+.exam h3{font-size:18px;margin:30px 0 10px;padding-top:6px;border-top:1px solid var(--line);}
+.exam h4{margin:18px 0 6px;}
+table.timeline td:first-child{font-weight:600;}
+tr.total td{font-weight:700;background:var(--code-bg);}
+.stages{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:st;}
+.stages li{flex:1 1 180px;position:relative;background:var(--sky);border:1px solid var(--sky-ink);border-radius:10px;
+  padding:10px 12px 10px 42px;margin:0;counter-increment:st;}
+.stages li::before{content:counter(st);position:absolute;left:12px;top:11px;width:21px;height:21px;border-radius:50%;
+  background:var(--sky-ink);color:var(--panel);font-size:12px;font-weight:700;display:grid;place-items:center;}
+.stages b{display:block;color:var(--sky-ink);}
+.stages span{font-size:13.5px;color:var(--text);}
+.pattern-note{font-size:13.8px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--sun-ink);
+  border-radius:0 8px 8px 0;padding:8px 12px;}
+details.syl{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:8px 0;}
+details.syl summary{cursor:pointer;list-style:none;padding:11px 44px 11px 14px;font-weight:600;position:relative;}
+details.syl summary::-webkit-details-marker{display:none;}
+details.syl summary::after{content:"";position:absolute;right:18px;top:18px;width:7px;height:7px;border-right:1.8px solid var(--muted);
+  border-bottom:1.8px solid var(--muted);transform:rotate(45deg);transition:transform .18s;}
+details.syl[open] summary::after{transform:rotate(225deg);top:21px;}
+details.syl .w{font-weight:500;font-size:12.5px;color:var(--muted);margin-left:8px;}
+details.syl ul{margin:0;padding:4px 18px 14px 34px;border-top:1px solid var(--line);columns:2;column-gap:30px;}
+details.syl li{break-inside:avoid;font-size:14.2px;}
+.prep li{margin:6px 0;}
+.sources{margin-top:26px;font-size:13px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;line-height:1.7;}
+.expand-row{display:flex;justify-content:flex-end;margin:-4px 0 4px;}
+@media (max-width:860px){ .facts{grid-template-columns:repeat(2,1fr);} details.syl ul{columns:1;} }
+@media (max-width:520px){ .wrap{padding:24px 16px 80px;} .facts{grid-template-columns:1fr;} .tabbar{position:static;} }
+@media print{ .tabbar,.legend,.overview{display:none;} .exam[hidden]{display:block;} details.syl ul{display:block;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#syllabus">Syllabus</a></li><li><span aria-current="page">UPSC, Railway, Defence &amp; PSU Exams</span></li></ol></nav>
+    <h1>UPSC, Railway, Defence &amp; PSU Exams — Syllabus</h1>
+  </div>
+  <button class="ghost" id="theme">Dark mode</button>
+</header>
+<p class="lead">Every exam in one place: when the next cycle is, how the selection works, the exact pattern of each stage, eligibility and the full syllabus. Pick an exam from the tabs. Information was researched on 1 November 2026 from official notices and calendars (UPSC 2027 calendar, RRB notices, GATE 2027 site) and from news and coaching reports that quote them. Always confirm dates on the official website before you apply.</p>
+
+<div class="legend" role="note">
+  <b>Date labels:</b>
+  <span><span class="tag done">Completed</span> already held</span>
+  <span><span class="tag official">Official</span> announced by the exam body</span>
+  <span><span class="tag expected">Expected</span> not announced yet; estimated from past cycles (the basis is given under each timeline)</span>
+</div>
+
+<section class="overview" aria-labelledby="ovh">
+<h2 id="ovh">Next cycle at a glance</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam</th><th>Group</th><th>Status</th></tr>
+<tr><td><a href="#cse" data-go="cse">Civil Services (CSE)</a></td><td>UPSC</td><td><span class="tag done">CSE 2026: Mains held from 21 Aug 2026, result awaited</span> <span class="tag official">CSE 2027: notice 13 Jan 2027 · Prelims 23 May 2027 · Mains from 20 Aug 2027</span></td></tr>
+<tr><td><a href="#epfo" data-go="epfo">EPFO APFC / EO-AO</a></td><td>UPSC</td><td><span class="tag official">APFC test: 20 Dec 2026 (80 posts)</span> <span class="tag expected">Next drive: not in UPSC 2027 calendar; irregular</span></td></tr>
+<tr><td><a href="#cds" data-go="cds">CDS</a></td><td>UPSC</td><td><span class="tag done">CDS II 2026: result 19 Oct 2026, SSB next</span> <span class="tag official">CDS I 2027: notice 2 Dec 2026 · exam 11 Apr 2027</span> <span class="tag official">CDS II 2027: exam 19 Sep 2027</span></td></tr>
+<tr><td><a href="#afcat" data-go="afcat">AFCAT</a></td><td>Defence</td><td><span class="tag done">AFCAT 02/2026: result 9 Sep 2026</span> <span class="tag expected">AFCAT 01/2027: notice Nov 2026, exam late Jan–Feb 2027 (expected)</span></td></tr>
+<tr><td><a href="#rrb-ntpc" data-go="rrb-ntpc">RRB NTPC</a></td><td>Railways</td><td><span class="tag official">Graduate (CEN 06/2026): apply by 6 Nov 2026 · UG (CEN 07/2026): apply by 13 Nov 2026</span> <span class="tag expected">CBT 1: from Dec 2026 (tentative, not yet scheduled)</span></td></tr>
+<tr><td><a href="#rrb-group-d" data-go="rrb-group-d">RRB Group D</a></td><td>Railways</td><td><span class="tag done">CEN 09/2025: CBT held 3–25 Aug 2026, result awaited</span> <span class="tag expected">Next Level 1 notice: late 2026 – 2027 (expected)</span></td></tr>
+<tr><td><a href="#rrb-je" data-go="rrb-je">RRB JE</a></td><td>Railways</td><td><span class="tag done">CEN 04/2026: CBT 1 held 27–28 Oct 2026</span> <span class="tag official">Rescheduled Andhra Pradesh centres: 2 Nov 2026</span> <span class="tag expected">CBT 2: 2027 (expected)</span></td></tr>
+<tr><td><a href="#rrb-alp" data-go="rrb-alp">RRB ALP</a></td><td>Railways</td><td><span class="tag official">CEN 01/2026: CBT 1 on 3–5 Nov 2026</span> <span class="tag expected">CBT 2 and CBAT: 2027 (expected)</span></td></tr>
+<tr><td><a href="#gate-cs" data-go="gate-cs">GATE CS + PSUs</a></td><td>PSU</td><td><span class="tag done">GATE 2027 registration closed (Oct 2026)</span> <span class="tag official">Exam: 6–21 Feb 2027 · result 19 Mar 2027 (IIT Madras)</span></td></tr>
+<tr><td><a href="#gate-da" data-go="gate-da">GATE DA</a></td><td>PSU</td><td><span class="tag done">GATE 2027 registration closed (Oct 2026)</span> <span class="tag official">Exam: 6–21 Feb 2027 · result 19 Mar 2027 (IIT Madras)</span></td></tr>
+</table></div>
+</section>
+
+<div class="tabbar" role="tablist" aria-label="Exams">
+<div class="tab-group" role="presentation"><span class="tg-label">UPSC</span><div class="tg-tabs"><button class="xtab" role="tab" id="t-cse" aria-controls="ex-cse" aria-selected="false">Civil Services</button><button class="xtab" role="tab" id="t-epfo" aria-controls="ex-epfo" aria-selected="false">EPFO</button><button class="xtab" role="tab" id="t-cds" aria-controls="ex-cds" aria-selected="false">CDS</button></div></div>
+<div class="tab-group" role="presentation"><span class="tg-label">Defence</span><div class="tg-tabs"><button class="xtab" role="tab" id="t-afcat" aria-controls="ex-afcat" aria-selected="false">AFCAT</button></div></div>
+<div class="tab-group" role="presentation"><span class="tg-label">Railways</span><div class="tg-tabs"><button class="xtab" role="tab" id="t-rrb-ntpc" aria-controls="ex-rrb-ntpc" aria-selected="false">RRB NTPC</button><button class="xtab" role="tab" id="t-rrb-group-d" aria-controls="ex-rrb-group-d" aria-selected="false">RRB Group D</button><button class="xtab" role="tab" id="t-rrb-je" aria-controls="ex-rrb-je" aria-selected="false">RRB JE</button><button class="xtab" role="tab" id="t-rrb-alp" aria-controls="ex-rrb-alp" aria-selected="false">RRB ALP</button></div></div>
+<div class="tab-group" role="presentation"><span class="tg-label">PSU</span><div class="tg-tabs"><button class="xtab" role="tab" id="t-gate-cs" aria-controls="ex-gate-cs" aria-selected="false">GATE CS + PSUs</button><button class="xtab" role="tab" id="t-gate-da" aria-controls="ex-gate-da" aria-selected="false">GATE DA</button></div></div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-cse" id="ex-cse" data-group="UPSC" data-label="Civil Services">
+<div class="exam-head">
+<h2>UPSC Civil Services Examination (CSE)</h2>
+<p class="exam-sub">IAS, IFS, IPS and other Central Group A and Group B services · Union Public Service Commission · three stages: Prelims, Mains and Personality Test.</p>
+<div class="exam-status"><span class="tag done">CSE 2026: Mains held from 21 Aug 2026, result awaited</span> <span class="tag official">CSE 2027: Prelims 23 May 2027 · Mains from 20 Aug 2027</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">Union Public Service Commission (UPSC); apply at upsconline.nic.in</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">IAS, IFS (Foreign Service), IPS and other Central Group A and B services; the Indian Forest Service shares the same Prelims</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">About 933, including 33 for PwBD (CSE 2026 notice, 4 Feb 2026). Some sites quote 1,016; not confirmed. CSE 2025: 958 recommended in the final result</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">21–32 years as on 1 Aug 2026 (born 2 Aug 1994 – 1 Aug 2005); OBC up to 35, SC/ST up to 37, PwBD up to 42</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">Bachelor&#39;s degree in any subject. Final-year students may apply; they must show proof of passing at the Mains application stage</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">General/EWS 6, OBC 9, SC/ST no limit (within age); PwBD 9 for General/EWS/OBC</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Pay Level 10, basic ₹56,100 (7th CPC) plus DA, HRA and other allowances</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Prelims: offline OMR (objective). Mains: written, descriptive. Then interview</span></div>
+<div class="fact wide"><span class="k">New rule from CSE 2026</span><span class="v">As reported from the 2026 notice: officers already in the IAS or IFS cannot apply again; IPS officers can apply but cannot choose IPS again; candidates already allotted a service through CSE 2025 or earlier get one more chance (CSE 2026 or CSE 2027) before they must resign to try again. Read the notice if you are already in service.</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (CSE 2026)</th><th>Next cycle (CSE 2027)</th></tr>
+<tr><td>Notification</td><td>4 Feb 2026 <span class="tag done">Completed</span></td><td>13 Jan 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Application window</td><td>4 – 24 Feb 2026, extended to 27 Feb 2026 <span class="tag done">Completed</span></td><td>13 Jan – 2 Feb 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Prelims</td><td>24 May 2026 <span class="tag done">Completed</span></td><td>23 May 2027 (Sunday) <span class="tag official">Official</span></td></tr>
+<tr><td>Prelims result</td><td>15 Jun 2026 (13,343 qualified for Mains) <span class="tag done">Completed</span></td><td>Mid-June 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Mains form (DAF-I)</td><td>19 – 28 Jun 2026 <span class="tag done">Completed</span></td><td>Late June 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Mains</td><td>From 21 Aug 2026, over 5 days <span class="tag done">Completed</span></td><td>From 20 Aug 2027, over 5 days <span class="tag official">Official</span></td></tr>
+<tr><td>Mains result</td><td>November 2026 <span class="tag expected">Expected</span></td><td>November 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Personality test</td><td>Dec 2026 – Mar 2027 <span class="tag expected">Expected</span></td><td>Dec 2027 – Mar 2028 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Final result</td><td>March – April 2027 <span class="tag expected">Expected</span></td><td>March – April 2028 <span class="tag expected">Expected</span></td></tr>
+</table></div>
+<p class="pattern-note">2027 dates come from the UPSC Programme of Examinations 2027, released on 20–21 May 2026. Estimates are based on the CSE 2025 cycle: Mains began 22 Aug 2025, Mains result came on 11 Nov 2025, interviews started 8 Dec 2025 and the final result came on 6 Mar 2026. The prelims-result estimate follows the 2026 gap (22 days).</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>Prelims</b><span>2 objective papers, 400 marks · screening only; marks not counted in final merit</span></li>
+<li><b>Mains</b><span>9 descriptive papers · 2 qualifying + 7 counted (1,750 marks)</span></li>
+<li><b>Personality test</b><span>275 marks · final merit = Mains + interview (2,025)</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<h4>Prelims (objective, offline)</h4>
+<div class="table-wrap"><table>
+<tr><th>Paper</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>Paper I · General Studies</td><td>100</td><td>200</td><td>2 hours</td></tr>
+<tr><td>Paper II · CSAT (aptitude)</td><td>80</td><td>200</td><td>2 hours</td></tr>
+<tr class="total"><td>Total</td><td>180</td><td>400</td><td>4 hours</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> 1/3 of the marks of that question for each wrong answer (0.66 in GS, about 0.83 in CSAT) · <b>CSAT:</b> qualifying only, you need 33% · <b>Cut-off:</b> the Mains list is drawn on GS Paper I marks only, about 12–13 times the vacancies · <b>Language:</b> English and Hindi</p>
+
+<h4>Mains (descriptive, 3 hours per paper)</h4>
+<div class="table-wrap"><table>
+<tr><th>Paper</th><th>Type</th><th>Marks</th><th>Time</th></tr>
+<tr><td>Paper A · Indian language</td><td>Qualifying (one 8th Schedule language)</td><td>300</td><td>3 hours</td></tr>
+<tr><td>Paper B · English</td><td>Qualifying</td><td>300</td><td>3 hours</td></tr>
+<tr><td>Paper I · Essay</td><td>2 essays, one from each section</td><td>250</td><td>3 hours</td></tr>
+<tr><td>Paper II · GS I</td><td>Heritage, culture, history, geography, society</td><td>250</td><td>3 hours</td></tr>
+<tr><td>Paper III · GS II</td><td>Governance, Constitution, polity, social justice, international relations</td><td>250</td><td>3 hours</td></tr>
+<tr><td>Paper IV · GS III</td><td>Economy, technology, environment, security, disaster management</td><td>250</td><td>3 hours</td></tr>
+<tr><td>Paper V · GS IV</td><td>Ethics, integrity and aptitude (with case studies)</td><td>250</td><td>3 hours</td></tr>
+<tr><td>Paper VI · Optional paper 1</td><td>Your chosen optional subject</td><td>250</td><td>3 hours</td></tr>
+<tr><td>Paper VII · Optional paper 2</td><td>Same optional subject</td><td>250</td><td>3 hours</td></tr>
+<tr class="total"><td>Total counted for merit</td><td>Papers I–VII</td><td>1,750</td><td>21 hours</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> none (descriptive papers) · <b>Qualifying papers:</b> Papers A and B need 25% each; if you fail them, your other papers are not evaluated · Paper A is not required for candidates from Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland and Sikkim · <b>Language:</b> answers in English or any 8th Schedule language · <b>Interview:</b> 275 marks, grand total 2,025</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>Prelims · Paper I · General Studies <span class="w">100 Q · 200 marks</span></summary>
+<ul><li>Current events of national and international importance</li><li>History of India and the Indian National Movement</li><li>Indian and world geography: physical, social and economic geography of India and the world</li><li>Indian polity and governance: Constitution, political system, Panchayati Raj, public policy, rights issues</li><li>Economic and social development: sustainable development, poverty, inclusion, demographics, social sector initiatives</li><li>Environmental ecology, biodiversity and climate change (no subject specialisation needed)</li><li>General science</li></ul></details>
+<details class="syl"><summary>Prelims · Paper II · CSAT <span class="w">80 Q · qualifying 33%</span></summary>
+<ul><li>Comprehension</li><li>Interpersonal skills, including communication skills</li><li>Logical reasoning and analytical ability</li><li>Decision making and problem solving</li><li>General mental ability</li><li>Basic numeracy (numbers and their relations, orders of magnitude; Class X level)</li><li>Data interpretation: charts, graphs, tables, data sufficiency (Class X level)</li></ul></details>
+<details class="syl"><summary>Mains · Paper I · Essay <span class="w">250 marks</span></summary>
+<ul><li>Two essays, one chosen from Section A and one from Section B, each about 1,000–1,200 words</li><li>Topics range across society, economy, polity, science, philosophy and abstract themes</li><li>Marked on clear, organised argument and concise expression that stays close to the topic</li></ul></details>
+<details class="syl"><summary>Mains · Paper II · GS I <span class="w">250 marks</span></summary>
+<ul><li>Indian culture: art forms, literature and architecture from ancient to modern times</li><li>Modern Indian history from about the middle of the 18th century; significant events, personalities and issues</li><li>The freedom struggle: stages and contributors from different parts of the country</li><li>Post-independence consolidation and reorganisation within the country</li><li>World history from the 18th century: industrial revolution, world wars, redrawing of national boundaries, colonisation, decolonisation, communism, capitalism, socialism</li><li>Salient features of Indian society and its diversity</li><li>Role of women and women&#39;s organisations, population issues, poverty and development, urbanisation and its problems</li><li>Effects of globalisation on Indian society; social empowerment, communalism, regionalism and secularism</li><li>Salient features of world physical geography</li><li>Distribution of key natural resources across the world, including South Asia; factors behind the location of industries</li><li>Geophysical events (earthquakes, tsunami, volcanoes, cyclones), geographical features and their changes, including water bodies and ice caps</li></ul></details>
+<details class="syl"><summary>Mains · Paper III · GS II <span class="w">250 marks</span></summary>
+<ul><li>Indian Constitution: history, evolution, features, amendments, significant provisions and basic structure</li><li>Functions of the Union and the States; issues of federal structure; devolution of powers and finances to local levels</li><li>Separation of powers, dispute-redressal mechanisms; comparison with other countries&#39; constitutions</li><li>Parliament and State legislatures: structure, functioning, powers and privileges</li><li>Executive and judiciary, ministries and departments; pressure groups and formal and informal associations</li><li>Representation of People&#39;s Act; appointment to constitutional posts; constitutional, statutory, regulatory and quasi-judicial bodies</li><li>Government policies and interventions for development; NGOs, SHGs, donors, charities and other stakeholders</li><li>Welfare schemes for vulnerable sections; laws and bodies for their protection</li><li>Social sector and services: health, education, human resources; issues of poverty and hunger</li><li>Governance, transparency, accountability, e-governance, citizens&#39; charters; role of civil services in a democracy</li><li>India and its neighbourhood; bilateral, regional and global groupings and agreements involving India</li><li>Effect of other countries&#39; policies on India&#39;s interests; the Indian diaspora</li><li>Important international institutions, agencies and forums: structure and mandate</li></ul></details>
+<details class="syl"><summary>Mains · Paper IV · GS III <span class="w">250 marks</span></summary>
+<ul><li>Indian economy: planning, mobilisation of resources, growth, development and employment; inclusive growth</li><li>Government budgeting</li><li>Major crops, cropping patterns, irrigation, storage, transport and marketing of farm produce; e-technology for farmers</li><li>Farm subsidies and MSP; public distribution system, buffer stocks and food security; animal rearing economics</li><li>Food processing and related industries; land reforms in India</li><li>Effects of liberalisation on the economy; industrial policy</li><li>Infrastructure: energy, ports, roads, airports, railways; investment models</li><li>Science and technology: developments and everyday applications; achievements of Indians; indigenisation</li><li>Awareness in IT, space, computers, robotics, nano-technology, bio-technology and intellectual property rights</li><li>Conservation, environmental pollution and degradation, environmental impact assessment</li><li>Disaster and disaster management</li><li>Development and the spread of extremism; role of external state and non-state actors in internal security</li><li>Internal security challenges through communication networks, media and social networks; cyber security; money laundering</li><li>Security in border areas; organised crime and terrorism; security forces and agencies and their mandate</li></ul></details>
+<details class="syl"><summary>Mains · Paper V · GS IV · Ethics, Integrity &amp; Aptitude <span class="w">250 marks</span></summary>
+<ul><li>Ethics and human interface: essence, determinants and consequences of ethics in human actions; private and public relationships</li><li>Human values: lessons from leaders, reformers and administrators; role of family, society and education</li><li>Attitude: content, structure and function; moral and political attitudes; social influence and persuasion</li><li>Aptitude and foundational values for civil service: integrity, impartiality, non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion</li><li>Emotional intelligence: concepts, use in administration and governance</li><li>Contributions of moral thinkers and philosophers from India and the world</li><li>Public service values and ethics in public administration: ethical dilemmas, laws, rules, conscience, accountability, ethical governance, ethics in international relations and funding, corporate governance</li><li>Probity in governance: information sharing and transparency, Right to Information, codes of ethics and conduct, citizens&#39; charters, work culture, quality of service delivery, use of public funds, challenges of corruption</li><li>Case studies on all of the above</li></ul></details>
+<details class="syl"><summary>Mains · Optional subjects (Papers VI and VII) <span class="w">choose 1 of 48</span></summary>
+<ul><li><b>25 subjects:</b> Agriculture; Animal Husbandry &amp; Veterinary Science; Anthropology; Botany; Chemistry; Civil Engineering; Commerce &amp; Accountancy; Economics; Electrical Engineering; Geography; Geology; History; Law; Management; Mathematics; Mechanical Engineering; Medical Science; Philosophy; Physics; Political Science &amp; International Relations; Psychology; Public Administration; Sociology; Statistics; Zoology</li><li><b>Literature of 23 languages:</b> Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santhali, Sindhi, Tamil, Telugu, Urdu, English</li><li>Literature optionals can be taken even if graduation was in another subject</li><li>Each optional has its own detailed syllabus in the notice (Paper 1 and Paper 2)</li></ul></details>
+<details class="syl"><summary>Mains · Papers A and B · Qualifying languages <span class="w">300 marks each · 25% to pass</span></summary>
+<ul><li>Comprehension of given passages</li><li>Précis writing</li><li>Usage and vocabulary</li><li>Short essays</li><li>Paper A only: translation from English to the chosen Indian language and back</li><li>Level: matriculation or equivalent</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>Plan a full year: Prelims (23 May 2027) and Mains (20 Aug 2027) are only 3 months apart, so study GS in a way that covers both, and finish your optional before Prelims.</li>
+<li>Start with NCERT books for history, geography, polity, economy and science, then move to standard reference books and a daily newspaper.</li>
+<li>Do not ignore CSAT: it is only qualifying, but failing to reach 33% ends your attempt. Use the Quantitative Aptitude, Reasoning Aptitude and Verbal Ability notes on this site and solve past papers to time.</li>
+<li>Prelims rewards accuracy: with 1/3 negative marking, practise full mock tests and learn when to skip a question.</li>
+<li>For Mains, write answers every day (150 and 250 words) and one full essay a week; time management across 20 questions in 3 hours is the main skill.</li>
+<li>Pick an optional you like or studied in college; check the past 5–10 years&#39; question papers before you choose.</li>
+<li>For GS IV, prepare a few real examples from public life and practise case studies with a clear structure.</li>
+<li>Fill the Mains form (DAF) carefully: the interview board uses it for questions.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://www.deccanchronicle.com/education/upsc-issues-civil-services-examination-2026-notification-933-vacancies-announced-1934923" target="_blank" rel="noopener">Deccan Chronicle – CSE 2026 notice, 933 vacancies</a> · <a href="https://www.clearias.com/upsc-cse-2026-notification/" target="_blank" rel="noopener">ClearIAS – CSE 2026 notification</a> · <a href="https://www.drishtiias.com/blog/upsc-2026-notification-exam-dates" target="_blank" rel="noopener">Drishti IAS – 2026 dates</a> · <a href="https://news.careers360.com/upsc-cse-prelims-result-2026-out-upsc-gov-download-steps-scorecard-vacancy-details-mains-exams-13343-qualify-one-result-withheld/amp" target="_blank" rel="noopener">Careers360 – Prelims 2026 result</a> · <a href="https://www.pw.live/upsc/exams/upsc-civil-services-preliminary-examination-2026" target="_blank" rel="noopener">PW – Prelims 2026 and DAF</a> · <a href="https://visionias.in/blog/upsc-news/upsc-calendar-2027-out-cse-prelims-on-23-may-2027-check-exam-dates-download-pdf" target="_blank" rel="noopener">Vision IAS – UPSC calendar 2027</a> · <a href="https://www.studyiq.com/articles/upsc-exam-calendar-2027/" target="_blank" rel="noopener">StudyIQ – calendar 2027</a> · <a href="https://www.businesstoday.in/education/exams/story/upsc-cse-2027-schedule-out-commission-releases-full-calendar-for-the-year-check-here-532625-2026-05-21" target="_blank" rel="noopener">Business Today – CSE 2027 schedule</a> · <a href="https://www.businesstoday.in/education/exams/story/upsc-declares-civil-services-main-2025-results-interviews-start-this-november-details-here-501917-2025-11-12" target="_blank" rel="noopener">Business Today – Mains 2025 result</a> · <a href="https://www.freepressjournal.in/education/upsc-cse-2025-final-results-declared-at-upscgovin-958-candidates-recommended-for-ias-ips-ifs" target="_blank" rel="noopener">Free Press Journal – CSE 2025 final result</a> · <a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC official site</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-epfo" id="ex-epfo" data-group="UPSC" data-label="EPFO">
+<div class="exam-head">
+<h2>UPSC EPFO – APFC and EO/AO</h2>
+<p class="exam-sub">Assistant Provident Fund Commissioner and Enforcement Officer / Accounts Officer · Employees&#39; Provident Fund Organisation (Ministry of Labour &amp; Employment), recruited by UPSC · provident fund, pension and labour-law enforcement work.</p>
+<div class="exam-status"><span class="tag official">APFC Recruitment Test: 20 Dec 2026</span> <span class="tag expected">EO/AO: no 2026 notice; next drive not announced</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">UPSC, for the Employees&#39; Provident Fund Organisation (EPFO)</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">APFC: Group A, Pay Level 10. EO/AO: Group B, Pay Level 8. The 2026 notice is for APFC only</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">APFC 80: UR 29, OBC 18, SC 15, ST 10, EWS 8 (3 for PwBD), Aug 2026 notice. EO/AO: none; EPFO withdrew its request for 311 EO/AO posts (RTI reply, June 2026)</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">APFC: up to 35 (OBC 38, SC/ST 40). EO/AO in past notices: up to 30 with the same relaxations. Counted on the closing date of applications</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">Bachelor&#39;s degree in any subject. APFC: a diploma in Company Law, Labour Laws or Public Administration is desirable, not required</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">No attempt limit; does not count against CSE attempts</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">APFC: basic ₹56,100 (Level 10). EO/AO: basic ₹47,600 (Level 8). Plus DA, HRA and other allowances</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Pen-and-paper objective Recruitment Test (RT), then interview</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (APFC 2026)</th><th>Next cycle</th></tr>
+<tr><td>Short notice</td><td>19 Aug 2026 <span class="tag done">Completed</span></td><td>Not announced; no EPFO test in the UPSC 2027 calendar <span class="tag expected">Expected</span></td></tr>
+<tr><td>Detailed notice</td><td>21–22 Aug 2026 <span class="tag done">Completed</span></td><td>2027–2028 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Application window</td><td>22 Aug – 14 Sep 2026 (extended from 11 Sep) <span class="tag done">Completed</span></td><td>About 3 weeks after notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>Recruitment Test</td><td>20 Dec 2026 <span class="tag official">Official</span></td><td>About 4 months after notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>RT result</td><td>Not announced <span class="tag expected">Expected in 2027</span></td><td>–</td></tr>
+<tr><td>Interview</td><td>Oct – Nov 2027 <span class="tag expected">Expected</span></td><td>–</td></tr>
+</table></div>
+<p class="pattern-note">EPFO recruitment is not yearly: EduTap notes recent gaps of about two years (earlier tests in 2017, 2021 and 2023), and the UPSC 2027 calendar lists no EPFO test, so the next-cycle window is a broad estimate. The interview estimate is EduTap&#39;s. The 2026 RT gap (notice to test, about 4 months) is the basis for the next-cycle test estimate.</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>Recruitment Test</b><span>Objective, 120 questions, 300 marks</span></li>
+<li><b>Interview</b><span>100 marks · minimum 50 (UR/EWS), 45 (OBC), 40 (SC/ST/PwBD)</span></li>
+<li><b>Final merit</b><span>RT and interview combined in a 75 : 25 ratio</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Paper</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>Recruitment Test (all topics in one paper)</td><td>120</td><td>300</td><td>2 hours</td></tr>
+<tr class="total"><td>Total</td><td>120</td><td>300</td><td>2 hours</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> 1/3 of the marks of the question (about 0.83 per wrong answer) · <b>Mode:</b> pen-and-paper, OMR · <b>Language:</b> English and Hindi · <b>Merit:</b> RT 75% + interview 25%</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>General English <span class="w">RT</span></summary>
+<ul><li>Reading comprehension, error spotting, sentence improvement</li><li>Vocabulary: synonyms, antonyms, idioms, one-word substitution</li><li>Grammar: tenses, articles, prepositions, voice and narration</li></ul></details>
+<details class="syl"><summary>Indian culture, heritage and freedom movement <span class="w">RT</span></summary>
+<ul><li>Art, architecture, literature and religions of India</li><li>Indian freedom struggle: phases, leaders, movements</li></ul></details>
+<details class="syl"><summary>Development issues and Indian economy <span class="w">RT</span></summary>
+<ul><li>Current trends in the Indian economy: growth, inflation, budget, banking</li><li>Development issues: poverty, employment, inclusion, government schemes</li></ul></details>
+<details class="syl"><summary>Governance and Constitution of India <span class="w">RT</span></summary>
+<ul><li>Constitution: features, fundamental rights and duties, directive principles</li><li>Union and State government, Parliament, judiciary, local government</li><li>Constitutional and statutory bodies</li></ul></details>
+<details class="syl"><summary>General science, computers, maths and reasoning <span class="w">RT</span></summary>
+<ul><li>Everyday science: physics, chemistry, biology at school level</li><li>Basic computer knowledge: hardware, software, internet, MS Office, security</li><li>Elementary mathematics and statistics: averages, percentages, ratio, data interpretation, mean, median, mode</li><li>General mental ability and reasoning</li></ul></details>
+<details class="syl"><summary>Industrial relations, labour codes and social security <span class="w">RT · core subject</span></summary>
+<ul><li>Industrial relations: trade unions, disputes, collective bargaining</li><li>The four labour codes: Code on Wages 2019, Industrial Relations Code 2020, Code on Social Security 2020, Occupational Safety, Health and Working Conditions Code 2020</li><li>Social security in India: EPF, EPS (pension) and EDLI schemes run by EPFO; ESI; schemes for unorganised workers</li></ul></details>
+<details class="syl"><summary>Accountancy, auditing and insurance <span class="w">RT · core subject</span></summary>
+<ul><li>General accounting principles: double entry, journal, ledger, trial balance, final accounts</li><li>Basics of auditing</li><li>Insurance: principles, types, regulation</li></ul></details>
+<details class="syl"><summary>Current events <span class="w">RT</span></summary>
+<ul><li>National and international events of the last year</li><li>Labour, employment and social-security news; EPFO decisions and circulars</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>The test is 7 weeks away (20 Dec 2026): focus on labour codes, social security and accounting first, since most aspirants are weakest there.</li>
+<li>Use your CSE Prelims preparation for polity, history, economy and current affairs; these overlap heavily.</li>
+<li>For reasoning and maths, use the Quantitative Aptitude and Reasoning Aptitude notes on this site.</li>
+<li>Read the EPFO website: the main schemes (EPF 1952, EPS 1995, EDLI 1976) and recent circulars are common question sources.</li>
+<li>Solve past EPFO papers (2017, 2021, 2023) and note the 1/3 negative marking.</li>
+<li>Interview carries 25% of merit; prepare on labour issues and your own background.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://www.drishtiias.com/blog/upsc-epfo-apfc-2026-complete-details" target="_blank" rel="noopener">Drishti IAS – APFC 2026 details</a> · <a href="https://edutap.in/upsc-epfo/exam-date/" target="_blank" rel="noopener">EduTap – exam date</a> · <a href="https://edutap.in/upsc-epfo/" target="_blank" rel="noopener">EduTap – UPSC EPFO overview</a> · <a href="https://edutap.in/news/epfo-withdraws-requisition-for-311-eo-ao-vacancies-2026/" target="_blank" rel="noopener">EduTap – EO/AO requisition withdrawn</a> · <a href="https://www.freepressjournal.in/education/upsc-epfo-apfc-notification-2026-released-80-vacancies-announced-check-dates-eligibility-and-fee" target="_blank" rel="noopener">Free Press Journal – 80 APFC vacancies</a> · <a href="https://www.studyiq.com/articles/upsc-exam-calendar-2027/" target="_blank" rel="noopener">StudyIQ – UPSC calendar 2027</a> · <a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC official site</a> · <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener">EPFO official site</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-cds" id="ex-cds" data-group="UPSC" data-label="CDS">
+<div class="exam-head">
+<h2>UPSC Combined Defence Services (CDS) Examination</h2>
+<p class="exam-sub">Officer entry for graduates · UPSC written test, then SSB interview · Indian Military Academy, Indian Naval Academy, Air Force Academy and Officers&#39; Training Academy. Held twice a year (CDS I and CDS II).</p>
+<div class="exam-status"><span class="tag done">CDS II 2026: written result 19 Oct 2026</span> <span class="tag official">CDS I 2027: 11 Apr 2027</span> <span class="tag official">CDS II 2027: 19 Sep 2027</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">UPSC (written test); SSB interview by the Services Selection Boards (Ministry of Defence)</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">IMA Dehradun, INA Ezhimala, AFA Hyderabad (permanent commission); OTA Chennai, men and women (short service commission)</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">CDS II 2026: 451 – IMA 100, INA 26, AFA 32, OTA men 275, OTA women 18</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">CDS II 2026: IMA/INA 19–24 (born 1 Jul 2003 – 1 Jul 2008); AFA 20–24 (up to 26 with DGCA CPL); OTA 19–25 (born 1 Jul 2002 – 1 Jul 2008)</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">IMA/OTA: any degree. INA: engineering degree (per notice). AFA: degree with Physics and Maths at 10+2, or B.E./B.Tech. Final-year students may apply</span></div>
+<div class="fact"><span class="k">Attempts / marital status</span><span class="v">No attempt limit; age limit applies. IMA/INA/OTA men: unmarried. AFA: unmarried below 25. OTA women: unmarried, or issueless widows/divorcees not remarried</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Fixed stipend ₹56,100/month during training; as Lieutenant: Level 10, ₹56,100–1,77,500 plus Military Service Pay</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Offline OMR written test, 5-day SSB, medical exam</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (CDS II 2026)</th><th>Next cycle (CDS I and II 2027)</th></tr>
+<tr><td>Notification</td><td>20 May 2026 <span class="tag done">Completed</span></td><td>CDS I: 2 Dec 2026 · CDS II: 12 May 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Last date to apply</td><td>9 Jun 2026 <span class="tag done">Completed</span></td><td>CDS I: 22 Dec 2026 · CDS II: 1 Jun 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Written exam</td><td>13 Sep 2026 <span class="tag done">Completed</span></td><td>CDS I: 11 Apr 2027 · CDS II: 19 Sep 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Written result</td><td>19 Oct 2026 <span class="tag done">Completed</span></td><td>CDS I: May 2027 · CDS II: Oct 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>SSB interview</td><td>IMA/INA/AFA: Feb – Mar 2027; OTA: Apr – Jun 2027 <span class="tag expected">Expected</span></td><td>4–10 months after the written result <span class="tag expected">Expected</span></td></tr>
+<tr><td>Course starts</td><td>IMA/INA/AFA: Jul 2027; OTA: Oct 2027 <span class="tag official">Official (per notice)</span></td><td>CDS I 2027: Jan 2028 (IMA/INA/AFA), Apr 2028 (OTA) <span class="tag expected">Expected</span></td></tr>
+</table></div>
+<p class="pattern-note">2027 notice and exam dates are from the UPSC 2027 calendar. The written-result estimate follows 2026: CDS I (exam 12 Apr 2026, result 8 May 2026) and CDS II (exam 13 Sep 2026, result 19 Oct 2026). The SSB window for CDS II 2026 is Adda247&#39;s estimate. CDS I courses usually start in January (IMA/INA/AFA) and April (OTA) of the next year.</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>Written test</b><span>IMA/INA/AFA: 3 papers, 300 marks · OTA: 2 papers, 200 marks</span></li>
+<li><b>SSB interview</b><span>5 days · 300 marks (IMA/INA/AFA), 200 marks (OTA) · AFA also has CPSS</span></li>
+<li><b>Medical + merit</b><span>Final merit = written + SSB (600 or 400)</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Paper</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>English</td><td>120</td><td>100</td><td>2 hours</td></tr>
+<tr><td>General Knowledge</td><td>120</td><td>100</td><td>2 hours</td></tr>
+<tr><td>Elementary Mathematics (not for OTA)</td><td>100</td><td>100</td><td>2 hours</td></tr>
+<tr class="total"><td>Total (IMA/INA/AFA)</td><td>340</td><td>300</td><td>6 hours</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> 1/3 of the marks of the question for each wrong answer; no penalty for blanks · <b>OTA:</b> English + GK only, 200 marks · <b>Language:</b> GK and Maths in English and Hindi; English paper in English · <b>Cut-off:</b> UPSC sets minimum marks in each paper and in total for the SSB call · <b>Tie-break:</b> higher written total, then higher GK marks, then older candidate</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>English <span class="w">120 Q · 100 marks</span></summary>
+<ul><li>Spotting errors, sentence improvement</li><li>Ordering of words and sentences (para jumbles)</li><li>Synonyms, antonyms, idioms and phrases</li><li>Reading comprehension, cloze test, fill in the blanks</li></ul></details>
+<details class="syl"><summary>General Knowledge <span class="w">120 Q · 100 marks</span></summary>
+<ul><li>Current events and everyday observation of scientific aspects</li><li>History of India, Indian polity and Constitution</li><li>Geography of India and the world</li><li>Indian economy</li><li>General science: physics, chemistry, biology</li><li>Defence-related awareness: exercises, equipment, ranks, awards</li></ul></details>
+<details class="syl"><summary>Elementary Mathematics · Arithmetic and Algebra <span class="w">100 Q · 100 marks (whole paper)</span></summary>
+<ul><li><b>Arithmetic:</b> number system, HCF and LCM, ratio and proportion, percentage, simple and compound interest, profit and loss, time and work, time and distance, square roots</li><li><b>Elementary number theory:</b> division algorithm, prime and composite numbers, divisibility tests, logarithms</li><li><b>Algebra:</b> basic operations, factorisation, remainder theorem, HCF/LCM of polynomials, linear equations in two variables, quadratic equations, simultaneous inequations, set language</li></ul></details>
+<details class="syl"><summary>Elementary Mathematics · Trigonometry, Geometry, Mensuration, Statistics <span class="w">part of Maths paper</span></summary>
+<ul><li><b>Trigonometry:</b> sin, cos, tan for 0°–90°, standard angles, identities, heights and distances</li><li><b>Geometry:</b> lines and angles, triangles (congruence, similarity), quadrilaterals, circles and their properties, loci</li><li><b>Mensuration:</b> areas of squares, rectangles, triangles, circles; surface area and volume of cuboids, cones, cylinders, spheres</li><li><b>Statistics:</b> collection and tabulation of data, frequency polygons, histograms, bar and pie charts, mean, median, mode</li></ul></details>
+<details class="syl"><summary>SSB interview <span class="w">300 / 200 marks</span></summary>
+<ul><li><b>Stage I:</b> Officer Intelligence Rating (OIR) tests and Picture Perception &amp; Discussion Test (PP&amp;DT); those who fail go home</li><li><b>Stage II:</b> psychology tests (TAT, WAT, SRT, self-description), group testing (GTO tasks) and personal interview</li><li>Conference on the last day; then medical exam for recommended candidates</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>CDS I 2027 applications close on 22 Dec 2026: check your age window for the course you want before applying.</li>
+<li>Maths is Class 10 level but timed tightly (100 questions in 2 hours); drill arithmetic with the Quantitative Aptitude and Calculation Practice pages.</li>
+<li>English carries equal marks; use the Verbal Ability notes for error spotting, vocabulary and comprehension.</li>
+<li>For GK, revise NCERT history, geography, polity and science, and keep a defence-focused current-affairs file.</li>
+<li>The SSB is the real filter: start physical fitness, group discussions and self-awareness early, not after the written result.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://www.adda247.com/exams/upsc/cds-2-notification-2026-out/" target="_blank" rel="noopener">Adda247 – CDS 2 2026 notification</a> · <a href="https://competition.careers360.com/articles/upsc-cds-2-result-2026-out-download-merit-list-pdf" target="_blank" rel="noopener">Careers360 – CDS 2 2026 result</a> · <a href="https://ncaacademy.com/cds-2-2026-notification-exam-date-vacancies-eligibility/" target="_blank" rel="noopener">NCA – CDS 2 2026 vacancies</a> · <a href="https://competition.careers360.com/articles/cds-notification" target="_blank" rel="noopener">Careers360 – CDS 1 2026 result date</a> · <a href="https://anantamias.com/cds-exam-date-2027/" target="_blank" rel="noopener">Anantam IAS – CDS dates 2027</a> · <a href="https://www.studyiq.com/articles/upsc-exam-calendar-2027/" target="_blank" rel="noopener">StudyIQ – UPSC calendar 2027</a> · <a href="https://www.indiatvnews.com/jobs/news/upsc-exam-calendar-2027-out-cse-prelims-on-may-23-check-cds-nda-dates-and-full-exam-schedule-2026-05-21-1041914" target="_blank" rel="noopener">India TV – CDS/NDA dates 2027</a> · <a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC official site</a> · <a href="https://joinindianarmy.nic.in/" target="_blank" rel="noopener">Join Indian Army</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-afcat" id="ex-afcat" data-group="Defence" data-label="AFCAT">
+<div class="exam-head">
+<h2>AFCAT – Air Force Common Admission Test</h2>
+<p class="exam-sub">Commissioned officer entry · Indian Air Force · Flying branch and Ground Duty (Technical and Non-Technical) branches. Held twice a year (AFCAT 01 and 02).</p>
+<div class="exam-status"><span class="tag done">AFCAT 02/2026: result 9 Sep 2026</span> <span class="tag expected">AFCAT 01/2027: notice Nov 2026, exam late Jan–Feb 2027 (expected)</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">Indian Air Force (not UPSC); apply at afcat.cdac.in</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">Flying Officer: Flying; Ground Duty Technical – AE(L), AE(M); Ground Duty Non-Technical – Weapon Systems, Administration, Logistics, Accounts, Education, Meteorology</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">AFCAT 02/2026: 379 (tentative, as widely reported; an early listing showed 142+ before technical posts were added). AFCAT 01/2026: 340</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">Flying: 20–24 (up to 26 with a DGCA commercial pilot licence). Ground Duty: 20–26. For AFCAT 02/2026, counted as on 1 Jul 2027</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">Flying: Physics and Maths at 10+2, plus a degree or B.E./B.Tech with 60%. Technical: B.E./B.Tech in the relevant branch, 60%. Non-Technical: degree with 60%, or branch-specific (B.Com, CA, MBA, etc.)</span></div>
+<div class="fact"><span class="k">Attempts / marital status</span><span class="v">No attempt limit; age limit applies. Candidates below 25 must be unmarried at the start of training</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Flying Officer: Level 10, ₹56,100–1,77,500 plus Military Service Pay; stipend ₹56,100/month during training (as reported)</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Online CBT (+ EKT for technical branches), AFSB interview, medical. Fee ₹550 + GST</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (AFCAT 02/2026)</th><th>Next cycle (AFCAT 01/2027)</th></tr>
+<tr><td>Notification</td><td>12 May 2026 <span class="tag done">Completed</span></td><td>November 2026 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Application window</td><td>20 May – 21 Jun 2026 (extended) <span class="tag done">Completed</span></td><td>Mid-Nov – mid-Dec 2026 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Online exam</td><td>8 Aug 2026 <span class="tag done">Completed</span></td><td>Late Jan – Feb 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Result</td><td>9 Sep 2026 <span class="tag done">Completed</span></td><td>About 5–6 weeks after the exam <span class="tag expected">Expected</span></td></tr>
+<tr><td>AFSB interview</td><td>After the result; schedule not found in the sources checked</td><td>Spring 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Course starts</td><td>July 2027 <span class="tag official">Official (per notice)</span></td><td>January 2028 <span class="tag expected">Expected</span></td></tr>
+</table></div>
+<p class="pattern-note">AFCAT is not in the UPSC calendar and the IAF publishes no yearly calendar. The 01/2027 estimates are based on AFCAT 01/2026: notice about 9 Nov 2025, applications 17 Nov – 14 Dec 2025 (an extension to 19 Dec was reported), exam 31 Jan 2026, course January 2027. The result gap follows 02/2026 (exam 8 Aug, result 9 Sep 2026).</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>AFCAT online test</b><span>100 questions, 300 marks · EKT (150 marks) for technical branches</span></li>
+<li><b>AFSB</b><span>Stage I: OIR + PP&amp;DT · Stage II: psychology, group tasks, interview · CPSS for Flying</span></li>
+<li><b>Medical + merit</b><span>All-India merit list by branch</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Test</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>AFCAT: General Awareness, Verbal Ability, Numerical Ability, Reasoning &amp; Military Aptitude</td><td>100</td><td>300</td><td>2 hours</td></tr>
+<tr><td>EKT (Engineering Knowledge Test, technical branches only)</td><td>50</td><td>150</td><td>45 min</td></tr>
+<tr class="total"><td>Total (technical branches)</td><td>150</td><td>450</td><td>2 h 45 min</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> +3 for a correct answer, −1 for a wrong answer, 0 for blanks (AFCAT and EKT) · <b>Sections:</b> the notice does not fix a question split by section; there is no sectional time limit · <b>Language:</b> English · <b>Cut-off:</b> set by the IAF each cycle for the AFSB call</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>General Awareness <span class="w">AFCAT</span></summary>
+<ul><li>History, geography, civics and politics</li><li>Current affairs, environment, basic science</li><li>Defence, art and culture, sports</li></ul></details>
+<details class="syl"><summary>Verbal Ability in English <span class="w">AFCAT</span></summary>
+<ul><li>Comprehension, error detection, sentence completion</li><li>Synonyms, antonyms, idioms and phrases</li><li>Testing of vocabulary</li></ul></details>
+<details class="syl"><summary>Numerical Ability <span class="w">AFCAT · Class 10 level</span></summary>
+<ul><li>Decimal fractions, simplification, average</li><li>Percentage, ratio and proportion, profit and loss</li><li>Simple interest, time and work, time and distance</li></ul></details>
+<details class="syl"><summary>Reasoning and Military Aptitude <span class="w">AFCAT</span></summary>
+<ul><li>Verbal skills: analogy, series, coding, odd one out</li><li>Spatial ability: figure completion, mirror images, embedded figures, dot situation</li></ul></details>
+<details class="syl"><summary>Engineering Knowledge Test (EKT) <span class="w">technical branches</span></summary>
+<ul><li>Graduation-level engineering for your branch</li><li>AE(L): electrical and electronics, communication, computer science topics</li><li>AE(M): mechanical and aeronautical topics</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>Watch afcat.cdac.in in November 2026 for the 01/2027 notice; the application window is about one month.</li>
+<li>Accuracy matters: each wrong answer costs 1 mark against 3 for a right one, so do not guess blindly.</li>
+<li>Reasoning and Military Aptitude includes spatial questions; practise them with the Reasoning Aptitude notes on this site.</li>
+<li>Numerical Ability is basic arithmetic; build speed with the Calculation Practice page.</li>
+<li>For Flying, prepare for CPSS (pilot aptitude) and keep eyesight and fitness in check before the AFSB.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://www.pw.live/defence/exams/afcat-2-2026-notification" target="_blank" rel="noopener">PW – AFCAT 2 2026 notification</a> · <a href="https://ncaacademy.com/afcat-2-2026-result/" target="_blank" rel="noopener">NCA – AFCAT 2 2026 result</a> · <a href="https://rojgarwithankit.com/new-vacancy/afcat-02-2026-notification-out-for-379-vacancies-apply-now/" target="_blank" rel="noopener">Rojgar with Ankit – 379 vacancies</a> · <a href="https://news.careers360.com/iaf-afcat-1-2026-city-intimation-slip-out-exam-on-january-31-admit-card-download-link-exam-centre-paper-pattern-340-vacancies" target="_blank" rel="noopener">Careers360 – AFCAT 1 2026, 340 vacancies</a> · <a href="https://www.freepressjournal.in/amp/education/afcat-012026-recruitment-last-date-extended-check-eligibility-criteria-here" target="_blank" rel="noopener">Free Press Journal – AFCAT 01/2026 extension</a> · <a href="https://competition.careers360.com/articles/afcat-2027" target="_blank" rel="noopener">Careers360 – AFCAT 2027</a> · <a href="https://afcat.cdac.in/" target="_blank" rel="noopener">AFCAT official site</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-rrb-ntpc" id="ex-rrb-ntpc" data-group="Railways" data-label="RRB NTPC">
+<div class="exam-head">
+<h2>RRB NTPC – Graduate and Undergraduate posts</h2>
+<p class="exam-sub">Non-Technical Popular Categories · Railway Recruitment Boards · commercial, accounts, clerical and train-operations jobs. Graduate posts (CEN 06/2026) and 12th-pass posts (CEN 07/2026) have separate notices but the same exam pattern.</p>
+<div class="exam-status"><span class="tag official">Applications open: Graduate till 6 Nov 2026 · UG till 13 Nov 2026</span> <span class="tag expected">CBT 1: from Dec 2026 (tentative)</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">Railway Recruitment Boards (21 RRBs), Ministry of Railways; apply at rrbapply.gov.in</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">Graduate: Goods Train Manager, Chief Commercial cum Ticket Supervisor, Junior Accounts Assistant cum Typist, Senior Clerk cum Typist. UG: Commercial cum Ticket Clerk, Junior Clerk cum Typist, Accounts Clerk cum Typist, Trains Clerk</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">Graduate 3,548 (GTM 2,750; CCTS 127; JAA 300; SCT 371). UG 1,688 (CCTC 700; JCT 600; ACT 200; TC 188). Station Master will come in a separate notice; Traffic Assistant is dropped</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">Graduate 18–33, UG 18–30, as on 1 Jan 2027; OBC +3, SC/ST +5, PwBD and ex-servicemen as per rules</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">Graduate: any degree, held by the closing date. UG: Class 12 with 50% (relaxed for SC/ST/PwBD/ex-servicemen and for higher degree holders), held by 13 Nov 2026</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">No attempt limit; age limit applies</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">CCTS: Level 6, ₹35,400. Other graduate posts: Level 5, ₹29,200. CCTC: Level 3, ₹21,700. Other UG posts: Level 2, ₹19,900. Plus allowances</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Online CBT 1 and CBT 2, document verification, medical. Fee ₹500 (₹250 for SC/ST/PwBD/women and others)</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (CEN 06/2026 and 07/2026)</th><th>Next cycle (2027)</th></tr>
+<tr><td>Notification</td><td>Graduate: 7 Oct 2026 · UG: 14 Oct 2026 <span class="tag done">Completed</span></td><td>Aug – Oct 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Application window</td><td>Graduate: 8 Oct – 6 Nov 2026 · UG: 15 Oct – 13 Nov 2026 <span class="tag official">Official</span></td><td>About 30 days after notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>Correction window</td><td>Graduate: 9 – 18 Nov 2026 · UG: 16 – 25 Nov 2026 <span class="tag official">Official</span></td><td>–</td></tr>
+<tr><td>CBT 1</td><td>Graduate: from December 2026 (reported as tentative); UG: not announced <span class="tag expected">Expected</span></td><td>–</td></tr>
+<tr><td>CBT 2</td><td>2027 <span class="tag expected">Expected</span></td><td>–</td></tr>
+<tr><td>Document verification and medical</td><td>2027 <span class="tag expected">Expected</span></td><td>–</td></tr>
+<tr><td>RRB annual calendar</td><td>2026 calendar released 12 Dec 2025 <span class="tag done">Completed</span></td><td>2027 calendar around December 2026 <span class="tag expected">Expected</span></td></tr>
+</table></div>
+<p class="pattern-note">RRB has not published an official CBT schedule for CEN 06/2026 or 07/2026. The 2027 estimate is based on the tentative 2026 calendar, which placed NTPC in August–September 2026; the actual notices came in October. For reference, the previous graduate cycle (CEN 06/2025, 5,810 posts) held CBT 2 on 10 Jul 2026 and declared its CBT 2 result on 27 Aug 2026.</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>CBT 1</b><span>100 questions · screening only</span></li>
+<li><b>CBT 2</b><span>120 questions · decides merit</span></li>
+<li><b>Document verification</b><span>No typing test this cycle (dispensed with for typist posts)</span></li>
+<li><b>Medical exam</b><span>Medical standard depends on the post</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<h4>CBT 1 (Graduate and UG)</h4>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>General Awareness</td><td>40</td><td>40</td><td rowspan="3">90 min (combined)</td></tr>
+<tr><td>Mathematics</td><td>30</td><td>30</td></tr>
+<tr><td>General Intelligence &amp; Reasoning</td><td>30</td><td>30</td></tr>
+<tr class="total"><td>Total</td><td>100</td><td>100</td><td>90 min</td></tr>
+</table></div>
+<h4>CBT 2 (Graduate and UG)</h4>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>General Awareness</td><td>50</td><td>50</td><td rowspan="3">90 min (combined)</td></tr>
+<tr><td>Mathematics</td><td>35</td><td>35</td></tr>
+<tr><td>General Intelligence &amp; Reasoning</td><td>35</td><td>35</td></tr>
+<tr class="total"><td>Total</td><td>120</td><td>120</td><td>90 min</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> 1/3 mark for each wrong answer in CBT 1 and CBT 2 · <b>Qualifying marks (RRB standard):</b> UR/EWS 40%, OBC/SC 30%, ST 25% · <b>Normalisation:</b> scores are normalised across shifts · <b>Typing test:</b> dispensed with for the typist posts this cycle; typing may be checked after joining · <b>Language:</b> English, Hindi and regional languages</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>Mathematics <span class="w">CBT 1: 30 · CBT 2: 35</span></summary>
+<ul><li>Number system, decimals, fractions, LCM and HCF</li><li>Ratio and proportion, percentage</li><li>Mensuration</li><li>Time and work, time and distance</li><li>Simple and compound interest, profit and loss</li><li>Elementary algebra, geometry and trigonometry</li><li>Elementary statistics</li></ul></details>
+<details class="syl"><summary>General Intelligence &amp; Reasoning <span class="w">CBT 1: 30 · CBT 2: 35</span></summary>
+<ul><li>Analogies, number and alphabet series, coding-decoding</li><li>Mathematical operations, similarities and differences</li><li>Relationships, analytical reasoning, syllogism</li><li>Jumbling, Venn diagrams, puzzles</li><li>Data sufficiency, statement–conclusion, statement–course of action</li><li>Decision making, maps, interpretation of graphs</li></ul></details>
+<details class="syl"><summary>General Awareness <span class="w">CBT 1: 40 · CBT 2: 50</span></summary>
+<ul><li>Current events of national and international importance; games and sports</li><li>Art and culture of India; Indian literature; monuments and places of India</li><li>General science and life science (up to Class 10 CBSE)</li><li>History of India and the freedom struggle</li><li>Physical, social and economic geography of India and the world</li><li>Indian polity and governance: Constitution, political system</li><li>Scientific and technological developments, including India&#39;s space and nuclear programmes</li><li>UN and other world organisations; environmental issues</li><li>Basics of computers and computer applications; common abbreviations</li><li>Transport systems in India; Indian economy; famous personalities; flagship government programmes; flora and fauna; important government and public sector bodies</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>Apply before the deadline (Graduate 6 Nov, UG 13 Nov 2026); graduates can apply to both notices if eligible.</li>
+<li>General Awareness is the largest section (40% of CBT 1); read static GK and the last 6–12 months of current affairs.</li>
+<li>Maths and reasoning are moderate: use the Quantitative Aptitude, Reasoning Aptitude and Calculation Practice pages for speed.</li>
+<li>CBT 2 decides merit with the same subjects at a slightly harder level, so prepare for both together.</li>
+<li>Solve previous NTPC papers in timed mocks; with 1/3 negative marking, avoid blind guesses.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://pw.live/news/rrb-ntpc-recruitment-2026-notification-out-3548-graduate-vacancies-apply-online" target="_blank" rel="noopener">PW – NTPC Graduate CEN 06/2026</a> · <a href="https://www.careerpower.in/blog/?p=288750" target="_blank" rel="noopener">CareerPower – NTPC 2026 Graduate and UG</a> · <a href="https://www.piyushwairale.com/blog/rrb-ntpc-ug-2026-notification-1688-vacancies-eligibility-syllabus-exam-pattern" target="_blank" rel="noopener">NTPC UG CEN 07/2026 summary</a> · <a href="https://competition.careers360.com/articles/rrb-ntpc-undergraduate-notification-2026-released" target="_blank" rel="noopener">Careers360 – NTPC UG 2026</a> · <a href="https://www.freepressjournal.in/education/rrb-ntpc-graduate-cbt-2-result-2026-out-check-5810-post-result-pdf-at-rrbdigialmcom-direct-link-here" target="_blank" rel="noopener">Free Press Journal – CEN 06/2025 CBT 2 result</a> · <a href="https://competition.careers360.com/articles/rrb-calendar-2026-released" target="_blank" rel="noopener">Careers360 – RRB calendar 2026</a> · <a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener">RRB apply portal</a> · <a href="https://indianrailways.gov.in/" target="_blank" rel="noopener">Indian Railways</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-rrb-group-d" id="ex-rrb-group-d" data-group="Railways" data-label="RRB Group D">
+<div class="exam-head">
+<h2>RRB Group D (Level 1 posts)</h2>
+<p class="exam-sub">Level 1 posts, 7th CPC · Railway Recruitment Boards · track maintenance, pointsman and assistant posts in engineering, mechanical, electrical and signal &amp; telecom departments.</p>
+<div class="exam-status"><span class="tag done">CEN 09/2025: CBT held 3–25 Aug 2026, result awaited</span> <span class="tag expected">Next Level 1 notice: late 2026 – 2027 (expected)</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">Railway Recruitment Boards, Ministry of Railways; apply at rrbapply.gov.in</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">Level 1 posts such as Track Maintainer Grade IV, Pointsman and Assistant (Workshop, Bridge, Track Machine, S&amp;T, TRD, C&amp;W and others)</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">22,195 across 16 zones (CEN 09/2025, notice 30 Jan 2026); Northern Railway 3,537 and Western Railway 3,148 have the most</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">18–33 years as on 1 Jan 2026; OBC +3, SC/ST +5, PwBD +10 to +15</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">Class 10 pass, or ITI (NCVT/SCVT), or National Apprenticeship Certificate (NAC)</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">No attempt limit; age limit applies</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Level 1, basic ₹18,000 plus DA, HRA and allowances</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Single online CBT, then Physical Efficiency Test (PET), document verification, medical</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (CEN 09/2025)</th><th>Next cycle (2026–27 notice)</th></tr>
+<tr><td>Notification</td><td>30 Jan 2026 <span class="tag done">Completed</span></td><td>Late 2026 – 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Application window</td><td>31 Jan – 9 Mar 2026 (extended from 2 Mar) <span class="tag done">Completed</span></td><td>About 5 weeks after notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>CBT</td><td>3–6, 9–14, 17–21 and 25 Aug 2026 <span class="tag done">Completed</span></td><td>About 6 months after notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>Answer key</td><td>7 Sep 2026; objections closed mid-September <span class="tag done">Completed</span></td><td>–</td></tr>
+<tr><td>CBT result</td><td>Not declared as of 21 Oct 2026 <span class="tag expected">Expected Nov 2026</span></td><td>–</td></tr>
+<tr><td>PET</td><td>After the result; about 3 times the vacancies called <span class="tag expected">Expected</span></td><td>–</td></tr>
+<tr><td>Document verification and medical</td><td>2027 <span class="tag expected">Expected</span></td><td>–</td></tr>
+</table></div>
+<p class="pattern-note">RRB&#39;s tentative 2026 calendar slotted the Level 1 notice for October 2026, but the official CEN list checked on 21 Oct 2026 showed no new Group D notice after CEN 09/2025. Reports of about 30,000 new posts are unofficial forecasts. The CBT gap estimate is based on CEN 09/2025 (notice in January, CBT in August).</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>CBT</b><span>100 questions, 90 minutes · decides merit</span></li>
+<li><b>PET</b><span>Qualifying only · weight carrying and running</span></li>
+<li><b>Document verification + medical</b><span>Medical standard depends on the post</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>General Science</td><td>25</td><td>25</td><td rowspan="4">90 min (combined)</td></tr>
+<tr><td>Mathematics</td><td>25</td><td>25</td></tr>
+<tr><td>General Intelligence &amp; Reasoning</td><td>30</td><td>30</td></tr>
+<tr><td>General Awareness &amp; Current Affairs</td><td>20</td><td>20</td></tr>
+<tr class="total"><td>Total</td><td>100</td><td>100</td><td>90 min (120 for PwBD with scribe)</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> 1/3 mark for each wrong answer · <b>Qualifying marks:</b> UR/EWS 40%, OBC/SC 30%, ST 25% (RRB standard) · <b>PET (men):</b> carry 35 kg for 100 m in 2 min and run 1,000 m in 4 min 15 s · <b>PET (women):</b> carry 20 kg for 100 m in 2 min and run 1,000 m in 5 min 40 s · one chance per test; PwBD and ex-servicemen are exempt</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>General Science <span class="w">25 Q · Class 10 level</span></summary>
+<ul><li>Physics: motion, force, work and energy, light, sound, electricity, magnetism</li><li>Chemistry: matter, atoms and molecules, acids, bases and salts, metals and non-metals, carbon compounds</li><li>Life sciences: cells, tissues, human body, nutrition, diseases, plants and animals</li></ul></details>
+<details class="syl"><summary>Mathematics <span class="w">25 Q</span></summary>
+<ul><li>Number system, BODMAS, decimals, fractions, LCM and HCF</li><li>Ratio and proportion, percentage, mensuration</li><li>Time and work, time and distance, simple and compound interest, profit and loss</li><li>Algebra, geometry and trigonometry, elementary statistics</li><li>Square roots, age problems, calendar and clock, pipes and cisterns</li></ul></details>
+<details class="syl"><summary>General Intelligence &amp; Reasoning <span class="w">30 Q</span></summary>
+<ul><li>Analogies, alphabetical and number series, coding-decoding</li><li>Mathematical operations, relationships, syllogism, jumbling</li><li>Venn diagrams, data interpretation and sufficiency</li><li>Conclusions and decision making, similarities and differences</li><li>Analytical reasoning, classification, directions, statement – arguments and assumptions</li></ul></details>
+<details class="syl"><summary>General Awareness &amp; Current Affairs <span class="w">20 Q</span></summary>
+<ul><li>Current affairs in science and technology, sports, culture, personalities</li><li>Economics, politics and other important subjects</li><li>Static GK: history, geography, polity basics</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>General Science and Reasoning together give 55 of 100 marks: revise Class 9–10 NCERT science and practise reasoning daily with the Reasoning Aptitude notes.</li>
+<li>Maths is basic but timed; use the Calculation Practice and Quantitative Aptitude pages to build speed.</li>
+<li>Start PET training early: the 1,000 m run and 35 kg / 20 kg carry are pass-or-fail, with one chance each.</li>
+<li>Keep documents ready (Class 10 certificate, ITI/NAC, caste and PwBD certificates) for verification.</li>
+<li>Watch rrbapply.gov.in and Employment News for the next Level 1 notice.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://rank.qmaths.in/rrb-group-d-cen-09-2025-exam-date" target="_blank" rel="noopener">QMaths – CEN 09/2025 dates and status</a> · <a href="https://www.adda247.com/jobs/rrb-group-d-notification-2026-out/" target="_blank" rel="noopener">Adda247 – Group D notification</a> · <a href="https://career.aglasem.com/news/rrb-group-d-exam-date-2026-announced-cbt-from-3-to-21-august" target="_blank" rel="noopener">AglaSem – CBT schedule</a> · <a href="https://www.pw.live/news/rrb-group-d-result-2026-date-pdf-cut-off-pet" target="_blank" rel="noopener">PW – result and PET status</a> · <a href="https://testbook.com/news/rrb-group-d-new-recruitment-2026-27/" target="_blank" rel="noopener">Testbook – next recruitment (forecast)</a> · <a href="https://competition.careers360.com/articles/rrb-calendar-2026-released" target="_blank" rel="noopener">Careers360 – RRB calendar 2026</a> · <a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener">RRB apply portal</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-rrb-je" id="ex-rrb-je" data-group="Railways" data-label="RRB JE">
+<div class="exam-head">
+<h2>RRB JE – Junior Engineer, DMS and CMA</h2>
+<p class="exam-sub">Junior Engineer, Depot Material Superintendent and Chemical &amp; Metallurgical Assistant · Railway Recruitment Boards · Level 6 technical supervisor posts.</p>
+<div class="exam-status"><span class="tag done">CEN 04/2026: CBT 1 held 27–28 Oct 2026</span> <span class="tag official">Rescheduled AP centres: 2 Nov 2026</span> <span class="tag expected">CBT 2: 2027 (expected)</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">Railway Recruitment Boards, Ministry of Railways; apply at rrbapply.gov.in</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">Junior Engineer (civil, electrical, electronics, mechanical and other groups), Depot Material Superintendent, Chemical &amp; Metallurgical Assistant</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">4,029 after Corrigendum-1 (was 3,993): JE 3,670, DMS 324, CMA 35 (CEN 04/2026)</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">18–33 for UR/EWS; OBC-NCL up to 35; SC/ST up to 38; check the notice for the reference date</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">JE: 3-year diploma or B.E./B.Tech in the relevant branch. DMS: 3-year diploma in any engineering branch. CMA: B.Sc. with Physics and Chemistry, 45%</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">No attempt limit; age limit applies</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Level 6, basic ₹35,400 (₹35,400–1,12,400) plus DA, HRA, TA</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Online CBT 1 and CBT 2, document verification, medical. Fee ₹500 (₹250 for reserved groups and women)</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (CEN 04/2026)</th><th>Next cycle (2027)</th></tr>
+<tr><td>Indicative notice</td><td>25 Jul 2026 <span class="tag done">Completed</span></td><td>–</td></tr>
+<tr><td>Detailed notification</td><td>13 Aug 2026 <span class="tag done">Completed</span></td><td>Jul – Aug 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Application window</td><td>14 Aug – 13 Sep 2026 <span class="tag done">Completed</span></td><td>About 30 days after notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>CBT 1</td><td>27–28 Oct 2026 (revised; 30 Oct dropped) <span class="tag done">Completed</span>; six Andhra Pradesh centres moved to 2 Nov 2026 after a cyclone <span class="tag official">Official</span></td><td>About 2.5 months after notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>CBT 1 result</td><td>Not announced <span class="tag expected">Expected</span></td><td>–</td></tr>
+<tr><td>CBT 2</td><td>2027 <span class="tag expected">Expected</span></td><td>–</td></tr>
+<tr><td>Document verification and medical</td><td>2027 <span class="tag expected">Expected</span></td><td>–</td></tr>
+</table></div>
+<p class="pattern-note">The 2027 estimate is based on RRB&#39;s tentative 2026 calendar, which slotted JE/DMS/CMA for July 2026 (indicative notice came 25 Jul, detailed notice 13 Aug). The CBT 2 estimate is based on the previous cycle, CEN 05/2025, whose CBT 2 was held on 2 Jul 2026. No CBT 1 result date has been announced.</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>CBT 1</b><span>100 questions · screening only</span></li>
+<li><b>CBT 2</b><span>150 questions · decides merit · technical paper by exam group</span></li>
+<li><b>Document verification + medical</b><span>Medical standard depends on the post</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<h4>CBT 1</h4>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>Mathematics</td><td>30</td><td>30</td><td rowspan="4">90 min (combined)</td></tr>
+<tr><td>General Intelligence &amp; Reasoning</td><td>25</td><td>25</td></tr>
+<tr><td>General Awareness</td><td>15</td><td>15</td></tr>
+<tr><td>General Science</td><td>30</td><td>30</td></tr>
+<tr class="total"><td>Total</td><td>100</td><td>100</td><td>90 min</td></tr>
+</table></div>
+<h4>CBT 2</h4>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>General Awareness</td><td>15</td><td>15</td><td rowspan="5">120 min (combined)</td></tr>
+<tr><td>Physics &amp; Chemistry</td><td>15</td><td>15</td></tr>
+<tr><td>Basics of Computers &amp; Applications</td><td>10</td><td>10</td></tr>
+<tr><td>Basics of Environment &amp; Pollution Control</td><td>10</td><td>10</td></tr>
+<tr><td>Technical Abilities (your exam group)</td><td>100</td><td>100</td></tr>
+<tr class="total"><td>Total</td><td>150</td><td>150</td><td>120 min</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> 1/3 mark for each wrong answer in both CBTs · <b>CBT 1 qualifying marks:</b> UR/EWS 40%, OBC-NCL 30%, SC 30%, ST 25% · <b>CBT 2:</b> the 150-question total and subjects are from the CEN 04/2026 summary; the section split and 120-minute time are from the previous JE notice, so check the CEN · <b>Normalisation</b> across shifts</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>CBT 1 · Mathematics <span class="w">30 Q</span></summary>
+<ul><li>Number system, BODMAS, decimals, fractions, LCM and HCF</li><li>Ratio and proportion, percentage, mensuration</li><li>Time and work, time and distance, SI and CI, profit and loss</li><li>Algebra, geometry, trigonometry, elementary statistics</li><li>Square roots, age, calendar and clock, pipes and cisterns</li></ul></details>
+<details class="syl"><summary>CBT 1 · Reasoning, Awareness and Science <span class="w">25 + 15 + 30 Q</span></summary>
+<ul><li><b>Reasoning:</b> analogies, series, coding-decoding, relationships, syllogism, Venn diagrams, puzzles, data sufficiency, statement–conclusion, directions</li><li><b>General Awareness:</b> current affairs, Indian geography, culture and history, polity and Constitution, sports, general scientific developments</li><li><b>General Science:</b> physics, chemistry and life sciences up to Class 10 CBSE</li></ul></details>
+<details class="syl"><summary>CBT 2 · Common sections <span class="w">50 Q</span></summary>
+<ul><li><b>General Awareness:</b> as in CBT 1</li><li><b>Physics &amp; Chemistry:</b> up to Class 12 CBSE level</li><li><b>Basics of Computers &amp; Applications:</b> computer architecture, input and output devices, storage, networking, operating systems, MS Office, data representation, internet and email, websites and browsers, viruses</li><li><b>Basics of Environment &amp; Pollution Control:</b> environment and ecology, air, water and noise pollution and their control, waste management, global warming, acid rain, ozone depletion</li></ul></details>
+<details class="syl"><summary>CBT 2 · Technical Abilities <span class="w">100 Q · by exam group</span></summary>
+<ul><li>Diploma-level engineering syllabus of your exam group, given in the CEN annexure</li><li>Groups include Civil, Electrical, Electronics, Mechanical, Computer/IT, and separate syllabi for DMS and CMA</li><li>CMA technical paper covers chemistry and metallurgy topics; DMS covers general engineering</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>Technical Abilities is two-thirds of CBT 2 (100 of 150): start your branch revision right after CBT 1.</li>
+<li>For Computer/IT candidates, the Operating Systems, Computer Networks, Databases and DSA notes on this site cover much of the technical paper.</li>
+<li>The common CBT 2 sections are easy marks: revise Class 11–12 physics and chemistry, computer basics and environment.</li>
+<li>Check the CEN annexure for your exact exam group syllabus before you start.</li>
+<li>Use previous RRB JE papers for timed practice; 150 questions in 120 minutes needs speed.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://www.adda247.com/engineering-jobs/rrb-je-recruitment-2026/" target="_blank" rel="noopener">Adda247 – RRB JE CEN 04/2026</a> · <a href="https://www.pw.live/news/rrb-je-2026-cbt-1-exam-date-revised-city-intimation-slip" target="_blank" rel="noopener">PW – CBT 1 dates revised</a> · <a href="https://english.bhaskardigital.com/rrb-je-recruitment-2026-4029-vacancies-apply-online-till-september-13/" target="_blank" rel="noopener">Bhaskar – 4,029 vacancies</a> · <a href="https://www.pw.live/ae-je/exams/rrb-je-2026" target="_blank" rel="noopener">PW – RRB JE 2026</a> · <a href="https://competition.careers360.com/articles/rrb-calendar-2026-released" target="_blank" rel="noopener">Careers360 – RRB calendar 2026</a> · <a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener">RRB apply portal</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-rrb-alp" id="ex-rrb-alp" data-group="Railways" data-label="RRB ALP">
+<div class="exam-head">
+<h2>RRB ALP – Assistant Loco Pilot</h2>
+<p class="exam-sub">Assistant Loco Pilot, Level 2 · Railway Recruitment Boards · assists the Loco Pilot in running trains; promotion path to Loco Pilot.</p>
+<div class="exam-status"><span class="tag official">CEN 01/2026: CBT 1 on 3–5 Nov 2026</span> <span class="tag expected">CBT 2 and CBAT: 2027 (expected)</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">Railway Recruitment Boards (21 RRBs, 17 zones); apply at rrbapply.gov.in</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">Assistant Loco Pilot, Pay Level 2</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">11,127 (CEN 01/2026); Mumbai/Central Railway 1,078 is the largest unit. Previous cycle CEN 01/2025: 10,970</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">18–30 years as on 1 Jul 2026; relaxation for SC/ST, OBC, ex-servicemen, PwBD as per rules</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">Class 10 plus ITI in a listed trade (or Act Apprenticeship), or a diploma/degree in mechanical, electrical, electronics or automobile engineering instead of ITI</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">No attempt limit; age limit applies</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Level 2, basic ₹19,900 plus DA, HRA and running allowance</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Online CBT 1, CBT 2 and CBAT (aptitude test), document verification, medical (A-1 standard)</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (CEN 01/2026)</th><th>Next cycle (2027)</th></tr>
+<tr><td>Notification</td><td>Short notice March 2026 <span class="tag done">Completed</span></td><td>Feb – Mar 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Application window</td><td>15 May – 14 Jun 2026 (correction 17 – 26 Jun) <span class="tag done">Completed</span></td><td>About 2 months after the short notice <span class="tag expected">Expected</span></td></tr>
+<tr><td>City intimation / admit card</td><td>24 Oct / 29 Oct 2026 <span class="tag done">Completed</span></td><td>–</td></tr>
+<tr><td>CBT 1</td><td>3, 4, 5 Nov 2026 <span class="tag official">Official</span></td><td>–</td></tr>
+<tr><td>CBT 2</td><td>To be notified <span class="tag expected">Expected 2027</span></td><td>–</td></tr>
+<tr><td>CBAT</td><td>To be notified <span class="tag expected">Expected 2027</span></td><td>–</td></tr>
+<tr><td>Document verification and medical</td><td>2027 <span class="tag expected">Expected</span></td><td>–</td></tr>
+</table></div>
+<p class="pattern-note">The 2027 estimate is based on RRB&#39;s tentative 2026 calendar, which put ALP first in the year (February 2026); the CEN 01/2026 short notice came in March 2026. RRB has said CBT 2, CBAT and document verification dates will be notified later.</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>CBT 1</b><span>75 questions · screening only</span></li>
+<li><b>CBT 2</b><span>Part A (merit) + Part B trade test (qualifying)</span></li>
+<li><b>CBAT</b><span>Computer-based aptitude test · qualifying and counted</span></li>
+<li><b>DV + medical</b><span>Medical standard A-1</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<h4>CBT 1 (changed for 2026)</h4>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>Mathematics, Mental Ability (General Intelligence &amp; Reasoning), General Science</td><td>75</td><td>75</td><td>60 min</td></tr>
+<tr class="total"><td>Total</td><td>75</td><td>75</td><td>60 min</td></tr>
+</table></div>
+<h4>CBT 2</h4>
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>Part A: Mathematics, Mental Ability, Basic Science &amp; Engineering</td><td>100</td><td>100</td><td>90 min</td></tr>
+<tr><td>Part B: Trade test (ITI trade syllabus), qualifying 35%</td><td>75</td><td>75</td><td>60 min</td></tr>
+<tr class="total"><td>Total</td><td>175</td><td>175</td><td>2 h 30 min</td></tr>
+</table></div>
+<p class="pattern-note"><b>Negative marking:</b> 1/3 mark per wrong answer in CBT 1 and CBT 2; none in CBAT · <b>2026 changes:</b> General Awareness removed from CBT 1; final merit is now CBT 2 Part A 50% + CBAT 50% (was 70 : 30) · <b>CBAT:</b> qualifying score 42 in each test battery · <b>CBT 1 qualifying (RRB standard):</b> UR/EWS 40%, OBC/SC 30%, ST 25% · Sources disagree on the CBT 2 Part A subject split; check the CEN</p>
+
+<h3>Detailed syllabus <span class="tag expected">2027 cycle · based on 2026 notice</span></h3>
+<details class="syl"><summary>Mathematics <span class="w">CBT 1 + CBT 2 Part A</span></summary>
+<ul><li>Number system, BODMAS, decimals, fractions, LCM and HCF</li><li>Ratio and proportion, percentage, mensuration</li><li>Time and work, time and distance, SI and CI, profit and loss</li><li>Algebra, geometry and trigonometry, elementary statistics</li><li>Square roots, age, calendar and clock, pipes and cisterns</li></ul></details>
+<details class="syl"><summary>Mental Ability (General Intelligence &amp; Reasoning) <span class="w">CBT 1 + CBT 2 Part A</span></summary>
+<ul><li>Analogies, series, coding-decoding, mathematical operations</li><li>Relationships, syllogism, jumbling, Venn diagrams</li><li>Data interpretation and sufficiency, conclusions and decision making</li><li>Similarities and differences, analytical reasoning, classification, directions, statement–arguments and assumptions</li></ul></details>
+<details class="syl"><summary>General Science <span class="w">CBT 1 · Class 10 level</span></summary>
+<ul><li>Physics, chemistry and life sciences up to Class 10 CBSE</li></ul></details>
+<details class="syl"><summary>Basic Science &amp; Engineering <span class="w">CBT 2 Part A</span></summary>
+<ul><li>Engineering drawing: projections, views, drawing instruments, lines, geometric figures, symbols</li><li>Units, measurements, mass, weight and density</li><li>Work, power and energy; speed and velocity; heat and temperature</li><li>Basic electricity; levers and simple machines</li><li>Occupational safety and health; environment education; IT literacy</li></ul></details>
+<details class="syl"><summary>Part B trade test and CBAT <span class="w">qualifying / counted</span></summary>
+<ul><li><b>Part B:</b> trade syllabus of your ITI trade (DGT), e.g. Electrician, Fitter, Mechanic Diesel, Electronics Mechanic; diploma/degree holders take the matching engineering paper</li><li><b>CBAT:</b> a battery of tests on memory, attention, perception, reasoning speed and accuracy; no negative marking; each battery needs a score of 42</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>CBT 1 is days away (3–5 Nov 2026): revise maths formulas and reasoning shortcuts, and take two or three timed mocks.</li>
+<li>CBAT now carries 50% of the final merit, so practise sample aptitude tests (memory, depth perception, following directions) seriously.</li>
+<li>For CBT 2 Part A, revise Basic Science &amp; Engineering from ITI-level books; Part B needs only 35% but you must pass it.</li>
+<li>Use the Quantitative Aptitude, Reasoning Aptitude and Calculation Practice pages for speed.</li>
+<li>Check the A-1 medical standard (vision without glasses) before you invest time.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://www.careerpower.in/blog/rrb-alp-vacancy-2026-27" target="_blank" rel="noopener">CareerPower – ALP vacancies and CBT dates</a> · <a href="https://www.pw.live/news/rrb-alp-recruitment-2026-notification-cen-01-2026-apply-online" target="_blank" rel="noopener">PW – CEN 01/2026 notification</a> · <a href="https://www.pw.live/news/rrb-alp-cbt-1-exam-date-2026-november-3-city-intimation-admit-card" target="_blank" rel="noopener">PW – CBT 1 on 3 Nov</a> · <a href="https://www.competitivecracker.com/blog/rrb-alp-exam-pattern-2026" target="_blank" rel="noopener">Competitive Cracker – exam pattern 2026</a> · <a href="https://www.oliveboard.in/rrb-alp-exam-pattern/" target="_blank" rel="noopener">Oliveboard – ALP pattern</a> · <a href="https://competition.careers360.com/articles/rrb-calendar-2026-released" target="_blank" rel="noopener">Careers360 – RRB calendar 2026</a> · <a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener">RRB apply portal</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-gate-cs" id="ex-gate-cs" data-group="PSU" data-label="GATE CS + PSUs">
+<div class="exam-head">
+<h2>GATE Computer Science (CS) and PSU recruitment</h2>
+<p class="exam-sub">Graduate Aptitude Test in Engineering, CS paper · organised by IIT Madras for 2027 · used for M.Tech/PhD admission and by many PSUs to shortlist engineers.</p>
+<div class="exam-status"><span class="tag done">GATE 2027 registration closed (Oct 2026)</span> <span class="tag official">Exam: 6–21 Feb 2027 · result 19 Mar 2027</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">IISc and IITs for the National Coordination Board – GATE, Ministry of Education. GATE 2027: IIT Madras (GATE 2026: IIT Guwahati)</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">Not a job exam itself. PSUs use the CS score to shortlist for posts like Engineer Trainee, Executive Trainee and Junior Executive (IT) at E1/E2 level</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">Set by each PSU (see table below). GATE 2026 CS qualifying marks (reported): General 30, OBC-NCL/EWS 27, SC/ST/PwD 20</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">GATE: no age limit. PSUs set their own, often 26–28 for General (e.g. POWERGRID ET-2026: 28, OBC 31, SC/ST 33)</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">GATE: in the 3rd year or higher of an undergraduate degree, or already graduated. PSUs usually ask for B.E./B.Tech in CS/IT with 60–65%</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">No limit. Score valid for 3 years, but most PSUs accept only the current year&#39;s score</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Varies by PSU. Example: POWERGRID Engineer Trainee ₹40,000–1,40,000 during training, then ₹50,000–1,60,000 (E2)</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Online CBT, English only; one paper or two (CS + DA is an allowed pair). 30 papers in 2027, including the new Robotics &amp; Automation paper</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (GATE 2026, IIT Guwahati)</th><th>Next cycle (GATE 2027, IIT Madras)</th></tr>
+<tr><td>Dates announced</td><td>2025 <span class="tag done">Completed</span></td><td>20 Jul 2026 <span class="tag done">Completed</span></td></tr>
+<tr><td>Registration</td><td>Regular registration closed 28 Sep 2025 <span class="tag done">Completed</span></td><td>From 2 Sep 2026; regular till 5 Oct, late fee till 12 Oct, special window 15–16 Oct 2026 <span class="tag done">Completed</span></td></tr>
+<tr><td>Application rectification</td><td>–</td><td>14 Oct – 3 Nov 2026 <span class="tag official">Official</span></td></tr>
+<tr><td>Exam city allotment</td><td>–</td><td>4 Jan 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Exam</td><td>7, 8, 14, 15 Feb 2026 <span class="tag done">Completed</span></td><td>6, 7, 13, 14, 20, 21 Feb 2027 (paper-wise slots not yet published) <span class="tag official">Official</span></td></tr>
+<tr><td>Final answer key</td><td>18 Mar 2026 <span class="tag done">Completed</span></td><td>Mid-March 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>Result</td><td>19 Mar 2026 <span class="tag done">Completed</span></td><td>19 Mar 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Scorecard download</td><td>From 27 Mar 2026 <span class="tag done">Completed</span></td><td>Late March 2027 <span class="tag expected">Expected</span></td></tr>
+<tr><td>PSU applications</td><td>e.g. POWERGRID ET-2026 notice dated 6 Apr 2026 <span class="tag done">Completed</span></td><td>Feb – Apr 2027, varies by PSU <span class="tag expected">Expected</span></td></tr>
+</table></div>
+<p class="pattern-note">GATE 2027 dates are from the official site gate2027.iitm.ac.in and IIT Madras&#39;s press release of 20 Jul 2026 (dates subject to change). Answer-key and scorecard estimates follow the GATE 2026 gaps. PSU window estimate is based on GATE 2026, when POWERGRID and others opened applications around the result (Feb–Apr 2026).</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>GATE CS exam</b><span>65 questions, 100 marks · score out of 1,000</span></li>
+<li><b>PSU application</b><span>Apply separately to each PSU with your GATE registration number</span></li>
+<li><b>Shortlist on GATE score</b><span>By discipline and category</span></li>
+<li><b>GD / interview + medical</b><span>Varies, e.g. POWERGRID: GATE 85%, GD 3%, interview 12%</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>General Aptitude</td><td>10</td><td>15</td><td rowspan="2">180 min (combined)</td></tr>
+<tr><td>CS subject (about 13 marks of engineering maths)</td><td>55</td><td>85</td></tr>
+<tr class="total"><td>Total</td><td>65</td><td>100</td><td>180 min</td></tr>
+</table></div>
+<p class="pattern-note"><b>Question types:</b> MCQ, MSQ (one or more correct) and NAT (numeric answer) · <b>Negative marking:</b> MCQ only – 1/3 mark for a wrong 1-mark question, 2/3 for a wrong 2-mark question; none for MSQ and NAT · <b>Calculator:</b> on-screen virtual calculator · <b>Language:</b> English only · <b>Score:</b> normalised score out of 1,000 used by PSUs</p>
+
+<h4>PSUs that recruit through GATE CS</h4>
+<div class="table-wrap"><table>
+<tr><th>Organisation</th><th>Typical post</th><th>What the latest sources show</th></tr>
+<tr><td>POWERGRID</td><td>Engineer Trainee (Computer Science)</td><td>CS included in ET-2026 through GATE 2026 (notice dated 6 Apr 2026). B.E./B.Tech CS/IT, 60%; age 28 (General)</td></tr>
+<tr><td>Grid-India (ex-POSOCO)</td><td>Executive Trainee (Computer Science)</td><td>Latest notice: 52 posts, 15 of them CS. Reports differ on whether GATE 2026 or 2027 scores apply</td></tr>
+<tr><td>Airports Authority of India (AAI)</td><td>Junior Executive (Information Technology)</td><td>31 IT posts in the 2025 drive, using GATE 2023, 2024 or 2025 CS scores; B.E./B.Tech CS/IT/Electronics or MCA</td></tr>
+<tr><td>ONGC</td><td>Graduate Trainee (E1), computer/IT disciplines</td><td>CS listed in past GATE drives (e.g. 2019, 2023); details of the 2026 drive not confirmed</td></tr>
+<tr><td>NTPC</td><td>Engineer / Executive Trainee</td><td>Listed with CS and IT among GATE disciplines by Careers360; CS is not included every year</td></tr>
+<tr><td>NLC India</td><td>Graduate Executive Trainee</td><td>Listed with CS/IT by Careers360; check the current advert</td></tr>
+<tr><td>BARC (OCES/DGFS)</td><td>Scientific Officer trainee</td><td>Uses GATE scores (or its own online test) to shortlist for interview, CS included</td></tr>
+<tr><td>Others listed for CS/IT</td><td>Engineer / Executive / Scientist posts</td><td>CRIS, ECIL, BBNL, RITES, SAIL, BIS and DRDO appear in Careers360&#39;s GATE 2027 list; posts and years vary</td></tr>
+<tr><td>Not CS in 2026</td><td>–</td><td>GAIL&#39;s 2026 Executive Trainee drive took Chemical, Instrumentation, Electrical and Mechanical only (per most reports)</td></tr>
+</table></div>
+<p class="pattern-note">PSU lists change every year. A PSU that took CS once may skip it the next year, and each PSU decides which year&#39;s GATE score it accepts. Read each advert on the PSU&#39;s own careers page.</p>
+
+<h3>Detailed syllabus <span class="tag official">2027 cycle</span></h3>
+<details class="syl"><summary>General Aptitude <span class="w">15 marks · all papers</span></summary>
+<ul><li>Verbal aptitude: grammar, vocabulary, reading, narrative sequencing</li><li>Quantitative aptitude: data interpretation, numerical computation and estimation, elementary statistics and probability, mensuration</li><li>Analytical aptitude: logic, deduction and induction, analogy, numerical relations and reasoning</li><li>Spatial aptitude: transformation of shapes, paper folding, cutting, patterns</li></ul></details>
+<details class="syl"><summary>Engineering Mathematics <span class="w">about 13 marks</span></summary>
+<ul><li><b>Discrete maths:</b> propositional and first-order logic; sets, relations, functions, partial orders, lattices; monoids, groups; graphs (connectivity, matching, colouring); combinatorics (counting, recurrence relations, generating functions)</li><li><b>Linear algebra:</b> matrices, determinants, systems of linear equations, eigenvalues and eigenvectors, LU decomposition</li><li><b>Calculus:</b> limits, continuity, differentiability, maxima and minima, mean value theorem, integration</li><li><b>Probability and statistics:</b> random variables; uniform, normal, exponential, Poisson and binomial distributions; mean, median, mode, standard deviation; conditional probability and Bayes&#39; theorem</li></ul></details>
+<details class="syl"><summary>Digital Logic <span class="w">wording made more explicit in 2027</span></summary>
+<ul><li>Boolean algebra</li><li>Combinational and sequential circuits</li><li>Minimisation: algebraic, K-map and tabular methods (named explicitly in 2027)</li><li>Number representations and computer arithmetic (fixed and floating point)</li></ul></details>
+<details class="syl"><summary>Computer Organization &amp; Architecture <span class="w">secondary storage removed in 2027</span></summary>
+<ul><li>Machine instructions and addressing modes</li><li>ALU, data path and control unit</li><li>Instruction pipelining, pipeline hazards</li><li>Memory hierarchy: cache, main memory</li><li>I/O interface (interrupt and DMA mode)</li><li>Removed for 2027: secondary storage / magnetic disk</li></ul></details>
+<details class="syl"><summary>Programming and Data Structures <span class="w">CS core</span></summary>
+<ul><li>Programming in C; recursion</li><li>Arrays, stacks, queues, linked lists</li><li>Trees, binary search trees, binary heaps, graphs</li></ul></details>
+<details class="syl"><summary>Algorithms <span class="w">CS core</span></summary>
+<ul><li>Searching, sorting, hashing</li><li>Asymptotic worst-case time and space complexity</li><li>Design techniques: greedy, dynamic programming, divide and conquer</li><li>Graph traversals, minimum spanning trees, shortest paths</li></ul></details>
+<details class="syl"><summary>Theory of Computation <span class="w">CS core</span></summary>
+<ul><li>Regular expressions and finite automata</li><li>Context-free grammars and push-down automata</li><li>Regular and context-free languages, pumping lemma</li><li>Turing machines and undecidability</li></ul></details>
+<details class="syl"><summary>Compiler Design <span class="w">CS core</span></summary>
+<ul><li>Lexical analysis, parsing, syntax-directed translation</li><li>Runtime environments</li><li>Intermediate code generation</li><li>Local optimisation; data-flow analyses: constant propagation, liveness analysis, common subexpression elimination</li></ul></details>
+<details class="syl"><summary>Operating System <span class="w">CS core</span></summary>
+<ul><li>System calls, processes, threads, inter-process communication</li><li>Concurrency and synchronisation; deadlock</li><li>CPU and I/O scheduling</li><li>Memory management and virtual memory</li><li>File systems</li></ul></details>
+<details class="syl"><summary>Databases <span class="w">CS core</span></summary>
+<ul><li>ER model</li><li>Relational model: relational algebra, tuple calculus, SQL</li><li>Integrity constraints, normal forms</li><li>File organisation, indexing (e.g. B and B+ trees)</li><li>Transactions and concurrency control</li></ul></details>
+<details class="syl"><summary>Computer Networks <span class="w">some protocols dropped from the list in 2027</span></summary>
+<ul><li>Layering: OSI and TCP/IP protocol stacks</li><li>Packet, circuit and virtual-circuit switching</li><li>Data link layer: framing, error detection, medium access control, Ethernet bridging</li><li>Routing: shortest path, flooding, distance vector and link state</li><li>Fragmentation and IP addressing, IPv4, CIDR notation, NAT</li><li>Transport layer: flow control and congestion control, TCP, sockets</li><li>Application layer: DNS, HTTP, email</li><li>2027 change (per GoClasses&#39; comparison): ARP, ICMP, DHCP, SMTP, FTP and UDP are no longer named explicitly; UDP, ARP and ICMP still appear as basics in other topics</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>The exam is about 14 weeks away: finish the syllabus by mid-December and spend January on full mocks and past papers.</li>
+<li>Use the Operating Systems, Computer Networks, Databases, DSA and Java/Python notes on this site for the core subjects.</li>
+<li>Engineering maths and General Aptitude give about 28 marks together and are the most predictable; do not skip them.</li>
+<li>Solve GATE CS papers from the last 10 years; many questions repeat ideas with new numbers.</li>
+<li>For PSUs, a high score matters: CS seats are few, and reported PSU cut-offs are often in the high hundreds out of 1,000. Watch each PSU&#39;s careers page from February 2027.</li>
+<li>Consider taking DA as a second paper only if you have time for its extra machine learning and AI topics.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://gate2027.iitm.ac.in/" target="_blank" rel="noopener">GATE 2027 official site (IIT Madras)</a> · <a href="https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-announces-dates-syllabus-revision-new-paper" target="_blank" rel="noopener">IIT Madras press release, 20 Jul 2026</a> · <a href="https://www.goclasses.in/blog/gate-2027-cse-da-syllabus-analysis-what-has-changed-and-what-hasn-t" target="_blank" rel="noopener">GoClasses – CS/DA syllabus changes</a> · <a href="https://engineering.careers360.com/articles/gate-2026-result-date-and-time-out-iit-guwahati-how-check-scores" target="_blank" rel="noopener">Careers360 – GATE 2026 result</a> · <a href="https://engineering.careers360.com/articles/gate-2026-qualifying-marks-for-cse" target="_blank" rel="noopener">Careers360 – GATE 2026 CS qualifying marks</a> · <a href="https://www.pw.live/gate/exams/pgcil-recruitment-through-gate-2026" target="_blank" rel="noopener">PW – POWERGRID through GATE 2026</a> · <a href="https://www.powergrid.in/sites/default/files/job_opportunities_document/Notice_1%20dated%2006-04-2026.pdf" target="_blank" rel="noopener">POWERGRID notice, 6 Apr 2026</a> · <a href="https://www.sarkarijobs.com/grid-india-executive-trainee-recruitment-2026-notice-out-apply-to-52-electrical-and-computer-science-vacancies-through-gate-2027/" target="_blank" rel="noopener">Grid-India ET – 52 posts</a> · <a href="https://www.pw.live/gate/exams/aai-junior-executive-recruitment-through-gate" target="_blank" rel="noopener">PW – AAI JE through GATE</a> · <a href="https://engineering.careers360.com/articles/ongc-recruitment-through-gate" target="_blank" rel="noopener">Careers360 – ONGC through GATE</a> · <a href="https://engineering.careers360.com/articles/psu-recruitment-through-gate-2026" target="_blank" rel="noopener">Careers360 – PSU recruitment through GATE</a> · <a href="https://www.adda247.com/engineering-jobs/gail-executive-trainee-recruitment-2026" target="_blank" rel="noopener">Adda247 – GAIL ET 2026</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+<div class="exam" role="tabpanel" aria-labelledby="t-gate-da" id="ex-gate-da" data-group="PSU" data-label="GATE DA">
+<div class="exam-head">
+<h2>GATE Data Science &amp; Artificial Intelligence (DA)</h2>
+<p class="exam-sub">GATE DA paper (first held in 2024) · organised by IIT Madras for 2027 · used mainly for M.Tech/PhD admission in data science and AI; can be taken alongside CS.</p>
+<div class="exam-status"><span class="tag done">GATE 2027 registration closed (Oct 2026)</span> <span class="tag official">Exam: 6–21 Feb 2027 · result 19 Mar 2027</span></div>
+</div>
+
+<div class="facts">
+<div class="fact"><span class="k">Conducted by</span><span class="v">IISc and IITs for NCB-GATE, Ministry of Education; GATE 2027 organised by IIT Madras</span></div>
+<div class="fact"><span class="k">Post / grade</span><span class="v">Not a job exam. Used for M.Tech/MS/PhD admission in data science and AI at IITs, IISc and NITs</span></div>
+<div class="fact"><span class="k">Latest vacancies</span><span class="v">Not applicable. We could not confirm any major PSU that recruits through the DA paper in 2026</span></div>
+<div class="fact"><span class="k">Age limit</span><span class="v">No age limit</span></div>
+<div class="fact"><span class="k">Education</span><span class="v">In the 3rd year or higher of an undergraduate degree, or already graduated</span></div>
+<div class="fact"><span class="k">Attempts</span><span class="v">No limit; score valid for 3 years</span></div>
+<div class="fact"><span class="k">Pay (starting)</span><span class="v">Not applicable (admission exam); M.Tech students with GATE get a monthly scholarship per MoE rules</span></div>
+<div class="fact"><span class="k">Mode</span><span class="v">Online CBT, English only; CS + DA is an allowed two-paper pair</span></div>
+</div>
+
+<h3>Timeline</h3>
+<div class="table-wrap"><table class="timeline">
+<tr><th>Stage</th><th>Latest cycle (GATE 2026)</th><th>Next cycle (GATE 2027)</th></tr>
+<tr><td>Registration</td><td>Regular registration closed 28 Sep 2025 <span class="tag done">Completed</span></td><td>2 Sep – 12 Oct 2026, special window 15–16 Oct <span class="tag done">Completed</span></td></tr>
+<tr><td>Exam city allotment</td><td>–</td><td>4 Jan 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Exam</td><td>7, 8, 14, 15 Feb 2026 <span class="tag done">Completed</span></td><td>6–21 Feb 2027 (DA slot not yet published) <span class="tag official">Official</span></td></tr>
+<tr><td>Result</td><td>19 Mar 2026 <span class="tag done">Completed</span></td><td>19 Mar 2027 <span class="tag official">Official</span></td></tr>
+<tr><td>Admissions (COAP/CCMT)</td><td>Apr – Jul 2026 <span class="tag done">Completed</span></td><td>Apr – Jul 2027 <span class="tag expected">Expected</span></td></tr>
+</table></div>
+<p class="pattern-note">GATE 2027 dates are from gate2027.iitm.ac.in. The admission window estimate is based on the usual COAP (IITs) and CCMT (NITs) rounds that follow the GATE result each spring.</p>
+
+<h3>Selection process</h3>
+<ol class="stages">
+<li><b>GATE DA exam</b><span>65 questions, 100 marks</span></li>
+<li><b>Admission portals</b><span>COAP for IITs, CCMT for NITs, institute portals for IISc and others</span></li>
+<li><b>Institute shortlist</b><span>Some institutes add a written test or interview</span></li>
+</ol>
+
+<h3>Exam pattern</h3>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr>
+<tr><td>General Aptitude</td><td>10</td><td>15</td><td rowspan="2">180 min (combined)</td></tr>
+<tr><td>DA subject (includes maths)</td><td>55</td><td>85</td></tr>
+<tr class="total"><td>Total</td><td>65</td><td>100</td><td>180 min</td></tr>
+</table></div>
+<p class="pattern-note"><b>Question types:</b> MCQ, MSQ, NAT · <b>Negative marking:</b> MCQ only – 1/3 for a wrong 1-mark question, 2/3 for a wrong 2-mark question; none for MSQ and NAT · <b>Language:</b> English · <b>2027 syllabus:</b> unchanged from 2026, per most comparisons</p>
+
+<h3>Detailed syllabus <span class="tag official">2027 cycle</span></h3>
+<details class="syl"><summary>Probability and Statistics <span class="w">DA</span></summary>
+<ul><li>Counting (permutation and combination), probability axioms, sample space, events, independent and mutually exclusive events</li><li>Marginal, conditional and joint probability; Bayes&#39; theorem; conditional expectation and variance</li><li>Mean, median, mode, standard deviation, correlation, covariance</li><li>Random variables; discrete (uniform, Bernoulli, binomial) and continuous (uniform, exponential, Poisson, normal, standard normal, t, chi-squared) distributions; CDF, conditional PDF</li><li>Central limit theorem, confidence intervals, z-test, t-test, chi-squared test</li></ul></details>
+<details class="syl"><summary>Linear Algebra <span class="w">DA</span></summary>
+<ul><li>Vector spaces, subspaces, linear dependence and independence</li><li>Matrices: projection, orthogonal, idempotent, partition; quadratic forms</li><li>Systems of linear equations, Gaussian elimination</li><li>Eigenvalues and eigenvectors, determinant, rank, nullity, projections</li><li>LU decomposition, singular value decomposition</li></ul></details>
+<details class="syl"><summary>Calculus and Optimisation <span class="w">DA</span></summary>
+<ul><li>Functions of a single variable: limit, continuity, differentiability</li><li>Taylor series</li><li>Maxima and minima; optimisation with a single variable</li></ul></details>
+<details class="syl"><summary>Programming, Data Structures and Algorithms <span class="w">DA</span></summary>
+<ul><li>Programming in Python</li><li>Stacks, queues, linked lists, trees, hash tables</li><li>Linear and binary search; selection, bubble and insertion sort</li><li>Divide and conquer: merge sort, quicksort</li><li>Introduction to graph theory; graph traversals and shortest paths</li></ul></details>
+<details class="syl"><summary>Database Management and Warehousing <span class="w">DA</span></summary>
+<ul><li>ER model; relational model: relational algebra, tuple calculus, SQL; integrity constraints, normal forms</li><li>File organisation, indexing</li><li>Data types; data transformation: normalisation, discretisation, sampling, compression</li><li>Data warehouse modelling: schemas for multidimensional data, concept hierarchies, measures</li></ul></details>
+<details class="syl"><summary>Machine Learning <span class="w">DA</span></summary>
+<ul><li><b>Supervised:</b> regression and classification; simple, multiple and ridge regression; logistic regression; k-nearest neighbours; naive Bayes; linear discriminant analysis; support vector machines; decision trees</li><li>Bias–variance trade-off; cross-validation (leave-one-out, k-fold); multi-layer perceptron, feed-forward neural networks</li><li><b>Unsupervised:</b> k-means and k-medoid clustering; hierarchical clustering (single and multiple linkage); dimensionality reduction, principal component analysis</li></ul></details>
+<details class="syl"><summary>Artificial Intelligence <span class="w">DA</span></summary>
+<ul><li>Search: informed, uninformed, adversarial</li><li>Logic: propositional and predicate</li><li>Reasoning under uncertainty: conditional independence, exact inference by variable elimination, approximate inference by sampling</li></ul></details>
+
+<h3>How to prepare</h3>
+<ul class="prep">
+<li>Maths (probability, statistics, linear algebra, calculus) is the base of more than half the paper; start there.</li>
+<li>Use the AI/ML, Python, DSA and Databases notes on this site for the machine learning, programming and DBMS sections.</li>
+<li>DA has only three years of past papers (2024–2026); solve all of them, and borrow CS papers for DBMS and DSA practice.</li>
+<li>If you also take CS, DBMS, data structures and algorithms overlap, so the second paper needs mainly ML, AI and statistics.</li>
+<li>For jobs, use DA for higher studies; for PSU jobs, the CS paper is the one that counts today.</li>
+</ul>
+
+<div class="sources"><b>Sources</b> (checked 1 Nov 2026): <a href="https://gate2027.iitm.ac.in/" target="_blank" rel="noopener">GATE 2027 official site (IIT Madras)</a> · <a href="https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-announces-dates-syllabus-revision-new-paper" target="_blank" rel="noopener">IIT Madras press release, 20 Jul 2026</a> · <a href="https://www.goclasses.in/blog/gate-2027-cse-da-syllabus-analysis-what-has-changed-and-what-hasn-t" target="_blank" rel="noopener">GoClasses – DA syllabus unchanged</a> · <a href="https://collegedunia.com/exams/gate/data-science-and-ai-syllabus" target="_blank" rel="noopener">Collegedunia – DA syllabus</a> · <a href="https://themlhub.ai/blog/gate-da-2027-syllabus-changes" target="_blank" rel="noopener">MLHub – DA 2027 vs 2026</a> · <a href="https://engineering.careers360.com/articles/gate-2026-result-date-and-time-out-iit-guwahati-how-check-scores" target="_blank" rel="noopener">Careers360 – GATE 2026 result</a>
+<br>Always confirm dates on the official website before applying.</div>
+</div>
+
+</div>
+
+<script src="../assets/notes.js"></script>
+<script>
+(function examTabs(){
+  const tabs = [...document.querySelectorAll(".xtab")];
+  const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+  const slugOf = (t) => t.id.slice(2);
+  function show(slug, push) {
+    let i = tabs.findIndex(t => slugOf(t) === slug);
+    if (i < 0) i = 0;
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+    panels.forEach((p, j) => p.hidden = i !== j);
+    try { localStorage.setItem("exam-tab", slugOf(tabs[i])); } catch (e) {}
+    if (push) history.replaceState(null, "", "#" + slugOf(tabs[i]));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(slugOf(t), true));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      show(slugOf(tabs[n]), true); tabs[n].focus();
+    });
+  });
+  document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); show(a.dataset.go, true);
+    document.querySelector(".tabbar").scrollIntoView({ behavior: "smooth" });
+  }));
+  let start = location.hash.slice(1);
+  if (!start) { try { start = localStorage.getItem("exam-tab"); } catch (e) {} }
+  show(start, false);
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+  window.addEventListener("beforeprint", () => panels.forEach(p => p.hidden = false));
+})();
+</script>
+</body>
+</html>

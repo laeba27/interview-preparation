@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govt IT Officer Exams — Computer Science Notes</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>The Exam</h2>
+  <nav>
+    <a href="#s1">1 · Which Exams &amp; What They Ask</a>
+    <a href="#s2">2 · How to Score in MCQs</a>
+  </nav>
+
+  <h2>Databases</h2>
+  <nav>
+    <a href="#s3">3 · DBMS Basics &amp; Keys</a>
+    <a href="#s4">4 · SQL Commands &amp; Joins</a>
+    <a href="#s5">5 · Normalisation &amp; Transactions</a>
+  </nav>
+
+  <h2>Networking</h2>
+  <nav>
+    <a href="#s6">6 · OSI, TCP/IP &amp; Devices</a>
+    <a href="#s7">7 · IP Addresses &amp; Subnetting</a>
+    <a href="#s8">8 · Protocols &amp; Port Numbers</a>
+  </nav>
+
+  <h2>Core CS</h2>
+  <nav>
+    <a href="#s9">9 · Operating Systems</a>
+    <a href="#s10">10 · Data Structures &amp; Algorithms</a>
+    <a href="#s11">11 · Software Engineering</a>
+    <a href="#s12">12 · Programming &amp; OOP</a>
+    <a href="#s13">13 · Computer Organisation &amp; Digital Logic</a>
+    <a href="#s14">14 · Compiler &amp; Theory of Computation</a>
+  </nav>
+
+  <h2>Bank-Flavoured Topics</h2>
+  <nav>
+    <a href="#s15">15 · Web Technologies</a>
+    <a href="#s16">16 · Cyber Security &amp; Cryptography</a>
+    <a href="#s17">17 · Cloud &amp; Emerging Tech</a>
+    <a href="#s18">18 · Banking IT &amp; IT Act 2000</a>
+  </nav>
+
+  <h2>Revision</h2>
+  <nav>
+    <a href="#s19">19 · Full Forms</a>
+    <a href="#s20">20 · Mixed Mock Test</a>
+    <a href="#road">60-Day Study Plan</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#govt">Government Exams</a></li><li><span aria-current="page">IT Officer — Computer Science</span></li></ol></nav>
+<header class="top">
+  <h1>Govt IT Officer Exams</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">The Professional Knowledge (IT) paper for IBPS SO, SBI SO, RBI, NABARD and PSU IT/Systems posts. Every topic has the facts the exam keeps asking, the traps, and practice MCQs with answers. Print this page for a PDF.</p>
+
+<!-- ================= THE EXAM ================= -->
+<div class="part">Part 1 — The Exam</div>
+
+<section id="s1">
+<h3>1. Which Exams, and What They Ask</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Banks, the RBI and public-sector companies (PSUs) all hire IT officers. Their papers look different on the outside, but the <b>computer science part is almost the same everywhere</b>: short MCQs on databases, networks, operating systems, security and a few other subjects.</p>
+<p>So you prepare one core syllabus once, then check each notice for its exact pattern.</p>
+<p class="analogy">Think of it like a driving test in different cities. The forms and offices differ, but the road rules you need to know are the same.</p></div>
+
+<h4>The common exams</h4>
+<div class="table-wrap"><table>
+<tr><th>Exam</th><th>Post</th><th>Where the CS part comes</th></tr>
+<tr><td>IBPS SO (IT)</td><td>IT Officer, Scale I in public-sector banks</td><td>Prelims: Professional Knowledge 25 Q / 50 marks / 20 min. Mains: 50 Q / 100 marks / 40 min (decides your merit). 1/4 negative marking.</td></tr>
+<tr><td>SBI SO (IT)</td><td>Assistant Manager (System)</td><td>Professional Knowledge, 100 marks, counts for merit</td></tr>
+<tr><td>RBI, NABARD, SEBI (IT stream)</td><td>Grade A / B officer (IT), Assistant Manager (IT)</td><td>An IT paper in the later phase; harder, often with descriptive questions</td></tr>
+<tr><td>PSUs (for example RCF, and other company recruitments)</td><td>Management Trainee / Officer (Systems or IT)</td><td>An online test with a technical CS section plus aptitude. Some PSUs use GATE CS scores instead</td></tr>
+<tr><td>NIC, state IT departments</td><td>Scientist-B, Scientific/Technical Assistant</td><td>Mostly CS MCQs, closer to GATE level</td></tr>
+</table></div>
+<p>For the full pattern, dates and cut-offs of each bank exam, see <a href="../syllabus/bank-exams.html">Bank &amp; RBI Exams</a>. For a PSU, always read its own notice: the subject list is usually the same as below, but the number of questions and negative marking change.</p>
+
+<h4>Where the marks usually come from</h4>
+<p>This is a rough picture from past papers, not an official split. Spend your time in the same order.</p>
+<div class="table-wrap"><table>
+<tr><th>Subject</th><th>How often it appears</th><th>Section here</th></tr>
+<tr><td>DBMS &amp; SQL</td><td>Very high</td><td>3, 4, 5</td></tr>
+<tr><td>Networking</td><td>Very high</td><td>6, 7, 8</td></tr>
+<tr><td>Cyber security</td><td>High (banks love it)</td><td>16</td></tr>
+<tr><td>Operating systems</td><td>High</td><td>9</td></tr>
+<tr><td>Software engineering</td><td>Medium</td><td>11</td></tr>
+<tr><td>Data structures</td><td>Medium</td><td>10</td></tr>
+<tr><td>Programming (C, C++, Java)</td><td>Medium</td><td>12</td></tr>
+<tr><td>Web, cloud, emerging tech</td><td>Medium</td><td>15, 17</td></tr>
+<tr><td>Computer organisation</td><td>Low to medium</td><td>13</td></tr>
+<tr><td>Compiler and TOC</td><td>Low</td><td>14</td></tr>
+</table></div>
+<div class="note"><b>The level:</b> bank IT papers are wide but shallow. Most questions test one fact or one definition, not long calculations. That means breadth and quick recall win. Knowing 80% of every subject beats knowing 100% of three.</div>
+</section>
+
+<section id="s2">
+<h3>2. How to Score in MCQs</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>With negative marking, a wrong answer costs you a quarter of the marks for that question. So you are not just learning; you are also deciding <b>when to skip</b>.</p>
+<p class="analogy">It's like a quiz show where a wrong answer takes money away. You answer what you know, take a sensible risk when you can rule out two options, and pass on the rest.</p></div>
+<h4>Rules that work</h4>
+<ul>
+<li><b>Sure? Answer.</b> If you can rule out two of the four options, guessing between the last two is worth it on average (+1 or −0.25).</li>
+<li><b>No idea at all? Skip.</b> Random guessing among four or five options gains you almost nothing and adds stress.</li>
+<li><b>Read the "NOT".</b> "Which of these is NOT a DDL command" is the most common way people lose easy marks.</li>
+<li><b>Watch for "best" and "most".</b> Several options can be true; the question wants the most correct one.</li>
+<li><b>Full forms and port numbers are free marks.</b> Learn them by heart (sections 8 and 19).</li>
+<li><b>Two passes.</b> First pass: answer everything you know in seconds. Second pass: come back for the ones that need thought.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common trap</span><p>Options like "Both A and B" or "None of these" are often the answer in bank papers. Before you tick (a), check whether (b) is also true.</p></div>
+</section>
+
+<!-- ================= DATABASES ================= -->
+<div class="part">Part 2 — Databases</div>
+
+<section id="s3">
+<h3>3. DBMS Basics &amp; Keys</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A <b>database</b> is an organised collection of data. A <b>DBMS</b> (Database Management System) is the software that stores it, finds it, and keeps it safe and correct. MySQL, Oracle and PostgreSQL are DBMSs.</p>
+<p>In a <b>relational</b> database, data lives in <b>tables</b>. A row is one record; a column is one property.</p>
+<p class="analogy">A table is like a school register: each row is one student, each column is one detail (roll number, name, class).</p></div>
+
+<h4>Words you must know</h4>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Relation</td><td>A table</td></tr>
+<tr><td>Tuple</td><td>A row (record)</td></tr>
+<tr><td>Attribute</td><td>A column (field)</td></tr>
+<tr><td>Degree</td><td>Number of columns</td></tr>
+<tr><td>Cardinality</td><td>Number of rows</td></tr>
+<tr><td>Domain</td><td>The set of allowed values for a column</td></tr>
+<tr><td>Schema</td><td>The design (structure) of the database. Changes rarely</td></tr>
+<tr><td>Instance</td><td>The data in the database at one moment. Changes all the time</td></tr>
+</table></div>
+<div class="lc-box key"><span class="lc-label">Remember</span><p><b>D</b>egree = columns (think "<b>D</b>own the header"), <b>C</b>ardinality = <b>C</b>ount of rows. This pair is asked again and again.</p></div>
+
+<h4>The keys</h4>
+<ul>
+<li><b>Super key</b> — any set of columns that can identify a row uniquely. Can have extra columns.</li>
+<li><b>Candidate key</b> — a <i>minimal</i> super key: remove any column and it stops being unique.</li>
+<li><b>Primary key</b> — the one candidate key you choose. Unique and <b>never NULL</b>. Only one per table.</li>
+<li><b>Alternate key</b> — candidate keys you did not choose as primary.</li>
+<li><b>Foreign key</b> — a column that points to the primary key of another table. It links tables and can be NULL and repeat.</li>
+<li><b>Composite key</b> — a key made of two or more columns.</li>
+<li><b>Unique key</b> — values must be unique, but one NULL is usually allowed.</li>
+</ul>
+<p>Every candidate key is a super key, but not every super key is a candidate key.</p>
+
+<h4>Three-level architecture and independence</h4>
+<ul>
+<li><b>External level</b> (view level) — what each user sees.</li>
+<li><b>Conceptual level</b> (logical level) — what data is stored and how tables relate.</li>
+<li><b>Internal level</b> (physical level) — how data sits on disk.</li>
+<li><b>Physical data independence</b> — change storage without changing the logical design. Easy to achieve.</li>
+<li><b>Logical data independence</b> — change the logical design without changing user views. Harder to achieve.</li>
+</ul>
+
+<h4>Data models and ER diagrams</h4>
+<ul>
+<li>Models: <b>hierarchical</b> (tree, one parent), <b>network</b> (graph, many parents), <b>relational</b> (tables, by E. F. Codd, 1970), <b>object-oriented</b>.</li>
+<li>ER diagram shapes: <b>rectangle</b> = entity, <b>ellipse</b> = attribute, <b>diamond</b> = relationship, <b>double rectangle</b> = weak entity, <b>double ellipse</b> = multivalued attribute, <b>dashed ellipse</b> = derived attribute, <b>underline</b> = key attribute.</li>
+<li>A <b>weak entity</b> has no key of its own and depends on a strong entity (a dependent of an employee).</li>
+<li>Relationship types: one-to-one, one-to-many, many-to-many.</li>
+</ul>
+
+<h4>Relational algebra symbols</h4>
+<div class="table-wrap"><table>
+<tr><th>Operation</th><th>Symbol</th><th>Does</th></tr>
+<tr><td>Select</td><td>σ (sigma)</td><td>Picks <b>rows</b> that match a condition</td></tr>
+<tr><td>Project</td><td>π (pi)</td><td>Picks <b>columns</b></td></tr>
+<tr><td>Union, Intersection, Difference</td><td>∪, ∩, −</td><td>Set operations on tables of the same shape</td></tr>
+<tr><td>Cartesian product</td><td>×</td><td>Every row of A with every row of B</td></tr>
+<tr><td>Join</td><td>⋈</td><td>Product followed by a match condition</td></tr>
+<tr><td>Rename</td><td>ρ (rho)</td><td>Renames a table or column</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Common trap</span><p>Relational algebra <b>select (σ)</b> filters rows, which is the SQL <code>WHERE</code>. The SQL word <code>SELECT</code> actually matches <b>project (π)</b>. Examiners use this mix-up deliberately.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>The number of tuples in a relation is called its: (a) degree (b) cardinality (c) domain (d) schema</summary>
+<div class="answer"><p><b>Answer: (b) cardinality</b></p><p>Tuples are rows. Degree is the number of columns.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which key can never contain NULL? (a) foreign key (b) unique key (c) primary key (d) alternate key</summary>
+<div class="answer"><p><b>Answer: (c) primary key</b></p><p>A primary key must be unique and not null. A foreign key may be NULL when there is no linked row.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>In an ER diagram, a relationship is drawn as a: (a) rectangle (b) ellipse (c) diamond (d) circle</summary>
+<div class="answer"><p><b>Answer: (c) diamond</b></p><p>Rectangle = entity, ellipse = attribute.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Who proposed the relational model? (a) Peter Chen (b) E. F. Codd (c) Charles Babbage (d) Dennis Ritchie</summary>
+<div class="answer"><p><b>Answer: (b) E. F. Codd</b></p><p>Peter Chen proposed the ER model. Dennis Ritchie created C.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A minimal super key is called a: (a) primary key (b) candidate key (c) composite key (d) foreign key</summary>
+<div class="answer"><p><b>Answer: (b) candidate key</b></p><p>The primary key is one candidate key that you pick; "minimal super key" is the definition of a candidate key.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which relational algebra operation selects columns? (a) σ (b) π (c) ρ (d) ⋈</summary>
+<div class="answer"><p><b>Answer: (b) π (project)</b></p><p>σ picks rows, ρ renames, ⋈ joins.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Changing the physical storage without affecting the logical schema is called: (a) logical data independence (b) physical data independence (c) data abstraction (d) data integrity</summary>
+<div class="answer"><p><b>Answer: (b) physical data independence</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Table A has 4 rows and 3 columns; table B has 5 rows and 2 columns. How many rows and columns does A × B have? (a) 9 rows, 5 columns (b) 20 rows, 5 columns (c) 20 rows, 6 columns (d) 9 rows, 6 columns</summary>
+<div class="answer"><p><b>Answer: (b) 20 rows, 5 columns</b></p><p>Cartesian product: rows multiply (4 × 5), columns add (3 + 2).</p></div></details>
+</section>
+
+<section id="s4">
+<h3>4. SQL Commands &amp; Joins</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>SQL</b> (Structured Query Language) is how you talk to a relational database. Its commands fall into a few groups, and exams love asking "which group does this command belong to?"</p>
+<p class="analogy">Think of a library. DDL builds the shelves, DML puts books on and takes them off, DCL decides who has a library card, and TCL is the "confirm" or "undo" button at the counter.</p></div>
+
+<h4>The command groups</h4>
+<div class="table-wrap"><table>
+<tr><th>Group</th><th>Full form</th><th>Commands</th></tr>
+<tr><td>DDL</td><td>Data Definition Language</td><td>CREATE, ALTER, DROP, TRUNCATE, RENAME</td></tr>
+<tr><td>DML</td><td>Data Manipulation Language</td><td>INSERT, UPDATE, DELETE (and SELECT in many books)</td></tr>
+<tr><td>DQL</td><td>Data Query Language</td><td>SELECT</td></tr>
+<tr><td>DCL</td><td>Data Control Language</td><td>GRANT, REVOKE</td></tr>
+<tr><td>TCL</td><td>Transaction Control Language</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+</table></div>
+
+<h4>DELETE vs TRUNCATE vs DROP</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr>
+<tr><td>Group</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+<tr><td>Removes</td><td>Some or all rows</td><td>All rows</td><td>The whole table (data + structure)</td></tr>
+<tr><td>WHERE allowed?</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Rollback?</td><td>Yes</td><td>Usually no (auto-commits in Oracle/MySQL)</td><td>No</td></tr>
+<tr><td>Speed</td><td>Slower (row by row)</td><td>Fast</td><td>Fast</td></tr>
+</table></div>
+
+<h4>Clause order</h4>
+<pre><code>SELECT dept, COUNT(*)
+FROM employee
+WHERE salary &gt; 30000      -- filters rows BEFORE grouping
+GROUP BY dept
+HAVING COUNT(*) &gt; 5        -- filters groups AFTER grouping
+ORDER BY dept;</code></pre>
+<p>Written order: SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY. The database actually <i>runs</i> them as FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.</p>
+
+<h4>Joins</h4>
+<ul>
+<li><b>INNER JOIN</b> — only rows that match in both tables.</li>
+<li><b>LEFT (OUTER) JOIN</b> — all rows from the left table, plus matches from the right (NULL where none).</li>
+<li><b>RIGHT (OUTER) JOIN</b> — all rows from the right table, plus matches from the left.</li>
+<li><b>FULL OUTER JOIN</b> — all rows from both sides.</li>
+<li><b>CROSS JOIN</b> — Cartesian product, every row with every row.</li>
+<li><b>SELF JOIN</b> — a table joined with itself (employee and their manager in the same table).</li>
+<li><b>NATURAL JOIN</b> — joins automatically on columns with the same name.</li>
+</ul>
+
+<h4>Other favourites</h4>
+<ul>
+<li><b>Aggregate functions:</b> COUNT, SUM, AVG, MIN, MAX. All ignore NULLs, <b>except COUNT(*)</b>, which counts every row.</li>
+<li><b>Constraints:</b> NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT.</li>
+<li><b>View</b> — a saved query that acts like a virtual table. Stores no data of its own (unless it is a materialised view).</li>
+<li><b>Index</b> — a lookup structure (usually a B+ tree) that makes searches faster but writes slower.</li>
+<li><b>Trigger</b> — code that runs automatically on INSERT, UPDATE or DELETE.</li>
+<li><b>Stored procedure</b> — saved SQL code you call by name.</li>
+<li><b>Cursor</b> — lets you walk through a query result one row at a time.</li>
+<li><code>LIKE 'A%'</code> — starts with A. <code>%</code> = any number of characters, <code>_</code> = exactly one character.</li>
+<li><code>UNION</code> removes duplicates; <code>UNION ALL</code> keeps them.</li>
+<li>To check for NULL, use <code>IS NULL</code>, never <code>= NULL</code>.</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which of these is NOT a DDL command? (a) CREATE (b) ALTER (c) UPDATE (d) TRUNCATE</summary>
+<div class="answer"><p><b>Answer: (c) UPDATE</b></p><p>UPDATE changes data, so it is DML.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>GRANT and REVOKE belong to: (a) DDL (b) DML (c) DCL (d) TCL</summary>
+<div class="answer"><p><b>Answer: (c) DCL</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which clause filters groups after GROUP BY? (a) WHERE (b) HAVING (c) ORDER BY (d) FILTER</summary>
+<div class="answer"><p><b>Answer: (b) HAVING</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A column has values 10, NULL, 20, NULL, 30. What are COUNT(*) and COUNT(column)? (a) 5 and 5 (b) 3 and 3 (c) 5 and 3 (d) 3 and 5</summary>
+<div class="answer"><p><b>Answer: (c) 5 and 3</b></p><p>COUNT(*) counts rows; COUNT(column) skips NULLs. AVG(column) would be 60 ÷ 3 = 20, not 60 ÷ 5.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which removes all rows but keeps the table structure, and cannot use WHERE? (a) DELETE (b) DROP (c) TRUNCATE (d) REMOVE</summary>
+<div class="answer"><p><b>Answer: (c) TRUNCATE</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which join returns all rows of the left table even when there is no match? (a) inner join (b) left outer join (c) right outer join (d) natural join</summary>
+<div class="answer"><p><b>Answer: (b) left outer join</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span><code>WHERE name LIKE '_a%'</code> matches names whose: (a) first letter is a (b) second letter is a (c) last letter is a (d) name contains only a</summary>
+<div class="answer"><p><b>Answer: (b) second letter is a</b></p><p><code>_</code> is exactly one character, then <code>a</code>, then anything.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Table A has 3 rows, table B has 4 rows, and no rows match on the join column. How many rows does a FULL OUTER JOIN return? (a) 0 (b) 7 (c) 12 (d) 4</summary>
+<div class="answer"><p><b>Answer: (b) 7</b></p><p>Every row from both sides appears once, padded with NULLs. An inner join would return 0; a cross join would return 12.</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. Normalisation &amp; Transactions</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Normalisation</b> means splitting a big messy table into smaller clean ones so the same fact is not stored in many places. Repeated data causes <b>anomalies</b>: you update one copy and forget another.</p>
+<p>A <b>transaction</b> is a group of steps that must all succeed or all fail together, like a money transfer.</p>
+<p class="analogy">Transferring ₹500: take it from A, add it to B. If the power goes after step one, the money must not vanish. Either both steps happen or neither does.</p></div>
+
+<h4>Functional dependency</h4>
+<p><b>A → B</b> means "if you know A, you know B". Roll number → name.</p>
+
+<h4>The normal forms, one line each</h4>
+<div class="table-wrap"><table>
+<tr><th>Form</th><th>Rule</th></tr>
+<tr><td>1NF</td><td>Every cell holds one single (atomic) value. No lists, no repeating groups</td></tr>
+<tr><td>2NF</td><td>1NF + no <b>partial dependency</b>: no non-key column depends on only part of a composite key</td></tr>
+<tr><td>3NF</td><td>2NF + no <b>transitive dependency</b>: non-key columns depend only on the key, not on another non-key column</td></tr>
+<tr><td>BCNF</td><td>For every dependency X → Y, X must be a super key. A stricter 3NF</td></tr>
+<tr><td>4NF</td><td>BCNF + no multivalued dependency</td></tr>
+<tr><td>5NF</td><td>4NF + no join dependency</td></tr>
+</table></div>
+<div class="lc-box key"><span class="lc-label">Remember</span><p>"The key (1NF), the whole key (2NF), and nothing but the key (3NF)." Every BCNF table is in 3NF, but not every 3NF table is in BCNF.</p></div>
+<p>The three anomalies normalisation removes: <b>insertion</b>, <b>deletion</b> and <b>update</b> anomalies.</p>
+
+<h4>ACID properties</h4>
+<ul>
+<li><b>Atomicity</b> — all or nothing. Handled by the recovery system.</li>
+<li><b>Consistency</b> — the database moves from one valid state to another (total money stays the same).</li>
+<li><b>Isolation</b> — transactions running at the same time don't see each other's half-done work. Handled by concurrency control.</li>
+<li><b>Durability</b> — once committed, the change survives a crash. Handled by logs.</li>
+</ul>
+
+<h4>Transaction states</h4>
+<p>Active → Partially committed → Committed, or Active → Failed → Aborted.</p>
+
+<h4>Concurrency problems and fixes</h4>
+<ul>
+<li><b>Dirty read</b> — reading data another transaction has not committed yet.</li>
+<li><b>Lost update</b> — two transactions overwrite each other's change.</li>
+<li><b>Non-repeatable read</b> — you read the same row twice and get different values.</li>
+<li><b>Phantom read</b> — you run the same query twice and new rows appear.</li>
+<li><b>Locks:</b> shared lock (S) for reading, exclusive lock (X) for writing.</li>
+<li><b>Two-Phase Locking (2PL)</b> — a growing phase (only take locks) then a shrinking phase (only release). Guarantees serialisability, but deadlock is still possible.</li>
+<li><b>Timestamp ordering</b> — older transactions get priority. No locks, so no deadlock.</li>
+<li><b>Serialisable schedule</b> — running in parallel gives the same result as some one-by-one order.</li>
+</ul>
+
+<h4>Recovery and other topics</h4>
+<ul>
+<li><b>Log-based recovery</b> — write the change to a log first (write-ahead logging), then to the database. After a crash: <b>redo</b> committed work, <b>undo</b> uncommitted work.</li>
+<li><b>Checkpoint</b> — a saved point, so recovery doesn't have to read the whole log.</li>
+<li><b>OLTP vs OLAP</b> — OLTP handles day-to-day transactions (ATM withdrawals). OLAP analyses history for decisions (a data warehouse).</li>
+<li><b>Data warehouse</b> — one big store of historical data from many sources, loaded by <b>ETL</b> (Extract, Transform, Load). Star schema: one fact table in the middle, dimension tables around it. Snowflake: dimensions split further.</li>
+<li><b>Data mining</b> — finding patterns in large data (classification, clustering, association rules).</li>
+<li><b>NoSQL</b> — non-table databases: document (MongoDB), key-value (Redis), column (Cassandra), graph (Neo4j).</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>A table in which every cell holds one atomic value is at least in: (a) 1NF (b) 2NF (c) 3NF (d) BCNF</summary>
+<div class="answer"><p><b>Answer: (a) 1NF</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which ACID property ensures a committed change survives a power failure? (a) atomicity (b) consistency (c) isolation (d) durability</summary>
+<div class="answer"><p><b>Answer: (d) durability</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>2NF removes: (a) transitive dependency (b) partial dependency (c) multivalued dependency (d) join dependency</summary>
+<div class="answer"><p><b>Answer: (b) partial dependency</b></p><p>3NF removes transitive dependency; 4NF removes multivalued dependency.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Reading a value written by a transaction that has not yet committed is called: (a) phantom read (b) dirty read (c) lost update (d) blind write</summary>
+<div class="answer"><p><b>Answer: (b) dirty read</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which is true about Two-Phase Locking? (a) it prevents deadlock (b) it guarantees conflict serialisability (c) it needs no locks (d) it allows locks after unlocking</summary>
+<div class="answer"><p><b>Answer: (b) it guarantees conflict serialisability</b></p><p>Basic 2PL can still deadlock.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>ETL is mainly used for: (a) OLTP systems (b) loading a data warehouse (c) network routing (d) compiling code</summary>
+<div class="answer"><p><b>Answer: (b) loading a data warehouse</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Relation R(A, B, C) with dependencies A → B and B → C, and key A. R is in: (a) 1NF only (b) 2NF but not 3NF (c) 3NF but not BCNF (d) BCNF</summary>
+<div class="answer"><p><b>Answer: (b) 2NF but not 3NF</b></p><p>The key is a single column, so no partial dependency (2NF holds). But A → B → C is a transitive dependency, so 3NF fails.</p></div></details>
+</section>
+
+<!-- ================= NETWORKING ================= -->
+<div class="part">Part 3 — Networking</div>
+
+<section id="s6">
+<h3>6. OSI, TCP/IP &amp; Network Devices</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Sending data over a network is split into <b>layers</b>. Each layer does one job and hands the result to the next. The <b>OSI model</b> has 7 layers (a teaching model). The <b>TCP/IP model</b> has 4 (what the internet actually uses).</p>
+<p class="analogy">Sending a parcel: you write the letter (application), pack it (presentation), the courier books it (session), splits it into boxes and tracks them (transport), picks a route between cities (network), moves it van to van (data link), and the road itself is the physical layer.</p></div>
+
+<h4>The 7 OSI layers, top to bottom</h4>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Layer</th><th>Job</th><th>Data unit</th><th>Examples</th></tr>
+<tr><td>7</td><td>Application</td><td>Services for the user</td><td>Data</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+<tr><td>6</td><td>Presentation</td><td>Format, encryption, compression</td><td>Data</td><td>SSL/TLS, JPEG, ASCII</td></tr>
+<tr><td>5</td><td>Session</td><td>Opens, manages and closes sessions</td><td>Data</td><td>NetBIOS, RPC</td></tr>
+<tr><td>4</td><td>Transport</td><td>End-to-end delivery, ports, reliability</td><td>Segment</td><td>TCP, UDP</td></tr>
+<tr><td>3</td><td>Network</td><td>Logical (IP) addressing and routing</td><td>Packet</td><td>IP, ICMP, routers</td></tr>
+<tr><td>2</td><td>Data Link</td><td>Node-to-node delivery, MAC address, error detection</td><td>Frame</td><td>Ethernet, switches</td></tr>
+<tr><td>1</td><td>Physical</td><td>Raw bits over a wire or air</td><td>Bit</td><td>Cables, hubs, repeaters</td></tr>
+</table></div>
+<div class="lc-box key"><span class="lc-label">Remember</span><p>Top to bottom: "<b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing." Bottom to top: "<b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way."</p></div>
+
+<h4>TCP/IP model (4 layers)</h4>
+<p>Application (OSI 5–7) → Transport (4) → Internet (3) → Network Access / Link (1–2).</p>
+
+<h4>Devices and their layers</h4>
+<div class="table-wrap"><table>
+<tr><th>Device</th><th>Layer</th><th>What it does</th></tr>
+<tr><td>Repeater</td><td>1</td><td>Boosts a weak signal</td></tr>
+<tr><td>Hub</td><td>1</td><td>Sends every signal to every port. One collision domain</td></tr>
+<tr><td>Bridge</td><td>2</td><td>Joins two LAN segments, filters by MAC address</td></tr>
+<tr><td>Switch</td><td>2</td><td>Sends a frame only to the right port (by MAC). Each port is its own collision domain</td></tr>
+<tr><td>Router</td><td>3</td><td>Connects different networks, picks routes by IP address. Each port is its own broadcast domain</td></tr>
+<tr><td>Gateway</td><td>All / 4–7</td><td>Connects networks that use different protocols</td></tr>
+<tr><td>Modem</td><td>1</td><td>Converts digital to analog and back (modulator–demodulator)</td></tr>
+<tr><td>NIC</td><td>1–2</td><td>Network card; holds the MAC address</td></tr>
+</table></div>
+
+<h4>TCP vs UDP</h4>
+<div class="table-wrap"><table>
+<tr><th>TCP</th><th>UDP</th></tr>
+<tr><td>Connection-oriented (3-way handshake: SYN, SYN-ACK, ACK)</td><td>Connectionless</td></tr>
+<tr><td>Reliable: acknowledgements, retransmission, order</td><td>No guarantee of delivery or order</td></tr>
+<tr><td>Flow and congestion control</td><td>None</td></tr>
+<tr><td>Slower, 20-byte header</td><td>Faster, 8-byte header</td></tr>
+<tr><td>HTTP, FTP, SMTP, SSH</td><td>DNS, DHCP, video streaming, VoIP, online games</td></tr>
+</table></div>
+
+<h4>Other basics</h4>
+<ul>
+<li><b>Topologies:</b> bus (one cable, cheap, one break stops all), star (central hub/switch, most common), ring (token passing), mesh (every node linked; n(n−1)/2 links for n nodes), tree, hybrid.</li>
+<li><b>Network sizes:</b> PAN (personal, Bluetooth) &lt; LAN (building) &lt; MAN (city) &lt; WAN (country / world).</li>
+<li><b>Transmission modes:</b> simplex (one way, keyboard), half duplex (both ways, one at a time, walkie-talkie), full duplex (both ways at once, phone).</li>
+<li><b>Media:</b> twisted pair (RJ-45), coaxial (cable TV), optical fibre (fastest, light, no electrical interference). Wireless: radio, microwave, infrared.</li>
+<li><b>Switching:</b> circuit switching (fixed path, old phone calls), packet switching (internet), message switching.</li>
+<li><b>Multiplexing:</b> FDM (frequency), TDM (time slots), WDM (wavelengths on fibre).</li>
+<li><b>Error detection:</b> parity bit, checksum, CRC. <b>Error correction:</b> Hamming code.</li>
+<li><b>Ethernet</b> is IEEE 802.3 and uses CSMA/CD. <b>Wi-Fi</b> is IEEE 802.11 and uses CSMA/CA. <b>Bluetooth</b> is 802.15.1.</li>
+<li><b>VLAN</b> — splits one physical switch into separate logical networks.</li>
+<li><b>Routing protocols:</b> RIP (distance vector, hop count, max 15 hops), OSPF (link state, Dijkstra), BGP (between ISPs / autonomous systems, the routing protocol of the internet).</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which OSI layer handles routing? (a) data link (b) network (c) transport (d) session</summary>
+<div class="answer"><p><b>Answer: (b) network</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>A switch works at which layer? (a) physical (b) data link (c) network (d) transport</summary>
+<div class="answer"><p><b>Answer: (b) data link</b></p><p>A plain switch is layer 2. A "layer 3 switch" also routes, but the default answer is layer 2.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>The data unit at the transport layer is called a: (a) frame (b) packet (c) segment (d) bit</summary>
+<div class="answer"><p><b>Answer: (c) segment</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which protocol is connectionless? (a) TCP (b) UDP (c) FTP (d) SMTP</summary>
+<div class="answer"><p><b>Answer: (b) UDP</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Encryption and compression happen at which OSI layer? (a) application (b) presentation (c) session (d) transport</summary>
+<div class="answer"><p><b>Answer: (b) presentation</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How many cables are needed for a full mesh of 6 computers? (a) 6 (b) 12 (c) 15 (d) 30</summary>
+<div class="answer"><p><b>Answer: (c) 15</b></p><p>n(n−1)/2 = 6 × 5 / 2 = 15.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Wi-Fi (IEEE 802.11) uses which access method? (a) CSMA/CD (b) CSMA/CA (c) token passing (d) polling</summary>
+<div class="answer"><p><b>Answer: (b) CSMA/CA</b></p><p>Collision Avoidance, because a wireless device can't detect collisions while sending. Wired Ethernet uses CSMA/CD.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Which routing protocol uses hop count and allows at most 15 hops? (a) OSPF (b) BGP (c) RIP (d) EIGRP</summary>
+<div class="answer"><p><b>Answer: (c) RIP</b></p><p>16 hops means "unreachable" in RIP.</p></div></details>
+</section>
+
+<section id="s7">
+<h3>7. IP Addresses &amp; Subnetting</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Every device on a network needs an address. An <b>IPv4</b> address is 32 bits, written as four numbers from 0 to 255: <code>192.168.1.10</code>. An <b>IPv6</b> address is 128 bits, written in hex: <code>2001:db8::1</code>.</p>
+<p>The address has two parts: the <b>network part</b> (which street) and the <b>host part</b> (which house). The <b>subnet mask</b> tells you where one ends and the other begins.</p></div>
+
+<h4>Address sizes</h4>
+<ul>
+<li>IPv4 = <b>32 bits</b> (4 bytes). IPv6 = <b>128 bits</b> (16 bytes). MAC address = <b>48 bits</b> (6 bytes), written in hex like <code>00:1A:2B:3C:4D:5E</code>.</li>
+<li>Port number = 16 bits (0 to 65,535).</li>
+</ul>
+
+<h4>IPv4 classes</h4>
+<div class="table-wrap"><table>
+<tr><th>Class</th><th>First number</th><th>Default mask</th><th>Use</th></tr>
+<tr><td>A</td><td>1 – 126</td><td>255.0.0.0 (/8)</td><td>Very large networks</td></tr>
+<tr><td>B</td><td>128 – 191</td><td>255.255.0.0 (/16)</td><td>Medium networks</td></tr>
+<tr><td>C</td><td>192 – 223</td><td>255.255.255.0 (/24)</td><td>Small networks</td></tr>
+<tr><td>D</td><td>224 – 239</td><td>—</td><td>Multicast</td></tr>
+<tr><td>E</td><td>240 – 255</td><td>—</td><td>Reserved / research</td></tr>
+</table></div>
+<ul>
+<li><b>127.x.x.x</b> is loopback (127.0.0.1 = this computer, "localhost").</li>
+<li><b>Private ranges</b> (not routed on the internet): 10.0.0.0/8, 172.16.0.0 – 172.31.255.255 (/12), 192.168.0.0/16.</li>
+<li><b>169.254.x.x</b> — APIPA: your computer gave itself this because DHCP did not answer.</li>
+<li><b>NAT</b> lets many private addresses share one public address.</li>
+</ul>
+
+<h4>Subnetting in three steps</h4>
+<p>For a <code>/n</code> network, the host bits are <code>32 − n</code>.</p>
+<ol>
+<li>Total addresses = 2<sup>(32 − n)</sup></li>
+<li>Usable hosts = 2<sup>(32 − n)</sup> − 2 (the first is the network address, the last is the broadcast address)</li>
+<li>Number of subnets made from a bigger block = 2<sup>(borrowed bits)</sup></li>
+</ol>
+<div class="table-wrap"><table>
+<tr><th>CIDR</th><th>Mask</th><th>Addresses</th><th>Usable hosts</th></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td></tr>
+</table></div>
+<div class="note"><b>Worked example:</b> host 192.168.10.75/26. Block size = 64, so the subnets start at .0, .64, .128, .192. 75 falls in the .64 block. Network address = 192.168.10.64, broadcast = 192.168.10.127, usable hosts .65 to .126.</div>
+
+<h4>IPv6 quick facts</h4>
+<ul>
+<li>8 groups of 4 hex digits, separated by colons. <code>::</code> replaces one run of zero groups, and can be used only once.</li>
+<li>No broadcast. It uses unicast, multicast and <b>anycast</b>.</li>
+<li>Loopback is <code>::1</code>. Built-in IPsec support. No NAT needed (huge address space).</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>How many bits are in an IPv6 address? (a) 32 (b) 48 (c) 64 (d) 128</summary>
+<div class="answer"><p><b>Answer: (d) 128</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>172.20.5.1 belongs to which class? (a) A (b) B (c) C (d) D</summary>
+<div class="answer"><p><b>Answer: (b) B</b></p><p>128–191 is class B. It is also a private address (172.16–172.31).</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>A MAC address is how long? (a) 32 bits (b) 48 bits (c) 64 bits (d) 128 bits</summary>
+<div class="answer"><p><b>Answer: (b) 48 bits</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How many usable hosts does a /27 network have? (a) 32 (b) 30 (c) 62 (d) 14</summary>
+<div class="answer"><p><b>Answer: (b) 30</b></p><p>2<sup>5</sup> − 2 = 30.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which is a private IP address? (a) 11.0.0.1 (b) 172.32.0.1 (c) 192.168.100.5 (d) 200.1.1.1</summary>
+<div class="answer"><p><b>Answer: (c) 192.168.100.5</b></p><p>172.32 is just outside the private 172.16–172.31 range.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The subnet mask for /28 is: (a) 255.255.255.224 (b) 255.255.255.240 (c) 255.255.255.248 (d) 255.255.255.192</summary>
+<div class="answer"><p><b>Answer: (b) 255.255.255.240</b></p><p>28 ones: last byte is 11110000 = 240.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>What is the broadcast address of 10.1.1.100/27? (a) 10.1.1.127 (b) 10.1.1.111 (c) 10.1.1.95 (d) 10.1.1.255</summary>
+<div class="answer"><p><b>Answer: (a) 10.1.1.127</b></p><p>Block size 32: blocks start at 0, 32, 64, 96, 128. 100 is in 96–127, so broadcast is .127.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A company has 192.168.1.0/24 and needs 6 subnets. What is the new mask and the hosts per subnet? (a) /26, 62 (b) /27, 30 (c) /28, 14 (d) /29, 6</summary>
+<div class="answer"><p><b>Answer: (b) /27, 30</b></p><p>6 subnets needs 3 borrowed bits (2<sup>3</sup> = 8 ≥ 6). 24 + 3 = /27, leaving 5 host bits: 2<sup>5</sup> − 2 = 30.</p></div></details>
+</section>
+
+<section id="s8">
+<h3>8. Protocols &amp; Port Numbers</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A <b>protocol</b> is an agreed set of rules for talking. A <b>port number</b> tells the receiving computer which program should get the data. The IP address finds the building; the port finds the flat.</p></div>
+
+<h4>Ports to learn by heart</h4>
+<div class="table-wrap"><table>
+<tr><th>Protocol</th><th>Port</th><th>Transport</th><th>Job</th></tr>
+<tr><td>FTP</td><td>20 (data), 21 (control)</td><td>TCP</td><td>File transfer</td></tr>
+<tr><td>SSH / SFTP</td><td>22</td><td>TCP</td><td>Secure remote login and file transfer</td></tr>
+<tr><td>Telnet</td><td>23</td><td>TCP</td><td>Remote login (not encrypted)</td></tr>
+<tr><td>SMTP</td><td>25 (587 for submission)</td><td>TCP</td><td>Sending email</td></tr>
+<tr><td>DNS</td><td>53</td><td>UDP (TCP for big replies)</td><td>Name → IP address</td></tr>
+<tr><td>DHCP</td><td>67 (server), 68 (client)</td><td>UDP</td><td>Hands out IP addresses automatically</td></tr>
+<tr><td>TFTP</td><td>69</td><td>UDP</td><td>Simple file transfer, no login</td></tr>
+<tr><td>HTTP</td><td>80</td><td>TCP</td><td>Web pages</td></tr>
+<tr><td>POP3</td><td>110</td><td>TCP</td><td>Download email (removes from server by default)</td></tr>
+<tr><td>NTP</td><td>123</td><td>UDP</td><td>Clock sync</td></tr>
+<tr><td>IMAP</td><td>143</td><td>TCP</td><td>Read email on the server (keeps it synced)</td></tr>
+<tr><td>SNMP</td><td>161, 162</td><td>UDP</td><td>Network monitoring and management</td></tr>
+<tr><td>LDAP</td><td>389</td><td>TCP</td><td>Directory lookups (users, groups)</td></tr>
+<tr><td>HTTPS</td><td>443</td><td>TCP</td><td>Secure web (HTTP over TLS)</td></tr>
+<tr><td>IMAPS / POP3S</td><td>993 / 995</td><td>TCP</td><td>Email over TLS</td></tr>
+<tr><td>MySQL</td><td>3306</td><td>TCP</td><td>Database</td></tr>
+<tr><td>RDP</td><td>3389</td><td>TCP</td><td>Windows Remote Desktop</td></tr>
+</table></div>
+<p>Port ranges: <b>0–1023</b> well-known, <b>1024–49151</b> registered, <b>49152–65535</b> dynamic / private.</p>
+
+<h4>Helper protocols</h4>
+<ul>
+<li><b>ARP</b> — finds the MAC address for a known IP address. <b>RARP</b> does the reverse (old).</li>
+<li><b>ICMP</b> — error and status messages. <code>ping</code> and <code>traceroute</code> use it.</li>
+<li><b>IGMP</b> — manages multicast groups.</li>
+<li><b>DNS record types:</b> A (name → IPv4), AAAA (name → IPv6), CNAME (alias), MX (mail server), NS (name server), PTR (IP → name, reverse lookup).</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common trap</span><p>SMTP <b>sends</b> mail; POP3 and IMAP <b>receive</b> it. If a question asks which protocol "retrieves" email, SMTP is never the answer.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>The default port of HTTPS is: (a) 80 (b) 8080 (c) 443 (d) 21</summary>
+<div class="answer"><p><b>Answer: (c) 443</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which protocol converts a domain name to an IP address? (a) DHCP (b) DNS (c) ARP (d) FTP</summary>
+<div class="answer"><p><b>Answer: (b) DNS</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which protocol is used to send email? (a) POP3 (b) IMAP (c) SMTP (d) SNMP</summary>
+<div class="answer"><p><b>Answer: (c) SMTP</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>ARP is used to find: (a) IP from MAC (b) MAC from IP (c) IP from domain name (d) port from IP</summary>
+<div class="answer"><p><b>Answer: (b) MAC from IP</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which port is used by SSH? (a) 21 (b) 22 (c) 23 (d) 25</summary>
+<div class="answer"><p><b>Answer: (b) 22</b></p><p>21 is FTP control, 23 is Telnet, 25 is SMTP.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which DNS record points to a domain's mail server? (a) A (b) CNAME (c) MX (d) PTR</summary>
+<div class="answer"><p><b>Answer: (c) MX</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>The <code>ping</code> command relies on which protocol? (a) TCP (b) UDP (c) ICMP (d) ARP</summary>
+<div class="answer"><p><b>Answer: (c) ICMP</b></p><p>It sends ICMP Echo Request and waits for Echo Reply. No port is involved.</p></div></details>
+</section>
+
+<!-- ================= CORE CS ================= -->
+<div class="part">Part 4 — Core Computer Science</div>
+
+<section id="s9">
+<h3>9. Operating Systems</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The <b>operating system</b> manages the computer for every program: who gets the CPU, who gets memory, and how files are stored. A <b>process</b> is a program that is running. A <b>thread</b> is a smaller path of work inside a process.</p>
+<p class="analogy">The OS is a hotel manager: it hands out rooms (memory), schedules the lift (CPU), and stops guests from walking into each other's rooms.</p>
+<p>For full explanations and worked numericals, see <a href="operating-systems.html">Operating Systems notes</a>. Below is what the bank papers ask.</p></div>
+
+<h4>Types of OS</h4>
+<ul>
+<li><b>Batch</b> — jobs run one after another, no interaction.</li>
+<li><b>Multiprogramming</b> — many programs in memory; when one waits for I/O the CPU runs another.</li>
+<li><b>Time-sharing / multitasking</b> — the CPU switches quickly between programs on a timer.</li>
+<li><b>Real-time (RTOS)</b> — must meet deadlines. Hard (airbag) vs soft (video streaming).</li>
+<li><b>Distributed</b> and <b>network</b> OS, <b>embedded</b> OS.</li>
+</ul>
+
+<h4>Processes</h4>
+<ul>
+<li><b>States:</b> New → Ready → Running → Waiting (Blocked) → Ready … → Terminated.</li>
+<li><b>PCB</b> (Process Control Block) — the OS's record of a process: ID, state, program counter, registers, memory and file info.</li>
+<li><b>Context switch</b> — saving one process's state and loading another's. Pure overhead.</li>
+<li><b>Thread vs process:</b> threads in one process share memory and files, so they're cheaper to create and switch. Processes have separate memory.</li>
+<li><b>Zombie</b> — finished, but the parent hasn't collected its exit status. <b>Orphan</b> — parent died first.</li>
+<li><b>Dispatcher</b> — gives the CPU to the process chosen by the short-term scheduler. Long-term scheduler picks which jobs enter memory; medium-term swaps them out.</li>
+</ul>
+
+<h4>CPU scheduling</h4>
+<div class="table-wrap"><table>
+<tr><th>Algorithm</th><th>Rule</th><th>Pre-emptive?</th><th>Watch out</th></tr>
+<tr><td>FCFS</td><td>First come, first served</td><td>No</td><td>Convoy effect (short jobs wait behind a long one)</td></tr>
+<tr><td>SJF</td><td>Shortest job first</td><td>No</td><td>Minimum average waiting time; long jobs can starve</td></tr>
+<tr><td>SRTF</td><td>Shortest remaining time first</td><td>Yes</td><td>Pre-emptive SJF</td></tr>
+<tr><td>Priority</td><td>Highest priority first</td><td>Either</td><td>Starvation; fixed by <b>ageing</b></td></tr>
+<tr><td>Round Robin</td><td>Each gets a time quantum in turn</td><td>Yes</td><td>Best for time-sharing. Huge quantum → FCFS</td></tr>
+</table></div>
+<p><b>Turnaround time</b> = completion − arrival. <b>Waiting time</b> = turnaround − burst. <b>Response time</b> = first run − arrival.</p>
+
+<h4>Synchronisation and deadlock</h4>
+<ul>
+<li><b>Critical section</b> — code touching shared data. A solution needs mutual exclusion, progress and bounded waiting.</li>
+<li><b>Semaphore</b> — an integer with wait (P) and signal (V). Binary semaphore (0/1) acts like a mutex; counting semaphore counts resources.</li>
+<li><b>Classic problems:</b> producer–consumer (bounded buffer), readers–writers, dining philosophers.</li>
+<li><b>Deadlock needs all four:</b> mutual exclusion, hold and wait, no pre-emption, circular wait. Break any one to prevent it.</li>
+<li><b>Banker's algorithm</b> (Dijkstra) — deadlock <i>avoidance</i>: only grant a request if the system stays in a safe state.</li>
+<li><b>Starvation</b> — a process waits forever while others keep running. Different from deadlock.</li>
+</ul>
+
+<h4>Memory</h4>
+<ul>
+<li><b>Paging</b> — memory split into fixed-size pages (logical) and frames (physical). No external fragmentation, but some internal.</li>
+<li><b>Segmentation</b> — split by logical parts (code, stack, data), variable size. No internal fragmentation, but external.</li>
+<li><b>TLB</b> — a small fast cache for page-table lookups.</li>
+<li><b>Virtual memory</b> — run programs bigger than RAM by keeping only needed pages in RAM. Uses <b>demand paging</b>.</li>
+<li><b>Page fault</b> — the needed page isn't in RAM; the OS loads it from disk.</li>
+<li><b>Page replacement:</b> FIFO, LRU (least recently used), Optimal (replace the page used furthest in future — the best, but needs the future).</li>
+<li><b>Belady's anomaly</b> — with FIFO, more frames can cause <i>more</i> page faults.</li>
+<li><b>Thrashing</b> — so many page faults that the CPU does almost no real work.</li>
+<li>Allocation: first fit, best fit, worst fit. <b>Compaction</b> fixes external fragmentation.</li>
+</ul>
+
+<h4>Disks and files</h4>
+<ul>
+<li>Disk scheduling: FCFS, SSTF (shortest seek; can starve), SCAN (elevator), C-SCAN, LOOK, C-LOOK.</li>
+<li>File allocation: contiguous, linked, indexed (inode in Unix).</li>
+<li><b>Spooling</b> — queueing print jobs on disk. <b>DMA</b> — device moves data to RAM without the CPU.</li>
+<li><b>Kernel</b> — the core of the OS. Monolithic kernel (Linux) vs microkernel (minimal, services in user space).</li>
+<li><b>Linux commands:</b> <code>ls</code> list, <code>pwd</code> current folder, <code>cd</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>cat</code>, <code>grep</code> search text, <code>ps</code> processes, <code>kill</code>, <code>chmod</code> permissions, <code>chown</code> owner, <code>df</code> disk space, <code>top</code> live processes.</li>
+<li><code>chmod 755</code> = owner rwx (4+2+1), group r-x (4+1), others r-x. r = 4, w = 2, x = 1.</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which scheduling algorithm gives the minimum average waiting time? (a) FCFS (b) SJF (c) Round Robin (d) Priority</summary>
+<div class="answer"><p><b>Answer: (b) SJF</b></p><p>Proven optimal for average waiting time (its pre-emptive form SRTF is optimal when jobs arrive at different times).</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Banker's algorithm is used for deadlock: (a) prevention (b) avoidance (c) detection (d) recovery</summary>
+<div class="answer"><p><b>Answer: (b) avoidance</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which is NOT a necessary condition for deadlock? (a) mutual exclusion (b) hold and wait (c) pre-emption (d) circular wait</summary>
+<div class="answer"><p><b>Answer: (c) pre-emption</b></p><p>The condition is <i>no</i> pre-emption.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Belady's anomaly can occur with which page replacement algorithm? (a) LRU (b) Optimal (c) FIFO (d) all of these</summary>
+<div class="answer"><p><b>Answer: (c) FIFO</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Starvation in priority scheduling is solved by: (a) paging (b) ageing (c) spooling (d) swapping</summary>
+<div class="answer"><p><b>Answer: (b) ageing</b></p><p>Slowly raise the priority of processes that have waited long.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Paging suffers from: (a) external fragmentation (b) internal fragmentation (c) both (d) neither</summary>
+<div class="answer"><p><b>Answer: (b) internal fragmentation</b></p><p>The last page of a process may be only partly used.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span><code>chmod 644 file</code> gives: (a) owner rw, group r, others r (b) owner rwx, others r (c) everyone rw (d) owner r, group rw, others rw</summary>
+<div class="answer"><p><b>Answer: (a) owner rw, group r, others r</b></p><p>6 = 4+2 (rw), 4 = r.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Three processes arrive at time 0 with bursts 24, 3, 3 (in that order). What is the average waiting time under FCFS? (a) 3 (b) 17 (c) 10 (d) 27</summary>
+<div class="answer"><p><b>Answer: (b) 17</b></p><p>Waiting times 0, 24, 27 → 51 ÷ 3 = 17. Under SJF (3, 3, 24) it would be (0 + 3 + 6) ÷ 3 = 3 — the convoy effect in numbers.</p></div></details>
+</section>
+
+<section id="s10">
+<h3>10. Data Structures &amp; Algorithms</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A <b>data structure</b> is a way to arrange data so certain jobs are fast. An <b>algorithm</b> is the step-by-step method. <b>Big-O</b> describes how the time grows as the input grows.</p>
+<p class="analogy">A stack is a pile of plates: you take the top one first (LIFO). A queue is a bank line: first in, first out (FIFO).</p></div>
+
+<h4>Linear structures</h4>
+<ul>
+<li><b>Array</b> — fixed size, index access O(1), insert in the middle O(n).</li>
+<li><b>Linked list</b> — nodes with pointers. Insert at head O(1), search O(n). Types: singly, doubly, circular.</li>
+<li><b>Stack (LIFO)</b> — push, pop. Used for function calls, recursion, undo, expression evaluation, infix → postfix, balanced brackets.</li>
+<li><b>Queue (FIFO)</b> — enqueue at rear, dequeue at front. Used in BFS, CPU scheduling, printer queues. Variants: circular queue, deque (both ends), priority queue (usually a heap).</li>
+</ul>
+
+<h4>Trees</h4>
+<ul>
+<li>A tree with n nodes has <b>n − 1 edges</b>.</li>
+<li>A binary tree of height h (root at height 0) has at most <b>2<sup>h+1</sup> − 1</b> nodes. Level i has at most 2<sup>i</sup> nodes.</li>
+<li>Traversals: <b>Inorder</b> (Left, Root, Right), <b>Preorder</b> (Root, Left, Right), <b>Postorder</b> (Left, Right, Root), <b>Level order</b> (BFS, uses a queue).</li>
+<li><b>Inorder of a BST gives sorted order.</b> BST search is O(log n) on average, O(n) if the tree is skewed.</li>
+<li><b>AVL tree</b> — self-balancing BST; balance factor −1, 0 or +1. <b>Red-black</b> tree is another balanced BST.</li>
+<li><b>Heap</b> — complete binary tree. Max-heap: parent ≥ children. Insert / delete O(log n), get max O(1).</li>
+<li><b>B tree / B+ tree</b> — wide, shallow trees used for database indexes. In a B+ tree all data sits in the leaves, which are linked.</li>
+</ul>
+
+<h4>Graphs</h4>
+<ul>
+<li>Stored as an adjacency matrix (n × n) or adjacency list.</li>
+<li><b>BFS</b> uses a queue (shortest path in unweighted graphs). <b>DFS</b> uses a stack / recursion (cycles, topological sort).</li>
+<li><b>Dijkstra</b> — shortest paths, no negative edges (greedy). <b>Bellman-Ford</b> — handles negative edges. <b>Floyd-Warshall</b> — all pairs.</li>
+<li><b>Minimum spanning tree:</b> Prim's and Kruskal's (both greedy). A spanning tree of n nodes has n − 1 edges.</li>
+<li>Complete graph with n nodes has n(n − 1)/2 edges.</li>
+</ul>
+
+<h4>Searching and sorting</h4>
+<div class="table-wrap"><table>
+<tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Stable?</th></tr>
+<tr><td>Linear search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>—</td></tr>
+<tr><td>Binary search (sorted data)</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>—</td></tr>
+<tr><td>Bubble sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>Yes</td></tr>
+<tr><td>Selection sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>No</td></tr>
+<tr><td>Insertion sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>Yes</td></tr>
+<tr><td>Merge sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>Yes (needs O(n) extra space)</td></tr>
+<tr><td>Quick sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>No</td></tr>
+<tr><td>Heap sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>No</td></tr>
+</table></div>
+<ul>
+<li>Hash table: search, insert, delete O(1) on average. <b>Collisions</b> fixed by chaining or open addressing (linear probing, quadratic probing, double hashing).</li>
+<li>Algorithm styles: <b>divide and conquer</b> (merge sort, quick sort, binary search), <b>greedy</b> (Dijkstra, Prim, Kruskal, Huffman), <b>dynamic programming</b> (Floyd-Warshall, knapsack, LCS), <b>backtracking</b> (N-Queens).</li>
+<li>Growth order: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2<sup>n</sup>) &lt; O(n!).</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">Remember: infix to postfix</span><p><code>A + B * C</code> → <code>A B C * +</code>. Multiplication binds tighter, so B and C go together first. Prefix of the same: <code>+ A * B C</code>.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which data structure is used for recursion? (a) queue (b) stack (c) heap (d) graph</summary>
+<div class="answer"><p><b>Answer: (b) stack</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>BFS of a graph uses a: (a) stack (b) queue (c) heap (d) tree</summary>
+<div class="answer"><p><b>Answer: (b) queue</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which traversal of a BST gives the values in sorted order? (a) preorder (b) postorder (c) inorder (d) level order</summary>
+<div class="answer"><p><b>Answer: (c) inorder</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Worst-case time of quick sort is: (a) O(n) (b) O(n log n) (c) O(n²) (d) O(log n)</summary>
+<div class="answer"><p><b>Answer: (c) O(n²)</b></p><p>When the pivot is always the smallest or largest, for example on already sorted data with the first element as pivot.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Maximum number of nodes in a binary tree of height 3 (root at height 0): (a) 7 (b) 8 (c) 15 (d) 16</summary>
+<div class="answer"><p><b>Answer: (c) 15</b></p><p>2<sup>3+1</sup> − 1 = 15.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Dijkstra's algorithm fails when the graph has: (a) cycles (b) negative edge weights (c) more than 100 nodes (d) undirected edges</summary>
+<div class="answer"><p><b>Answer: (b) negative edge weights</b></p><p>Use Bellman-Ford instead.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Postfix of <code>(A + B) * C</code> is: (a) A B C + * (b) A B + C * (c) + A B * C (d) A + B C *</summary>
+<div class="answer"><p><b>Answer: (b) A B + C *</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Evaluate the postfix expression <code>5 3 + 8 2 - *</code>: (a) 48 (b) 36 (c) 14 (d) 64</summary>
+<div class="answer"><p><b>Answer: (a) 48</b></p><p>5 + 3 = 8; 8 − 2 = 6; 8 × 6 = 48.</p></div></details>
+</section>
+
+<section id="s11">
+<h3>11. Software Engineering</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Software engineering</b> is the discipline of building software in an organised way: plan it, design it, build it, test it, release it and maintain it. That cycle is the <b>SDLC</b> (Software Development Life Cycle).</p>
+<p class="analogy">Like building a house: you agree the plan with the owner, draw the design, build, inspect, hand over the keys, and then fix leaks for years.</p></div>
+
+<h4>SDLC phases</h4>
+<p>Requirement gathering → Analysis (SRS document) → Design → Coding → Testing → Deployment → Maintenance.</p>
+<p><b>SRS</b> (Software Requirements Specification) lists <b>functional</b> requirements (what the system does) and <b>non-functional</b> ones (speed, security, usability).</p>
+
+<h4>Process models</h4>
+<div class="table-wrap"><table>
+<tr><th>Model</th><th>Idea</th><th>Use when</th></tr>
+<tr><td>Waterfall (classic)</td><td>One phase after another, no going back</td><td>Requirements are clear and fixed</td></tr>
+<tr><td>V-model</td><td>Waterfall with a matching test phase for each build phase</td><td>Testing-heavy, safety-critical work</td></tr>
+<tr><td>Prototype</td><td>Build a quick sample, get feedback, then build properly</td><td>Customer is unsure of the requirements</td></tr>
+<tr><td>Incremental</td><td>Deliver the product in small working pieces</td><td>Core features needed early</td></tr>
+<tr><td>Spiral (Barry Boehm)</td><td>Repeated loops with <b>risk analysis</b> in each</td><td>Large, high-risk projects</td></tr>
+<tr><td>RAD</td><td>Rapid Application Development with reusable parts, 60–90 day cycles</td><td>Tight deadlines, modular systems</td></tr>
+<tr><td>Agile (Scrum, XP)</td><td>Short sprints (1–4 weeks), working software, constant feedback</td><td>Requirements change often</td></tr>
+</table></div>
+<ul>
+<li><b>Scrum roles:</b> Product Owner (decides what to build), Scrum Master (removes blockers), Development Team. Artefacts: product backlog, sprint backlog, increment. Daily stand-up meeting.</li>
+<li><b>XP (Extreme Programming):</b> pair programming, test-driven development, small releases.</li>
+<li><b>DevOps:</b> developers and operations working together, with CI/CD (continuous integration and delivery).</li>
+</ul>
+
+<h4>Design quality</h4>
+<ul>
+<li>Aim for <b>high cohesion</b> (each module does one job) and <b>low coupling</b> (modules depend little on each other).</li>
+<li>Cohesion, best to worst: <b>functional</b>, sequential, communicational, procedural, temporal, logical, <b>coincidental</b>.</li>
+<li>Coupling, best to worst: <b>data</b>, stamp, control, external, common, <b>content</b>.</li>
+<li>UML diagrams — structural: class, object, component, deployment. Behavioural: use case, sequence, activity, state, collaboration.</li>
+<li>DFD (Data Flow Diagram): level 0 is the <b>context diagram</b> (the whole system as one bubble).</li>
+</ul>
+
+<h4>Testing</h4>
+<ul>
+<li>Levels: <b>unit</b> → <b>integration</b> → <b>system</b> → <b>acceptance</b>.</li>
+<li><b>Alpha testing</b> — by users at the developer's site. <b>Beta testing</b> — by real users at their own site.</li>
+<li><b>Black-box</b> — test inputs and outputs without seeing the code: equivalence partitioning, boundary value analysis.</li>
+<li><b>White-box</b> — test with the code in view: statement, branch, path coverage.</li>
+<li><b>Regression testing</b> — re-test old features after a change. <b>Smoke testing</b> — quick check that the build basically works. <b>Sanity testing</b> — quick check of one fixed area.</li>
+<li>Integration approaches: top-down (uses <b>stubs</b>), bottom-up (uses <b>drivers</b>), big bang.</li>
+<li><b>Verification</b> — "are we building the product right?" (reviews). <b>Validation</b> — "are we building the right product?" (testing against user needs).</li>
+</ul>
+
+<h4>Metrics and estimation</h4>
+<ul>
+<li><b>Cyclomatic complexity</b> (McCabe) V(G) = E − N + 2P (edges, nodes, connected parts), or simply <b>decision points + 1</b>. It gives the number of independent paths to test.</li>
+<li><b>COCOMO</b> (Barry Boehm) — estimates effort from lines of code. Three project types: <b>organic</b> (small, simple), <b>semi-detached</b> (medium), <b>embedded</b> (tight constraints).</li>
+<li><b>Function point</b> analysis — size from features (inputs, outputs, files, inquiries, interfaces), not lines of code.</li>
+<li><b>CMM levels</b> (SEI): 1 Initial, 2 Repeatable, 3 Defined, 4 Managed, 5 Optimising.</li>
+<li><b>Maintenance types:</b> corrective (fix bugs), adaptive (fit a new environment), perfective (improve features), preventive (avoid future problems). Maintenance is usually the costliest phase.</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which model is best when requirements are not clear? (a) waterfall (b) prototype (c) V-model (d) big bang</summary>
+<div class="answer"><p><b>Answer: (b) prototype</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>The spiral model was proposed by: (a) Royce (b) Barry Boehm (c) McCabe (d) Codd</summary>
+<div class="answer"><p><b>Answer: (b) Barry Boehm</b></p><p>Royce described waterfall; McCabe gave cyclomatic complexity.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Testing done by customers at their own site is: (a) alpha (b) beta (c) unit (d) white-box</summary>
+<div class="answer"><p><b>Answer: (b) beta</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Good design has: (a) high coupling, low cohesion (b) low coupling, high cohesion (c) high coupling, high cohesion (d) low coupling, low cohesion</summary>
+<div class="answer"><p><b>Answer: (b) low coupling, high cohesion</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Boundary value analysis is a type of: (a) white-box testing (b) black-box testing (c) regression testing (d) load testing</summary>
+<div class="answer"><p><b>Answer: (b) black-box testing</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which is the worst type of cohesion? (a) functional (b) logical (c) temporal (d) coincidental</summary>
+<div class="answer"><p><b>Answer: (d) coincidental</b></p><p>Parts are grouped for no real reason.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>In top-down integration testing, missing lower modules are replaced by: (a) drivers (b) stubs (c) mocks (d) harnesses</summary>
+<div class="answer"><p><b>Answer: (b) stubs</b></p><p>Bottom-up uses drivers to stand in for the missing upper modules.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A control-flow graph has 10 edges and 8 nodes, in one connected part. Its cyclomatic complexity is: (a) 2 (b) 4 (c) 18 (d) 20</summary>
+<div class="answer"><p><b>Answer: (b) 4</b></p><p>E − N + 2P = 10 − 8 + 2 = 4.</p></div></details>
+</section>
+
+<section id="s12">
+<h3>12. Programming &amp; OOP</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Exams ask two kinds of programming questions: <b>concept</b> questions on object-oriented programming (OOP), and <b>"what is the output?"</b> questions on short C, C++ or Java code. The output questions test tiny details, so read every character.</p>
+<p class="analogy">A class is a cookie cutter; objects are the cookies. One cutter, many cookies, each with its own icing.</p></div>
+
+<h4>The four pillars of OOP</h4>
+<ul>
+<li><b>Encapsulation</b> — keep data and the methods that use it together, and hide the data (private fields, public methods).</li>
+<li><b>Abstraction</b> — show only what's needed, hide how it works (abstract classes, interfaces).</li>
+<li><b>Inheritance</b> — a child class reuses a parent's features. Types: single, multiple, multilevel, hierarchical, hybrid.</li>
+<li><b>Polymorphism</b> — one name, many forms. <b>Compile-time</b> = method <b>overloading</b> (same name, different parameters). <b>Run-time</b> = method <b>overriding</b> (child redefines a parent method; in C++ needs <code>virtual</code>).</li>
+</ul>
+
+<h4>C facts</h4>
+<ul>
+<li>Developed by <b>Dennis Ritchie</b> at Bell Labs (1972). C++ by <b>Bjarne Stroustrup</b>. Java by <b>James Gosling</b> at Sun Microsystems (1995). Python by <b>Guido van Rossum</b>.</li>
+<li>C is procedural; it has no classes.</li>
+<li><code>i++</code> uses the value then adds 1; <code>++i</code> adds 1 then uses it.</li>
+<li>Integer division drops the fraction: <code>7 / 2</code> is 3. <code>7 % 2</code> is 1.</li>
+<li>In <code>switch</code>, without <code>break</code> the code falls through to the next case.</li>
+<li>A <code>static</code> local variable keeps its value between calls.</li>
+<li>Strings end with <code>'\0'</code>, so <code>char s[] = "abc"</code> takes 4 bytes.</li>
+<li>Storage classes: auto, register, static, extern.</li>
+<li><code>malloc</code> gives raw memory; <code>calloc</code> gives zero-filled memory; <code>free</code> releases it.</li>
+<li>Any non-zero value is true; 0 is false.</li>
+</ul>
+
+<h4>C++ facts</h4>
+<ul>
+<li>Supports multiple inheritance. The "diamond problem" is fixed with <b>virtual inheritance</b>.</li>
+<li>Constructors run base → derived; destructors run derived → base.</li>
+<li>A <b>pure virtual</b> function (<code>= 0</code>) makes a class abstract.</li>
+<li><b>Friend</b> functions can access private members. <code>::</code> is the scope resolution operator.</li>
+<li>Access specifiers: private (default in a class), protected, public (default in a struct).</li>
+</ul>
+
+<h4>Java facts</h4>
+<ul>
+<li>Source (.java) → <b>bytecode</b> (.class) by <code>javac</code> → run by the <b>JVM</b>. "Write once, run anywhere."</li>
+<li><b>JDK</b> (tools to develop) ⊃ <b>JRE</b> (to run) ⊃ <b>JVM</b> (runs bytecode).</li>
+<li>No multiple inheritance of classes; use <b>interfaces</b> instead. No pointers. Automatic garbage collection.</li>
+<li><code>String</code> is immutable. <code>==</code> compares references; <code>.equals()</code> compares content.</li>
+<li><code>final</code> variable = constant; <code>final</code> method can't be overridden; <code>final</code> class can't be extended.</li>
+<li>Default values: int 0, boolean false, object null. Local variables have no default — they must be set.</li>
+<li>Exceptions: checked (must handle, e.g. IOException) vs unchecked (RuntimeException, e.g. NullPointerException). <code>finally</code> runs whether or not an exception happens.</li>
+<li>Sizes: byte 1, short 2, int 4, long 8, float 4, double 8, char <b>2</b> (Unicode), boolean (JVM dependent).</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Method overloading is an example of: (a) run-time polymorphism (b) compile-time polymorphism (c) encapsulation (d) inheritance</summary>
+<div class="answer"><p><b>Answer: (b) compile-time polymorphism</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which language does NOT support multiple inheritance of classes? (a) C++ (b) Java (c) Python (d) all of them support it</summary>
+<div class="answer"><p><b>Answer: (b) Java</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Java source code is compiled into: (a) machine code (b) bytecode (c) assembly (d) object code</summary>
+<div class="answer"><p><b>Answer: (b) bytecode</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What does this C code print? <code>int x = 5; printf("%d", x++ + ++x);</code> (a) 11 (b) 12 (c) 10 (d) undefined behaviour</summary>
+<div class="answer"><p><b>Answer: (d) undefined behaviour</b></p><p>x is changed twice without a sequence point. Some papers expect 12 (5 + 7); if "undefined" is an option, it is the correct one.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What is printed? <code>int a = 10, b = 3; printf("%d %d", a / b, a % b);</code> (a) 3.33 1 (b) 3 1 (c) 3 0 (d) 1 3</summary>
+<div class="answer"><p><b>Answer: (b) 3 1</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>In Java, <code>String a = new String("hi"); String b = new String("hi");</code> What do <code>a == b</code> and <code>a.equals(b)</code> give? (a) true, true (b) false, true (c) true, false (d) false, false</summary>
+<div class="answer"><p><b>Answer: (b) false, true</b></p><p><code>new</code> creates two separate objects, so the references differ; the content is the same.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>In C++, when a derived-class object is destroyed, destructors run in which order? (a) base then derived (b) derived then base (c) only derived (d) random</summary>
+<div class="answer"><p><b>Answer: (b) derived then base</b></p><p>The reverse of construction.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>What does this print? <code>int i; for (i = 0; i &lt; 5; i++); printf("%d", i);</code> (a) 01234 (b) 4 (c) 5 (d) nothing</summary>
+<div class="answer"><p><b>Answer: (c) 5</b></p><p>The semicolon after the <code>for</code> makes an empty loop body. The loop just counts i up to 5, then printf runs once.</p></div></details>
+</section>
+
+<section id="s13">
+<h3>13. Computer Organisation &amp; Digital Logic</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>This is how a computer works inside: numbers in binary, logic gates, the CPU, and memory. Bank papers ask a few easy questions here, mostly conversions, gates and memory facts.</p></div>
+
+<h4>Number systems</h4>
+<ul>
+<li>Binary (base 2), octal (base 8), decimal (base 10), hexadecimal (base 16: 0–9, A–F).</li>
+<li>Binary → octal: group 3 bits. Binary → hex: group 4 bits. <code>1101 0110</code> = D6 (hex).</li>
+<li><b>2's complement</b> of a number = flip every bit, then add 1. It is how negative numbers are stored.</li>
+<li>Units: 1 nibble = 4 bits, 1 byte = 8 bits, 1 KB = 1024 bytes, then MB, GB, TB, PB, EB, ZB, YB.</li>
+<li>Codes: ASCII (7-bit, 128 characters), Extended ASCII (8-bit), Unicode (all languages), BCD (each decimal digit in 4 bits), Gray code (one bit changes at a time).</li>
+</ul>
+
+<h4>Logic gates</h4>
+<div class="table-wrap"><table>
+<tr><th>Gate</th><th>Output is 1 when</th></tr>
+<tr><td>AND</td><td>All inputs are 1</td></tr>
+<tr><td>OR</td><td>At least one input is 1</td></tr>
+<tr><td>NOT</td><td>The input is 0</td></tr>
+<tr><td>NAND</td><td>Not all inputs are 1</td></tr>
+<tr><td>NOR</td><td>All inputs are 0</td></tr>
+<tr><td>XOR</td><td>The inputs are different (odd number of 1s)</td></tr>
+<tr><td>XNOR</td><td>The inputs are the same</td></tr>
+</table></div>
+<ul>
+<li><b>NAND and NOR are universal gates</b>: you can build any circuit with only one of them.</li>
+<li><b>De Morgan:</b> (A·B)' = A' + B' and (A + B)' = A'·B'.</li>
+<li>Combinational circuits (no memory): adder, multiplexer (many in, one out), demultiplexer, encoder, decoder. A half adder = XOR (sum) + AND (carry).</li>
+<li>Sequential circuits (have memory): flip-flops (SR, JK, D, T), registers, counters. A flip-flop stores 1 bit.</li>
+</ul>
+
+<h4>CPU and memory</h4>
+<ul>
+<li>CPU = <b>ALU</b> (arithmetic and logic) + <b>CU</b> (control unit) + registers. Key registers: PC (address of next instruction), IR (current instruction), MAR (memory address), MDR (memory data), accumulator.</li>
+<li><b>Instruction cycle:</b> fetch → decode → execute (→ store).</li>
+<li><b>Memory hierarchy</b>, fastest to slowest: registers → cache (L1, L2, L3) → RAM → SSD/HDD → tape. Faster means smaller and costlier.</li>
+<li><b>RAM</b> is volatile: SRAM (fast, used for cache) and DRAM (needs refreshing, used for main memory). <b>ROM</b> is non-volatile: PROM, EPROM (erased by UV light), EEPROM (erased electrically), flash.</li>
+<li><b>Cache mapping:</b> direct, fully associative, set-associative. <b>Hit ratio</b> = hits ÷ total accesses. Cache works because of <b>locality of reference</b> (temporal and spatial).</li>
+<li><b>RISC vs CISC:</b> RISC has few simple, fixed-length instructions and heavy pipelining (ARM). CISC has many complex instructions (Intel x86).</li>
+<li><b>Pipelining</b> — overlap the steps of several instructions. Hazards: structural, data, control.</li>
+<li><b>Addressing modes:</b> immediate (value inside the instruction), direct (address inside), indirect (address of the address), register, indexed, relative.</li>
+<li><b>Von Neumann</b> architecture: program and data share one memory. <b>Harvard</b>: separate memories.</li>
+<li>I/O methods: programmed I/O, interrupt-driven I/O, DMA.</li>
+<li>Buses: data bus, address bus, control bus. A 32-bit address bus can address 2<sup>32</sup> bytes = 4 GB.</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which are universal gates? (a) AND, OR (b) NAND, NOR (c) XOR, XNOR (d) NOT, AND</summary>
+<div class="answer"><p><b>Answer: (b) NAND, NOR</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which memory is volatile? (a) ROM (b) EPROM (c) RAM (d) flash</summary>
+<div class="answer"><p><b>Answer: (c) RAM</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Binary 1010 in decimal is: (a) 8 (b) 10 (c) 12 (d) 5</summary>
+<div class="answer"><p><b>Answer: (b) 10</b></p><p>8 + 0 + 2 + 0.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Hexadecimal 2F in decimal is: (a) 32 (b) 45 (c) 47 (d) 215</summary>
+<div class="answer"><p><b>Answer: (c) 47</b></p><p>2 × 16 + 15 = 47.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which register holds the address of the next instruction? (a) IR (b) MAR (c) PC (d) MDR</summary>
+<div class="answer"><p><b>Answer: (c) PC (Program Counter)</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The output of XOR is 1 when: (a) both inputs are 1 (b) both inputs are 0 (c) inputs differ (d) inputs are same</summary>
+<div class="answer"><p><b>Answer: (c) inputs differ</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Cache memory is usually made of: (a) DRAM (b) SRAM (c) EEPROM (d) flash</summary>
+<div class="answer"><p><b>Answer: (b) SRAM</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>The 8-bit 2's complement of −12 is: (a) 11110011 (b) 11110100 (c) 10001100 (d) 00001100</summary>
+<div class="answer"><p><b>Answer: (b) 11110100</b></p><p>12 = 00001100. Flip → 11110011. Add 1 → 11110100. Option (a) is the 1's complement and (c) is sign-magnitude.</p></div></details>
+</section>
+
+<section id="s14">
+<h3>14. Compiler &amp; Theory of Computation</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A <b>compiler</b> translates a whole program from a high-level language into machine code before it runs. An <b>interpreter</b> translates and runs it line by line. An <b>assembler</b> turns assembly language into machine code.</p>
+<p class="analogy">A compiler is a translator who hands you the whole translated book. An interpreter is a live interpreter at a meeting, translating sentence by sentence.</p></div>
+
+<h4>Translators and helpers</h4>
+<ul>
+<li><b>Compiler</b> — C, C++. Faster to run; shows all errors after compiling.</li>
+<li><b>Interpreter</b> — Python, JavaScript (classically). Stops at the first error.</li>
+<li><b>Linker</b> — joins object files and libraries into one program. <b>Loader</b> — puts the program into memory to run.</li>
+<li><b>Preprocessor</b> — handles <code>#include</code> and <code>#define</code> before compiling.</li>
+<li>Order: preprocessor → compiler → assembler → linker → loader.</li>
+</ul>
+
+<h4>Phases of a compiler</h4>
+<ol>
+<li><b>Lexical analysis</b> (scanner) — breaks code into <b>tokens</b>. Tool: LEX.</li>
+<li><b>Syntax analysis</b> (parser) — checks grammar, builds a parse tree. Tool: YACC.</li>
+<li><b>Semantic analysis</b> — type checking, meaning.</li>
+<li><b>Intermediate code generation</b> — e.g. three-address code.</li>
+<li><b>Code optimisation</b> — makes it faster or smaller.</li>
+<li><b>Code generation</b> — target machine code.</li>
+</ol>
+<p>The <b>symbol table</b> (names, types, scopes) and the <b>error handler</b> are used by every phase. Phases 1–3 are the front end (analysis), 4–6 the back end (synthesis).</p>
+<p>Parsers: <b>top-down</b> (recursive descent, LL(1)) and <b>bottom-up</b> (shift-reduce, LR, SLR, LALR, CLR). LALR is what YACC builds.</p>
+
+<h4>Theory of computation</h4>
+<div class="table-wrap"><table>
+<tr><th>Chomsky type</th><th>Language</th><th>Machine</th></tr>
+<tr><td>Type 3</td><td>Regular</td><td>Finite automaton (DFA / NFA)</td></tr>
+<tr><td>Type 2</td><td>Context-free</td><td>Pushdown automaton (has a stack)</td></tr>
+<tr><td>Type 1</td><td>Context-sensitive</td><td>Linear bounded automaton</td></tr>
+<tr><td>Type 0</td><td>Recursively enumerable</td><td>Turing machine</td></tr>
+</table></div>
+<ul>
+<li>A DFA and an NFA recognise the same languages (any NFA can be converted to a DFA).</li>
+<li>Regular expressions describe regular languages; lexical analysers use them.</li>
+<li>Programming-language grammar is mostly context-free; parsers use it.</li>
+<li>The <b>halting problem</b> is undecidable: no program can decide for every program whether it stops.</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which phase of a compiler produces tokens? (a) syntax analysis (b) lexical analysis (c) code generation (d) semantic analysis</summary>
+<div class="answer"><p><b>Answer: (b) lexical analysis</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which translates a program line by line? (a) compiler (b) assembler (c) interpreter (d) linker</summary>
+<div class="answer"><p><b>Answer: (c) interpreter</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which machine recognises context-free languages? (a) DFA (b) pushdown automaton (c) Turing machine only (d) Mealy machine</summary>
+<div class="answer"><p><b>Answer: (b) pushdown automaton</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>YACC is a: (a) lexical analyser generator (b) parser generator (c) linker (d) debugger</summary>
+<div class="answer"><p><b>Answer: (b) parser generator</b></p><p>"Yet Another Compiler-Compiler". LEX generates lexical analysers.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Which program combines object files into an executable? (a) loader (b) linker (c) assembler (d) preprocessor</summary>
+<div class="answer"><p><b>Answer: (b) linker</b></p><p>The loader then places the executable in memory.</p></div></details>
+</section>
+
+<!-- ================= BANK-FLAVOURED ================= -->
+<div class="part">Part 5 — Bank-Flavoured Topics</div>
+
+<section id="s15">
+<h3>15. Web Technologies</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The web is a <b>client–server</b> system. Your browser (client) asks a web server for a page using <b>HTTP</b>; the server sends back HTML, CSS and JavaScript, and the browser draws the page.</p>
+<p class="analogy">HTML is the skeleton of a page, CSS is its clothes, and JavaScript is its muscles.</p></div>
+
+<h4>HTML and CSS</h4>
+<ul>
+<li>HTML = HyperText Markup Language; it is a <b>markup</b> language, not a programming language. Invented by <b>Tim Berners-Lee</b>, who also created the World Wide Web (1989–91).</li>
+<li>Common tags: <code>&lt;a&gt;</code> link (<code>href</code>), <code>&lt;img&gt;</code> image (<code>src</code>, <code>alt</code>), <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> row, <code>&lt;td&gt;</code> cell, <code>&lt;th&gt;</code> heading cell, <code>&lt;ol&gt;</code> numbered list, <code>&lt;ul&gt;</code> bullet list, <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;br&gt;</code> line break (empty tag).</li>
+<li>Headings go from <code>&lt;h1&gt;</code> (largest) to <code>&lt;h6&gt;</code> (smallest).</li>
+<li>HTML5 added <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;canvas&gt;</code>, local storage.</li>
+<li>CSS = Cascading Style Sheets. Three ways: inline (<code>style=""</code>), internal (<code>&lt;style&gt;</code>), external (<code>&lt;link&gt;</code> to a .css file). Inline wins over the others.</li>
+<li>Selectors: <code>#id</code>, <code>.class</code>, <code>p</code> (element). Box model: content → padding → border → margin.</li>
+</ul>
+
+<h4>JavaScript, XML and the DOM</h4>
+<ul>
+<li>JavaScript runs in the browser (and on servers with Node.js). Created by Brendan Eich at Netscape (1995). Not related to Java.</li>
+<li><code>==</code> compares after type conversion; <code>===</code> compares value and type. <code>"5" == 5</code> is true, <code>"5" === 5</code> is false.</li>
+<li><b>DOM</b> (Document Object Model) — the page as a tree of objects that JavaScript can change.</li>
+<li><b>AJAX</b> — load data in the background without reloading the page.</li>
+<li><b>XML</b> — stores and carries data with your own tags; strict (tags must close, case-sensitive). HTML <i>displays</i> data; XML <i>describes</i> it. DTD and XSD define XML structure.</li>
+<li><b>JSON</b> — lighter data format, used by most modern APIs.</li>
+</ul>
+
+<h4>HTTP</h4>
+<ul>
+<li>HTTP is <b>stateless</b>: each request is on its own. <b>Cookies</b> (stored in the browser) and <b>sessions</b> (stored on the server) add memory.</li>
+<li>Methods: <b>GET</b> (read; data in the URL), <b>POST</b> (create; data in the body), <b>PUT</b> (replace), <b>PATCH</b> (partly update), <b>DELETE</b>.</li>
+<li>Status codes: 1xx info, <b>2xx success</b> (200 OK, 201 Created), <b>3xx redirect</b> (301 moved permanently, 302 found / temporary, 304 not modified), <b>4xx client error</b> (400 bad request, 401 unauthorised, 403 forbidden, 404 not found), <b>5xx server error</b> (500 internal error, 502 bad gateway, 503 service unavailable).</li>
+<li>URL parts: <code>https://www.bank.com:443/login?user=1#top</code> → protocol, domain, port, path, query string, fragment.</li>
+<li>Web servers: Apache, Nginx, Microsoft IIS, Tomcat (for Java). Server-side languages: PHP, JSP, ASP.NET, Node.js, Python.</li>
+<li><b>Web services:</b> <b>SOAP</b> (strict, XML only, described by WSDL) vs <b>REST</b> (lightweight, uses HTTP methods, usually JSON).</li>
+<li>Web 1.0 read-only, Web 2.0 read-write and social, Web 3.0 semantic / decentralised.</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which HTTP status code means "Not Found"? (a) 200 (b) 301 (c) 404 (d) 500</summary>
+<div class="answer"><p><b>Answer: (c) 404</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which tag creates a hyperlink? (a) &lt;link&gt; (b) &lt;a&gt; (c) &lt;href&gt; (d) &lt;url&gt;</summary>
+<div class="answer"><p><b>Answer: (b) &lt;a&gt;</b></p><p><code>&lt;link&gt;</code> attaches files like stylesheets; it is not a clickable link.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>HTTP is: (a) stateful (b) stateless (c) connectionless at the transport layer (d) encrypted by default</summary>
+<div class="answer"><p><b>Answer: (b) stateless</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which status code means the user is logged in but not allowed to see the page? (a) 400 (b) 401 (c) 403 (d) 404</summary>
+<div class="answer"><p><b>Answer: (c) 403 Forbidden</b></p><p>401 means "who are you?" (not authenticated); 403 means "I know who you are, but no".</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>WSDL is used with: (a) REST (b) SOAP (c) FTP (d) SMTP</summary>
+<div class="answer"><p><b>Answer: (b) SOAP</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>In JavaScript, <code>0 == "0"</code> and <code>0 === "0"</code> give: (a) true, true (b) true, false (c) false, true (d) false, false</summary>
+<div class="answer"><p><b>Answer: (b) true, false</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Which CSS has the highest priority? (a) external stylesheet (b) internal &lt;style&gt; (c) inline style attribute (d) browser default</summary>
+<div class="answer"><p><b>Answer: (c) inline style attribute</b></p><p>Only <code>!important</code> can beat it.</p></div></details>
+</section>
+
+<section id="s16">
+<h3>16. Cyber Security &amp; Cryptography</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Banks hold money and personal data, so security is a favourite topic. The goal is the <b>CIA triad</b>: keep data secret (<b>Confidentiality</b>), correct (<b>Integrity</b>) and reachable when needed (<b>Availability</b>).</p>
+<p class="analogy">A bank locker: only you can open it (confidentiality), nobody can swap what's inside (integrity), and the bank is open when you need it (availability).</p></div>
+
+<h4>Attacks</h4>
+<div class="table-wrap"><table>
+<tr><th>Attack</th><th>What happens</th></tr>
+<tr><td>Phishing</td><td>Fake email or site tricks you into giving passwords. <b>Vishing</b> = by voice call, <b>smishing</b> = by SMS, <b>spear phishing</b> = aimed at one person, <b>whaling</b> = aimed at top executives</td></tr>
+<tr><td>DoS / DDoS</td><td>Flood a server so real users can't reach it (attacks availability). DDoS uses many machines (a <b>botnet</b>)</td></tr>
+<tr><td>SQL injection</td><td>Attacker types SQL into an input box to read or change the database. Fix: parameterised queries</td></tr>
+<tr><td>XSS (cross-site scripting)</td><td>Attacker injects a script into a page that runs in other users' browsers</td></tr>
+<tr><td>CSRF</td><td>Tricks a logged-in user's browser into sending an unwanted request</td></tr>
+<tr><td>Man-in-the-middle</td><td>Attacker secretly sits between two parties and reads or changes messages</td></tr>
+<tr><td>Spoofing</td><td>Faking an identity: IP, email or caller ID</td></tr>
+<tr><td>Brute force / dictionary</td><td>Trying every password / common words</td></tr>
+<tr><td>Salami attack</td><td>Stealing tiny amounts from many accounts (paise rounding) so no one notices</td></tr>
+<tr><td>Zero-day</td><td>Attack on a flaw the vendor doesn't know about yet</td></tr>
+<tr><td>Social engineering</td><td>Manipulating people rather than computers (pretexting, tailgating)</td></tr>
+</table></div>
+
+<h4>Malware</h4>
+<ul>
+<li><b>Virus</b> — attaches to a file and needs you to run it.</li>
+<li><b>Worm</b> — spreads by itself over networks; no host file needed.</li>
+<li><b>Trojan</b> — looks useful but hides harm. Doesn't replicate.</li>
+<li><b>Ransomware</b> — encrypts your files and demands payment (WannaCry, 2017).</li>
+<li><b>Spyware</b> — secretly watches you. <b>Keylogger</b> — records keystrokes. <b>Adware</b> — pushes ads.</li>
+<li><b>Rootkit</b> — hides deep in the system to keep admin access. <b>Backdoor</b> — secret way in. <b>Logic bomb</b> — triggers on a date or event.</li>
+</ul>
+
+<h4>Defences</h4>
+<ul>
+<li><b>Firewall</b> — filters traffic by rules. Types: packet filtering, stateful inspection, application / proxy, next-generation (NGFW).</li>
+<li><b>IDS</b> (Intrusion Detection System) <i>detects and alerts</i>. <b>IPS</b> (Prevention) <i>detects and blocks</i>.</li>
+<li><b>DMZ</b> — a buffer network for public servers, between the internet and the internal network.</li>
+<li><b>Honeypot</b> — a decoy system to lure and study attackers.</li>
+<li><b>VPN</b> — an encrypted tunnel over a public network (IPsec, SSL VPN).</li>
+<li><b>MFA</b> — two or more of: something you <b>know</b> (PIN), <b>have</b> (phone, card), <b>are</b> (fingerprint).</li>
+<li><b>AAA</b> — Authentication (who are you), Authorisation (what may you do), Accounting (what did you do).</li>
+<li><b>Kerberos</b> — network login using tickets from a Key Distribution Center.</li>
+<li><b>Steganography</b> — hiding a message inside an image or audio file.</li>
+<li><b>CAPTCHA</b> — tells humans from bots.</li>
+</ul>
+
+<h4>Cryptography</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>Symmetric</th><th>Asymmetric (public key)</th></tr>
+<tr><td>Keys</td><td>One shared secret key</td><td>A key pair: public + private</td></tr>
+<tr><td>Speed</td><td>Fast</td><td>Slow</td></tr>
+<tr><td>Examples</td><td>DES (56-bit key, 64-bit block), 3DES, <b>AES</b> (128-bit block; 128/192/256-bit key), Blowfish, RC4</td><td><b>RSA</b>, ECC, Diffie-Hellman (key exchange only), DSA (signatures only)</td></tr>
+</table></div>
+<ul>
+<li><b>Hashing</b> — one-way fingerprint of data. MD5 (128-bit, broken), SHA-1 (160-bit, weak), SHA-256 (256-bit, used today). Used for passwords and integrity.</li>
+<li><b>Digital signature</b> — sender signs with their <b>own private key</b>; anyone checks with the sender's <b>public key</b>. Gives authentication, integrity and <b>non-repudiation</b> (sender can't deny it).</li>
+<li><b>Encrypt for secrecy</b> with the <b>receiver's public key</b>; only the receiver's private key can open it.</li>
+<li><b>PKI</b> — the system of <b>Certificate Authorities (CA)</b> that issue digital certificates (X.509) binding a public key to an owner.</li>
+<li><b>SSL / TLS</b> — secures HTTPS. SSL is old and broken; TLS 1.2 and 1.3 are used today. The handshake uses asymmetric crypto to agree a symmetric session key.</li>
+<li>Plaintext → (encryption) → ciphertext → (decryption) → plaintext. Caesar cipher = shift each letter.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common trap</span><p>"Which key signs?" → the <b>sender's private</b> key. "Which key encrypts a secret message to Bob?" → <b>Bob's public</b> key. Mixing these up is the single most common crypto mistake in bank papers.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which malware spreads on its own without attaching to a file? (a) virus (b) worm (c) trojan (d) spyware</summary>
+<div class="answer"><p><b>Answer: (b) worm</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>A DDoS attack mainly targets: (a) confidentiality (b) integrity (c) availability (d) authentication</summary>
+<div class="answer"><p><b>Answer: (c) availability</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Phishing done through SMS is called: (a) vishing (b) smishing (c) whaling (d) pharming</summary>
+<div class="answer"><p><b>Answer: (b) smishing</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>RSA is a: (a) symmetric algorithm (b) asymmetric algorithm (c) hashing algorithm (d) compression algorithm</summary>
+<div class="answer"><p><b>Answer: (b) asymmetric algorithm</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A digital signature is created using: (a) receiver's public key (b) receiver's private key (c) sender's public key (d) sender's private key</summary>
+<div class="answer"><p><b>Answer: (d) sender's private key</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The key length of DES is: (a) 40 bits (b) 56 bits (c) 128 bits (d) 256 bits</summary>
+<div class="answer"><p><b>Answer: (b) 56 bits</b></p><p>It is stored as 64 bits, but 8 are parity bits.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A system that detects an attack and also blocks it is: (a) IDS (b) IPS (c) honeypot (d) proxy</summary>
+<div class="answer"><p><b>Answer: (b) IPS</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Which gives non-repudiation? (a) symmetric encryption (b) hashing alone (c) digital signature (d) firewall</summary>
+<div class="answer"><p><b>Answer: (c) digital signature</b></p><p>Only the sender has their private key, so they can't later deny signing. A shared symmetric key can't prove which of the two parties sent it.</p></div></details>
+</section>
+
+<section id="s17">
+<h3>17. Cloud &amp; Emerging Tech</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Cloud computing</b> means renting computing (servers, storage, software) over the internet and paying for what you use, instead of buying and running your own machines.</p>
+<p class="analogy">Like electricity from the grid: you don't build a power plant, you plug in and pay the bill.</p></div>
+
+<h4>Cloud</h4>
+<ul>
+<li><b>Service models:</b> <b>IaaS</b> — rent raw servers and storage (AWS EC2, Azure VMs). <b>PaaS</b> — a ready platform to deploy code (Google App Engine, Heroku). <b>SaaS</b> — finished software in the browser (Gmail, Salesforce, Microsoft 365).</li>
+<li><b>Deployment models:</b> public, private, hybrid, community.</li>
+<li><b>NIST's five features:</b> on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service (pay per use).</li>
+<li><b>Virtualisation</b> — run many virtual machines on one physical machine using a <b>hypervisor</b>. Type 1 (bare-metal: VMware ESXi, Hyper-V) runs on hardware; Type 2 (hosted: VirtualBox) runs on an OS.</li>
+<li><b>Containers</b> (Docker) share the host OS kernel, so they're lighter than VMs. <b>Kubernetes</b> manages many containers.</li>
+<li><b>Serverless</b> (AWS Lambda) — you upload functions; the provider runs and scales them.</li>
+<li><b>Edge / fog computing</b> — process data near where it's created, to reduce delay.</li>
+</ul>
+
+<h4>Big data, AI and the rest</h4>
+<ul>
+<li><b>Big data's 5 Vs:</b> volume, velocity, variety, veracity, value. Tools: <b>Hadoop</b> (HDFS for storage, MapReduce for processing), <b>Spark</b> (in-memory, faster), Hive, NoSQL.</li>
+<li><b>AI ⊃ ML ⊃ deep learning.</b> ML types: <b>supervised</b> (labelled data: fraud detection, loan default), <b>unsupervised</b> (no labels: customer segments by clustering), <b>reinforcement</b> (learn by reward).</li>
+<li><b>Generative AI / LLMs</b> — models that write text, code or images; banks use them for chatbots and document work.</li>
+<li><b>IoT</b> — everyday devices connected to the internet. Protocols: MQTT, CoAP, Zigbee.</li>
+<li><b>Blockchain</b> — a shared ledger of blocks, each linked to the previous one by its hash, so past records can't be changed quietly. Consensus: Proof of Work, Proof of Stake. Bitcoin (Satoshi Nakamoto, 2009). <b>Smart contracts</b> run on Ethereum.</li>
+<li><b>RPA</b> (Robotic Process Automation) — software bots for repetitive back-office tasks.</li>
+<li><b>Quantum computing</b> uses <b>qubits</b>, which can be in superposition. A future threat to RSA.</li>
+<li><b>5G</b> — high speed, very low latency, many devices at once.</li>
+</ul>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Gmail is an example of: (a) IaaS (b) PaaS (c) SaaS (d) DaaS</summary>
+<div class="answer"><p><b>Answer: (c) SaaS</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>A cloud that combines public and private clouds is: (a) community (b) hybrid (c) distributed (d) edge</summary>
+<div class="answer"><p><b>Answer: (b) hybrid</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>VMware ESXi, which runs directly on hardware, is a: (a) Type 1 hypervisor (b) Type 2 hypervisor (c) container engine (d) emulator</summary>
+<div class="answer"><p><b>Answer: (a) Type 1 hypervisor</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Grouping customers by spending habits without predefined labels is: (a) supervised learning (b) unsupervised learning (c) reinforcement learning (d) regression</summary>
+<div class="answer"><p><b>Answer: (b) unsupervised learning</b> (clustering)</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The storage layer of Hadoop is: (a) MapReduce (b) HDFS (c) Hive (d) YARN</summary>
+<div class="answer"><p><b>Answer: (b) HDFS</b></p><p>MapReduce processes, YARN manages resources, Hive gives SQL-like queries.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>What makes a blockchain record hard to change? (a) each block stores the hash of the previous block (b) blocks are encrypted with AES (c) a central server checks every block (d) blocks are stored in RAM</summary>
+<div class="answer"><p><b>Answer: (a)</b></p><p>Changing one block changes its hash, which breaks every block after it.</p></div></details>
+</section>
+
+<section id="s18">
+<h3>18. Banking IT &amp; the IT Act 2000</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>An IT officer in a bank looks after the systems that move money. The exam expects you to know these systems by name and what each one does, plus the main law on cyber crime in India: the <b>Information Technology Act, 2000</b>.</p></div>
+
+<h4>Payment and banking systems</h4>
+<div class="table-wrap"><table>
+<tr><th>System</th><th>What to know</th></tr>
+<tr><td>CBS (Core Banking Solution)</td><td>All branches share one central database, so you can bank from any branch. Products: Finacle (Infosys), BaNCS (TCS), Flexcube (Oracle)</td></tr>
+<tr><td>NEFT</td><td>Run by RBI. Settles in half-hourly batches. Available 24×7 since December 2019. No minimum amount</td></tr>
+<tr><td>RTGS</td><td>Run by RBI. Real-time, one by one (gross). Minimum ₹2 lakh, no upper limit. 24×7 since December 2020</td></tr>
+<tr><td>IMPS</td><td>Run by NPCI. Instant, 24×7, limit ₹5 lakh per transaction</td></tr>
+<tr><td>UPI</td><td>Run by NPCI, launched 2016. Pay using a virtual payment address (name@bank). BHIM is NPCI's UPI app</td></tr>
+<tr><td>NPCI</td><td>National Payments Corporation of India (2008). Runs UPI, IMPS, RuPay, NACH, AePS, BBPS, NETC FASTag</td></tr>
+<tr><td>AePS</td><td>Aadhaar-enabled Payment System: banking with Aadhaar number + fingerprint at a micro-ATM</td></tr>
+<tr><td>CTS</td><td>Cheque Truncation System: the cheque image travels, not the paper</td></tr>
+<tr><td>IFSC</td><td>11 characters: 4 letters bank code + 0 + 6-character branch code</td></tr>
+<tr><td>MICR</td><td>9 digits on a cheque: city (3) + bank (3) + branch (3)</td></tr>
+<tr><td>SWIFT / BIC</td><td>8 or 11 characters, for international transfers</td></tr>
+<tr><td>e-Rupee (CBDC)</td><td>RBI's digital currency; pilots began in 2022</td></tr>
+</table></div>
+<ul>
+<li><b>Card security:</b> EMV chip, PIN, OTP, tokenisation (the real card number is replaced by a token). <b>PCI DSS</b> is the global standard for protecting card data.</li>
+<li><b>CERT-In</b> (Indian Computer Emergency Response Team) is the national agency for cyber incidents. Since 2022, organisations must report cyber incidents to it within <b>6 hours</b>.</li>
+<li><b>Data centre (DC)</b> and <b>disaster recovery (DR)</b> site. <b>RTO</b> = how fast you must be back up. <b>RPO</b> = how much data loss (in time) you can accept.</li>
+<li><b>BCP</b> — Business Continuity Plan. <b>SOC</b> — Security Operations Centre, watches for attacks 24×7.</li>
+</ul>
+
+<h4>IT Act 2000</h4>
+<ul>
+<li>Came into force on <b>17 October 2000</b>. Based on the UN's UNCITRAL Model Law on e-commerce. Gives legal status to <b>electronic records and digital signatures</b>.</li>
+<li>Major amendment in <b>2008</b> (in force 2009): added sections 66A–66F and electronic signatures.</li>
+<li><b>Controller of Certifying Authorities (CCA)</b> licenses the bodies that issue digital signature certificates.</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>Covers</th></tr>
+<tr><td>43</td><td>Penalty for damage to a computer system (unauthorised access, virus, data theft)</td></tr>
+<tr><td>43A</td><td>Compensation when a company fails to protect sensitive personal data</td></tr>
+<tr><td>65</td><td>Tampering with computer source code</td></tr>
+<tr><td>66</td><td>Computer-related offences (hacking)</td></tr>
+<tr><td>66A</td><td>Offensive messages — <b>struck down</b> by the Supreme Court in 2015 (Shreya Singhal case)</td></tr>
+<tr><td>66B</td><td>Receiving a stolen computer or device</td></tr>
+<tr><td>66C</td><td><b>Identity theft</b> (misusing passwords, digital signatures)</td></tr>
+<tr><td>66D</td><td><b>Cheating by personation</b> using a computer (online fraud)</td></tr>
+<tr><td>66E</td><td>Violation of privacy (capturing private images)</td></tr>
+<tr><td>66F</td><td><b>Cyber terrorism</b> — up to life imprisonment</td></tr>
+<tr><td>67</td><td>Publishing obscene material electronically (67A sexually explicit, 67B involving children)</td></tr>
+<tr><td>69</td><td>Government power to intercept or monitor information</td></tr>
+<tr><td>72</td><td>Breach of confidentiality and privacy</td></tr>
+</table></div>
+<p>The <b>Digital Personal Data Protection (DPDP) Act, 2023</b> is India's separate personal-data law.</p>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>The minimum amount for an RTGS transfer is: (a) ₹1 lakh (b) ₹2 lakh (c) ₹5 lakh (d) no minimum</summary>
+<div class="answer"><p><b>Answer: (b) ₹2 lakh</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>UPI is operated by: (a) RBI (b) SBI (c) NPCI (d) SEBI</summary>
+<div class="answer"><p><b>Answer: (c) NPCI</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>How many characters are in an IFSC code? (a) 9 (b) 10 (c) 11 (d) 12</summary>
+<div class="answer"><p><b>Answer: (c) 11</b></p><p>MICR is the 9-digit one.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which section of the IT Act deals with identity theft? (a) 66A (b) 66C (c) 66D (d) 66F</summary>
+<div class="answer"><p><b>Answer: (b) 66C</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Section 66A of the IT Act was struck down in: (a) 2008 (b) 2012 (c) 2015 (d) 2019</summary>
+<div class="answer"><p><b>Answer: (c) 2015</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Cyber terrorism is covered under IT Act section: (a) 43 (b) 65 (c) 66E (d) 66F</summary>
+<div class="answer"><p><b>Answer: (d) 66F</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A bank says it can lose at most 15 minutes of data in a disaster. This figure is its: (a) RTO (b) RPO (c) SLA (d) MTBF</summary>
+<div class="answer"><p><b>Answer: (b) RPO (Recovery Point Objective)</b></p><p>RTO is how long it takes to get running again.</p></div></details>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Part 6 — Revision</div>
+
+<section id="s19">
+<h3>19. Full Forms</h3>
+<p>Bank papers almost always include a few "full form" questions. Read this list a few times in the final week.</p>
+<div class="table-wrap"><table>
+<tr><th>Short</th><th>Full form</th><th>Short</th><th>Full form</th></tr>
+<tr><td>ACID</td><td>Atomicity, Consistency, Isolation, Durability</td><td>ALU</td><td>Arithmetic Logic Unit</td></tr>
+<tr><td>API</td><td>Application Programming Interface</td><td>ARP</td><td>Address Resolution Protocol</td></tr>
+<tr><td>ASCII</td><td>American Standard Code for Information Interchange</td><td>ATM</td><td>Automated Teller Machine / Asynchronous Transfer Mode</td></tr>
+<tr><td>BIOS</td><td>Basic Input Output System</td><td>CIDR</td><td>Classless Inter-Domain Routing</td></tr>
+<tr><td>CISC / RISC</td><td>Complex / Reduced Instruction Set Computer</td><td>COCOMO</td><td>Constructive Cost Model</td></tr>
+<tr><td>CRC</td><td>Cyclic Redundancy Check</td><td>CSMA/CD</td><td>Carrier Sense Multiple Access with Collision Detection</td></tr>
+<tr><td>DBMS / RDBMS</td><td>(Relational) Database Management System</td><td>DHCP</td><td>Dynamic Host Configuration Protocol</td></tr>
+<tr><td>DMA</td><td>Direct Memory Access</td><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>DoS</td><td>Denial of Service</td><td>EEPROM</td><td>Electrically Erasable Programmable Read-Only Memory</td></tr>
+<tr><td>ETL</td><td>Extract, Transform, Load</td><td>FTP</td><td>File Transfer Protocol</td></tr>
+<tr><td>GUI</td><td>Graphical User Interface</td><td>HTTP(S)</td><td>HyperText Transfer Protocol (Secure)</td></tr>
+<tr><td>IaaS / PaaS / SaaS</td><td>Infrastructure / Platform / Software as a Service</td><td>ICMP</td><td>Internet Control Message Protocol</td></tr>
+<tr><td>IDS / IPS</td><td>Intrusion Detection / Prevention System</td><td>IMAP</td><td>Internet Message Access Protocol</td></tr>
+<tr><td>IMPS</td><td>Immediate Payment Service</td><td>IoT</td><td>Internet of Things</td></tr>
+<tr><td>JVM / JRE / JDK</td><td>Java Virtual Machine / Runtime Environment / Development Kit</td><td>LAN / MAN / WAN</td><td>Local / Metropolitan / Wide Area Network</td></tr>
+<tr><td>MAC</td><td>Media Access Control</td><td>MICR</td><td>Magnetic Ink Character Recognition</td></tr>
+<tr><td>NAT</td><td>Network Address Translation</td><td>NEFT</td><td>National Electronic Funds Transfer</td></tr>
+<tr><td>NIC</td><td>Network Interface Card / National Informatics Centre</td><td>NPCI</td><td>National Payments Corporation of India</td></tr>
+<tr><td>OLAP / OLTP</td><td>Online Analytical / Transaction Processing</td><td>OSI</td><td>Open Systems Interconnection</td></tr>
+<tr><td>OTP</td><td>One-Time Password</td><td>PCB</td><td>Process Control Block / Printed Circuit Board</td></tr>
+<tr><td>PKI</td><td>Public Key Infrastructure</td><td>POP3</td><td>Post Office Protocol version 3</td></tr>
+<tr><td>RAID</td><td>Redundant Array of Independent Disks</td><td>RTGS</td><td>Real Time Gross Settlement</td></tr>
+<tr><td>SDLC</td><td>Software Development Life Cycle</td><td>SMTP</td><td>Simple Mail Transfer Protocol</td></tr>
+<tr><td>SNMP</td><td>Simple Network Management Protocol</td><td>SOAP</td><td>Simple Object Access Protocol</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td><td>SRS</td><td>Software Requirements Specification</td></tr>
+<tr><td>SSL / TLS</td><td>Secure Sockets Layer / Transport Layer Security</td><td>TCP / UDP</td><td>Transmission Control / User Datagram Protocol</td></tr>
+<tr><td>TLB</td><td>Translation Lookaside Buffer</td><td>UML</td><td>Unified Modeling Language</td></tr>
+<tr><td>UPI</td><td>Unified Payments Interface</td><td>URL</td><td>Uniform Resource Locator</td></tr>
+<tr><td>VLAN</td><td>Virtual Local Area Network</td><td>VPN</td><td>Virtual Private Network</td></tr>
+<tr><td>WSDL</td><td>Web Services Description Language</td><td>XML</td><td>eXtensible Markup Language</td></tr>
+<tr><td>XSS</td><td>Cross-Site Scripting</td><td>YACC</td><td>Yet Another Compiler-Compiler</td></tr>
+</table></div>
+<div class="note"><b>RAID levels</b> also come up: RAID 0 = striping (fast, no safety), RAID 1 = mirroring (a full copy), RAID 5 = striping with distributed parity (survives one disk failure), RAID 10 = mirroring + striping.</div>
+</section>
+
+<section id="s20">
+<h3>20. Mixed Mock Test</h3>
+<p>Twenty questions from all subjects, in the order an exam would mix them. Answer them all first, then open the answers. Count +1 for right and −0.25 for wrong to practise the negative-marking mindset.</p>
+<details class="qa"><summary><span class="lvl b">Q1</span>Which normal form deals with transitive dependency? (a) 1NF (b) 2NF (c) 3NF (d) 4NF</summary>
+<div class="answer"><p><b>Answer: (c) 3NF</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q2</span>Which device separates broadcast domains? (a) hub (b) switch (c) router (d) repeater</summary>
+<div class="answer"><p><b>Answer: (c) router</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q3</span>Which is NOT an OOP language feature? (a) inheritance (b) polymorphism (c) compilation (d) encapsulation</summary>
+<div class="answer"><p><b>Answer: (c) compilation</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q4</span>Port 25 is used by: (a) FTP (b) SMTP (c) DNS (d) HTTP</summary>
+<div class="answer"><p><b>Answer: (b) SMTP</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q5</span>Which of these is a valid IPv4 address? (a) 256.10.1.1 (b) 192.168.1 (c) 10.0.0.255 (d) 1.2.3.4.5</summary>
+<div class="answer"><p><b>Answer: (c) 10.0.0.255</b></p><p>Each part must be 0–255, and there must be exactly four parts.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Q6</span>In SQL, which keyword removes duplicate rows from a result? (a) UNIQUE (b) DISTINCT (c) DIFFERENT (d) SINGLE</summary>
+<div class="answer"><p><b>Answer: (b) DISTINCT</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q7</span>Thrashing happens when: (a) the CPU is idle (b) too many page faults occur (c) the disk is full (d) the cache is too big</summary>
+<div class="answer"><p><b>Answer: (b) too many page faults occur</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q8</span>Which algorithm is used for key exchange, not encryption? (a) AES (b) RSA (c) Diffie-Hellman (d) SHA-256</summary>
+<div class="answer"><p><b>Answer: (c) Diffie-Hellman</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q9</span>Which SDLC model is risk-driven? (a) waterfall (b) spiral (c) RAD (d) V-model</summary>
+<div class="answer"><p><b>Answer: (b) spiral</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q10</span>Time complexity of binary search is: (a) O(n) (b) O(log n) (c) O(n log n) (d) O(1)</summary>
+<div class="answer"><p><b>Answer: (b) O(log n)</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q11</span>Which HTTP method is normally used to submit a form that creates a record? (a) GET (b) POST (c) HEAD (d) OPTIONS</summary>
+<div class="answer"><p><b>Answer: (b) POST</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q12</span>SQL injection is best prevented by: (a) a firewall (b) parameterised queries (c) HTTPS (d) longer passwords</summary>
+<div class="answer"><p><b>Answer: (b) parameterised queries</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q13</span>Which is the fastest memory? (a) cache (b) RAM (c) registers (d) SSD</summary>
+<div class="answer"><p><b>Answer: (c) registers</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q14</span>Which is a pre-emptive scheduling algorithm? (a) FCFS (b) non-pre-emptive SJF (c) Round Robin (d) none</summary>
+<div class="answer"><p><b>Answer: (c) Round Robin</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q15</span>A foreign key is used to: (a) speed up queries (b) link two tables (c) encrypt data (d) store NULLs only</summary>
+<div class="answer"><p><b>Answer: (b) link two tables</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q16</span>Which OSI layer converts data into frames? (a) physical (b) data link (c) network (d) transport</summary>
+<div class="answer"><p><b>Answer: (b) data link</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q17</span>Which IT Act section covers online cheating by personation? (a) 66B (b) 66C (c) 66D (d) 67</summary>
+<div class="answer"><p><b>Answer: (c) 66D</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q18</span>Which data structure gives O(1) average-time lookup by key? (a) array (sorted) (b) linked list (c) hash table (d) BST</summary>
+<div class="answer"><p><b>Answer: (c) hash table</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q19</span>Which RAID level uses mirroring only? (a) RAID 0 (b) RAID 1 (c) RAID 5 (d) RAID 6</summary>
+<div class="answer"><p><b>Answer: (b) RAID 1</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q20</span>How many usable hosts are in a /30 network, and what is it often used for? (a) 4, LANs (b) 2, point-to-point links (c) 6, small offices (d) 0, broadcast</summary>
+<div class="answer"><p><b>Answer: (b) 2, point-to-point links</b></p><p>2<sup>2</sup> − 2 = 2: exactly one address for each end of a link between two routers.</p></div></details>
+<div class="note"><b>Score guide:</b> 16+ you're exam-ready on basics, move to previous-year papers. 11–15: revise the sections you missed. Below 11: go back through Parts 2–4 before mocks.</div>
+</section>
+
+<section id="road">
+<h3>60-Day Study Plan</h3>
+<ol>
+<li><b>Days 1–10 · DBMS and SQL</b> — sections 3–5. Write queries in any free online SQL editor. DBMS gives the most marks, so start here.</li>
+<li><b>Days 11–20 · Networking</b> — sections 6–8. Make flashcards for ports and OSI layers. Do 20 subnetting questions until they take under a minute each.</li>
+<li><b>Days 21–27 · Operating systems</b> — section 9 plus the <a href="operating-systems.html">full OS notes</a>. Practise scheduling numericals on paper.</li>
+<li><b>Days 28–33 · Security</b> — section 16, then 18. Banks ask a lot here, and it's quick to learn.</li>
+<li><b>Days 34–40 · Data structures and software engineering</b> — sections 10–11. Learn the complexity table cold.</li>
+<li><b>Days 41–45 · Programming</b> — section 12. Solve 30 "what is the output" questions in C and Java.</li>
+<li><b>Days 46–50 · The rest</b> — sections 13, 14, 15, 17. One pass, focus on one-liners.</li>
+<li><b>Days 51–57 · Mocks</b> — one full Professional Knowledge mock a day under time (Mains: 50 questions in 40 minutes). Log every wrong answer in a notebook.</li>
+<li><b>Days 58–60 · Final revision</b> — full forms (section 19), port table, your mistake notebook. No new topics.</li>
+</ol>
+<div class="note"><b>Don't forget the other papers.</b> IBPS SO and most PSU tests also have reasoning, English and sometimes quant with sectional cut-offs. Use the <a href="aptitude-reasoning.html">Reasoning</a>, <a href="aptitude-verbal.html">Verbal</a> and <a href="aptitude-quant.html">Quant</a> notes alongside this plan, about 1 hour a day.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>
