@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe TPC — Web Basics</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>The Page</h2>
+  <nav>
+    <a href="#s1">1 · How the Web Works</a>
+    <a href="#s2">2 · HTML for Tracking</a>
+    <a href="#s3">3 · CSS Selectors</a>
+    <a href="#s4">4 · JavaScript Essentials</a>
+    <a href="#s5">5 · The DOM &amp; Events</a>
+    <a href="#s6">6 · Script Loading &amp; Page Timeline</a>
+    <a href="#s7">7 · jQuery, AngularJS &amp; SPAs</a>
+  </nav>
+
+  <h2>The Browser &amp; Network</h2>
+  <nav>
+    <a href="#s8">8 · Browser DevTools</a>
+    <a href="#s9">9 · HTTP in Depth</a>
+    <a href="#s10">10 · Cookies &amp; Storage</a>
+  </nav>
+
+  <h2>Servers &amp; Data</h2>
+  <nav>
+    <a href="#s11">11 · Web Services &amp; APIs</a>
+    <a href="#s12">12 · PHP &amp; Perl</a>
+    <a href="#s13">13 · Mobile &amp; Video</a>
+    <a href="#s14">14 · SQL for Analytics</a>
+  </nav>
+
+  <h2>Practice</h2>
+  <nav>
+    <a href="#s15">15 · Interview Questions</a>
+    <a href="#s16">16 · One-Screen Revision</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">Web Basics</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe TPC — Web Basics</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">The web knowledge the job description asks for — HTML, JavaScript, jQuery, AngularJS, Web 2.0, web services, SOAP, REST, PHP, Perl, SQL, mobile and video — explained from the angle of a support consultant who debugs tracking on customer websites. You already know most of this as a developer; this page shows how the interview asks it. Each section ends with quick checks, and <a href="#s15">section 15</a> has the interview questions. Back to the <a href="adobe-tpc.html">main prep page</a>.</p>
+
+<div class="lc-box key"><span class="lc-label">How this topic is asked</span><p>Not "write a sorting algorithm". Instead: "How does a page send data to Adobe?", "Why would a tag not fire?", "What does a 403 mean?", "How do you read this network request?" Always answer with <b>the concept, an example, and why it matters for a customer</b>.</p></div>
+
+<!-- ================= THE PAGE ================= -->
+<div class="part">Part 1 — The Page</div>
+
+<section id="s1">
+<h3>1. How the Web Works</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>When someone opens a website, their browser asks a server for files, receives them, and builds the page. While the page loads, tracking scripts run and send small messages ("this page was viewed") to analytics servers like Adobe's.</p>
+<p class="analogy">Ordering food: you look up the restaurant's address (DNS), call them (connection), place your order (HTTP request), and the food arrives (response). The analytics hit is a separate note the restaurant sends to head office saying "one more order served".</p></div>
+
+<h4>What happens when you type a URL</h4>
+<ol>
+<li><b>DNS lookup</b>: the domain (<code>shop.com</code>) is turned into an IP address.</li>
+<li><b>Connection</b>: a TCP connection opens, then a <b>TLS handshake</b> for HTTPS (encryption).</li>
+<li><b>HTTP request</b>: the browser asks for the page (<code>GET /</code>).</li>
+<li><b>Response</b>: the server sends HTML with a status code (200 OK).</li>
+<li><b>Parsing</b>: the browser reads the HTML top to bottom and requests CSS, JavaScript and images.</li>
+<li><b>Scripts run</b>: including the tag manager, which loads tracking libraries.</li>
+<li><b>Render</b>: the page appears; images and late scripts keep loading.</li>
+<li><b>Tracking hits</b>: requests go to analytics servers (e.g. <code>/b/ss/</code> for Adobe Analytics) with page details and the visitor ID.</li>
+</ol>
+
+<h4>Parts of a URL</h4>
+<pre><code>https://www.shop.com:443/products/shoes?cid=email_nov&amp;size=7#reviews
+└─┬─┘   └─────┬────┘ └┬┘ └──────┬─────┘ └─────────┬─────────┘ └──┬──┘
+scheme      host     port     path          query string       fragment</code></pre>
+<ul>
+<li><b>Query string</b> (<code>?cid=email_nov</code>): key-value pairs. Campaign tracking codes live here, so a redirect that drops the query string loses campaign data.</li>
+<li><b>Fragment</b> (<code>#reviews</code>): stays in the browser and is never sent to the server. Some older SPAs route with fragments.</li>
+<li><b>Subdomain</b>: <code>www</code>, <code>shop</code>, <code>metrics</code> are subdomains of <code>shop.com</code>. Cookie sharing depends on this.</li>
+</ul>
+
+<h4>Web 2.0</h4>
+<p>"Web 1.0" was static pages you only read. <b>Web 2.0</b> is the interactive web: pages update without reloading (AJAX), users create content (comments, reviews, social media), and sites share data through APIs and widgets. Most tracking challenges come from Web 2.0 features, because a lot happens without a new page load.</p>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which part of a URL is never sent to the server?</summary>
+<div class="answer"><p>The fragment, after <code>#</code>. It stays in the browser. That's why fragment-based SPA routes need JavaScript to track page changes.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>A campaign link redirects through a short URL and campaign data goes missing. Why?</summary>
+<div class="answer"><p>The redirect probably dropped the query string, so <code>?cid=...</code> never reached the landing page where tracking reads it. I'd follow the redirect chain in the Network tab and check each URL.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What is Web 2.0, and why does it make tracking harder?</summary>
+<div class="answer"><p>It's the interactive web: AJAX updates, user content, APIs. Many actions happen without a page load, so page-load tracking misses them. You need event tracking for clicks, forms, and virtual page views.</p></div></details>
+</section>
+
+<section id="s2">
+<h3>2. HTML for Tracking</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>HTML is the page's structure. As a support consultant, you read it to answer three questions: <b>Is the tag manager code on the page? Where is it placed? Do the elements a click rule targets still exist?</b></p></div>
+
+<h4>The parts that matter</h4>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Running Shoes | Shop&lt;/title&gt;
+  &lt;script&gt;
+    window.adobeDataLayer = window.adobeDataLayer || [];          // data layer first
+  &lt;/script&gt;
+  &lt;script src="https://assets.adobedtm.com/.../launch-abc.min.js" async&gt;&lt;/script&gt;  // tag manager
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button id="addToCart" class="btn btn-primary" data-sku="SKU123"&gt;Add to cart&lt;/button&gt;
+  &lt;form id="signup" action="/subscribe" method="post"&gt;...&lt;/form&gt;
+  &lt;a href="/brochure.pdf"&gt;Download brochure&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Element / attribute</th><th>Why a support consultant cares</th></tr>
+<tr><td><code>&lt;head&gt;</code></td><td>Where the tag manager embed code should be, so tracking starts early</td></tr>
+<tr><td><code>&lt;script src&gt;</code></td><td>Which libraries load, from where, and whether async</td></tr>
+<tr><td><code>&lt;title&gt;</code></td><td>Often used as a fallback page name; changes when the page title changes</td></tr>
+<tr><td><code>id</code></td><td>Unique name of an element; click rules often target it (<code>#addToCart</code>)</td></tr>
+<tr><td><code>class</code></td><td>Shared style name; click rules can target it, but classes change in redesigns</td></tr>
+<tr><td><code>data-*</code> attributes</td><td>Custom data on an element (<code>data-sku="SKU123"</code>), a reliable thing for tracking to read</td></tr>
+<tr><td><code>&lt;a href&gt;</code></td><td>Links: exit links (other domains) and downloads (.pdf) are tracked as special link types</td></tr>
+<tr><td><code>&lt;form&gt;</code></td><td>Form submits are a common conversion event</td></tr>
+<tr><td><code>&lt;iframe&gt;</code></td><td>A page inside a page (payment widget, video). Tags on the parent page can't see clicks inside it</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Classic issue</span><p>"Our button click tracking stopped after the redesign." The rule targeted a class like <code>.btn-buy</code>, and the redesign renamed it. Best practice: target stable <code>id</code> or <code>data-*</code> attributes, or have developers push a data layer event on click.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Why should the tag manager embed code be in the head?</summary>
+<div class="answer"><p>So it loads early and can track the page view before the visitor leaves, and so tools like Target can change content before the page shows.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A payment form inside an iframe isn't being tracked. Why?</summary>
+<div class="answer"><p>The iframe is a separate document, often from another domain, so the parent page's tags can't see events inside it. Options: the payment provider's own tracking, a message from the iframe to the parent (<code>postMessage</code>), or tracking the confirmation page after payment.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why are data-* attributes good for tracking?</summary>
+<div class="answer"><p>They're meant for data, not styling, so designers don't rename them in a redesign. Tracking can read values like product ID straight from the element.</p></div></details>
+</section>
+
+<section id="s3">
+<h3>3. CSS Selectors</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A selector is an address for elements on a page. Tag managers use selectors to say "fire this rule when <i>this</i> element is clicked". If the selector is wrong, the rule never fires.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Selector</th><th>Matches</th></tr>
+<tr><td><code>#addToCart</code></td><td>The element with id="addToCart"</td></tr>
+<tr><td><code>.btn</code></td><td>Every element with class "btn"</td></tr>
+<tr><td><code>button</code></td><td>Every button element</td></tr>
+<tr><td><code>a[href$=".pdf"]</code></td><td>Links whose href ends with .pdf (downloads)</td></tr>
+<tr><td><code>a[href^="http"]</code></td><td>Links whose href starts with http</td></tr>
+<tr><td><code>[data-track="buy"]</code></td><td>Elements with that data attribute value</td></tr>
+<tr><td><code>.nav a</code></td><td>Links anywhere inside .nav (descendant)</td></tr>
+<tr><td><code>.nav &gt; a</code></td><td>Links directly inside .nav (child only)</td></tr>
+</table></div>
+<p><b>Test a selector in the console</b> before using it in a rule:</p>
+<pre><code>document.querySelectorAll('a[href$=".pdf"]').length   // how many elements match?
+document.querySelector('#addToCart')                  // null means nothing matches</code></pre>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Write a selector for all PDF download links.</summary>
+<div class="answer"><p><code>a[href$=".pdf"]</code>: links whose href ends with ".pdf".</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How do you check a click rule's selector actually matches the button?</summary>
+<div class="answer"><p>Run <code>document.querySelectorAll('selector')</code> in the console on that page. If it returns nothing, the selector is wrong or the element loads later (then the rule needs to handle dynamically added elements).</p></div></details>
+</section>
+
+<section id="s4">
+<h3>4. JavaScript Essentials</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>All web tracking is JavaScript. You need to read customer code confidently: variables, objects, functions, events, and how errors stop code. Deep framework knowledge isn't needed.</p></div>
+
+<h4>The basics you'll read every day</h4>
+<pre><code>// Variables
+const rsid = "shopprod";          // can't be reassigned
+let pageName = "home";            // can change
+var old = "avoid";                // older, function-scoped
+
+// Types: string, number, boolean, null, undefined, object, array
+typeof "x"          // "string"
+typeof undefined    // "undefined"
+typeof null         // "object"  (a famous quirk)
+
+// Objects and arrays — the shape of a data layer
+const digitalData = {
+  page: { name: "product:shoes", type: "product" },
+  products: [{ id: "SKU123", price: 2499 }]
+};
+digitalData.page.name             // "product:shoes"
+digitalData.products[0].price     // 2499
+digitalData.user?.id              // undefined, no error (optional chaining)
+
+// Functions
+function trackClick(name) { console.log("clicked", name); }
+const add = (a, b) =&gt; a + b;
+
+// Comparison
+"5" == 5     // true  (converts types)
+"5" === 5    // false (strict, use this)
+
+// JSON: text format for data
+JSON.stringify({ a: 1 })   // '{"a":1}'
+JSON.parse('{"a":1}').a    // 1</code></pre>
+
+<h4>Errors — why one broken line can kill tracking</h4>
+<pre><code>digitalData.user.id;   // TypeError: Cannot read properties of undefined
+                       // everything after this line in the same script stops
+
+try {
+  s.eVar1 = digitalData.user.id;
+} catch (e) {
+  console.error("data layer missing user", e);   // tracking continues
+}</code></pre>
+<p>In support, the first thing to check on a broken page is the <b>Console</b> for red errors, especially ones from custom code inside tag manager rules.</p>
+
+<h4>Asynchronous code</h4>
+<ul>
+<li>JavaScript runs one thing at a time but doesn't wait for slow work (network calls). It continues and handles the result later.</li>
+<li><b>Callbacks</b>, <b>Promises</b> and <b>async/await</b> are three ways to handle "do this when the data arrives".</li>
+<li>Tracking timing bugs come from this: a rule runs before the data layer is filled by an async call, so values are empty.</li>
+</ul>
+<pre><code>// fetch returns a Promise
+fetch("/api/user")
+  .then(res =&gt; res.json())
+  .then(user =&gt; adobeDataLayer.push({ event: "userLoaded", user }));
+
+// same with async/await
+async function loadUser() {
+  const res = await fetch("/api/user");
+  const user = await res.json();
+}</code></pre>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What does <code>typeof null</code> return?</summary>
+<div class="answer"><p><code>"object"</code>. It's a long-standing JavaScript quirk.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A rule sets <code>s.eVar2 = digitalData.user.id</code> and the whole rule stops working for logged-out users. Why?</summary>
+<div class="answer"><p>For logged-out users, <code>digitalData.user</code> is undefined, so reading <code>.id</code> throws a TypeError and the rest of the code stops. Fix with optional chaining (<code>digitalData.user?.id</code>), a check, or try/catch, or use a data element with a default value.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Values in the analytics hit are empty, but the data layer has them when you check later. Why?</summary>
+<div class="answer"><p>A timing problem: the rule fired before the data layer was filled (often by an async API call). Fix by firing the rule on a data layer event pushed after the data arrives, instead of on page load.</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. The DOM &amp; Events</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The <b>DOM</b> is the browser's live model of the page, a tree of elements JavaScript can read and change. <b>Events</b> are things that happen: clicks, form submits, page loaded. Tag managers listen for these events to know when to send data.</p></div>
+
+<pre><code>// Find elements
+document.getElementById("addToCart");
+document.querySelector(".price");          // first match
+document.querySelectorAll("a");            // all matches
+
+// Read and change
+el.textContent;           // text inside
+el.getAttribute("href");
+el.dataset.sku;           // reads data-sku
+
+// Listen for events
+el.addEventListener("click", function (e) {
+  console.log("clicked", e.target);
+});</code></pre>
+
+<h4>Bubbling and delegation</h4>
+<p>A click on a button also "bubbles up" to its parents, all the way to <code>document</code>. Tag managers usually listen once at the document level and check what was clicked. This is called <b>event delegation</b>, and it's why click rules also work for buttons added to the page later.</p>
+<div class="lc-box trap"><span class="lc-label">Common issue</span><p>If the site's own code calls <code>e.stopPropagation()</code> on a click, the event doesn't bubble up, and the tag manager never hears it. The click rule silently stops working on that element.</p></div>
+
+<h4>Common events for tracking</h4>
+<div class="table-wrap"><table>
+<tr><th>Event</th><th>Fires when</th><th>Tracking use</th></tr>
+<tr><td><code>click</code></td><td>Element clicked</td><td>Buttons, links, downloads</td></tr>
+<tr><td><code>submit</code></td><td>Form submitted</td><td>Sign-ups, leads</td></tr>
+<tr><td><code>change</code></td><td>Input value changed</td><td>Filters, dropdown choices</td></tr>
+<tr><td><code>DOMContentLoaded</code></td><td>HTML parsed</td><td>"DOM Ready" rules</td></tr>
+<tr><td><code>load</code></td><td>Everything loaded</td><td>"Window Loaded" rules</td></tr>
+<tr><td><code>popstate</code> / history change</td><td>URL changes without reload</td><td>SPA virtual page views</td></tr>
+<tr><td><code>visibilitychange</code> / <code>pagehide</code></td><td>Tab hidden or page closing</td><td>Sending last data before leaving</td></tr>
+</table></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What is event bubbling?</summary>
+<div class="answer"><p>An event on an element also fires on its parent elements, up to the document. Tag managers use this to listen in one place for clicks anywhere.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A click rule works on every button except one. The selector matches it. What could it be?</summary>
+<div class="answer"><p>The site's code on that button may call <code>stopPropagation()</code>, so the click never reaches the document-level listener. Or the button navigates away so fast the hit doesn't finish sending. Or it's inside an iframe. I'd check the button's event listeners in the Elements panel and watch the Network tab with "Preserve log".</p></div></details>
+</section>
+
+<section id="s6">
+<h3>6. Script Loading &amp; Page Timeline</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>When</b> a script runs decides <b>what it can see</b>. Run too early and the data isn't there yet; run too late and the visitor has already left, or seen the wrong content. Many tracking bugs are timing bugs.</p></div>
+
+<h4>Three ways to load a script</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>Normal (sync)</th><th>async</th><th>defer</th></tr>
+<tr><td>Blocks HTML parsing?</td><td>Yes, until downloaded and run</td><td>Only while running</td><td>No</td></tr>
+<tr><td>Runs when</td><td>Immediately, in place</td><td>As soon as downloaded</td><td>After HTML parsed, before DOMContentLoaded</td></tr>
+<tr><td>Order kept?</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>Tracking use</td><td>Libraries that must run first (Target, to avoid flicker)</td><td>Most tag manager and analytics loading</td><td>Scripts that need the full DOM</td></tr>
+</table></div>
+
+<h4>The page timeline</h4>
+<pre><code>1. HTML starts parsing
+2. &lt;head&gt; scripts run           → "Library Loaded" (Adobe Tags: page top)
+3. HTML finishes parsing         → DOMContentLoaded ("DOM Ready")
+4. Images, iframes finish        → load ("Window Loaded")
+5. User interacts                → click, submit, scroll…
+6. SPA route changes             → history change (no new page load)
+7. User leaves                   → pagehide / visibilitychange</code></pre>
+<p><b>Rule of thumb</b>: fire the page view as early as the data needed is available. If the data layer is filled at the top of the page, page top or DOM Ready is fine. If it's filled by an API call, wait for a data layer event.</p>
+<p><b>Performance</b>: tracking scripts add weight to the page. Loading them asynchronously keeps the page fast. This connects to your resume: you improved load performance by 94% with lazy loading and code splitting, and the same thinking applies to tags.</p>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>async vs defer in one line each?</summary>
+<div class="answer"><p>async runs as soon as it downloads, in any order. defer runs after the HTML is parsed, in order.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why might Adobe Target be loaded synchronously while analytics loads async?</summary>
+<div class="answer"><p>Target changes visible content, so it must run before the page paints, or the visitor sees flicker. Analytics only sends data, so it can load in the background without slowing the page.</p></div></details>
+</section>
+
+<section id="s7">
+<h3>7. jQuery, AngularJS &amp; SPAs</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Customer websites are built with many tools. You don't need to be an expert in each; you need to recognise them and know how they affect tracking, especially <b>single-page apps</b>.</p></div>
+
+<h4>jQuery</h4>
+<pre><code>$('#addToCart').on('click', function () { ... });   // click handler
+$('.price').text();                                 // read text
+$(document).ready(function () { ... });             // DOM ready
+$.ajax({ url: '/api/cart', method: 'POST' });        // AJAX call
+$(document).on('click', '.btn', fn);                 // delegated event</code></pre>
+<p>Very common on older enterprise sites. If you see <code>$</code> or <code>jQuery</code> in customer code, it's jQuery.</p>
+
+<h4>AngularJS vs Angular vs React</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>AngularJS (1.x)</th><th>Angular (2+)</th><th>React</th></tr>
+<tr><td>By</td><td>Google</td><td>Google (full rewrite)</td><td>Meta</td></tr>
+<tr><td>Language</td><td>JavaScript</td><td>TypeScript</td><td>JavaScript / TypeScript (JSX)</td></tr>
+<tr><td>Recognise by</td><td><code>ng-app</code>, <code>ng-model</code>, <code>ng-click</code> attributes</td><td><code>&lt;app-root&gt;</code>, components</td><td><code>id="root"</code>, <code>__next</code> (Next.js)</td></tr>
+<tr><td>Status</td><td>End of support, still on old sites</td><td>Active</td><td>Active</td></tr>
+</table></div>
+
+<h4>Single-page apps (SPAs) — the big tracking issue</h4>
+<ul>
+<li>An SPA loads once; later "pages" are views swapped by JavaScript while the URL changes through the History API.</li>
+<li><b>Problem 1</b>: page-load rules fire only once, so later pages aren't tracked.</li>
+<li><b>Problem 2</b>: variables from the previous view stay set and leak into the next hit.</li>
+<li><b>Problem 3</b>: the view may render before its data arrives, so the hit has empty values.</li>
+<li><b>Fix</b>: the app pushes a data layer event after each view's data is ready (<code>adobeDataLayer.push({event: "pageView", page: {...}})</code>); a rule listens for it, clears old variables (<code>s.clearVars()</code>), sets new ones, and sends a page view. History Change triggers work as a simpler fallback.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>How do you recognise an AngularJS site?</summary>
+<div class="answer"><p>Attributes like <code>ng-app</code>, <code>ng-model</code>, and <code>ng-click</code> in the HTML.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>In an SPA, the second page's hit shows the first page's product. Why?</summary>
+<div class="answer"><p>Variables weren't cleared between virtual page views, so old values carried over. Clear them (<code>s.clearVars()</code>) before setting the new page's values.</p></div></details>
+</section>
+
+<!-- ================= BROWSER & NETWORK ================= -->
+<div class="part">Part 2 — The Browser &amp; Network</div>
+
+<section id="s8">
+<h3>8. Browser DevTools</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>DevTools (F12) is your main support tool. It shows what the page loaded, what errors happened, what data was sent, and what cookies exist. Interviewers love "how would you check that?" questions; the answer is usually a DevTools tab.</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Tab</th><th>What you do there</th></tr>
+<tr><td><b>Elements</b></td><td>Read the live HTML; check the tag manager script is in the head; inspect a button's id, classes, and event listeners</td></tr>
+<tr><td><b>Console</b></td><td>See JavaScript errors; run commands like <code>_satellite.buildInfo</code>, <code>window.adobeDataLayer</code>, <code>document.cookie</code></td></tr>
+<tr><td><b>Network</b></td><td>See every request: URL, status, headers, payload, timing. The heart of tracking debugging</td></tr>
+<tr><td><b>Application</b></td><td>Cookies, localStorage, sessionStorage; delete them to test as a new visitor</td></tr>
+<tr><td><b>Sources</b></td><td>Read loaded JavaScript files; set breakpoints</td></tr>
+<tr><td><b>Performance / Lighthouse</b></td><td>Page speed analysis</td></tr>
+</table></div>
+
+<h4>Network tab tricks you should mention</h4>
+<ul>
+<li><b>Filter box</b>: type <code>b/ss</code>, <code>interact</code>, <code>delivery</code> or <code>demdex</code> to show only Adobe calls.</li>
+<li><b>Preserve log</b>: keeps requests when the page navigates, essential for tracking clicks that leave the page.</li>
+<li><b>Disable cache</b>: forces fresh files, useful after a Tags publish.</li>
+<li><b>Payload tab</b>: the data sent (query string parameters or JSON body). <b>Headers tab</b>: URL, status, cookies sent.</li>
+<li><b>Status column</b>: red or "(blocked)" means the request failed or an ad blocker stopped it.</li>
+<li><b>Throttling</b>: simulate a slow network to reproduce timing bugs.</li>
+<li><b>Copy as cURL</b>: copy a request to re-run it in a terminal or import into Postman.</li>
+<li><b>Save all as HAR</b>: export the full recording to share or analyse.</li>
+</ul>
+
+<h4>Testing like a support engineer</h4>
+<ol>
+<li>Open an <b>incognito window</b> (clean cookies, no extensions) to test as a new visitor.</li>
+<li>Turn on Preserve log, open the Network tab, filter for the vendor.</li>
+<li>Reproduce the customer's steps exactly.</li>
+<li>Check each request's status and payload; screenshot evidence for the case.</li>
+<li>Repeat in another browser (Safari or Firefox) if the issue may be browser-specific.</li>
+</ol>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Why turn on "Preserve log" when testing link tracking?</summary>
+<div class="answer"><p>Clicking a link loads a new page, which clears the Network tab. Preserve log keeps the old requests so you can see whether the click's tracking call went out.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why test in incognito?</summary>
+<div class="answer"><p>No existing cookies or extensions, so you see what a brand-new visitor experiences, without ad blockers or old cookie values interfering.</p></div></details>
+</section>
+
+<section id="s9">
+<h3>9. HTTP in Depth</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>HTTP is the language browsers and servers use to talk. Every analytics hit and every API call is an HTTP request with a method, a URL, headers, sometimes a body, and a response with a status code. Reading these tells you what really happened.</p></div>
+
+<h4>Anatomy of a request and response</h4>
+<pre><code>POST /ee/v1/interact?configId=abc123 HTTP/1.1      ← method, path, query
+Host: edge.adobedc.net                             ← headers
+Content-Type: application/json
+Cookie: AMCV_...=...
+User-Agent: Mozilla/5.0 (Macintosh...) Chrome/...
+
+{ "events": [ { "xdm": { "eventType": "web.webpagedetails.pageViews" } } ] }   ← body
+
+HTTP/1.1 200 OK                                    ← status
+Content-Type: application/json
+Set-Cookie: kndctr_...=...; Secure; SameSite=None   ← server sets a cookie</code></pre>
+
+<h4>Methods</h4>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Purpose</th><th>Idempotent?</th></tr>
+<tr><td>GET</td><td>Read. Data goes in the URL</td><td>Yes</td></tr>
+<tr><td>POST</td><td>Create or send data in the body</td><td>No</td></tr>
+<tr><td>PUT</td><td>Replace a resource</td><td>Yes</td></tr>
+<tr><td>PATCH</td><td>Partly update</td><td>Not guaranteed</td></tr>
+<tr><td>DELETE</td><td>Remove</td><td>Yes</td></tr>
+<tr><td>OPTIONS</td><td>Pre-flight check for CORS</td><td>Yes</td></tr>
+</table></div>
+
+<h4>Status codes, the support way</h4>
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Meaning</th><th>What you'd do</th></tr>
+<tr><td>200 / 204</td><td>Success / success with no body</td><td>Collection worked. Look at values, settings, or processing next</td></tr>
+<tr><td>301 / 302 / 307</td><td>Redirect</td><td>Check the query string survives the redirect</td></tr>
+<tr><td>304</td><td>Not modified, use cache</td><td>Normal; disable cache to force a fresh Tags file</td></tr>
+<tr><td>400</td><td>Bad request</td><td>Payload or parameters wrong; compare with docs</td></tr>
+<tr><td>401</td><td>Not authenticated</td><td>Token missing or expired; generate a new one</td></tr>
+<tr><td>403</td><td>Forbidden</td><td>Credentials fine, permission missing; check product profile or role</td></tr>
+<tr><td>404</td><td>Not found</td><td>Wrong URL; library or file not published</td></tr>
+<tr><td>408 / 504</td><td>Timeout</td><td>Slow network or server; retry, check status page</td></tr>
+<tr><td>429</td><td>Too many requests</td><td>Rate limited; slow down, retry with backoff</td></tr>
+<tr><td>500 / 502 / 503</td><td>Server-side error</td><td>Retry; if it continues or affects many, escalate</td></tr>
+</table></div>
+
+<h4>Headers worth knowing</h4>
+<ul>
+<li><b>Content-Type</b>: format of the body (<code>application/json</code>, <code>text/xml</code>).</li>
+<li><b>Authorization</b>: credentials, usually <code>Bearer &lt;token&gt;</code>.</li>
+<li><b>Cookie / Set-Cookie</b>: cookies sent by the browser / set by the server.</li>
+<li><b>User-Agent</b>: browser and device; used for browser reports and bot detection.</li>
+<li><b>Referer</b> (spelt that way): the previous page; used for referrer and channel reports.</li>
+<li><b>Cache-Control</b>: how long files may be cached.</li>
+<li><b>Access-Control-Allow-Origin</b>: CORS permission from the server.</li>
+</ul>
+
+<h4>URL encoding</h4>
+<p>Special characters in URLs are encoded: space → <code>%20</code>, <code>&amp;</code> → <code>%26</code>, <code>:</code> → <code>%3A</code>. Analytics hits are full of these. Decode with <code>decodeURIComponent("home%3Ashoes")</code> → <code>"home:shoes"</code>, or read the Payload tab, which decodes for you.</p>
+
+<h4>HTTPS, CORS, CDN</h4>
+<ul>
+<li><b>HTTPS</b>: HTTP encrypted with TLS. A certificate proves the server's identity. An <b>expired certificate</b> on a tracking domain blocks every hit.</li>
+<li><b>CORS</b>: browsers block a page from reading another domain's response unless that server allows it. A CORS error is a server configuration issue.</li>
+<li><b>CDN</b>: servers worldwide caching files near users. Adobe Tags libraries are on a CDN, so a new publish can take a few minutes to appear everywhere.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>401 vs 403?</summary>
+<div class="answer"><p>401: the server doesn't know who you are (missing or expired credentials). 403: it knows who you are, but you aren't allowed (permissions).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A customer's analytics hits all fail after a certain date, and the console shows certificate errors. What happened?</summary>
+<div class="answer"><p>The SSL/TLS certificate on their first-party tracking domain (CNAME, like <code>metrics.shop.com</code>) likely expired, so browsers refuse the connection. It needs to be renewed. This would be a P1, because all data collection stops.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which header tells analytics the previous page, and why might it be empty?</summary>
+<div class="answer"><p>The Referer header. It can be empty for direct visits, links from apps or emails, or when the referring site's referrer policy hides it. That's why campaign tracking codes are more reliable than referrers.</p></div></details>
+</section>
+
+<section id="s10">
+<h3>10. Cookies &amp; Storage</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A cookie is how analytics remembers a visitor between pages and visits. Lose the cookie, lose the visitor. Most "unique visitors are wrong" problems are cookie problems.</p>
+<p class="analogy">A cookie is a cloakroom token. The website hands it to you on the first visit; every time you come back you show it, and they know it's you. Lose the token, and you're a stranger again.</p></div>
+
+<h4>Cookie attributes</h4>
+<pre><code>Set-Cookie: AMCV_ABC@AdobeOrg=...; Domain=.shop.com; Path=/; Expires=Wed, 03 Nov 2027 10:00:00 GMT; Secure; SameSite=Lax</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Attribute</th><th>Meaning</th><th>Tracking impact</th></tr>
+<tr><td>Domain</td><td>Which domains get the cookie. <code>.shop.com</code> covers all subdomains</td><td>Set on the wrong domain = visitor looks new on each subdomain</td></tr>
+<tr><td>Path</td><td>Which paths get it</td><td>Usually <code>/</code></td></tr>
+<tr><td>Expires / Max-Age</td><td>When it's deleted</td><td>Session cookie if missing (deleted when browser closes)</td></tr>
+<tr><td>Secure</td><td>Only sent over HTTPS</td><td>Required with SameSite=None</td></tr>
+<tr><td>HttpOnly</td><td>JavaScript can't read it</td><td>Server-only cookies; safer, but tags can't read them</td></tr>
+<tr><td>SameSite</td><td>Strict / Lax / None: whether it's sent on cross-site requests</td><td>Third-party style use needs <code>None; Secure</code></td></tr>
+</table></div>
+
+<h4>First-party vs third-party</h4>
+<ul>
+<li><b>First-party</b>: set by the domain in the address bar. Reliable; what modern analytics uses.</li>
+<li><b>Third-party</b>: set by a different domain inside the page (ads, old tracking). Safari and Firefox block them by default; Chrome restricts them with user choice.</li>
+<li>Adobe's <b>ECID</b> lives in the first-party <code>AMCV_&lt;orgID&gt;@AdobeOrg</code> cookie. Older setups used <code>s_vi</code> (set from Adobe's domain), with <code>s_fid</code> as a fallback ID.</li>
+</ul>
+
+<h4>Browser privacy: ITP and consent</h4>
+<ul>
+<li><b>Safari ITP</b> limits cookies set by JavaScript to <b>7 days</b> (shorter in some cases). Returning Safari users after a week look new. Server-set first-party cookies, often via a <b>CNAME</b> tracking domain, are more durable.</li>
+<li><b>Consent management</b> (e.g. OneTrust): under GDPR and similar laws, tags may only fire after the visitor accepts. Effect: fewer hits from visitors who decline, and a sudden drop if banner settings change.</li>
+<li><b>Ad blockers</b>: block requests to known tracking domains, so part of the traffic is never measured.</li>
+</ul>
+
+<h4>Other storage</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>Cookie</th><th>localStorage</th><th>sessionStorage</th></tr>
+<tr><td>Size</td><td>About 4 KB</td><td>About 5 MB</td><td>About 5 MB</td></tr>
+<tr><td>Sent to server?</td><td>Yes, with every request</td><td>No</td><td>No</td></tr>
+<tr><td>Lifetime</td><td>Until it expires</td><td>Until cleared</td><td>Until the tab closes</td></tr>
+<tr><td>Read from JS</td><td><code>document.cookie</code> (unless HttpOnly)</td><td><code>localStorage.getItem()</code></td><td><code>sessionStorage.getItem()</code></td></tr>
+</table></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Why does deleting cookies increase unique visitors?</summary>
+<div class="answer"><p>The visitor ID lives in a cookie. Without it, the next visit gets a new ID, so one person is counted as two visitors.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Visitors look new when moving from www.shop.com to checkout.shop.com. Why?</summary>
+<div class="answer"><p>The ID cookie was set on <code>www.shop.com</code> only instead of the parent <code>.shop.com</code>, so the checkout subdomain can't read it. Set the cookie domain correctly. For entirely different domains, the ID has to be passed across in the URL.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Unique visitors from Safari are much higher than from Chrome. Likely cause?</summary>
+<div class="answer"><p>Safari's ITP caps JavaScript-set cookies at 7 days, so returning Safari visitors after a week get a new ID. Server-set first-party cookies via a CNAME tracking domain help.</p></div></details>
+</section>
+
+<!-- ================= SERVERS & DATA ================= -->
+<div class="part">Part 3 — Servers &amp; Data</div>
+
+<section id="s11">
+<h3>11. Web Services &amp; APIs</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A web service is a program other programs can call over HTTP. Adobe customers use them to <b>insert</b> data into Adobe (from servers, kiosks, offline systems) and to <b>pull reports out</b> into their own dashboards. The JD names both: "data insertion and reporting APIs, SOAP, REST".</p></div>
+
+<h4>REST vs SOAP</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>REST</th><th>SOAP</th></tr>
+<tr><td>Type</td><td>Architectural style</td><td>Protocol with strict rules</td></tr>
+<tr><td>Format</td><td>JSON usually (XML possible)</td><td>XML only, inside an Envelope</td></tr>
+<tr><td>Contract</td><td>Docs / OpenAPI</td><td>WSDL file</td></tr>
+<tr><td>Transport</td><td>HTTP verbs on resource URLs</td><td>Usually POST to one endpoint</td></tr>
+<tr><td>State</td><td>Stateless</td><td>Can be stateful</td></tr>
+<tr><td>Errors</td><td>HTTP status codes</td><td>A <code>&lt;Fault&gt;</code> element in the response</td></tr>
+<tr><td>Security</td><td>HTTPS + OAuth tokens</td><td>WS-Security standard built in</td></tr>
+</table></div>
+<pre><code>// REST request and response
+GET /reports/top-pages?rsid=shopprod&amp;from=2026-11-01
+Authorization: Bearer eyJhbGci...
+→ 200 OK
+{ "rows": [ { "page": "home", "pageViews": 1200 } ] }
+
+&lt;!-- SOAP request --&gt;
+&lt;soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+  &lt;soap:Header&gt;...security...&lt;/soap:Header&gt;
+  &lt;soap:Body&gt;
+    &lt;GetTopPages&gt;&lt;rsid&gt;shopprod&lt;/rsid&gt;&lt;/GetTopPages&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</code></pre>
+
+<h4>JSON vs XML</h4>
+<pre><code>{ "visitor": { "id": "123", "country": "IN" } }
+
+&lt;visitor&gt;&lt;id&gt;123&lt;/id&gt;&lt;country&gt;IN&lt;/country&gt;&lt;/visitor&gt;</code></pre>
+<p>JSON is lighter and native to JavaScript. XML is more verbose but supports attributes, namespaces and strict schemas. Adobe Analytics' Data Insertion API uses XML; the Analytics 2.0 Reporting API uses JSON.</p>
+
+<h4>Authentication</h4>
+<ul>
+<li><b>API key</b>: identifies the calling application.</li>
+<li><b>OAuth 2.0</b>: exchange credentials for a short-lived <b>access token</b>; send it as <code>Authorization: Bearer &lt;token&gt;</code>. When it expires, calls return 401.</li>
+<li><b>Adobe</b>: integrations are created in the Adobe Developer Console. Server-to-server integrations use OAuth Server-to-Server credentials; the older JWT credentials were deprecated.</li>
+</ul>
+
+<h4>Other API words</h4>
+<ul>
+<li><b>Endpoint</b>: the URL of one operation.</li>
+<li><b>Rate limit</b>: maximum calls in a period; 429 when exceeded.</li>
+<li><b>Pagination</b>: big results come in pages (page=1, limit=100).</li>
+<li><b>Idempotency</b>: repeating a call has the same effect as doing it once.</li>
+<li><b>Webhook</b>: the service calls <i>your</i> URL when something happens.</li>
+<li><b>Postman</b>: GUI for building and replaying API calls. <b>cURL</b>: the same from the command line.</li>
+</ul>
+<pre><code>curl -X POST "https://example.com/api/events" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"event":"purchase","value":2499}'</code></pre>
+
+<h4>Debugging an API case — say these steps</h4>
+<ol>
+<li>Get the exact request (endpoint, headers, body) and response, with a timestamp and timezone.</li>
+<li>Reproduce it in Postman.</li>
+<li>Read the status code and error body.</li>
+<li>Compare against the documentation: required fields, formats, IDs.</li>
+<li>Check credentials, token expiry, and permissions.</li>
+<li>If it's still failing and correct, escalate with request, response, timestamp, and request ID.</li>
+</ol>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Where do errors show in REST vs SOAP?</summary>
+<div class="answer"><p>REST uses HTTP status codes (400, 401, 500…) plus an error body. SOAP returns a <code>&lt;Fault&gt;</code> element inside the XML response.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A reporting script returns only 100 rows but the customer expects 2,000. Why?</summary>
+<div class="answer"><p>Pagination or a row limit. The API returns results in pages; the script must request the next pages or raise the limit within what the API allows.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What is a WSDL?</summary>
+<div class="answer"><p>Web Services Description Language: an XML file describing a SOAP service's operations, inputs, and outputs. Tools read it to generate client code.</p></div></details>
+</section>
+
+<section id="s12">
+<h3>12. PHP &amp; Perl</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Both are <b>server-side</b> languages: they run on the web server, not in the visitor's browser. You may see them when a customer prints tracking data from the server or sends data to Adobe through an API. You need to read them, not master them.</p></div>
+
+<h4>PHP</h4>
+<pre><code>&lt;?php
+// Variables start with $
+$pageName = "product:shoes";
+$price    = 2499;
+
+// Print the data layer into the page, server-side
+echo "&lt;script&gt;window.digitalData = " . json_encode([
+  "page"    =&gt; ["name" =&gt; $pageName],
+  "product" =&gt; ["price" =&gt; $price]
+]) . ";&lt;/script&gt;";
+
+// Send data to an API with cURL
+$ch = curl_init("https://example.com/api/events");
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(["event" =&gt; "purchase"]));
+curl_setopt($ch, CURLOPT_HTTPHEADER, ["Content-Type: application/json"]);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$response = curl_exec($ch);
+$status   = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+?&gt;</code></pre>
+<ul>
+<li>Runs on the server before the page reaches the browser. WordPress, Magento, and many older sites are PHP.</li>
+<li><code>json_encode</code> turns a PHP array into JSON. Not escaping values properly is a common cause of broken data layers (a quote in a product name breaks the JavaScript).</li>
+<li>For more: <a href="../notes/php.html">your PHP notes</a>.</li>
+</ul>
+
+<h4>Perl</h4>
+<pre><code>#!/usr/bin/perl
+use strict;
+my $name   = "Adobe";              # scalar
+my @pages  = ("home", "cart");     # array
+my %prices = (shoes =&gt; 2499);      # hash (key-value)
+
+print "Hello $name\n";
+foreach my $p (@pages) { print "$p\n"; }
+
+# Perl's strength: regular expressions on text, e.g. log files
+while (my $line = &lt;STDIN&gt;) {
+  if ($line =~ /status=(\d+)/) { print "Status: $1\n"; }
+}</code></pre>
+<ul>
+<li>Older scripting language known for text processing and regular expressions; used in log analysis, server scripts, and legacy integrations.</li>
+<li>Sigils: <code>$</code> single value, <code>@</code> array, <code>%</code> hash.</li>
+</ul>
+<div class="note"><b>Honest interview line:</b> "I'm comfortable reading PHP and have written basic PHP; I recognise Perl and can follow a script. My strongest languages are JavaScript and SQL, and I pick up syntax quickly."</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Where does PHP run?</summary>
+<div class="answer"><p>On the web server, before the page is sent to the browser. Browser JavaScript runs afterwards, on the visitor's device.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A product named <code>Men's Shoes</code> breaks the data layer on a PHP site. Why?</summary>
+<div class="answer"><p>The apostrophe ends the JavaScript string early, causing a syntax error, so the data layer, and often the tracking after it, fails. Output values with <code>json_encode</code> so they're escaped.</p></div></details>
+</section>
+
+<section id="s13">
+<h3>13. Mobile &amp; Video</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The JD mentions "mobile and video programming solutions". Apps and video players don't run web tags, but the idea is the same: a library sends events to Adobe. You need the basic picture and the debugging tools.</p></div>
+
+<h4>Mobile apps</h4>
+<ul>
+<li>Native apps (iOS in Swift, Android in Kotlin/Java) use an <b>SDK</b>, a library compiled into the app. Adobe's is the <b>Adobe Experience Platform Mobile SDK</b>.</li>
+<li><b>Lifecycle metrics</b> come automatically: launches, installs, upgrades, crashes, session length.</li>
+<li>Screens are tracked as "states" (like page views) and taps as "actions" (like link clicks).</li>
+<li>Apps may send data in <b>batches</b> or when back online, so data can arrive later than web data.</li>
+<li><b>Debugging</b>: Adobe Experience Platform <b>Assurance</b> shows events from a test device in real time. Charles or similar proxies can capture app traffic.</li>
+<li><b>Hybrid apps / webviews</b>: web pages shown inside an app; the visitor ID must be passed from app to web, or one person counts as two visitors.</li>
+</ul>
+
+<h4>Video</h4>
+<ul>
+<li>Video tracking measures starts, plays, pauses, seeks, completes, ads, chapters, and real time spent.</li>
+<li>Adobe's Streaming Media tracking sends regular <b>heartbeat</b> pings during playback, so time watched is accurate even if the viewer closes the tab.</li>
+<li>Common metrics: video starts, completes, completion rate, time spent, ad starts, drop-off points.</li>
+<li>Common issues: player events not wired to tracking, autoplay counted as a start, duplicate starts on replay.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What tool debugs Adobe tracking in a mobile app?</summary>
+<div class="answer"><p>Adobe Experience Platform Assurance (formerly Project Griffon). It shows the app's events live from a connected test device.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why use heartbeats for video instead of one event at the end?</summary>
+<div class="answer"><p>Many viewers never reach the end or close the tab suddenly. Regular pings record how long they actually watched, and where they dropped off.</p></div></details>
+</section>
+
+<section id="s14">
+<h3>14. SQL for Analytics</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Analytics data is rows of hits. SQL questions in this interview are mostly <b>count, group, filter, join</b>. Full explanation with worked examples: <a href="../notes/databases.html#s9">Grouping &amp; Aggregates</a>.</p></div>
+<p>Table: <code>hits(hit_id, visitor_id, visit_id, page, hit_time, revenue, country, order_id)</code></p>
+<pre><code>-- Page views per page
+SELECT page, COUNT(*) AS page_views FROM hits GROUP BY page ORDER BY page_views DESC;
+
+-- Unique visitors per day
+SELECT DATE(hit_time) AS day, COUNT(DISTINCT visitor_id) AS visitors
+FROM hits GROUP BY DATE(hit_time);
+
+-- Pages with more than 1,000 views
+SELECT page, COUNT(*) FROM hits GROUP BY page HAVING COUNT(*) &gt; 1000;
+
+-- Bounced visits (one hit only)
+SELECT COUNT(*) FROM (SELECT visit_id FROM hits GROUP BY visit_id HAVING COUNT(*) = 1) v;
+
+-- Duplicate hits
+SELECT visitor_id, page, hit_time, COUNT(*) FROM hits
+GROUP BY visitor_id, page, hit_time HAVING COUNT(*) &gt; 1;
+
+-- Orders missing from analytics
+SELECT o.order_id FROM orders o
+LEFT JOIN hits h ON h.order_id = o.order_id
+WHERE h.order_id IS NULL;
+
+-- Conversion rate per page variant (A/B)
+SELECT variant,
+       COUNT(DISTINCT visitor_id) AS visitors,
+       COUNT(DISTINCT CASE WHEN converted = 1 THEN visitor_id END) AS converters,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN converted = 1 THEN visitor_id END)
+             / COUNT(DISTINCT visitor_id), 2) AS conversion_rate
+FROM ab_test GROUP BY variant;</code></pre>
+
+<div class="lc-box key"><span class="lc-label">Rules they test</span><p><b>WHERE</b> before grouping, <b>HAVING</b> after. <b>COUNT(*)</b> all rows, <b>COUNT(col)</b> skips NULL, <b>COUNT(DISTINCT)</b> unique values. <b>LEFT JOIN + IS NULL</b> finds what's missing. <b>NULL = NULL</b> is not true. Execution order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.</p></div>
+<p><b>Database management words</b>: primary key, foreign key, index, normalisation, transaction (ACID), backup and restore, GRANT/REVOKE permissions.</p>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which COUNT gives unique visitors?</summary>
+<div class="answer"><p><code>COUNT(DISTINCT visitor_id)</code>, because one visitor has many hits.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why can't you write <code>WHERE COUNT(*) &gt; 10</code>?</summary>
+<div class="answer"><p>WHERE runs before grouping, so counts don't exist yet. Use <code>HAVING COUNT(*) &gt; 10</code> after GROUP BY.</p></div></details>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<div class="part">Part 4 — Practice</div>
+
+<section id="s15">
+<h3>15. Interview Questions</h3>
+<p>Pattern: <b>define → example → why it matters for a customer</b>. More round-by-round questions are on the <a href="adobe-tpc-interview.html">interview questions page</a>.</p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>1. Walk me through what happens when someone opens a web page with Adobe Analytics on it.</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Whether you see the whole chain you'll be debugging.</p>
+<p><b>Say this:</b> "DNS resolves the domain, the browser connects over HTTPS and requests the page. While parsing the HTML, it loads the tag manager from the head. The site fills the data layer; a rule fires on page load, reads the values, and the Analytics library sends a request to Adobe's collection server with the page details and the visitor ID from the first-party cookie. Adobe processes it into the report suite, and it appears in reports. If data is wrong, I check each link of that chain in order."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>2. How would you check whether a page has Adobe tracking at all?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Three quick checks. In Elements, look for the Tags embed script from <code>assets.adobedtm.com</code> in the head. In the Console, type <code>_satellite.buildInfo</code>. In the Network tab, filter for <code>b/ss</code> or <code>interact</code> and reload. The Adobe Experience Platform Debugger shows all of this in one place."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>3. What's the difference between the DOM and the HTML source?</summary>
+<div class="answer">
+<p><b>Say this:</b> "The HTML source is what the server sent. The DOM is the live page after JavaScript has changed it. In SPAs they can be very different. Tracking interacts with the DOM, so I inspect the Elements panel, not just View Source."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>4. GET vs POST, and which does analytics use?</summary>
+<div class="answer">
+<p><b>Say this:</b> "GET sends data in the URL and is for reading; POST sends it in the body and suits larger data. Classic Adobe Analytics hits are GET image requests, switching to POST when the data is long; the Web SDK uses POST with a JSON body."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. A tag fires in Chrome but not in Safari. How do you investigate?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd reproduce it in Safari with its Web Inspector. I'd check the console for JavaScript errors that only Safari throws, like an unsupported feature in custom code, and the network for blocked requests. Safari's tracking prevention and content blockers can block requests or limit cookies. Then I'd compare the request in both browsers to see exactly what differs."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>6. What is event delegation, and why does it matter for click tracking?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Instead of attaching a listener to every button, one listener sits on a parent, often the document, and checks which element was clicked, using event bubbling. Tag managers do this, so rules work even for buttons added later. But if the site calls <code>stopPropagation()</code>, the click never bubbles up and the rule doesn't fire."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>7. Explain cookies' Domain and SameSite attributes.</summary>
+<div class="answer">
+<p><b>Say this:</b> "Domain controls which hosts receive the cookie. <code>.shop.com</code> shares it across all subdomains, while <code>www.shop.com</code> keeps it to one. SameSite controls whether the cookie is sent on cross-site requests: Strict never, Lax on top-level navigation, None always but only with Secure. Wrong settings cause visitors to look new across subdomains or integrations to lose IDs."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>8. A customer says links to PDFs aren't tracked as downloads. What do you check?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Whether automatic download tracking is enabled and '.pdf' is in the list of download file types. Whether the links use the expected selector or URL pattern. Whether the link opens in a way that leaves before the hit finishes, so I'd test with Preserve log on. Then I'd confirm the link call in the Network tab shows the download type."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>9. REST or SOAP: which would you choose for a new integration, and why?</summary>
+<div class="answer">
+<p><b>Say this:</b> "REST in most cases: it's lighter, uses JSON and standard HTTP, and is easy to test in Postman. SOAP makes sense when the other system only offers SOAP, or when strict contracts and WS-Security standards are required, which is common in older banking systems."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>10. A customer shares a HAR file. What do you look for first?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I open it in the Network tab and filter for the Adobe calls. I check whether the Tags library loaded, whether the Analytics or Web SDK calls were sent, their status codes, and the payload values, plus any failed or blocked requests and the order of events. I also treat it as confidential, since it can contain cookies and tokens."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>11. Tracking works on the site but breaks after a CDN or caching change. Why?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A cached old version of the page or library may be served, without the latest embed code or rules. Or the CDN may strip query strings, dropping campaign codes, or cache pages with one user's data layer values. I'd compare the response headers and versions between cached and fresh loads, using Disable cache, and check what the CDN is configured to cache."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>12. How would you track a single-page app correctly?</summary>
+<div class="answer">
+<p><b>Say this:</b> "The app should push a data layer event once each view's data is ready. A tag manager rule listens for it, clears the previous view's variables, sets the new values, and sends a page view. History Change triggers work as a fallback, but they can fire before data is ready. I'd test by navigating several views and checking each hit has the correct, non-repeated values."</p></div></details>
+</section>
+
+<section id="s16">
+<h3>16. One-Screen Revision</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Page load chain</td><td>DNS → TCP/TLS → HTTP request → HTML parse → scripts (tag manager) → render → tracking hits</td></tr>
+<tr><td>URL</td><td>Query string carries campaign codes; fragment (#) never reaches the server</td></tr>
+<tr><td>HTML</td><td>Tags code in head; target stable ids / data-* attributes; iframes are separate documents</td></tr>
+<tr><td>Selectors</td><td><code>#id</code>, <code>.class</code>, <code>a[href$=".pdf"]</code>; test with <code>querySelectorAll</code></td></tr>
+<tr><td>JavaScript</td><td>=== not ==; one uncaught error stops the script; async timing causes empty values</td></tr>
+<tr><td>Events</td><td>Bubbling enables delegation; <code>stopPropagation()</code> breaks click rules</td></tr>
+<tr><td>Loading</td><td>sync blocks; async any order; defer after parse in order. Target early, analytics async</td></tr>
+<tr><td>SPAs</td><td>Track route changes, clear variables, wait for data</td></tr>
+<tr><td>DevTools</td><td>Network filters <code>b/ss</code> / <code>interact</code> / <code>delivery</code> / <code>demdex</code>; Preserve log; incognito; HAR</td></tr>
+<tr><td>Status codes</td><td>200 ok · 3xx redirect · 400 bad · 401 no auth · 403 no permission · 404 · 429 rate limit · 5xx server</td></tr>
+<tr><td>Cookies</td><td>First-party AMCV_ holds ECID; Domain, SameSite, Secure, HttpOnly; Safari ITP 7 days; consent and ad blockers reduce data</td></tr>
+<tr><td>APIs</td><td>REST: JSON, verbs, status codes. SOAP: XML envelope, WSDL, Fault. OAuth Bearer tokens expire → 401</td></tr>
+<tr><td>PHP / Perl</td><td>Server-side; PHP prints the data layer (use json_encode); Perl for text and regex, <code>$ @ %</code></td></tr>
+<tr><td>Mobile / video</td><td>Mobile SDK + lifecycle metrics + Assurance; video heartbeats measure real time watched</td></tr>
+<tr><td>SQL</td><td>WHERE vs HAVING; COUNT(DISTINCT) for visitors; LEFT JOIN + IS NULL for missing rows</td></tr>
+</table></div>
+
+<p class="note"><b>Next:</b> <a href="adobe-tpc.html">← Main prep page</a> · <a href="adobe-tpc-digital-marketing.html">Digital Marketing →</a></p>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

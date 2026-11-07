@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe TPC — Support Work</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>The Job</h2>
+  <nav>
+    <a href="#s1">1 · A Night in the Life</a>
+    <a href="#s2">2 · Cases, Priorities &amp; SLA</a>
+    <a href="#s3">3 · Case Notes &amp; Documentation</a>
+  </nav>
+
+  <h2>Solving Cases</h2>
+  <nav>
+    <a href="#s4">4 · The Troubleshooting Method</a>
+    <a href="#s5">5 · Bug Validation &amp; Escalation</a>
+    <a href="#s6">6 · 25 Support Scenarios</a>
+  </nav>
+
+  <h2>Communication</h2>
+  <nav>
+    <a href="#s7">7 · Phone Skills</a>
+    <a href="#s8">8 · Email Writing</a>
+    <a href="#s9">9 · Difficult Customers</a>
+  </nav>
+
+  <h2>Running the Shift</h2>
+  <nav>
+    <a href="#s10">10 · Prioritising &amp; Handovers</a>
+    <a href="#s11">11 · Trends &amp; Incidents</a>
+    <a href="#s12">12 · Support Metrics</a>
+    <a href="#s13">13 · ITIL Basics</a>
+  </nav>
+
+  <h2>Interview</h2>
+  <nav>
+    <a href="#s14">14 · Interview Questions</a>
+    <a href="#s15">15 · One-Screen Revision</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">Support Work</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe TPC — Support Work</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">How technical support work actually runs, from the first case of the night to the morning handover: case priorities, notes, the troubleshooting method, validating bugs, 25 real scenarios, phone and email skills, difficult customers, metrics and ITIL. Every section ends with quick checks, and section 14 has interview questions on this topic. Back to the <a href="adobe-tpc.html">main Adobe prep page</a>.</p>
+
+<!-- ================= THE JOB ================= -->
+<div class="part">Part 1 — The Job</div>
+
+<section id="s1">
+<h3>1. A Night in the Life of a TPC</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Your shift runs while India sleeps and the US works. You take over cases from the day team, answer new ones by phone and email, investigate, update customers, and write everything down. At the end, you hand open cases to the next shift so no customer is left waiting.</p>
+<p class="analogy">Think of a night-shift nurse. They read the handover chart, check every patient on their list, deal with emergencies first, record every treatment, and brief the morning nurse before leaving.</p></div>
+
+<h4>A typical shift, step by step</h4>
+<div class="table-wrap"><table>
+<tr><th>Time (IST)</th><th>What happens</th><th>Your focus</th></tr>
+<tr><td>8:00 PM</td><td><b>Handover</b> from the previous shift</td><td>Read handover notes; note any P1/P2 cases and promised update times</td></tr>
+<tr><td>8:15 PM</td><td><b>Check the queue</b></td><td>New cases, cases waiting on you, updates due soon. Sort by priority and SLA</td></tr>
+<tr><td>8:30 PM onwards</td><td><b>Calls and emails</b></td><td>Answer incoming calls, reply to new cases within the response target</td></tr>
+<tr><td>Through the night</td><td><b>Investigation</b></td><td>Reproduce issues, debug, research documentation, consult colleagues</td></tr>
+<tr><td>Through the night</td><td><b>Follow-ups</b></td><td>Send promised updates on time, chase customers for requested information</td></tr>
+<tr><td>Continuously</td><td><b>Documentation</b></td><td>Log every call and email; write knowledge base articles for new issues</td></tr>
+<tr><td>6:30 AM</td><td><b>Handover</b> to the next shift</td><td>Update every open case; brief the next engineer on anything urgent</td></tr>
+</table></div>
+
+<div class="lc-box key"><span class="lc-label">The three habits of a good TPC</span><p><b>Never miss a promised update.</b> <b>Never leave a case without a written next step.</b> <b>Never guess; verify first.</b> Most customer complaints come from silence, not from slow fixes.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What is the first thing you do when your shift starts?</summary>
+<div class="answer"><p>Read the handover notes and check the queue: identify urgent cases (P1/P2) and any updates promised to customers during your shift.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Why must every call and email be logged in the case?</summary>
+<div class="answer"><p>So anyone, on any shift, can continue the case without asking the customer to repeat themselves, and so there is a clear record of what was advised and when.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What causes more customer complaints: slow fixes or lack of updates?</summary>
+<div class="answer"><p>Lack of updates. Customers accept that complex issues take time if they are kept informed with regular, honest updates and a clear next step.</p></div></details>
+</section>
+
+<section id="s2">
+<h3>2. Cases, Priorities &amp; SLA</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Every problem becomes a <b>case</b> (also called a ticket). Each case gets a <b>priority</b> based on business impact, and the priority decides how fast you must respond. The promise of response speed is the <b>SLA</b> (Service Level Agreement).</p>
+<p class="analogy">A hospital emergency ward uses triage: a heart attack is seen before a sprained ankle, even if the ankle arrived first. Priorities do the same for cases.</p></div>
+
+<h4>Case lifecycle</h4>
+<pre><code>New ──► Assigned ──► In Progress ──► Waiting on Customer ──► Resolved ──► Closed
+                         │    ▲                │
+                         │    └────────────────┘  (customer replies)
+                         ▼
+                 Escalated to Engineering ──► Fix / Workaround ──► In Progress
+
+Reopened: a closed case comes back if the problem returns.</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>New</td><td>Case created, not yet picked up</td></tr>
+<tr><td>Assigned</td><td>An owner has been given the case</td></tr>
+<tr><td>In Progress</td><td>Being actively investigated</td></tr>
+<tr><td>Waiting on Customer</td><td>We need information or a test from the customer</td></tr>
+<tr><td>Escalated</td><td>Passed to engineering or a specialist team, still owned by you</td></tr>
+<tr><td>Resolved</td><td>Fix or answer provided; waiting for the customer to confirm</td></tr>
+<tr><td>Closed</td><td>Customer confirmed, or no reply after the agreed follow-ups</td></tr>
+</table></div>
+
+<h4>Priority levels with examples</h4>
+<div class="table-wrap"><table>
+<tr><th>Priority</th><th>Definition</th><th>Adobe-style example</th></tr>
+<tr><td><b>P1 — Critical</b></td><td>Production down or severe business impact; no workaround</td><td>No Analytics data collected across the entire production site; Target breaking the checkout page for all visitors</td></tr>
+<tr><td><b>P2 — High</b></td><td>Major function impaired; business significantly affected; limited workaround</td><td>Revenue missing from reports during a sale; a key Tags rule failing on all product pages</td></tr>
+<tr><td><b>P3 — Medium</b></td><td>Partial or minor issue; a workaround exists</td><td>One eVar wrong on a few pages; a scheduled report arriving late</td></tr>
+<tr><td><b>P4 — Low</b></td><td>How-to question, documentation request or enhancement idea</td><td>"How do I create a segment for mobile visitors?"; feature request</td></tr>
+</table></div>
+
+<h4>Three different time promises</h4>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Response time</b></td><td>How quickly the customer gets the first human reply. This is what most SLAs measure</td></tr>
+<tr><td><b>Update cadence</b></td><td>How often you send progress updates while the case is open. Higher priority = more frequent updates</td></tr>
+<tr><td><b>Resolution time</b></td><td>How long until the problem is fixed. Usually a target, not a guarantee, because some fixes depend on engineering or the customer</td></tr>
+</table></div>
+<p>Exact SLA hours depend on the customer's support contract and the priority. You will learn the team's specific targets in training.</p>
+
+<h4>Severity vs priority</h4>
+<ul>
+<li><b>Severity</b> = how badly the product is broken (technical impact).</li>
+<li><b>Priority</b> = how urgently it must be handled (business impact and timing).</li>
+<li>They usually match, but not always. A small bug on a page used for a launch tomorrow can be low severity but high priority. A serious bug in a feature nobody uses can be high severity but lower priority.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common trap</span><p>Customers often mark everything P1. Assess honestly using the definitions: ask about business impact and whether a workaround exists. If you lower the priority, explain why politely and confirm the customer agrees.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>A customer asks how to build a calculated metric. What priority?</summary>
+<div class="answer"><p>P4: a how-to question with no business outage.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>What is the difference between response time and resolution time?</summary>
+<div class="answer"><p>Response time is how fast the first reply arrives; resolution time is how long until the problem is fixed. SLAs usually guarantee response time.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Analytics data stopped for the whole production site an hour ago. Priority and first action?</summary>
+<div class="answer"><p>P1. Acknowledge immediately, confirm the impact, start investigating with the Debugger and Network tab, and send the first update with the next update time.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Give an example of low severity but high priority.</summary>
+<div class="answer"><p>A tracking variable is missing only on a campaign landing page that goes live tomorrow morning. The bug is small, but the timing makes it urgent.</p></div></details>
+</section>
+
+<section id="s3">
+<h3>3. Case Notes &amp; Documentation</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Case notes are the written memory of the case. A good note lets anyone understand the problem, what was checked, what was found, and what happens next, in under a minute.</p>
+<p class="analogy">A good case note is like a doctor's chart: symptoms, tests done, results, treatment, and when to check again. Another doctor can take over without starting from scratch.</p></div>
+
+<h4>Bad note vs good note</h4>
+<div class="table-wrap"><table>
+<tr><th>Bad note</th><th>Good note</th></tr>
+<tr><td><pre><code>Customer called about data.
+Checked. Will look later.</code></pre></td>
+<td><pre><code>Call with Priya (Acme), 10:40 PM IST.
+Issue: eVar3 empty in reports since 28 Oct,
+product pages only.
+Checked: Debugger on /product/123 – eVar3 set
+but not in linkTrackVars on "Product Click" rule.
+Advised: add eVar3 to the link call, test in
+Staging, then publish.
+Next: customer to test; I follow up
+4 Nov, 10:00 PM IST.</code></pre></td></tr>
+</table></div>
+
+<h4>Case note template</h4>
+<pre><code>Date/time (with timezone) | Channel (call / email) | Contact
+Issue:      what the customer reported, in one or two lines
+Impact:     who/what is affected, since when, business impact
+Checked:    each check performed and its result
+Findings:   the cause, or what has been ruled out
+Advised:    exact steps given to the customer
+Next step:  who does what, by when
+Status:     In Progress / Waiting on Customer / Escalated / Resolved</code></pre>
+
+<h4>Knowledge base article template</h4>
+<p>When you solve a new or tricky issue, write it up so the next engineer solves it in minutes.</p>
+<pre><code>Title:        eVar not appearing on link-tracking calls
+Product:      Adobe Analytics (AppMeasurement), Adobe Tags
+Symptom:      eVar shows "None" or no data for click events
+Cause:        Variable not included in linkTrackVars for s.tl() calls
+How to check: Debugger → Analytics tab → link call (pe=lnk_o) →
+              confirm the eVar parameter (v#) is missing
+Fix:          Include the eVar in the rule's link-tracking variables;
+              test in Staging; publish to Production
+Notes:        Not retroactive – past data cannot be corrected
+Related:      s.t() vs s.tl() documentation</code></pre>
+
+<div class="note"><b>Your link to this skill:</b> at RDX you authored deployment runbooks and technical documentation for every project, which reduced repeat handover questions. That is the same skill as writing case notes and knowledge base articles. Mention it in the interview.</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Name five things a case note must contain.</summary>
+<div class="answer"><p>Issue, impact, what was checked, findings, and the next step with an owner and time. Also the date, time with timezone, and contact.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why always write the timezone?</summary>
+<div class="answer"><p>You work in IST while customers are in other timezones. "Follow up at 10 AM" is ambiguous; "10:00 AM EST" is not. Report data also depends on the report suite timezone.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>When should you write a knowledge base article?</summary>
+<div class="answer"><p>When you solve an issue that is new, tricky, or likely to recur, so the next engineer or customer can resolve it quickly.</p></div></details>
+</section>
+
+<!-- ================= SOLVING CASES ================= -->
+<div class="part">Part 2 — Solving Cases</div>
+
+<section id="s4">
+<h3>4. The Troubleshooting Method</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Guessing wastes time and loses trust. A fixed method finds the cause faster: understand the problem, see it yourself, narrow it down step by step, fix it or escalate it, and keep the customer informed.</p>
+<p class="analogy">A mechanic doesn't replace the engine because the car won't start. They check the battery, then the fuel, then the starter, in order, and stop at the first thing that's wrong.</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>What you do</th><th>Example</th></tr>
+<tr><td><b>1. Understand</b></td><td>Ask questions; confirm impact and priority; restate the problem</td><td>"Since 9 AM, purchases are missing for the India site only. Is that correct?"</td></tr>
+<tr><td><b>2. Reproduce</b></td><td>See the problem yourself</td><td>Open the page with the Debugger and Network tab; place a test order on staging</td></tr>
+<tr><td><b>3. Isolate</b></td><td>Narrow down where it breaks, one layer at a time</td><td>Library loads → rule fires → request sent → values correct → settings → processing</td></tr>
+<tr><td><b>4. Fix or escalate</b></td><td>Give the fix or workaround; escalate with evidence if it is a product issue</td><td>"Remove the duplicate rule" or "escalated to engineering with reproduction steps"</td></tr>
+<tr><td><b>5. Communicate</b></td><td>Explain clearly; set the next update time; document</td><td>Email with findings, numbered steps, and follow-up time</td></tr>
+</table></div>
+
+<h4>Decision tree: "My data is missing or wrong"</h4>
+<pre><code>Is the Tags library loading on the page? (Network: launch / adobedtm, no 404)
+ ├─ No  → embed code removed, wrong environment, or blocked → fix embed code
+ └─ Yes → Does the rule fire? (_satellite.setDebug(true))
+           ├─ No  → event timing, condition failing, selector changed,
+           │        library not published to this environment
+           └─ Yes → Is the request sent with status 200? (b/ss or interact)
+                     ├─ No  → JS error, consent blocking, ad blocker, network
+                     └─ Yes → Are the values in the request correct?
+                               ├─ No  → data layer empty/late, wrong data element,
+                               │        variable missing from linkTrackVars
+                               └─ Yes → Right report suite / datastream?
+                                         ├─ No  → wrong RSID or datastream mapping
+                                         └─ Yes → Settings changing it?
+                                                   (processing rules, eVar
+                                                   expiry, bot rules, VISTA)
+                                                   ├─ Yes → adjust settings
+                                                   └─ No  → processing delay,
+                                                            or wrong date range /
+                                                            timezone / segment
+                                                            in the report</code></pre>
+
+<h4>Questions-to-ask checklist</h4>
+<ul>
+<li><b>What exactly</b> is wrong? (Expected vs actual.)</li>
+<li><b>Since when?</b> Exact date and time, with timezone.</li>
+<li><b>Where?</b> Which site, pages, report suite, environment, app version.</li>
+<li><b>Who?</b> All visitors or some? Which browsers, devices, regions?</li>
+<li><b>What changed?</b> Site release, Tags publish, consent banner, settings change.</li>
+<li><b>Impact?</b> Business effect, deadlines, number of users affected.</li>
+<li><b>Evidence?</b> URL, screenshots, HAR file, report link, error message.</li>
+<li><b>Tried already?</b> What has the customer already tested or changed?</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">The most powerful question</span><p><b>"What changed?"</b> Most sudden issues follow a change: a site release, a Tags publish, a settings update, or a new consent banner. Ask it early in every case.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>List the five troubleshooting steps.</summary>
+<div class="answer"><p>Understand, Reproduce, Isolate, Fix or escalate, Communicate (and document).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The rule fires and the request returns 200, but the report shows nothing. What do you check next?</summary>
+<div class="answer"><p>The values in the request, the report suite it was sent to, report suite settings (processing rules, eVar settings, bot rules), processing delay, and the report's date range, timezone, and segments.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why reproduce the issue yourself instead of trusting the customer's description?</summary>
+<div class="answer"><p>Descriptions are often incomplete or interpreted. Seeing the actual requests gives evidence, reveals the real cause, and is required before escalating to engineering.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>The issue appears only for some visitors. How do you narrow it down?</summary>
+<div class="answer"><p>Break the data down by browser, device, region, logged-in state, and consent status to find the common factor, then reproduce under those exact conditions.</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. Bug Validation &amp; Escalation</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Most reported "bugs" are actually implementation issues on the customer's side. Before you send anything to Adobe engineering, prove it is a real product bug: reproduce it, collect evidence, and rule out the customer's code and settings.</p>
+<p class="analogy">A lab confirms a test result before the doctor operates. Engineering time is the operating theatre: you send only confirmed cases, with the evidence attached.</p></div>
+
+<h4>Implementation issue vs product bug</h4>
+<div class="table-wrap"><table>
+<tr><th>Implementation issue (most cases)</th><th>Product bug (fewer cases)</th></tr>
+<tr><td>Customer's code, data layer, Tags rules or settings are wrong</td><td>The product behaves differently from its documentation</td></tr>
+<tr><td>Only this customer is affected</td><td>Reproducible in a clean test setup, often affecting several customers</td></tr>
+<tr><td>Fixed by changing the customer's implementation</td><td>Needs an Adobe code fix</td></tr>
+<tr><td>You resolve it with guidance</td><td>You escalate to engineering and provide a workaround</td></tr>
+</table></div>
+
+<h4>Evidence checklist</h4>
+<ul>
+<li>Organisation, report suite ID / property / datastream, environment</li>
+<li>Exact URL(s) and steps to reproduce</li>
+<li>Expected result vs actual result</li>
+<li>Date and time of occurrence, with timezone</li>
+<li>Browser and version, device, app or SDK version</li>
+<li>Screenshots, Debugger output, HAR file, request and response samples</li>
+<li>Error messages and request IDs</li>
+<li>What has already been ruled out</li>
+<li>Business impact and number of users affected</li>
+<li>Whether it reproduces in a clean test environment</li>
+</ul>
+
+<h4>Validation steps</h4>
+<ol>
+<li>Confirm the exact problem and expected behaviour from the documentation.</li>
+<li>Reproduce on the customer's site, then in a clean test setup if possible.</li>
+<li>Rule out implementation: check code, Tags configuration, settings, and recent changes.</li>
+<li>Search known issues, release notes, and the knowledge base.</li>
+<li>Check whether other customers have reported the same symptom.</li>
+<li>If confirmed, escalate with the template below and share any workaround with the customer.</li>
+</ol>
+
+<h4>Escalation template</h4>
+<pre><code>Summary:          One-line description of the defect
+Customer / Org:   Acme Retail | Org ID | RSID: acmeprod
+Priority/Impact:  P2 – revenue missing for all Safari purchases since 1 Nov
+Environment:      Production; Web SDK 2.x; Safari 17 on macOS and iOS
+Steps to reproduce:
+  1. Open https://www.example.com/product/123 in Safari
+  2. Add to cart and complete a test purchase
+  3. Inspect the interact call in the Debugger
+Expected:         commerce.order and productListItems present
+Actual:           productListItems empty in Safari only
+Evidence:         HAR file, Debugger screenshots, request IDs attached
+Ruled out:        Data layer correct (verified in console); same Tags
+                  library works in Chrome and Firefox; no consent difference
+Workaround:       None known / [describe if any]
+Customer informed: Yes – next update promised 5 Nov, 10:00 PM IST</code></pre>
+
+<h4>Follow-through after escalating</h4>
+<ul>
+<li>You still <b>own the case</b>. Escalation does not hand the customer to someone else.</li>
+<li>Keep the customer updated at the agreed cadence, even if the update is "engineering is still investigating".</li>
+<li>Respond quickly to engineering's questions so the case doesn't stall.</li>
+<li>When a fix ships, verify it with the customer before resolving the case.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Never escalate empty-handed</span><p>An escalation without reproduction steps and evidence comes straight back to you, wasting days. Always include what you checked and what you ruled out.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Why validate a bug before escalating?</summary>
+<div class="answer"><p>Most reported bugs are implementation issues. Validating saves engineering time, gets the customer a faster answer, and makes real bugs get fixed sooner because the evidence is complete.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How can you tell an implementation issue from a product bug?</summary>
+<div class="answer"><p>If the problem disappears when the customer's code or settings are corrected, it's implementation. If it reproduces in a clean, correctly configured test setup, and the product contradicts its documentation, it's likely a product bug.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>After escalating, who owns the customer relationship?</summary>
+<div class="answer"><p>You do. You keep updating the customer, answer engineering's questions, and verify the fix before closing.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Name six items an escalation must include.</summary>
+<div class="answer"><p>Summary, customer and environment details, impact, steps to reproduce, expected vs actual, evidence (HAR, screenshots, request IDs), what was ruled out, and the workaround status.</p></div></details>
+</section>
+
+<section id="s6">
+<h3>6. 25 Support Scenarios</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>These are the kinds of cases a TPC handles every week. Each answer follows the same shape: what to <b>ask</b>, what to <b>check</b>, the <b>likely cause</b>, the <b>fix</b>, and how to <b>communicate</b>. Practise saying them aloud; the scenario round works exactly like this.</p>
+<p class="analogy">Like a doctor's casebook: common symptoms, the tests to run, the usual diagnosis, and how to explain it to the patient.</p></div>
+
+<h4>Data collection</h4>
+<details class="qa"><summary><span class="lvl b">Core</span>1. No Analytics data for the whole production site since this morning.</summary>
+<div class="answer">
+<p><b>Ask:</b> Whole site or some pages? All report suites? Any release or Tags publish recently?</p>
+<p><b>Check:</b> Tags library loading (no 404); Analytics calls firing with status 200; correct report suite; JavaScript errors; consent banner changes; tracking-domain certificate.</p>
+<p><b>Likely cause:</b> Embed code removed in a site release, broken library published, or consent change blocking all tracking.</p>
+<p><b>Fix:</b> Restore the embed code, republish a working library, or correct the consent configuration.</p>
+<p><b>Communicate:</b> Treat as P1. Send a first update quickly with findings so far and the next update time. Explain that data not collected cannot be recovered.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>2. Data is missing on one section of the site only.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which URLs? Is that section built on a different template or platform?</p>
+<p><b>Check:</b> Whether that template includes the embed code; whether rule conditions (URL path, page type) exclude it.</p>
+<p><b>Likely cause:</b> A different page template without the embed code, or a rule condition that doesn't match those URLs.</p>
+<p><b>Fix:</b> Add the embed code to the template or update the rule condition.</p>
+<p><b>Communicate:</b> Share the exact pages affected and the change needed.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>3. Mobile app data stopped after a new app release.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which app version and platform? Did the SDK version or configuration change?</p>
+<p><b>Check:</b> Use Assurance (or a proxy such as Charles) on a test device to see whether events are sent; confirm the SDK configuration and environment ID.</p>
+<p><b>Likely cause:</b> SDK not initialised in the new build, wrong environment ID, or tracking calls removed.</p>
+<p><b>Fix:</b> Correct the SDK initialisation or configuration in the next build.</p>
+<p><b>Communicate:</b> Explain that fixed data starts only when users update the app.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>4. Data dropped by about 40% after a new cookie consent banner went live.</summary>
+<div class="answer">
+<p><b>Ask:</b> When did the banner launch? Which consent categories control analytics?</p>
+<p><b>Check:</b> Test with consent accepted and declined; confirm tracking fires after acceptance without needing a page reload.</p>
+<p><b>Likely cause:</b> Visitors declining consent (expected), or tracking not firing even after consent is given (a bug in their consent setup).</p>
+<p><b>Fix:</b> If tracking fails after acceptance, correct the consent integration so tags run once consent is granted.</p>
+<p><b>Communicate:</b> Distinguish clearly between an expected drop from declined consent and a technical fault.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. Production traffic is appearing in the development report suite.</summary>
+<div class="answer">
+<p><b>Ask:</b> Since when? Which environment's embed code is on the live site?</p>
+<p><b>Check:</b> <code>_satellite.buildInfo</code> on the live site; the report suite ID in the hits; any data element that switches RSID by hostname.</p>
+<p><b>Likely cause:</b> The staging or development embed code was deployed to production, or the RSID data element's hostname logic is wrong.</p>
+<p><b>Fix:</b> Deploy the production embed code or correct the RSID logic.</p>
+<p><b>Communicate:</b> Data already sent to the wrong report suite stays there; explain the options for reporting on that period.</p></div></details>
+
+<h4>Data accuracy</h4>
+<details class="qa"><summary><span class="lvl b">Core</span>6. Page views doubled overnight.</summary>
+<div class="answer">
+<p><b>Ask:</b> All pages or some? Any release or Tags change?</p>
+<p><b>Check:</b> Count page-view calls per page load in the Network tab; look for hard-coded tracking plus Tags, two page-view rules, a duplicated embed code, or an SPA firing twice.</p>
+<p><b>Likely cause:</b> Duplicate page-view calls; occasionally bot traffic.</p>
+<p><b>Fix:</b> Remove the duplicate source; enable bot rules if bots are the cause.</p>
+<p><b>Communicate:</b> Past data cannot be corrected; suggest annotating the affected dates.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>7. Revenue in Analytics is much lower than the order system.</summary>
+<div class="answer">
+<p><b>Ask:</b> How large is the gap, since when, all products or some?</p>
+<p><b>Check:</b> Test a purchase: purchase event, products string (price is the line total), purchaseID, currency. Compare one day order by order using purchaseID.</p>
+<p><b>Likely cause:</b> Purchase not firing on some thank-you pages, a third-party payment redirect, or a malformed products string. A small gap is normal (ad blockers, consent, offline orders).</p>
+<p><b>Fix:</b> Correct the implementation on the failing path.</p>
+<p><b>Communicate:</b> Set expectations that analytics and order systems never match exactly, and explain what gap is normal.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>8. Unique visitors are much higher than expected.</summary>
+<div class="answer">
+<p><b>Ask:</b> Since when? Any change to domains, consent, or the ID service?</p>
+<p><b>Check:</b> Whether the visitor ID (ECID) stays the same across pages; break visitors down by browser; check cookie domain settings and cross-domain journeys.</p>
+<p><b>Likely cause:</b> Visitor cookie not persisting, Safari cookie limits, cross-domain journeys without ID sharing, or bots.</p>
+<p><b>Fix:</b> Correct the cookie or ID service configuration; set up cross-domain ID sharing; filter bots.</p>
+<p><b>Communicate:</b> Explain which part is expected browser behaviour and which part is fixable.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>9. Bounce rate suddenly dropped to almost zero.</summary>
+<div class="answer">
+<p><b>Ask:</b> When did it change? Was any new tracking added?</p>
+<p><b>Check:</b> Whether a second call (for example, a scroll or timer event) now fires on every page, making every visit look like more than one hit.</p>
+<p><b>Likely cause:</b> A new automatic event sent as a page view, or a duplicate page-view call.</p>
+<p><b>Fix:</b> Send interaction events as link-tracking calls, not page views, or remove the duplicate.</p>
+<p><b>Communicate:</b> Explain why the metric changed and that the business behaviour did not.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>10. Campaign tracking codes are not appearing in reports.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which campaigns and URLs? Which parameter name is used?</p>
+<p><b>Check:</b> The parameter survives redirects; the data element reads the exact parameter name (case-sensitive); the campaign variable is in the hit.</p>
+<p><b>Likely cause:</b> A redirect dropping the query string, or a parameter name mismatch.</p>
+<p><b>Fix:</b> Preserve query strings in redirects or correct the data element.</p>
+<p><b>Communicate:</b> Recommend a consistent tracking code naming convention and classifications for readable reports.</p></div></details>
+
+<h4>Tags</h4>
+<details class="qa"><summary><span class="lvl b">Core</span>11. A Tags rule is not firing.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which rule, which page, which environment?</p>
+<p><b>Check:</b> <code>_satellite.setDebug(true)</code> and reload to see whether the rule fires or a condition fails; confirm the library containing it is published to that environment.</p>
+<p><b>Likely cause:</b> Condition not met, event timing (data layer not ready), changed CSS selector, or an unpublished library.</p>
+<p><b>Fix:</b> Correct the condition, event, or selector; publish the library.</p>
+<p><b>Communicate:</b> Share the console evidence and the exact change.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>12. A change works in Staging but not on the live site.</summary>
+<div class="answer">
+<p><b>Ask:</b> When was it published, and to which environment?</p>
+<p><b>Check:</b> <code>_satellite.buildInfo</code> on the live site; compare the build date with the publish time; check the production embed code belongs to the same property.</p>
+<p><b>Likely cause:</b> The library was not published to Production, CDN caching delay, or differences between the staging and live pages.</p>
+<p><b>Fix:</b> Publish to Production, wait for the CDN to update, or adjust the rule to match the live page.</p>
+<p><b>Communicate:</b> Explain the publishing flow so it doesn't recur.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>13. A single-page app records only the first page.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which framework? How are route changes handled?</p>
+<p><b>Check:</b> Whether any page-view call fires on route change.</p>
+<p><b>Likely cause:</b> Only a page-load rule exists.</p>
+<p><b>Fix:</b> Fire a page view on route change through a data layer event pushed by the app (preferred) or a History Change event, and clear variables between views.</p>
+<p><b>Communicate:</b> Give developers a short example of the data layer push.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>14. Click tracking captures some links but not others.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which links fail? Do they open new pages or new tabs?</p>
+<p><b>Check:</b> With "Preserve log" on, whether the call fires before navigation; whether the rule's selector matches the failing links.</p>
+<p><b>Likely cause:</b> The page unloads before the call is sent, or the selector doesn't match all links.</p>
+<p><b>Fix:</b> Use a reliable send method (for example, sendBeacon where supported) and correct the selector.</p>
+<p><b>Communicate:</b> Share which links were tested and the results.</p></div></details>
+
+<h4>Target</h4>
+<details class="qa"><summary><span class="lvl b">Core</span>15. Visitors see the original page briefly before the test version (flicker).</summary>
+<div class="answer">
+<p><b>Ask:</b> How is Target deployed (Tags, Web SDK, hard-coded)? Sync or async?</p>
+<p><b>Check:</b> Where and how the Target library loads; whether a pre-hiding snippet exists.</p>
+<p><b>Likely cause:</b> Target loading late or asynchronously without pre-hiding.</p>
+<p><b>Fix:</b> Load Target early in the head and add the pre-hiding snippet with a timeout.</p>
+<p><b>Communicate:</b> Explain the trade-off between hiding content briefly and showing flicker.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>16. A Target activity is not showing for anyone.</summary>
+<div class="answer">
+<p><b>Ask:</b> Activity name, URL, audience, start date?</p>
+<p><b>Check:</b> Activity is live, not draft or scheduled; URL matches; audience rules match the test visitor; the Target call returns the activity (Debugger).</p>
+<p><b>Likely cause:</b> Activity not activated, URL or audience mismatch, or a higher-priority activity on the same location.</p>
+<p><b>Fix:</b> Correct activation, URL, audience, or priority.</p>
+<p><b>Communicate:</b> Share the Debugger evidence of what Target returned.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>17. Analytics for Target (A4T) reports show no data for an activity.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which activity, which report suite was selected?</p>
+<p><b>Check:</b> Both the Target and Analytics calls fire on the page and share the same supplemental data ID; library versions support A4T.</p>
+<p><b>Likely cause:</b> Analytics hit missing or delayed on that page, mismatched IDs, or the wrong report suite selected.</p>
+<p><b>Fix:</b> Ensure both calls fire with matching IDs and the activity uses the correct report suite.</p>
+<p><b>Communicate:</b> Explain how A4T joins the two calls.</p></div></details>
+
+<h4>APIs and exports</h4>
+<details class="qa"><summary><span class="lvl b">Core</span>18. The Reporting API returns 401 after working yesterday.</summary>
+<div class="answer">
+<p><b>Ask:</b> Any credential changes? How is the token generated?</p>
+<p><b>Check:</b> Generate a fresh token and test in Postman; review the integration in the Adobe Developer Console.</p>
+<p><b>Likely cause:</b> Expired token, rotated credentials, or deprecated credential type.</p>
+<p><b>Fix:</b> Refresh the token automatically, or migrate to the current credential type.</p>
+<p><b>Communicate:</b> Recommend automating token renewal.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>19. API calls fail with 429 during the customer's nightly job.</summary>
+<div class="answer">
+<p><b>Ask:</b> How many calls, how quickly?</p>
+<p><b>Check:</b> Request rate against the documented limits.</p>
+<p><b>Likely cause:</b> Too many requests in a short time.</p>
+<p><b>Fix:</b> Add throttling and retries with increasing wait time (backoff); combine requests where possible.</p>
+<p><b>Communicate:</b> Share the documented limits and a recommended pattern.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>20. Data Warehouse numbers don't match Analysis Workspace.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which metric, dates, segment?</p>
+<p><b>Check:</b> Same report suite, date range, timezone, segments, and metric definition in both.</p>
+<p><b>Likely cause:</b> Different settings between the two, segment handling, or timezone shifts.</p>
+<p><b>Fix:</b> Align settings and compare one day at a time.</p>
+<p><b>Communicate:</b> Explain each difference found, in plain words.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>21. A scheduled Data Feed did not arrive on the customer's server.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which feed, which date, any server changes?</p>
+<p><b>Check:</b> Feed job status; destination credentials and permissions; server storage space.</p>
+<p><b>Likely cause:</b> Changed destination credentials, a full or unreachable server, or a delayed job.</p>
+<p><b>Fix:</b> Update the destination details and request a resend for the missing period if available.</p>
+<p><b>Communicate:</b> Confirm which periods will be re-delivered.</p></div></details>
+
+<h4>Admin and access</h4>
+<details class="qa"><summary><span class="lvl b">Core</span>22. A user cannot see a report suite, or gets a 403 / permission error.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which user, which product and report suite, what exact message?</p>
+<p><b>Check:</b> The user's product profiles and permissions in the Admin Console; whether the report suite is included in their profile.</p>
+<p><b>Likely cause:</b> User not added to the right product profile, or the profile lacks that report suite or permission.</p>
+<p><b>Fix:</b> The customer's administrator adds the user to the correct product profile.</p>
+<p><b>Communicate:</b> Support usually guides the customer's admin; we don't grant access directly without the admin's request.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>23. A new user cannot log in to Experience Cloud.</summary>
+<div class="answer">
+<p><b>Ask:</b> Which login method (company single sign-on or Adobe ID)? Exact error?</p>
+<p><b>Check:</b> The user exists in the Admin Console with the correct identity type; any single sign-on configuration issue; invitation accepted.</p>
+<p><b>Likely cause:</b> Wrong identity type, invitation not accepted, or company sign-on misconfiguration.</p>
+<p><b>Fix:</b> The customer's admin corrects the user record or sign-on settings.</p>
+<p><b>Communicate:</b> Provide clear steps for the admin.</p></div></details>
+
+<h4>Product limitations and requests</h4>
+<details class="qa"><summary><span class="lvl i">Medium</span>24. The customer wants last week's wrong data corrected.</summary>
+<div class="answer">
+<p><b>Ask:</b> What exactly is wrong, and how is the data used?</p>
+<p><b>Check:</b> Whether the issue can be handled with classifications or segments, which apply to past data.</p>
+<p><b>Likely cause:</b> An implementation error during that period.</p>
+<p><b>Fix:</b> Fix the implementation going forward; use classifications, segments, or annotations to handle past reporting where possible.</p>
+<p><b>Communicate:</b> Be honest that most processed data cannot be changed, and explain the available options.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>25. The customer needs a feature that does not exist.</summary>
+<div class="answer">
+<p><b>Ask:</b> What business problem are they solving?</p>
+<p><b>Check:</b> Whether existing features can meet the need (calculated metrics, segments, API exports, another Adobe product).</p>
+<p><b>Likely cause:</b> A genuine product limitation.</p>
+<p><b>Fix:</b> Offer the closest workaround and log a feature request.</p>
+<p><b>Communicate:</b> Never promise the feature will be built; explain how requests are reviewed.</p></div></details>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What five headings structure every scenario answer?</summary>
+<div class="answer"><p>Ask, Check, Likely cause, Fix, Communicate.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which scenarios usually involve the customer's administrator rather than code?</summary>
+<div class="answer"><p>Access and login issues: permissions, product profiles, report suite access, and sign-on settings in the Admin Console.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A customer asks you to "just fix the old data". What is your honest answer?</summary>
+<div class="answer"><p>Most processed data cannot be changed. We fix the implementation going forward, and use classifications, segments, or annotations to handle reporting on the affected period where possible.</p></div></details>
+</section>
+
+<!-- ================= COMMUNICATION ================= -->
+<div class="part">Part 3 — Communication</div>
+
+<section id="s7">
+<h3>7. Phone Skills</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>On a call, the customer can't see you. Your voice, structure, and clarity are everything. A calm, organised call makes the customer trust you even before the problem is solved.</p>
+<p class="analogy">A good support call is like a pilot's announcement during turbulence: calm voice, what's happening, what's being done, and when the next update will come.</p></div>
+
+<h4>Call structure</h4>
+<div class="table-wrap"><table>
+<tr><th>Stage</th><th>What to do</th><th>Sample wording</th></tr>
+<tr><td>1. Open</td><td>Greet, introduce yourself, identify the customer</td><td>"Thank you for calling Adobe Customer Support. My name is Laeba. May I have your name and case number, please?"</td></tr>
+<tr><td>2. Listen</td><td>Let them explain fully; take notes</td><td>"Please go ahead. I'm noting everything down."</td></tr>
+<tr><td>3. Restate</td><td>Confirm your understanding</td><td>"To confirm: since yesterday's release, purchase data is missing for the India site. Is that correct?"</td></tr>
+<tr><td>4. Clarify</td><td>Ask focused questions</td><td>"Has anything changed on the site or in Tags since then?"</td></tr>
+<tr><td>5. Act</td><td>Investigate live, or explain the next steps</td><td>"I will check the page with our debugging tool now. It will take about two minutes."</td></tr>
+<tr><td>6. Summarise</td><td>Recap findings, actions, owners, and times</td><td>"I will email the steps within fifteen minutes and follow up at 10:00 AM your time."</td></tr>
+<tr><td>7. Close</td><td>Check for other questions; thank them</td><td>"Is there anything else I can help you with today? Thank you for your patience."</td></tr>
+<tr><td>8. Log</td><td>Update the case immediately</td><td>(Write the case note before the next call.)</td></tr>
+</table></div>
+
+<h4>Active listening</h4>
+<ul>
+<li>Don't interrupt; let the customer finish.</li>
+<li>Use short acknowledgements: "I see", "Understood", "That's helpful".</li>
+<li>Note exact words, times, URLs, and error messages.</li>
+<li>Restate before solving, so you solve the right problem.</li>
+</ul>
+
+<h4>Hold and transfer etiquette</h4>
+<ul>
+<li><b>Ask before holding</b>: "May I place you on a brief hold for about two minutes while I check this?" Wait for agreement.</li>
+<li><b>Return on time</b>, or check back: "Thank you for holding. I need two more minutes; is that all right?"</li>
+<li><b>Transfer warmly</b>: explain the case to the colleague first, so the customer doesn't repeat it. Tell the customer who they are being transferred to and why.</li>
+</ul>
+
+<h4>Unclear lines and accents</h4>
+<ul>
+<li>Ask politely to repeat: "I'm sorry, the line broke up. Could you please repeat the last part?"</li>
+<li>Confirm spellings and IDs letter by letter: "That's R for Romeo, S for Sierra…"</li>
+<li>Speak slightly slower than normal, in short sentences, and avoid slang.</li>
+<li>Follow up important details in writing by email.</li>
+</ul>
+
+<h4>Screen-share etiquette</h4>
+<ul>
+<li>Ask permission before asking them to share, and tell them what you'll look at.</li>
+<li>Ask them to close unrelated windows; avoid looking at data you don't need.</li>
+<li>Guide step by step: "Please open the Network tab, then type b/ss into the filter."</li>
+<li>Never ask for passwords. If credentials appear on screen, ask them to hide them.</li>
+</ul>
+
+<h4>Taking notes live</h4>
+<p>Keep the case open during the call and write in the template from <a href="#s3">section 3</a>: issue, impact, checks, findings, next step. Finish the note immediately after the call, while it's fresh.</p>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What should you always do before placing a customer on hold?</summary>
+<div class="answer"><p>Ask permission, say why, give an estimated time, and wait for agreement.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What is a warm transfer?</summary>
+<div class="answer"><p>Briefing the colleague on the case before transferring, so the customer doesn't have to explain again, and telling the customer who they are going to and why.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why restate the problem before solving it?</summary>
+<div class="answer"><p>It confirms you understood correctly, shows the customer you listened, and prevents solving the wrong problem.</p></div></details>
+</section>
+
+<section id="s8">
+<h3>8. Email Writing</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Most cases are handled by email, and emails are permanent. A good support email is short, structured, polite, and leaves no doubt about what happens next.</p>
+<p class="analogy">A good email is like good directions: where you are, where you are going, and each turn numbered.</p></div>
+
+<h4>Structure of every support email</h4>
+<ol>
+<li>Subject with case number and topic</li>
+<li>Greeting and thanks</li>
+<li>Findings, in plain language</li>
+<li>Numbered next steps</li>
+<li>Honest limitations, if any</li>
+<li>Next update time, with timezone</li>
+<li>Professional close</li>
+</ol>
+
+<h4>Templates</h4>
+<p><b>1. Acknowledgement</b></p>
+<pre><code>Subject: Case 12345 – Missing purchase data – Acknowledgement
+
+Dear Priya,
+
+Thank you for contacting Adobe Customer Support. I have received your
+case regarding missing purchase data on the India site and am now
+investigating.
+
+I will share my initial findings by 11:00 PM IST today.
+
+Kind regards,
+Laeba Firdous
+Adobe Customer Support</code></pre>
+
+<p><b>2. Investigation update</b></p>
+<pre><code>Subject: Case 12345 – Missing purchase data – Update
+
+Dear Priya,
+
+Thank you for your patience. So far, I have confirmed that the purchase
+event fires correctly on Chrome and Firefox. The issue appears only on
+Safari, and I am investigating the cause.
+
+My next update will be by 2:00 AM IST.
+
+Kind regards,
+Laeba Firdous</code></pre>
+
+<p><b>3. Resolution</b></p>
+<pre><code>Subject: Case 12345 – Missing purchase data – Resolution
+
+Dear Priya,
+
+I have identified the cause. A second rule, "Checkout – Legacy", runs on
+the thank-you page in Safari and clears the product details before the
+data is sent.
+
+To resolve this:
+1. Disable the "Checkout – Legacy" rule in your Tags property.
+2. Publish the change to Staging and place a test order in Safari.
+3. Once confirmed, publish to Production.
+
+Please let me know once the change is live, and I will verify the data.
+
+Kind regards,
+Laeba Firdous</code></pre>
+
+<p><b>4. Closure</b></p>
+<pre><code>Subject: Case 12345 – Missing purchase data – Closing
+
+Dear Priya,
+
+Thank you for confirming that purchase data is now reporting correctly.
+I will close this case. If the issue returns, simply reply to this email
+and the case will be reopened.
+
+Kind regards,
+Laeba Firdous</code></pre>
+
+<p><b>5. "This cannot be done"</b></p>
+<pre><code>Subject: Case 12345 – Request to restore November data
+
+Dear Priya,
+
+I understand the importance of complete data for your November report.
+Unfortunately, data that was not sent to Adobe during 1–3 November
+cannot be recovered, as it was never collected.
+
+What we can do:
+1. Add an annotation in Analysis Workspace explaining the gap.
+2. Set up an alert so you are notified immediately if data drops again.
+
+I am happy to help with either of these.
+
+Kind regards,
+Laeba Firdous</code></pre>
+
+<p><b>6. Requesting information</b></p>
+<pre><code>Subject: Case 12345 – Information needed to continue
+
+Dear Priya,
+
+To continue the investigation, could you please share:
+1. The URL of an affected page
+2. The date and time (with timezone) of a test purchase
+3. A HAR file captured while placing that test order
+
+I will review these as soon as I receive them.
+
+Kind regards,
+Laeba Firdous</code></pre>
+
+<h4>Phrase bank</h4>
+<div class="table-wrap"><table>
+<tr><th>Purpose</th><th>Phrase</th></tr>
+<tr><td>Opening</td><td>"Thank you for contacting Adobe Customer Support."</td></tr>
+<tr><td>Empathy</td><td>"I understand how important this data is for your reporting."</td></tr>
+<tr><td>Update</td><td>"I wanted to share an update on your case."</td></tr>
+<tr><td>Asking for information</td><td>"To continue the investigation, could you please share…"</td></tr>
+<tr><td>Explaining a cause</td><td>"I have identified the cause of the issue."</td></tr>
+<tr><td>Limitation</td><td>"Unfortunately, this is not currently supported. The closest alternative is…"</td></tr>
+<tr><td>Next update</td><td>"I will provide my next update by [time, timezone]."</td></tr>
+<tr><td>Closing</td><td>"Please do not hesitate to reply if you have any questions."</td></tr>
+</table></div>
+
+<h4>Common mistakes</h4>
+<ul>
+<li>No case number in the subject.</li>
+<li>Technical jargon to a non-technical reader.</li>
+<li>A wall of text instead of numbered steps.</li>
+<li>No next update time, or a time without a timezone.</li>
+<li>Blaming the customer ("You configured it wrongly").</li>
+<li>Promising things you can't control ("This will be fixed tomorrow").</li>
+<li>Spelling and grammar errors. Read every email once before sending.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What should every support email subject include?</summary>
+<div class="answer"><p>The case number and a short description of the topic.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Rewrite professionally: "You set it up wrong, so data is missing."</summary>
+<div class="answer"><p>"I have identified the cause: one setting in the rule needs to be updated. Here are the steps to correct it."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why use numbered steps in emails?</summary>
+<div class="answer"><p>They are easy to follow, easy to reference ("step 2 failed"), and make sure nothing is missed.</p></div></details>
+</section>
+
+<section id="s9">
+<h3>9. Difficult Customers</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Customers get angry because their business is affected, not because of you. Stay calm, show you understand, and move quickly to action. Anger usually fades once the customer feels heard and sees progress.</p>
+<p class="analogy">Like a firefighter: they don't argue with the fire; they stay calm and work steadily to put it out.</p></div>
+
+<h4>LEAP</h4>
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>What to do</th><th>Sample wording</th></tr>
+<tr><td><b>L</b>isten</td><td>Let them finish; don't interrupt or defend</td><td>(Silence, short acknowledgements)</td></tr>
+<tr><td><b>E</b>mpathise</td><td>Acknowledge the impact</td><td>"I understand. Missing data during a campaign is a serious problem."</td></tr>
+<tr><td><b>A</b>pologise</td><td>Apologise for the experience, without assigning blame</td><td>"I am sorry you have had to deal with this."</td></tr>
+<tr><td><b>P</b>roblem-solve</td><td>State what you are doing and when they'll hear next</td><td>"I am reviewing your site now, and I will update you by 3:00 AM IST."</td></tr>
+</table></div>
+
+<h4>De-escalation phrases</h4>
+<div class="table-wrap"><table>
+<tr><th>Avoid</th><th>Say instead</th></tr>
+<tr><td>"Calm down."</td><td>"I understand why this is frustrating. Let's resolve it together."</td></tr>
+<tr><td>"That's not our fault."</td><td>"I have found the cause, and here is exactly what needs to change."</td></tr>
+<tr><td>"I don't know."</td><td>"Let me find that out for you. I will confirm by…"</td></tr>
+<tr><td>"That's impossible."</td><td>"That is not currently supported. The closest option is…"</td></tr>
+<tr><td>"You should have…"</td><td>"Going forward, I recommend…"</td></tr>
+<tr><td>"As I already said…"</td><td>"To clarify…"</td></tr>
+</table></div>
+
+<h4>Saying no politely</h4>
+<ol>
+<li>Acknowledge the need: "I understand why you need this."</li>
+<li>State the limit clearly: "Unfortunately, this is not possible because…"</li>
+<li>Offer an alternative: "What I can do is…"</li>
+<li>Confirm the next step.</li>
+</ol>
+
+<h4>When the customer demands a manager</h4>
+<ul>
+<li>Stay calm and acknowledge: "I understand you would like to speak with my manager."</li>
+<li>Briefly explain what you are already doing, in case it resolves their concern.</li>
+<li>If they still want it, involve your lead with a clear written summary, so the customer does not need to repeat anything.</li>
+<li>Escalating at the customer's request is normal and professional; it is not a failure.</li>
+</ul>
+
+<h4>Staying calm on night shifts</h4>
+<ul>
+<li>Take a breath before replying to a harsh email; reply to the problem, not the tone.</li>
+<li>Take short breaks between intense calls.</li>
+<li>Remember the frustration is about the situation, not about you personally.</li>
+<li>Ask a colleague for a second view if you're unsure; you're not alone on the shift.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What does LEAP stand for?</summary>
+<div class="answer"><p>Listen, Empathise, Apologise, Problem-solve.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Should you apologise if the issue is the customer's own implementation?</summary>
+<div class="answer"><p>Yes, for the experience and impact ("I'm sorry you've had to deal with this"), without accepting blame for the cause. Then explain the cause neutrally and help fix it.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>The customer insists on a manager immediately. What do you do?</summary>
+<div class="answer"><p>Acknowledge, briefly explain what you are doing, and if they still insist, involve your lead with a clear written summary of the case so the customer doesn't repeat themselves.</p></div></details>
+</section>
+
+<!-- ================= RUNNING THE SHIFT ================= -->
+<div class="part">Part 4 — Running the Shift</div>
+
+<section id="s10">
+<h3>10. Prioritising, Multitasking &amp; Handovers</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>You will often have several open cases, a call coming in, and an update due. Handle the highest business impact first, send short holding updates on the rest, and never let a promise expire silently.</p>
+<p class="analogy">Like an air traffic controller: the plane with an emergency lands first, but every other plane still gets told when it's their turn.</p></div>
+
+<h4>How to decide what comes first</h4>
+<ol>
+<li><b>P1 cases</b> and production outages.</li>
+<li><b>Updates due soon</b>, especially on P2 cases, to protect the SLA.</li>
+<li><b>Waiting-on-us</b> cases where the customer has replied.</li>
+<li><b>New cases</b> needing a first response.</li>
+<li><b>P3/P4 investigation</b> and knowledge base writing.</li>
+</ol>
+<div class="note"><b>Holding updates protect everyone.</b> A two-line message such as "I am currently handling an urgent issue and will update you by 9:00 AM IST" keeps the customer informed and prevents an SLA breach.</div>
+
+<h4>Shift handover template</h4>
+<pre><code>HANDOVER – Night shift, 4 Nov, 6:30 AM IST – Laeba
+
+URGENT
+- Case 12345 (P1, Acme): Data collection down since 2:10 AM IST.
+  Cause: embed code removed in release. Customer restoring it.
+  Next: verify data after their deploy; update promised 8:00 AM IST.
+
+FOLLOW-UPS DUE
+- Case 23456 (P2, ShopKart): Waiting on HAR file. Chase at 9:00 AM IST.
+
+ESCALATED
+- Case 34567 (P3, Retailco): Engineering ticket ENG-789 open.
+  Customer updated at 4:00 AM IST.
+
+NOTES
+- Two cases reported Target timeouts (EU region). Lead informed;
+  status page shows no incident yet. Watch for more.</code></pre>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What should a handover note list first?</summary>
+<div class="answer"><p>Urgent cases (P1 and at-risk P2s), with the current status, the next step, and promised update times.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>You're on a P1 and a P3 update is due in ten minutes. What do you do?</summary>
+<div class="answer"><p>Send a short holding update on the P3 with a realistic new time, then return to the P1.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why mention possible trends in the handover?</summary>
+<div class="answer"><p>So the next shift can watch for more reports and connect new cases to an emerging incident quickly.</p></div></details>
+</section>
+
+<section id="s11">
+<h3>11. Trend Spotting &amp; Incident Communication</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>One customer with a problem is a case. Several customers with the same problem at the same time might be an <b>incident</b>: something wider is broken. Spotting it early helps Adobe fix it faster and stops many customers from waiting.</p>
+<p class="analogy">One patient with a fever is a case; ten patients from the same school with the same fever is an outbreak. You alert the health authorities, not just treat each one.</p></div>
+
+<h4>Signs of a trend</h4>
+<ul>
+<li>Several cases with the same symptom within a short time.</li>
+<li>Same product, region, library version, or browser.</li>
+<li>Started at the same time, often after a release.</li>
+<li>Symptoms that can't be explained by any one customer's implementation.</li>
+</ul>
+
+<h4>What to do</h4>
+<ol>
+<li><b>Compare</b> the cases: what do they share?</li>
+<li><b>Check</b> the Adobe status page and internal incident channels.</li>
+<li><b>Alert your lead</b> immediately with a short summary and case numbers.</li>
+<li><b>Link</b> the related cases so they're managed together.</li>
+<li><b>Communicate consistently</b>: all affected customers get the same accurate message and update cadence.</li>
+<li><b>Follow up</b> when the incident is resolved, and confirm each customer's data is back to normal.</li>
+</ol>
+
+<h4>Incident update template</h4>
+<pre><code>Subject: Case 45678 – Target response delays – Update
+
+Dear Customer,
+
+We are aware of delays affecting Adobe Target responses for some
+customers in the EU region since 1:30 AM IST. Our engineering team is
+actively investigating.
+
+We will provide the next update by 4:00 AM IST, or sooner if there is
+progress.
+
+Kind regards,
+Adobe Customer Support</code></pre>
+<div class="lc-box trap"><span class="lc-label">Stay factual</span><p>In incident updates, share only confirmed information. Do not speculate about the cause or promise a fix time before engineering confirms it.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Three customers report the same error in an hour. What's your first action?</summary>
+<div class="answer"><p>Compare the cases for a common factor, check the status page, and alert your team lead immediately.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why link related cases?</summary>
+<div class="answer"><p>So they are managed as one issue, updates stay consistent, and every affected customer is informed when it is resolved.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What should an incident update never include?</summary>
+<div class="answer"><p>Speculation about the cause or a promised fix time that engineering has not confirmed.</p></div></details>
+</section>
+
+<section id="s12">
+<h3>12. Support Metrics</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Support teams measure how fast and how well they help customers. Knowing these terms shows the interviewer you understand how your work will be judged.</p>
+<p class="analogy">Like a restaurant tracking how fast food arrives, whether the order was right the first time, and whether diners come back happy.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Meaning</th><th>How you improve it</th></tr>
+<tr><td><b>CSAT</b> (Customer Satisfaction)</td><td>Customer rating after a case, usually a short survey</td><td>Clear communication, on-time updates, real fixes</td></tr>
+<tr><td><b>NPS</b> (Net Promoter Score)</td><td>How likely customers are to recommend the company</td><td>Consistently good experiences over time</td></tr>
+<tr><td><b>First response time</b></td><td>Time to the first human reply</td><td>Acknowledge every new case quickly</td></tr>
+<tr><td><b>Time to resolution</b></td><td>Time from case opened to resolved</td><td>Structured troubleshooting; ask for all information in one message</td></tr>
+<tr><td><b>First contact resolution</b></td><td>Share of cases solved in the first interaction</td><td>Good questions upfront; strong product knowledge</td></tr>
+<tr><td><b>SLA compliance</b></td><td>Share of cases meeting response and update targets</td><td>Prioritise well; send holding updates</td></tr>
+<tr><td><b>Backlog</b></td><td>Number of open cases</td><td>Close resolved cases; follow up on stale ones</td></tr>
+<tr><td><b>Reopen rate</b></td><td>Share of closed cases that come back</td><td>Verify fixes with the customer before closing</td></tr>
+</table></div>
+<div class="note"><b>How to talk about metrics in the interview:</b> "I would aim for strong CSAT and SLA compliance by never missing a promised update, and keep the reopen rate low by verifying every fix with the customer before closing the case."</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What is first contact resolution?</summary>
+<div class="answer"><p>The share of cases resolved in the first interaction, without follow-ups.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How do you keep the reopen rate low?</summary>
+<div class="answer"><p>Confirm the root cause, verify the fix with the customer before closing, and document clearly what was changed.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>CSAT vs NPS?</summary>
+<div class="answer"><p>CSAT measures satisfaction with one interaction or case; NPS measures overall loyalty, meaning how likely the customer is to recommend the company.</p></div></details>
+</section>
+
+<section id="s13">
+<h3>13. ITIL Basics</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>ITIL</b> (Information Technology Infrastructure Library) is a widely used set of best practices for running IT services and support. You don't need certification; knowing its basic terms helps you speak the same language as support teams.</p>
+<p class="analogy">ITIL is like a hospital's standard procedures: everyone handles emergencies, repeat illnesses, and planned operations the same way.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Incident</b></td><td>An unplanned interruption or reduction in service quality</td><td>Analytics data collection stopped for a customer</td></tr>
+<tr><td><b>Problem</b></td><td>The underlying cause of one or more incidents</td><td>A library version bug causing data loss across customers</td></tr>
+<tr><td><b>Change</b></td><td>Adding, modifying, or removing something that affects the service</td><td>Publishing a new Tags library to Production</td></tr>
+<tr><td><b>Service request</b></td><td>A routine request, not a failure</td><td>"Please add a new user" or "How do I create a segment?"</td></tr>
+<tr><td><b>Root cause analysis (RCA)</b></td><td>Finding the real reason an incident happened, to prevent repeats</td><td>Why did the embed code get removed in the release?</td></tr>
+<tr><td><b>Workaround</b></td><td>A temporary way to reduce impact until the real fix</td><td>Using a classification until the variable is fixed</td></tr>
+<tr><td><b>Known error</b></td><td>A problem with a documented cause and workaround</td><td>A known issue listed in release notes</td></tr>
+<tr><td><b>Knowledge management</b></td><td>Capturing and sharing solutions</td><td>Knowledge base articles</td></tr>
+</table></div>
+
+<h4>The 5 Whys — a simple root cause technique</h4>
+<pre><code>Problem: Revenue was missing from reports on 3 November.
+Why 1? The purchase call was not sent on the thank-you page.
+Why 2? A JavaScript error stopped the Tags rule from running.
+Why 3? A new third-party chat script threw an error before Tags ran.
+Why 4? The chat script was added in a release without tracking QA.
+Why 5? The release checklist has no step to verify analytics.
+Root cause: No analytics verification in the release process.
+Action: Add a tracking check (Debugger test of key events) to the
+        release checklist.</code></pre>
+<div class="note"><b>Your link:</b> at Xellerate you found the root cause of slow APIs (N+1 queries and missing indexes) instead of just restarting servers, and cut response time by 35%. That is root cause analysis.</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Incident vs problem?</summary>
+<div class="answer"><p>An incident is a single interruption; a problem is the underlying cause behind one or more incidents.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Is "please add a user to our report suite" an incident?</summary>
+<div class="answer"><p>No, it is a service request: a routine request, not a failure.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What is the purpose of the 5 Whys?</summary>
+<div class="answer"><p>To move past the immediate symptom to the underlying cause, so you can prevent the issue from recurring.</p></div></details>
+</section>
+
+<!-- ================= INTERVIEW ================= -->
+<div class="part">Part 5 — Interview</div>
+
+<section id="s14">
+<h3>14. Interview Questions on Support Work</h3>
+<div class="lc-box trap"><span class="lc-label">Personalise the stories</span><p>Facts from your resume (RDX client delivery and runbooks, Xellerate's 35% API improvement, Smile Returns' confidential records) are real. The story details are templates: replace them with real moments from your own work, keeping the same structure.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>1. What does good customer support mean to you?</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Whether your idea of support matches the role.</p>
+<p><b>How to answer:</b> Three clear points.</p>
+<p><b>Say this:</b> "Three things: solving the actual problem rather than just replying, keeping the customer informed at every step so they are never left waiting, and documenting the solution so the next person can resolve it faster."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>2. How do you troubleshoot an issue you have never seen before?</summary>
+<div class="answer">
+<p><b>What they're checking:</b> A structured method.</p>
+<p><b>How to answer:</b> The 5 steps.</p>
+<p><b>Say this:</b> "I first make sure I understand it exactly: what is expected, what is happening, since when, and what changed. Then I reproduce it myself and narrow it down layer by layer. I check documentation and known issues, and ask a senior colleague if needed. Then I give the fix or escalate with evidence, and keep the customer updated throughout."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>3. How do you decide the priority of a case?</summary>
+<div class="answer">
+<p><b>Say this:</b> "By business impact and urgency. Production down with no workaround is P1. A major function broken with business impact is P2. A minor issue with a workaround is P3. How-to questions are P4. I also consider deadlines, like a campaign launching tomorrow."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>4. What would you include when escalating a bug to engineering?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A one-line summary, customer and environment details, business impact, steps to reproduce, expected versus actual results, evidence such as HAR files and screenshots, what I have already ruled out, and whether a workaround exists."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>5. Tell me about a time you supported a client through a problem.</summary>
+<div class="answer">
+<p><b>How to answer:</b> STAR.</p>
+<p><b>Say this (template):</b> "At RDX, a client reported that their website pages were loading slowly before a launch (S). I was responsible for finding and fixing the cause (T). I measured the pages, found that large images and one large JavaScript bundle were the main problem, and fixed them with WebP images, lazy loading, and code splitting, while sending the client short daily updates (A). Page load performance improved by 94% and the launch went ahead on time (R)."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>6. Tell me about a time you found the root cause of a problem.</summary>
+<div class="answer">
+<p><b>Say this:</b> "At Xellerate, the platform's APIs were slow. Rather than adding more servers, I measured the slowest calls and found queries running once per item in a loop, plus filters on columns without indexes. I combined the queries and added composite indexes, which cut average API response time by 35%."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>7. How do you handle confidential customer data?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I share data only through approved channels, request only what is needed, and never discuss one customer's details with another. At Smile Returns, I worked with medical records and implemented time-limited signed links so files stayed private. I would treat customer HAR files and reports with the same care."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>8. Why is documentation important in support?</summary>
+<div class="answer">
+<p><b>Say this:</b> "It lets any engineer continue a case without the customer repeating themselves, and it turns solved cases into knowledge for the whole team. At RDX, I wrote deployment runbooks for every project, which reduced repeat handover questions. I would do the same with case notes and knowledge base articles."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>9. How would you explain a technical issue to a non-technical customer?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I focus on the effect and the action, not the jargon. Instead of describing variables and rules, I would say: 'The tracking code on your thank-you page runs twice, and the second time it erases the order details. Your developer needs to remove one of these two rules.'"</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>10. How do you manage several urgent cases at once?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I handle the highest business impact first, send short holding updates on the others with realistic times, and inform my lead early if two cases are equally urgent. I never let a promised update pass without contact."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>11. A customer is angry and blames Adobe. How do you respond?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I listen fully, acknowledge the impact, and apologise for the experience without arguing about blame. Then I focus on evidence: I agree on one specific comparison, trace the data, and show them the cause. If it is a product issue, I escalate it with full details and keep them updated."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>12. What support metrics do you know, and how would you contribute to them?</summary>
+<div class="answer">
+<p><b>Say this:</b> "CSAT, first response time, time to resolution, first contact resolution, SLA compliance, and reopen rate. I would contribute by responding quickly, asking for all needed information in one message, never missing updates, and verifying fixes with the customer before closing."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>13. What is the difference between an incident and a problem?</summary>
+<div class="answer">
+<p><b>Say this:</b> "An incident is a single service interruption, like one customer's data collection stopping. A problem is the underlying cause behind one or more incidents, like a bug in a library version. Incident management restores service quickly; problem management finds and removes the root cause."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>14. You can't reproduce a customer's issue. What do you do?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I ask for more context: exact URL, time with timezone, browser, user type, consent choice, and a HAR file or recording. I try to match their exact conditions. If it still doesn't reproduce, I agree on a monitoring plan with clear evidence-collection steps and keep the case open."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>15. You notice several customers reporting the same issue. What do you do?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I compare the cases for a common factor, check the status page, and alert my lead immediately with the case numbers. I link the cases and make sure all affected customers receive the same accurate updates until it is resolved."</p></div></details>
+</section>
+
+<section id="s15">
+<h3>15. One-Screen Revision</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Shift</td><td>Handover → queue → calls and emails → investigate → follow-ups → document → handover</td></tr>
+<tr><td>Lifecycle</td><td>New → Assigned → In Progress → Waiting on Customer → Resolved → Closed (Escalated, Reopened)</td></tr>
+<tr><td>Priorities</td><td>P1 production down · P2 major impact · P3 minor with workaround · P4 how-to</td></tr>
+<tr><td>Time promises</td><td>Response time · update cadence · resolution time</td></tr>
+<tr><td>Severity vs priority</td><td>Technical impact vs business urgency</td></tr>
+<tr><td>Case note</td><td>Issue · impact · checked · findings · advised · next step · status · timezone</td></tr>
+<tr><td>Method</td><td>Understand → Reproduce → Isolate → Fix or escalate → Communicate</td></tr>
+<tr><td>Best question</td><td>"What changed?"</td></tr>
+<tr><td>Bug vs implementation</td><td>Reproduces in a clean, correct setup = possible bug; disappears when their setup is fixed = implementation</td></tr>
+<tr><td>Escalation</td><td>Summary · environment · impact · steps · expected vs actual · evidence · ruled out · workaround. You still own the case</td></tr>
+<tr><td>Phone</td><td>Open · listen · restate · clarify · act · summarise · close · log. Ask before hold; warm transfer</td></tr>
+<tr><td>Email</td><td>Case number in subject · thanks · findings · numbered steps · limits · next update with timezone</td></tr>
+<tr><td>Angry customer</td><td>LEAP: Listen, Empathise, Apologise, Problem-solve</td></tr>
+<tr><td>Saying no</td><td>Acknowledge → state limit → offer alternative → next step</td></tr>
+<tr><td>Trends</td><td>Compare → status page → alert lead → link cases → consistent updates</td></tr>
+<tr><td>Metrics</td><td>CSAT · NPS · first response · time to resolution · first contact resolution · SLA compliance · backlog · reopen rate</td></tr>
+<tr><td>ITIL</td><td>Incident · problem · change · service request · RCA (5 Whys) · workaround · known error</td></tr>
+</table></div>
+</section>
+
+<p>← <a href="adobe-tpc-experience-cloud.html">Adobe Experience Cloud</a> · <a href="adobe-tpc-interview.html">Interview Questions</a> →</p>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

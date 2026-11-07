@@ -70,6 +70,25 @@
     <a href="#s28">28 · Security &amp; Backups</a>
   </nav>
 
+  <h2>Competitive Exams</h2>
+  <nav>
+    <a href="#c1">C1 · How DBMS Is Asked</a>
+    <a href="#c2">C2 · Terms, Architecture &amp; SQL Types</a>
+    <a href="#c3">C3 · ER Model &amp; Tables</a>
+    <a href="#c4">C4 · Keys: Find &amp; Count</a>
+    <a href="#c5">C5 · FDs, Closure &amp; Cover</a>
+    <a href="#c6">C6 · Normal Forms &amp; Decomposition</a>
+    <a href="#c7">C7 · Relational Algebra</a>
+    <a href="#c8">C8 · SQL Output &amp; NULL</a>
+    <a href="#c9">C9 · Schedules &amp; Serializability</a>
+    <a href="#c10">C10 · Locks, 2PL &amp; Deadlock</a>
+    <a href="#c11">C11 · Recovery &amp; Logs</a>
+    <a href="#c12">C12 · Indexing &amp; B+ Trees</a>
+    <a href="#c13">C13 · Data Warehousing &amp; Mining</a>
+    <a href="#c14">C14 · Mixed Mock (20 Q)</a>
+    <a href="#c15">C15 · Last-Minute One-Liners</a>
+  </nav>
+
   <h2>Revision</h2>
   <nav>
     <a href="#rev">Interview Q&amp;A</a>
@@ -89,7 +108,7 @@
     <button class="ghost" id="theme">Dark mode</button>
   </div>
 </header>
-<p class="sub">Relational and non-relational, side by side. Plain language, real depth. Print this page for a PDF.</p>
+<p class="sub">Relational and non-relational, side by side. Plain language, real depth. Preparing for a govt or PSU exam? Jump to <a href="#c1">Competitive Exams</a> for solved numericals and MCQ practice. Print this page for a PDF.</p>
 
 <!-- ================= FOUNDATIONS ================= -->
 <div class="part">Part 1 — Foundations</div>
@@ -480,39 +499,176 @@ LEFT JOIN employees m ON e.manager_id = m.id;</code></pre>
 <section id="s9">
 <h3>9. Grouping &amp; Aggregates</h3>
 <div class="plain"><span class="plain-label">In plain words</span>
-<p><b>Aggregate</b> functions squash many rows into one number — count, sum, average.</p>
-<p><code>GROUP BY</code> means "do that separately for each ___". Group by city, and you get one number per city instead of one for everything.</p></div>
-<pre><code>SELECT COUNT(*), SUM(total), AVG(total), MIN(total), MAX(total) FROM orders;
+<p>An <b>aggregate</b> function turns many rows into <b>one value</b>: how many, what total, what average.</p>
+<p><code>GROUP BY</code> first sorts rows into <b>buckets</b> (one bucket per city, per user, per month…). Then it runs the aggregate <b>once per bucket</b>. You get one output row per bucket.</p>
+<p class="analogy">Think of a teacher with a pile of answer sheets. "Count all sheets" is an aggregate. "Make a pile per section, then count each pile" is GROUP BY.</p></div>
 
--- One row per user
-SELECT user_id, COUNT(*) AS order_count, SUM(total) AS spent
-FROM orders
-GROUP BY user_id;</code></pre>
-<h4>WHERE vs HAVING</h4>
-<pre><code>SELECT user_id, SUM(total) AS spent
-FROM orders
-WHERE created_at &gt; '2024-01-01'    -- filters ROWS, before grouping
-GROUP BY user_id
-HAVING SUM(total) &gt; 1000;           -- filters GROUPS, after grouping</code></pre>
-<p>Look back at the execution order diagram in section 7: <code>WHERE</code> runs at step 3 (before grouping), <code>HAVING</code> at step 5 (after). That's why you can't use an aggregate in <code>WHERE</code> — the groups don't exist yet.</p>
-<h4>The COUNT trap</h4>
-<pre><code>COUNT(*)           -- counts rows
-COUNT(column)      -- counts rows where that column is NOT NULL
-COUNT(DISTINCT x)  -- counts unique values</code></pre>
-<p>In a LEFT JOIN, <code>COUNT(*)</code> gives 1 for a user with no orders (their NULL row still counts). <code>COUNT(o.id)</code> correctly gives 0.</p>
-<h4>Window functions — aggregates that keep the rows</h4>
-<pre><code>-- Each row keeps its detail AND gets a running total
-SELECT name, total,
-       SUM(total) OVER (ORDER BY created_at) AS running_total,
-       RANK()     OVER (ORDER BY total DESC) AS rank
-FROM orders;
+<h4>The sample table used below</h4>
+<p>Every example in this section uses this one small <code>orders</code> table, so you can check each answer by hand.</p>
+<div class="table-wrap"><table>
+<tr><th>id</th><th>customer</th><th>city</th><th>amount</th></tr>
+<tr><td>1</td><td>Asha</td><td>Delhi</td><td>500</td></tr>
+<tr><td>2</td><td>Ravi</td><td>Mumbai</td><td>300</td></tr>
+<tr><td>3</td><td>Asha</td><td>Delhi</td><td>200</td></tr>
+<tr><td>4</td><td>Neha</td><td>Delhi</td><td><i>NULL</i></td></tr>
+<tr><td>5</td><td>Ravi</td><td>Mumbai</td><td>700</td></tr>
+<tr><td>6</td><td>Kabir</td><td>Pune</td><td>400</td></tr>
+</table></div>
 
--- Top 3 per category, without a messy subquery
+<h4>Step 1 — Aggregates without GROUP BY: the whole table becomes one row</h4>
+<pre><code>SELECT COUNT(*), COUNT(amount), SUM(amount), AVG(amount), MIN(amount), MAX(amount)
+FROM orders;</code></pre>
+<div class="table-wrap"><table>
+<tr><th>COUNT(*)</th><th>COUNT(amount)</th><th>SUM</th><th>AVG</th><th>MIN</th><th>MAX</th></tr>
+<tr><td>6</td><td>5</td><td>2100</td><td>420</td><td>200</td><td>700</td></tr>
+</table></div>
+<p><b>Why 5 and 420?</b> Every aggregate <b>skips NULL</b> except <code>COUNT(*)</code>. Order 4 has no amount, so <code>COUNT(amount)</code> is 5, and <code>AVG</code> = 2100 ÷ <b>5</b> = 420, not 2100 ÷ 6 = 350.</p>
+
+<h4>Step 2 — GROUP BY: one row per bucket</h4>
+<pre><code>SELECT city, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+GROUP BY city;</code></pre>
+<p>What the database does internally:</p>
+<pre><code>Delhi  bucket → rows 1, 3, 4  → amounts 500, 200, NULL
+Mumbai bucket → rows 2, 5     → amounts 300, 700
+Pune   bucket → row  6        → amount  400</code></pre>
+<div class="table-wrap"><table>
+<tr><th>city</th><th>orders</th><th>total</th></tr>
+<tr><td>Delhi</td><td>3</td><td>700</td></tr>
+<tr><td>Mumbai</td><td>2</td><td>1000</td></tr>
+<tr><td>Pune</td><td>1</td><td>400</td></tr>
+</table></div>
+<p>Six rows went in, three came out: one per city.</p>
+
+<div class="lc-box trap"><span class="lc-label">The golden rule</span><p>Every column in <code>SELECT</code> must be either <b>in the GROUP BY</b> or <b>inside an aggregate</b>.</p>
+<p><code>SELECT city, customer, SUM(amount) FROM orders GROUP BY city;</code> is an <b>error</b>. The Delhi bucket has both Asha and Neha, so the database cannot show one customer for that row. (Older MySQL settings silently pick one at random. Never rely on it.)</p></div>
+
+<h4>Step 3 — WHERE vs HAVING: the difference that confuses everyone</h4>
+<p>Both filter. The only question is <b>what</b> they filter and <b>when</b>.</p>
+<ul>
+<li><code>WHERE</code> filters <b>single rows, before</b> the buckets are made. It looks at one order at a time.</li>
+<li><code>HAVING</code> filters <b>whole buckets, after</b> they are made. It looks at a city's totals.</li>
+</ul>
+<p><b>WHERE example</b>: keep only orders above 300, then group.</p>
+<pre><code>SELECT city, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE amount &gt; 300          -- removes rows 2 (300), 3 (200), 4 (NULL)
+GROUP BY city;</code></pre>
+<div class="table-wrap"><table>
+<tr><th>city</th><th>orders</th><th>total</th></tr>
+<tr><td>Delhi</td><td>1</td><td>500</td></tr>
+<tr><td>Mumbai</td><td>1</td><td>700</td></tr>
+<tr><td>Pune</td><td>1</td><td>400</td></tr>
+</table></div>
+<p>All three cities are still there, but each bucket now has fewer rows inside it.</p>
+<p><b>HAVING example</b>: group everything, then keep only cities whose total is above 500.</p>
+<pre><code>SELECT city, SUM(amount) AS total
+FROM orders
+GROUP BY city
+HAVING SUM(amount) &gt; 500;   -- Pune's total is 400, so Pune is removed</code></pre>
+<div class="table-wrap"><table>
+<tr><th>city</th><th>total</th></tr>
+<tr><td>Delhi</td><td>700</td></tr>
+<tr><td>Mumbai</td><td>1000</td></tr>
+</table></div>
+<p>The buckets are untouched inside; a whole city disappeared.</p>
+<p><b>Both together</b>: "cities with at least 2 orders of 300 or more".</p>
+<pre><code>SELECT city, COUNT(*) AS orders
+FROM orders
+WHERE amount &gt;= 300         -- rows: 1 Delhi, 2 Mumbai, 5 Mumbai, 6 Pune
+GROUP BY city               -- Delhi 1, Mumbai 2, Pune 1
+HAVING COUNT(*) &gt;= 2;       -- only Mumbai survives
+-- Result: Mumbai | 2</code></pre>
+
+<p><b>Why can't WHERE use SUM or COUNT?</b> SQL does not run in the order you write it. It runs in this order:</p>
+<pre><code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
+        ↑                    ↑
+   buckets don't        buckets exist,
+   exist yet            totals are ready</code></pre>
+<p>At the WHERE step there are no buckets, so there is no total to check. The same order explains why an alias made in SELECT (like <code>total</code>) can be used in ORDER BY but not in WHERE.</p>
+
+<div class="table-wrap"><table>
+<tr><th></th><th>WHERE</th><th>HAVING</th></tr>
+<tr><td>Filters</td><td>Individual rows</td><td>Groups (buckets)</td></tr>
+<tr><td>Runs</td><td>Before GROUP BY</td><td>After GROUP BY</td></tr>
+<tr><td>Can use SUM, COUNT, AVG?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Works without GROUP BY?</td><td>Yes, always</td><td>Rarely used; treats the whole table as one group</td></tr>
+<tr><td>Typical question</td><td>"Only orders above 300"</td><td>"Only cities with total above 500"</td></tr>
+</table></div>
+<div class="note"><b>Quick test:</b> read your condition aloud. If it talks about <i>one order</i> ("amount above 300"), use WHERE. If it talks about <i>a group's total, count or average</i> ("cities with more than 2 orders"), use HAVING. Filtering in WHERE when you can is also faster, because fewer rows reach the grouping step.</div>
+
+<h4>Step 4 — The three kinds of COUNT</h4>
+<p>Run on the Delhi bucket only (rows 1, 3, 4):</p>
+<div class="table-wrap"><table>
+<tr><th>Expression</th><th>Counts</th><th>Delhi result</th></tr>
+<tr><td><code>COUNT(*)</code></td><td>Every row, NULLs included</td><td>3</td></tr>
+<tr><td><code>COUNT(amount)</code></td><td>Rows where amount is not NULL</td><td>2</td></tr>
+<tr><td><code>COUNT(DISTINCT customer)</code></td><td>Unique non-NULL values</td><td>2 (Asha, Neha)</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">LEFT JOIN trap</span><p>Counting orders per user with a LEFT JOIN: a user with no orders still gets one row, filled with NULLs. <code>COUNT(*)</code> counts that row and gives <b>1</b>. <code>COUNT(o.id)</code> skips the NULL and correctly gives <b>0</b>.</p></div>
+
+<h4>Step 5 — GROUP BY vs DISTINCT</h4>
+<pre><code>SELECT DISTINCT city FROM orders;          -- Delhi, Mumbai, Pune
+SELECT city FROM orders GROUP BY city;     -- Delhi, Mumbai, Pune (same)</code></pre>
+<p>For listing unique values they give the same result. The difference: <code>DISTINCT</code> only removes duplicates, while <code>GROUP BY</code> lets you <b>calculate something per value</b> (<code>COUNT(*)</code>, <code>SUM(amount)</code>). Use DISTINCT for "list the unique cities", and GROUP BY for "how many orders per city".</p>
+
+<h4>Step 6 — GROUP BY vs window functions</h4>
+<p><code>GROUP BY</code> <b>collapses</b> rows: 6 in, 3 out. A <b>window function</b> computes the same per-group number but <b>keeps every row</b>: 6 in, 6 out. You write it with <code>OVER (PARTITION BY …)</code>, where PARTITION BY plays the role of GROUP BY.</p>
+<pre><code>SELECT customer, city, amount,
+       SUM(amount) OVER (PARTITION BY city) AS city_total
+FROM orders;</code></pre>
+<div class="table-wrap"><table>
+<tr><th>customer</th><th>city</th><th>amount</th><th>city_total</th></tr>
+<tr><td>Asha</td><td>Delhi</td><td>500</td><td>700</td></tr>
+<tr><td>Asha</td><td>Delhi</td><td>200</td><td>700</td></tr>
+<tr><td>Neha</td><td>Delhi</td><td><i>NULL</i></td><td>700</td></tr>
+<tr><td>Ravi</td><td>Mumbai</td><td>300</td><td>1000</td></tr>
+<tr><td>Ravi</td><td>Mumbai</td><td>700</td><td>1000</td></tr>
+<tr><td>Kabir</td><td>Pune</td><td>400</td><td>400</td></tr>
+</table></div>
+<p>Now each order can be compared with its city's total in the same row (for example, "what share of Delhi's sales is this order?"). With GROUP BY, the individual orders would be gone.</p>
+
+<p><b>Ranking: ROW_NUMBER vs RANK vs DENSE_RANK.</b> They differ only when there is a tie. For scores 90, 80, 80, 70:</p>
+<div class="table-wrap"><table>
+<tr><th>score</th><th>ROW_NUMBER()</th><th>RANK()</th><th>DENSE_RANK()</th></tr>
+<tr><td>90</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>80</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>80</td><td>3</td><td>2</td><td>2</td></tr>
+<tr><td>70</td><td>4</td><td><b>4</b> (skips 3)</td><td><b>3</b> (no gap)</td></tr>
+</table></div>
+<pre><code>-- Top 3 products per category
 SELECT * FROM (
   SELECT *, ROW_NUMBER() OVER (PARTITION BY category ORDER BY sales DESC) AS rn
   FROM products
-) t WHERE rn &lt;= 3;</code></pre>
-<p><code>GROUP BY</code> collapses rows; a <b>window function</b> calculates across a set of rows but leaves every row intact. Worth knowing — it's a common mid-level interview topic.</p>
+) t WHERE rn &lt;= 3;
+
+-- Running total: each row adds to the ones before it
+SELECT id, amount, SUM(amount) OVER (ORDER BY id) AS running_total
+FROM orders;</code></pre>
+
+<h4>All the differences on one screen</h4>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>WHERE vs HAVING</td><td>WHERE filters rows before grouping; HAVING filters groups after grouping.</td></tr>
+<tr><td>COUNT(*) vs COUNT(col)</td><td>COUNT(*) counts all rows; COUNT(col) skips NULLs in that column.</td></tr>
+<tr><td>COUNT(col) vs COUNT(DISTINCT col)</td><td>The first counts every non-NULL value; the second counts each value once.</td></tr>
+<tr><td>AVG(col) vs SUM(col)/COUNT(*)</td><td>AVG divides by non-NULL rows only, so it can be larger when NULLs exist (420 vs 350 above).</td></tr>
+<tr><td>GROUP BY vs DISTINCT</td><td>Both give unique values; only GROUP BY lets you compute per value.</td></tr>
+<tr><td>GROUP BY vs window function</td><td>GROUP BY collapses rows to one per group; a window function keeps every row and adds the group value beside it.</td></tr>
+<tr><td>RANK vs DENSE_RANK</td><td>After a tie, RANK skips numbers (1, 2, 2, 4); DENSE_RANK does not (1, 2, 2, 3).</td></tr>
+</table></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Using the sample table: <code>SELECT COUNT(*) FROM orders WHERE city = 'Mumbai';</code></summary>
+<div class="answer"><p><b>Answer: 2</b></p><p>Rows 2 and 5 are Mumbai. No grouping, so the whole result is one number.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>"List customers who placed more than 1 order." WHERE or HAVING?</summary>
+<div class="answer"><p><b>Answer: HAVING</b></p><p>"More than 1 order" is a count of a group, which only exists after grouping: <code>GROUP BY customer HAVING COUNT(*) &gt; 1</code> → Asha, Ravi.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span><code>SELECT city, AVG(amount) FROM orders GROUP BY city;</code> What is Delhi's average?</summary>
+<div class="answer"><p><b>Answer: 350</b></p><p>Delhi amounts are 500, 200, NULL. AVG skips NULL: (500 + 200) ÷ 2 = 350. Dividing by 3 (233.3) is the common wrong answer.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span><code>SELECT customer, SUM(amount) FROM orders WHERE amount &lt; 600 GROUP BY customer HAVING SUM(amount) &gt; 400;</code> What is returned?</summary>
+<div class="answer"><p><b>Answer: Asha | 700</b></p><p>WHERE keeps rows 1, 2, 3, 6 (row 5 is 700, row 4 is NULL). Totals: Asha 700, Ravi 300, Kabir 400. HAVING &gt; 400 keeps only Asha.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>How many rows does each query return? (a) <code>SELECT city, COUNT(*) FROM orders GROUP BY city</code> (b) <code>SELECT city, COUNT(*) OVER (PARTITION BY city) FROM orders</code></summary>
+<div class="answer"><p><b>Answer: (a) 3 rows, (b) 6 rows</b></p><p>GROUP BY collapses to one row per city. The window function keeps all six rows and writes the city's count beside each one (Delhi rows show 3, Mumbai rows 2, Pune 1).</p></div></details>
 </section>
 
 <section id="s10">
@@ -1308,6 +1464,693 @@ if (typeof password !== "string") return res.status(400).json({ error: "Invalid"
 <pre><code>pg_dump mydb &gt; backup.sql          # logical — portable, slower to restore
 # plus continuous archiving for point-in-time recovery</code></pre>
 <div class="note"><b>An untested backup is not a backup.</b> Restore it somewhere, on a schedule, and time how long it takes. Plenty of teams discover their backups were empty only when they need them. Also check the backup isn't stored solely on the machine it's backing up.</div>
+</section>
+
+<!-- ================= COMPETITIVE EXAMS ================= -->
+<div class="part">Competitive Exams</div>
+
+<section id="c1">
+<h3>C1. How DBMS Is Asked in Competitive Exams</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Interviews ask you to <i>explain</i> databases. Competitive exams ask you to <b>pick the right option fast</b>, with negative marking. The same handful of question types comes back every year, so this part is built around them.</p>
+<p class="analogy">Think of it like a driving test: the examiner always checks the same manoeuvres. Practise those manoeuvres until they are automatic.</p></div>
+
+<h4>Where DBMS shows up</h4>
+<div class="table-wrap"><table>
+<tr><th>Exam</th><th>How much DBMS</th><th>Typical style</th></tr>
+<tr><td>IBPS SO (IT Officer) mains, SBI SO / RBI / NABARD IT posts</td><td>One of the largest topics in the professional-knowledge paper</td><td>Facts, SQL commands, keys, normal forms, data warehousing</td></tr>
+<tr><td>PSU Management Trainee (IT), e.g. RCF, and other PSU IT tests</td><td>A major share of the discipline questions</td><td>Facts + simple numericals</td></tr>
+<tr><td>GATE CS</td><td>Roughly 5–8 marks out of 100 in recent papers</td><td>Numericals: FDs, keys, normal forms, serializability, B+ trees, SQL/relational algebra output</td></tr>
+<tr><td>UGC NET Computer Science</td><td>A full unit of Paper 2</td><td>Theory + numericals, including data warehousing and mining</td></tr>
+</table></div>
+
+<h4>The question types that repeat</h4>
+<ol>
+<li><b>Definition / fact</b>: "Degree of a relation means…", "TRUNCATE is a … command".</li>
+<li><b>Keys from FDs</b>: find candidate keys, count super keys (C4, C5).</li>
+<li><b>Highest normal form</b> of a relation, lossless / dependency-preserving checks (C6).</li>
+<li><b>Relational algebra and SQL output</b>: how many rows, what a query returns, NULL behaviour (C7, C8).</li>
+<li><b>Schedules</b>: conflict / view serializable, recoverable, cascadeless (C9).</li>
+<li><b>Locking and deadlock</b>: 2PL variants, wait-die vs wound-wait, timestamp ordering (C10).</li>
+<li><b>Recovery logs</b>: which transactions to undo or redo (C11).</li>
+<li><b>Index numericals</b>: blocking factor, block accesses, B+ tree order (C12).</li>
+</ol>
+<div class="lc-box key"><span class="lc-label">Exam strategy</span><p>Facts questions take 20 seconds; do them first. Numericals take 1–3 minutes. Attempt a numerical only if you know the method; a wrong answer costs marks.</p></div>
+</section>
+
+<section id="c2">
+<h3>C2. Terminology, Architecture &amp; SQL Languages</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>These are pure-recall questions. Learn the tables below once and revise them the night before.</p></div>
+
+<h4>Data models</h4>
+<div class="table-wrap"><table>
+<tr><th>Model</th><th>Structure</th><th>Remember</th></tr>
+<tr><td>Hierarchical</td><td>Tree (parent → children)</td><td>IBM IMS; one parent per child</td></tr>
+<tr><td>Network</td><td>Graph (many parents allowed)</td><td>CODASYL / DBTG</td></tr>
+<tr><td>Relational</td><td>Tables (relations)</td><td>E. F. Codd, 1970</td></tr>
+<tr><td>Entity-Relationship</td><td>Entities + relationships diagram</td><td>Peter Chen, 1976; used for design, not storage</td></tr>
+<tr><td>Object-oriented</td><td>Objects with methods</td><td>Inheritance, encapsulation</td></tr>
+</table></div>
+
+<h4>Three-schema architecture (ANSI/SPARC)</h4>
+<ul>
+<li><b>External</b> (view) level → <b>conceptual</b> (logical) level → <b>internal</b> (physical) level.</li>
+<li><b>Physical data independence</b>: change the internal level without changing the conceptual level.</li>
+<li><b>Logical data independence</b>: change the conceptual level without changing external views. Harder to achieve.</li>
+<li>The <b>data dictionary</b> (system catalog) stores <b>metadata</b>: data about data (table names, columns, constraints).</li>
+</ul>
+
+<h4>SQL sub-languages</h4>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Commands</th></tr>
+<tr><td>DDL (Data Definition)</td><td>CREATE, ALTER, DROP, <b>TRUNCATE</b>, RENAME</td></tr>
+<tr><td>DML (Data Manipulation)</td><td>SELECT, INSERT, UPDATE, DELETE (SELECT is sometimes called DQL)</td></tr>
+<tr><td>DCL (Data Control)</td><td>GRANT, REVOKE</td></tr>
+<tr><td>TCL (Transaction Control)</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Common traps</span><p><b>TRUNCATE is DDL</b>, not DML, even though it removes rows. <b>Codd's rules</b> are numbered 0 to 12, so there are <b>13</b> rules even though they are called "12 rules".</p></div>
+
+<h4>Why not just files? (problems a DBMS solves)</h4>
+<p>Data redundancy and inconsistency, difficulty accessing data, data isolation, integrity problems, atomicity problems, concurrent-access anomalies and security problems.</p>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>TRUNCATE belongs to which category? (a) DML (b) DDL (c) DCL (d) TCL</summary>
+<div class="answer"><p><b>Answer: (b) DDL</b></p><p>It works on the table structure level (deallocates pages) and is usually auto-committed.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Data about data is called: (a) data mart (b) metadata (c) schema instance (d) data mining</summary>
+<div class="answer"><p><b>Answer: (b) metadata</b></p><p>It is stored in the data dictionary / system catalog.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>GRANT and REVOKE are: (a) DDL (b) DML (c) DCL (d) TCL</summary>
+<div class="answer"><p><b>Answer: (c) DCL</b></p><p>They control access rights.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Changing the storage structure without affecting the conceptual schema is: (a) logical data independence (b) physical data independence (c) data abstraction (d) data integrity</summary>
+<div class="answer"><p><b>Answer: (b) physical data independence</b></p><p>Logical independence is about the conceptual level not affecting external views.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The hierarchical data model organises data as a: (a) graph (b) tree (c) table (d) hash</summary>
+<div class="answer"><p><b>Answer: (b) tree</b></p><p>Each child has exactly one parent. The network model allows many parents (graph).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How many rules did Codd define for a relational DBMS, counting rule 0? (a) 10 (b) 12 (c) 13 (d) 14</summary>
+<div class="answer"><p><b>Answer: (c) 13</b></p><p>Rules 0 to 12. Option (b) is the deliberate trap.</p></div></details>
+</section>
+
+<section id="c3">
+<h3>C3. ER Model &amp; ER-to-Table Conversion</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Exams ask two things about ER diagrams: <b>what each symbol means</b>, and <b>how many tables</b> a diagram needs when converted to a relational schema.</p></div>
+
+<h4>Symbols</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Means</th></tr>
+<tr><td>Rectangle</td><td>Entity set</td></tr>
+<tr><td>Double rectangle</td><td>Weak entity set</td></tr>
+<tr><td>Ellipse</td><td>Attribute (underlined = key attribute)</td></tr>
+<tr><td>Double ellipse</td><td>Multivalued attribute (e.g. phone numbers)</td></tr>
+<tr><td>Dashed ellipse</td><td>Derived attribute (e.g. age from date of birth)</td></tr>
+<tr><td>Diamond</td><td>Relationship set</td></tr>
+<tr><td>Double diamond</td><td>Identifying relationship (of a weak entity)</td></tr>
+<tr><td>Double line</td><td>Total participation (every entity must take part)</td></tr>
+<tr><td>Dashed underline</td><td>Partial key (discriminator) of a weak entity</td></tr>
+</table></div>
+
+<h4>Key ideas</h4>
+<ul>
+<li>A <b>weak entity</b> has no key of its own. It is identified by the owner's key + its partial key, and always has <b>total participation</b> in its identifying relationship.</li>
+<li><b>Generalisation</b> = bottom-up (combine Car and Bike into Vehicle). <b>Specialisation</b> = top-down (split Employee into Manager and Engineer).</li>
+<li><b>Aggregation</b> treats a relationship as an entity so it can take part in another relationship.</li>
+</ul>
+
+<h4>Minimum number of tables (the numerical)</h4>
+<div class="table-wrap"><table>
+<tr><th>Relationship between E1 and E2</th><th>Minimum tables</th><th>Why</th></tr>
+<tr><td>Many-to-many (M:N)</td><td><b>3</b></td><td>The relationship needs its own table holding both keys</td></tr>
+<tr><td>One-to-many (1:N)</td><td><b>2</b></td><td>Put the "one" side's key as a foreign key in the "many" side</td></tr>
+<tr><td>One-to-one (1:1), partial participation</td><td><b>2</b></td><td>Merge the relationship into either side</td></tr>
+<tr><td>One-to-one with total participation on both sides</td><td><b>1</b></td><td>Both entities can be merged into a single table</td></tr>
+<tr><td>Any multivalued attribute</td><td>+1 each</td><td>Multivalued attributes always get a separate table</td></tr>
+</table></div>
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>Student —M:N— Course, and Student has a multivalued attribute Phone. Tables: Student, Course, Enrolls (M:N), StudentPhone (multivalued) = <b>4</b>.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>A multivalued attribute is shown as a: (a) dashed ellipse (b) double ellipse (c) double rectangle (d) diamond</summary>
+<div class="answer"><p><b>Answer: (b) double ellipse</b></p><p>Dashed ellipse = derived attribute.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Age calculated from date of birth is a: (a) composite (b) multivalued (c) derived (d) key attribute</summary>
+<div class="answer"><p><b>Answer: (c) derived attribute</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Minimum tables for two entities in a many-to-many relationship (no multivalued attributes): (a) 1 (b) 2 (c) 3 (d) 4</summary>
+<div class="answer"><p><b>Answer: (c) 3</b></p><p>One per entity plus one for the relationship.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Minimum tables for a 1:N relationship between two entities: (a) 1 (b) 2 (c) 3 (d) 4</summary>
+<div class="answer"><p><b>Answer: (b) 2</b></p><p>The relationship is absorbed into the N side as a foreign key.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A weak entity set's participation in its identifying relationship is always: (a) partial (b) total (c) optional (d) recursive</summary>
+<div class="answer"><p><b>Answer: (b) total</b></p><p>A weak entity cannot exist without its owner.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>E1 and E2 have a 1:1 relationship with total participation on both sides, and E2 has one multivalued attribute. Minimum tables? (a) 1 (b) 2 (c) 3 (d) 4</summary>
+<div class="answer"><p><b>Answer: (b) 2</b></p><p>E1, E2 and the relationship merge into one table; the multivalued attribute needs its own table.</p></div></details>
+</section>
+
+<section id="c4">
+<h3>C4. Keys: Finding and Counting</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Exams give you a relation and its functional dependencies (FDs) and ask: what are the candidate keys? How many super keys are there? Learn one method and two formulas.</p></div>
+
+<h4>Method: find candidate keys</h4>
+<ol>
+<li>List attributes that <b>never appear on the right side</b> of any FD. Every key must contain them.</li>
+<li>Find the <b>closure</b> of that set (C5). If it covers all attributes, it is the only candidate key.</li>
+<li>If not, add one other attribute at a time and check closures. Keep only <b>minimal</b> sets.</li>
+</ol>
+<div class="lc-box key"><span class="lc-label">Worked example 1</span><p>R(A, B, C, D, E), F = {A→B, B→C, CD→E}. A and D never appear on the right. (AD)⁺ = A D B C E = all attributes. <b>Only candidate key: AD.</b></p></div>
+<div class="lc-box key"><span class="lc-label">Worked example 2</span><p>R(A, B, C, D), F = {A→B, B→C, C→A}. Only D is never on the right; D⁺ = D. Try AD: A→B→C, so (AD)⁺ = ABCD ✓. Similarly BD and CD. <b>Candidate keys: AD, BD, CD.</b> Prime attributes: A, B, C, D.</p></div>
+
+<h4>Counting super keys</h4>
+<ul>
+<li>One single-attribute candidate key A in a relation of n attributes: super keys = <b>2<sup>n−1</sup></b> (A plus any subset of the rest).</li>
+<li>Two single-attribute candidate keys A and B: <b>2<sup>n−1</sup> + 2<sup>n−1</sup> − 2<sup>n−2</sup></b> (inclusion–exclusion: contains A, contains B, minus contains both).</li>
+<li>Maximum possible super keys for n attributes: <b>2<sup>n</sup> − 1</b> (when every single attribute is a key).</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common trap</span><p><b>Prime attribute</b> = part of <i>any</i> candidate key, not just the primary key. This decides 2NF and 3NF answers.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl i">Medium</span>R(A, B, C, D) has A as its only candidate key. Number of super keys? (a) 4 (b) 7 (c) 8 (d) 15</summary>
+<div class="answer"><p><b>Answer: (c) 8</b></p><p>2<sup>n−1</sup> = 2<sup>3</sup> = 8.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>R(A, B, C, D) has candidate keys A and B. Number of super keys? (a) 8 (b) 12 (c) 14 (d) 16</summary>
+<div class="answer"><p><b>Answer: (b) 12</b></p><p>2<sup>3</sup> + 2<sup>3</sup> − 2<sup>2</sup> = 8 + 8 − 4 = 12.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>R(A, B, C, D, E), F = {AB→C, C→D, D→E}. Number of candidate keys? (a) 1 (b) 2 (c) 3 (d) 4</summary>
+<div class="answer"><p><b>Answer: (a) 1</b></p><p>A and B are never on the right; (AB)⁺ = ABCDE. So AB is the only key.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>R(A, B, C, D, E), F = {A→BC, CD→E, B→D, E→A}. How many candidate keys? (a) 2 (b) 3 (c) 4 (d) 5</summary>
+<div class="answer"><p><b>Answer: (c) 4 — A, E, BC, CD</b></p><p>A⁺ = ABCDE. E→A, so E is a key. (BC)⁺: B→D, then CD→E, E→A: all. (CD)⁺: CD→E→A→BC: all. No single B, C or D works. A classic GATE question.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>An attribute that is part of some candidate key is called: (a) key attribute only if primary (b) prime attribute (c) non-prime attribute (d) foreign attribute</summary>
+<div class="answer"><p><b>Answer: (b) prime attribute</b></p></div></details>
+</section>
+
+<section id="c5">
+<h3>C5. Functional Dependencies, Closure &amp; Minimal Cover</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>X → Y means: if two rows agree on X, they must agree on Y. "Roll number decides name." The <b>closure</b> X⁺ is everything X decides, directly or through a chain.</p></div>
+
+<h4>Armstrong's axioms (sound and complete)</h4>
+<ul>
+<li><b>Reflexivity:</b> if Y ⊆ X then X → Y (trivial FD, e.g. AB → A).</li>
+<li><b>Augmentation:</b> if X → Y then XZ → YZ.</li>
+<li><b>Transitivity:</b> if X → Y and Y → Z then X → Z.</li>
+<li>Derived rules: <b>union</b> (X→Y, X→Z ⇒ X→YZ), <b>decomposition</b> (X→YZ ⇒ X→Y), <b>pseudo-transitivity</b> (X→Y, WY→Z ⇒ WX→Z).</li>
+</ul>
+
+<h4>Closure algorithm</h4>
+<p>Start with X⁺ = X. Repeat: for every FD L → R, if L ⊆ X⁺, add R. Stop when nothing changes.</p>
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>F = {A→B, B→C, C→D}. A⁺: start {A}; A→B adds B; B→C adds C; C→D adds D. <b>A⁺ = ABCD.</b></p></div>
+
+<h4>Minimal (canonical) cover in 3 steps</h4>
+<ol>
+<li>Split right sides into single attributes.</li>
+<li>Remove extraneous attributes from left sides (in AB→C, drop B if A⁺ already contains C).</li>
+<li>Remove redundant FDs (an FD that can be derived from the others).</li>
+</ol>
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>F = {A→BC, B→C, A→B, AB→C}. Split: A→B, A→C, B→C, AB→C. In AB→C, A⁺ already has C, so it becomes A→C (duplicate). A→C follows from A→B, B→C, so drop it. <b>Minimal cover: {A→B, B→C}.</b></p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which FD is trivial? (a) A→B (b) AB→A (c) A→BC (d) B→A</summary>
+<div class="answer"><p><b>Answer: (b) AB→A</b></p><p>The right side is a subset of the left side.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>"If X→Y and WY→Z then WX→Z" is: (a) augmentation (b) transitivity (c) pseudo-transitivity (d) union</summary>
+<div class="answer"><p><b>Answer: (c) pseudo-transitivity</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>F = {A→B, BC→D, D→E}. (AC)⁺ = ? (a) ABC (b) ABCD (c) ABCDE (d) ACE</summary>
+<div class="answer"><p><b>Answer: (c) ABCDE</b></p><p>A→B gives B; now BC→D gives D; D→E gives E.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Armstrong's axioms are: (a) sound only (b) complete only (c) sound and complete (d) neither</summary>
+<div class="answer"><p><b>Answer: (c) sound and complete</b></p><p>Sound: they derive only true FDs. Complete: they can derive every implied FD.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Minimal cover of {A→B, B→A, A→C, B→C}? (a) {A→B, B→A, A→C} (b) {A→B, A→C} (c) {B→A, B→C} (d) both (a) and {A→B, B→A, B→C} are valid</summary>
+<div class="answer"><p><b>Answer: (d)</b></p><p>Either A→C or B→C is redundant (each follows from the other plus A↔B), so a minimal cover is not unique.</p></div></details>
+</section>
+
+<section id="c6">
+<h3>C6. Normal Forms, Lossless Join &amp; Dependency Preservation</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Normal forms are levels of "how well a table avoids duplicated facts". The exam question is nearly always: <b>what is the highest normal form of this relation?</b></p></div>
+
+<h4>The definitions you need</h4>
+<div class="table-wrap"><table>
+<tr><th>Form</th><th>Condition</th></tr>
+<tr><td>1NF</td><td>All values atomic (no lists or repeating groups)</td></tr>
+<tr><td>2NF</td><td>1NF + no <b>partial dependency</b>: no non-prime attribute depends on <i>part</i> of a candidate key</td></tr>
+<tr><td>3NF</td><td>For every non-trivial X → A: X is a super key <b>or</b> A is prime</td></tr>
+<tr><td>BCNF</td><td>For every non-trivial X → A: X is a super key</td></tr>
+<tr><td>4NF</td><td>BCNF + no non-trivial <b>multivalued dependency</b></td></tr>
+<tr><td>5NF (PJNF)</td><td>No non-trivial <b>join dependency</b></td></tr>
+</table></div>
+
+<h4>Method: find the highest normal form</h4>
+<ol>
+<li>Find all candidate keys (C4) and mark prime attributes.</li>
+<li>Check each FD against BCNF; if all pass → BCNF.</li>
+<li>Otherwise check 3NF (right side prime is allowed). If all pass → 3NF.</li>
+<li>Otherwise check for partial dependencies. None → 2NF; any → 1NF.</li>
+</ol>
+<div class="lc-box key"><span class="lc-label">Worked example 1</span><p>R(A, B, C, D), F = {AB→C, C→D}. Key: AB. C→D: C is not a super key and D is not prime, so not 3NF. Is it partial? C is not part of the key, so it is a transitive dependency, not partial. <b>Highest: 2NF.</b></p></div>
+<div class="lc-box key"><span class="lc-label">Worked example 2</span><p>R(A, B, C), F = {AB→C, C→B}. Keys: AB and AC, so A, B, C are all prime. C→B: C is not a super key, but B is prime, so 3NF holds. BCNF fails. <b>Highest: 3NF.</b></p></div>
+
+<h4>Decomposition checks</h4>
+<ul>
+<li><b>Lossless join</b> (for R into R1 and R2): the common attributes must be a key of R1 or of R2, i.e. (R1 ∩ R2) → R1 or (R1 ∩ R2) → R2.</li>
+<li><b>Dependency preserving:</b> (F1 ∪ F2)⁺ = F⁺, so every original FD can be checked inside one table.</li>
+<li><b>BCNF</b> decomposition is always lossless but may <b>not</b> preserve dependencies.</li>
+<li><b>3NF</b> decomposition can always be both lossless <b>and</b> dependency preserving.</li>
+<li>Any relation with only <b>two attributes</b> is in BCNF.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common trap</span><p>2NF is only about <b>partial</b> dependencies. If every candidate key is a single attribute, the relation is automatically in 2NF.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>A relation with exactly two attributes is always in: (a) 2NF only (b) 3NF only (c) BCNF (d) 1NF only</summary>
+<div class="answer"><p><b>Answer: (c) BCNF</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>R(A, B, C, D), key AB, and B→D. Highest normal form? (a) 1NF (b) 2NF (c) 3NF (d) BCNF</summary>
+<div class="answer"><p><b>Answer: (a) 1NF</b></p><p>D (non-prime) depends on B, part of the key: a partial dependency.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>R(A, B, C), F = {A→B, B→C}. Highest normal form? (a) 1NF (b) 2NF (c) 3NF (d) BCNF</summary>
+<div class="answer"><p><b>Answer: (b) 2NF</b></p><p>Key A is a single attribute, so no partial dependency (2NF). B→C is transitive: B is not a super key and C is not prime, so not 3NF.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>BCNF decomposition always guarantees: (a) dependency preservation (b) lossless join (c) both (d) neither</summary>
+<div class="answer"><p><b>Answer: (b) lossless join</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>4NF removes: (a) partial dependencies (b) transitive dependencies (c) multivalued dependencies (d) join dependencies</summary>
+<div class="answer"><p><b>Answer: (c) multivalued dependencies</b></p><p>5NF handles join dependencies.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>R(A, B, C) with F = {A→B, C→B} is decomposed into R1(A, B) and R2(B, C). The decomposition is: (a) lossless (b) lossy (c) lossless and dependency preserving (d) in 4NF</summary>
+<div class="answer"><p><b>Answer: (b) lossy</b></p><p>The common attribute B is not a key of R1 (B does not decide A) or of R2 (B does not decide C).</p></div></details>
+</section>
+
+<section id="c7">
+<h3>C7. Relational Algebra &amp; Relational Calculus</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Relational algebra is the maths behind SQL: a set of operators that take tables in and give a table out. Exams ask which operator does what, and how many rows a result can have.</p></div>
+
+<h4>Operators</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Name</th><th>Does</th><th>SQL equivalent</th></tr>
+<tr><td>σ</td><td>Select</td><td>Picks rows</td><td>WHERE</td></tr>
+<tr><td>π</td><td>Project</td><td>Picks columns, <b>removes duplicates</b></td><td>SELECT DISTINCT cols</td></tr>
+<tr><td>ρ</td><td>Rename</td><td>Renames relation/attributes</td><td>AS</td></tr>
+<tr><td>∪, −, ∩</td><td>Union, difference, intersection</td><td>Set operations (union-compatible tables)</td><td>UNION, EXCEPT, INTERSECT</td></tr>
+<tr><td>×</td><td>Cartesian product</td><td>Every row with every row</td><td>FROM A, B</td></tr>
+<tr><td>⋈</td><td>Natural join</td><td>Join on equal common attributes</td><td>NATURAL JOIN</td></tr>
+<tr><td>⟕ ⟖ ⟗</td><td>Left, right, full outer join</td><td>Keep unmatched rows with NULLs</td><td>LEFT/RIGHT/FULL JOIN</td></tr>
+<tr><td>÷</td><td>Division</td><td>"For <b>all</b>" queries</td><td>NOT EXISTS … NOT EXISTS</td></tr>
+</table></div>
+<p><b>Fundamental operators:</b> σ, π, ∪, −, ×, ρ. <b>Derived:</b> ∩, ⋈, ÷ (they can be written using the fundamental ones).</p>
+
+<h4>How many rows? (R has m rows, S has n rows)</h4>
+<div class="table-wrap"><table>
+<tr><th>Operation</th><th>Rows in result</th></tr>
+<tr><td>R × S</td><td>exactly m × n</td></tr>
+<tr><td>R ⋈ S</td><td>0 to m × n. If the common attribute is S's key and every R row matches (foreign key, not null), exactly m</td></tr>
+<tr><td>R ∪ S</td><td>max(m, n) to m + n</td></tr>
+<tr><td>R ∩ S</td><td>0 to min(m, n)</td></tr>
+<tr><td>R − S</td><td>0 to m</td></tr>
+<tr><td>π (projection)</td><td>at most m (duplicates removed)</td></tr>
+</table></div>
+
+<h4>Relational calculus</h4>
+<ul>
+<li><b>Tuple relational calculus</b> (TRC): {t | P(t)}, variables range over rows. <b>Domain relational calculus</b> (DRC): variables range over column values.</li>
+<li>Calculus is <b>non-procedural</b> (says <i>what</i>); algebra is <b>procedural</b> (says <i>how</i>).</li>
+<li>Relational algebra and <b>safe</b> relational calculus have the same expressive power (relationally complete).</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>"Students enrolled in <b>all</b> courses" = π<sub>sid, cid</sub>(Enrolled) ÷ π<sub>cid</sub>(Course). Whenever a question says "all", think division.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>R has 10 tuples and S has 5. R × S has: (a) 15 (b) 50 (c) 10 (d) 5 tuples</summary>
+<div class="answer"><p><b>Answer: (b) 50</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which is not a fundamental relational algebra operation? (a) σ (b) π (c) ∩ (d) −</summary>
+<div class="answer"><p><b>Answer: (c) ∩</b></p><p>R ∩ S = R − (R − S).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>"Find suppliers who supply all parts" is best expressed with: (a) union (b) join (c) division (d) projection</summary>
+<div class="answer"><p><b>Answer: (c) division</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>R has 3 tuples and S has 4 (union-compatible). Maximum tuples in R ∪ S? (a) 3 (b) 4 (c) 7 (d) 12</summary>
+<div class="answer"><p><b>Answer: (c) 7</b></p><p>When there are no common tuples. Minimum is 4.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>R(A, B) has 4 tuples, S(B, C) has 3. B is S's primary key and every R.B value exists in S. Rows in R ⋈ S? (a) 3 (b) 4 (c) 7 (d) 12</summary>
+<div class="answer"><p><b>Answer: (b) 4</b></p><p>Each R row matches exactly one S row.</p></div></details>
+</section>
+
+<section id="c8">
+<h3>C8. SQL Output Questions &amp; NULL Rules</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>"What does this query return?" Most mistakes come from <b>NULL</b>, <b>COUNT</b> and the order SQL runs its clauses. Learn these rules and the output questions become easy.</p></div>
+
+<h4>Rules that decide the answer</h4>
+<ul>
+<li><code>COUNT(*)</code> counts all rows; <code>COUNT(col)</code> skips NULLs; <code>COUNT(DISTINCT col)</code> skips NULLs and duplicates.</li>
+<li><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> ignore NULLs. AVG divides by the count of non-NULL values.</li>
+<li>Any comparison with NULL (even <code>NULL = NULL</code>) is <b>UNKNOWN</b>; WHERE keeps only TRUE rows. Use <code>IS NULL</code>.</li>
+<li><code>x NOT IN (subquery)</code> returns <b>no rows</b> if the subquery returns any NULL.</li>
+<li>GROUP BY puts all NULLs into <b>one group</b>.</li>
+<li>Execution order: FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.</li>
+<li><code>UNION</code> removes duplicates; <code>UNION ALL</code> keeps them.</li>
+<li><code>LIKE</code>: <code>%</code> = any number of characters, <code>_</code> = exactly one.</li>
+</ul>
+
+<h4>DELETE vs TRUNCATE vs DROP</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr>
+<tr><td>Type</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+<tr><td>Removes</td><td>Chosen rows (WHERE allowed)</td><td>All rows</td><td>Rows + table structure</td></tr>
+<tr><td>Rollback</td><td>Yes</td><td>No in most systems (exam answer)</td><td>No</td></tr>
+<tr><td>Triggers fire</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Speed</td><td>Slow (row by row, logged)</td><td>Fast</td><td>Fast</td></tr>
+</table></div>
+
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>Emp(id, dept, salary) has rows (1, 'A', 100), (2, 'A', NULL), (3, 'B', 200), (4, NULL, 300).<br>
+<code>SELECT COUNT(*), COUNT(salary), COUNT(dept), AVG(salary) FROM Emp;</code> → <b>4, 3, 3, 200</b> (AVG = 600 ÷ 3).<br>
+<code>SELECT dept, COUNT(*) FROM Emp GROUP BY dept;</code> → <b>3 groups</b>: A (2), B (1), NULL (1).</p></div>
+
+<h4>Isolation levels (also asked here)</h4>
+<div class="table-wrap"><table>
+<tr><th>Level</th><th>Dirty read</th><th>Non-repeatable read</th><th>Phantom</th></tr>
+<tr><td>READ UNCOMMITTED</td><td>Possible</td><td>Possible</td><td>Possible</td></tr>
+<tr><td>READ COMMITTED</td><td>Prevented</td><td>Possible</td><td>Possible</td></tr>
+<tr><td>REPEATABLE READ</td><td>Prevented</td><td>Prevented</td><td>Possible</td></tr>
+<tr><td>SERIALIZABLE</td><td>Prevented</td><td>Prevented</td><td>Prevented</td></tr>
+</table></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Table T has 5 rows; column c is NULL in 2 of them. <code>SELECT COUNT(*) FROM T</code> returns: (a) 3 (b) 5 (c) 2 (d) error</summary>
+<div class="answer"><p><b>Answer: (b) 5</b></p><p><code>COUNT(c)</code> would return 3.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span><code>name LIKE '_a%'</code> matches names where: (a) a is the first letter (b) a is the second letter (c) a is the last letter (d) name has two letters</summary>
+<div class="answer"><p><b>Answer: (b) a is the second letter</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>To filter groups by an aggregate (e.g. COUNT(*) &gt; 5), use: (a) WHERE (b) HAVING (c) ORDER BY (d) DISTINCT</summary>
+<div class="answer"><p><b>Answer: (b) HAVING</b></p><p>WHERE runs before grouping, so aggregates aren't available yet.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A has 3 rows and B has 4. <code>SELECT * FROM A, B;</code> returns: (a) 7 (b) 12 (c) 3 (d) 4 rows</summary>
+<div class="answer"><p><b>Answer: (b) 12</b></p><p>A comma join without a condition is a Cartesian product.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The result of <code>NULL = NULL</code> in SQL is: (a) TRUE (b) FALSE (c) UNKNOWN (d) error</summary>
+<div class="answer"><p><b>Answer: (c) UNKNOWN</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span><code>SELECT * FROM A WHERE x NOT IN (SELECT y FROM B);</code> where B.y contains the values 1, 2 and NULL. The result: (a) rows of A with x not 1 or 2 (b) all rows of A (c) no rows (d) error</summary>
+<div class="answer"><p><b>Answer: (c) no rows</b></p><p><code>x NOT IN (1, 2, NULL)</code> means x≠1 AND x≠2 AND x≠NULL; the last part is UNKNOWN, so the whole condition is never TRUE. Use <code>NOT EXISTS</code> instead.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which isolation level prevents dirty reads but allows non-repeatable reads? (a) READ UNCOMMITTED (b) READ COMMITTED (c) REPEATABLE READ (d) SERIALIZABLE</summary>
+<div class="answer"><p><b>Answer: (b) READ COMMITTED</b></p></div></details>
+</section>
+
+<section id="c9">
+<h3>C9. Transactions, Schedules &amp; Serializability</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A <b>schedule</b> is the order in which operations of several transactions run. The exam asks whether a schedule is "safe": does it give the same result as running the transactions one after another (serializable), and can it recover from a failure (recoverable)?</p></div>
+
+<h4>ACID and who ensures it</h4>
+<div class="table-wrap"><table>
+<tr><th>Property</th><th>Meaning</th><th>Ensured by</th></tr>
+<tr><td>Atomicity</td><td>All or nothing</td><td>Transaction / recovery manager</td></tr>
+<tr><td>Consistency</td><td>Valid state to valid state</td><td>The programmer + integrity constraints</td></tr>
+<tr><td>Isolation</td><td>Transactions don't see each other's half-done work</td><td>Concurrency control manager</td></tr>
+<tr><td>Durability</td><td>Committed changes survive crashes</td><td>Recovery manager</td></tr>
+</table></div>
+<p><b>Transaction states:</b> active → partially committed → committed; or active → failed → aborted. Both end in terminated.</p>
+
+<h4>Conflict serializability (precedence graph)</h4>
+<ol>
+<li>Two operations <b>conflict</b> if they are from different transactions, on the same item, and at least one is a write (RW, WR or WW).</li>
+<li>Draw an edge Ti → Tj for each conflicting pair where Ti's operation comes first.</li>
+<li><b>No cycle → conflict serializable.</b> The serial order is a topological sort of the graph.</li>
+</ol>
+<div class="lc-box key"><span class="lc-label">Worked example 1 (lost update)</span><p>S: R1(X) R2(X) W1(X) W2(X). R1(X)…W2(X) gives T1→T2; R2(X)…W1(X) gives T2→T1. <b>Cycle → not conflict serializable.</b></p></div>
+<div class="lc-box key"><span class="lc-label">Worked example 2 (blind writes)</span><p>S: R1(A) W2(A) W1(A) W3(A). Edges T1→T2 and T2→T1 form a cycle, so it is not conflict serializable. But compare it with the serial order T1, T2, T3: T1 reads the initial A in both, and T3 does the final write in both. <b>View serializable.</b> W2(A) and W3(A) are blind writes (written without reading).</p></div>
+
+<h4>Recoverability ladder</h4>
+<ul>
+<li><b>Recoverable:</b> if Tj reads a value written by Ti, Ti commits before Tj commits.</li>
+<li><b>Cascadeless:</b> transactions read only committed values, so one abort never forces others to abort.</li>
+<li><b>Strict:</b> no transaction reads or writes an item until the last writer of that item has committed or aborted.</li>
+<li>Strict ⊂ cascadeless ⊂ recoverable. Every conflict-serializable schedule is view-serializable, not the other way round.</li>
+</ul>
+
+<h4>Counting schedules</h4>
+<ul>
+<li>Serial schedules of n transactions: <b>n!</b></li>
+<li>All schedules of T1 (m operations) and T2 (n operations): <b>(m + n)! ÷ (m! × n!)</b></li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common traps</span><p>Lost update = WW, dirty read = WR (read uncommitted data), unrepeatable read = RW. A schedule can be serializable yet <b>not recoverable</b>; these are separate checks.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Durability is ensured by the: (a) concurrency control manager (b) recovery manager (c) query optimiser (d) programmer</summary>
+<div class="answer"><p><b>Answer: (b) recovery manager</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>If the precedence graph of a schedule has a cycle, the schedule is: (a) conflict serializable (b) not conflict serializable (c) always view serializable (d) strict</summary>
+<div class="answer"><p><b>Answer: (b) not conflict serializable</b></p><p>It may still be view serializable, but not necessarily.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>T1 has 3 operations and T2 has 2. How many schedules are possible? (a) 5 (b) 6 (c) 10 (d) 120</summary>
+<div class="answer"><p><b>Answer: (c) 10</b></p><p>5! ÷ (3! × 2!) = 120 ÷ 12 = 10.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Reading a value written by an uncommitted transaction is a: (a) lost update (b) dirty read (c) phantom read (d) blind write</summary>
+<div class="answer"><p><b>Answer: (b) dirty read</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A schedule in which transactions read only committed data is: (a) recoverable only (b) cascadeless (c) serial (d) non-recoverable</summary>
+<div class="answer"><p><b>Answer: (b) cascadeless</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A schedule is view serializable but not conflict serializable. It must contain: (a) a deadlock (b) blind writes (c) dirty reads (d) a cascading abort</summary>
+<div class="answer"><p><b>Answer: (b) blind writes</b></p></div></details>
+</section>
+
+<section id="c10">
+<h3>C10. Concurrency Control: Locks, 2PL, Timestamps &amp; Deadlock</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Concurrency control decides who waits when two transactions want the same data. Exams test what each protocol <b>guarantees</b> and what it does <b>not</b>.</p></div>
+
+<h4>Locks</h4>
+<p><b>Shared (S)</b> lock to read, <b>exclusive (X)</b> lock to write. Only S + S is compatible; any combination involving X must wait.</p>
+
+<h4>Two-phase locking (2PL) family</h4>
+<div class="table-wrap"><table>
+<tr><th>Protocol</th><th>Rule</th><th>Guarantees</th><th>Does not guarantee</th></tr>
+<tr><td>Basic 2PL</td><td>Growing phase (only acquire), then shrinking phase (only release)</td><td>Conflict serializability</td><td>Freedom from deadlock and cascading rollback</td></tr>
+<tr><td>Strict 2PL</td><td>Hold X locks until commit/abort</td><td>Serializable + strict (cascadeless) schedules</td><td>Deadlock freedom</td></tr>
+<tr><td>Rigorous 2PL</td><td>Hold all locks until commit/abort</td><td>Serializable, strict; serial order = commit order</td><td>Deadlock freedom</td></tr>
+<tr><td>Conservative 2PL</td><td>Lock everything needed before starting</td><td>Serializable and <b>deadlock-free</b></td><td>Practicality (must know all items in advance)</td></tr>
+</table></div>
+
+<h4>Timestamp ordering</h4>
+<ul>
+<li>Each transaction gets a timestamp TS(T); older = smaller. Each item keeps R-TS (largest reader) and W-TS (largest writer).</li>
+<li><b>Read(X)</b> by T: if TS(T) &lt; W-TS(X), roll T back (a younger transaction already wrote X).</li>
+<li><b>Write(X)</b> by T: if TS(T) &lt; R-TS(X) or TS(T) &lt; W-TS(X), roll T back.</li>
+<li><b>Thomas write rule:</b> if TS(T) &lt; W-TS(X) on a write, just <b>ignore</b> the obsolete write instead of rolling back. This allows some view-serializable schedules.</li>
+<li>Timestamp ordering is <b>deadlock-free</b> (nobody waits) and conflict serializable, but transactions can starve.</li>
+</ul>
+
+<h4>Deadlock handling with timestamps</h4>
+<div class="table-wrap"><table>
+<tr><th>Scheme</th><th>Older requests a lock held by younger</th><th>Younger requests a lock held by older</th></tr>
+<tr><td>Wait-die (non-preemptive)</td><td>Older <b>waits</b></td><td>Younger <b>dies</b> (rolled back)</td></tr>
+<tr><td>Wound-wait (preemptive)</td><td>Older <b>wounds</b> younger (younger rolled back)</td><td>Younger <b>waits</b></td></tr>
+</table></div>
+<p>A rolled-back transaction restarts with its <b>original timestamp</b>, so it eventually becomes the oldest: no starvation. <b>Detection:</b> a cycle in the wait-for graph means deadlock.</p>
+<div class="lc-box key"><span class="lc-label">Memory trick</span><p>In both schemes the <b>older transaction never gets rolled back</b>. Wait-die: the old wait, the young die. Wound-wait: the old wound, the young wait.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Basic 2PL guarantees: (a) deadlock freedom (b) conflict serializability (c) no cascading rollback (d) all of these</summary>
+<div class="answer"><p><b>Answer: (b) conflict serializability</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which 2PL variant is deadlock-free? (a) basic (b) strict (c) rigorous (d) conservative</summary>
+<div class="answer"><p><b>Answer: (d) conservative</b></p><p>It acquires every lock up front, so it never holds one lock while waiting for another.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>In wait-die, a younger transaction requests a lock held by an older one. The younger: (a) waits (b) is rolled back (c) wounds the older (d) gets the lock</summary>
+<div class="answer"><p><b>Answer: (b) is rolled back (dies)</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>In wound-wait, an older transaction requests a lock held by a younger one. Result: (a) older waits (b) older is rolled back (c) younger is rolled back (d) both wait</summary>
+<div class="answer"><p><b>Answer: (c) younger is rolled back</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Strict 2PL avoids: (a) deadlocks (b) cascading rollbacks (c) starvation (d) all locking</summary>
+<div class="answer"><p><b>Answer: (b) cascading rollbacks</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Under basic timestamp ordering, T with TS = 10 wants to write X, where R-TS(X) = 12 and W-TS(X) = 8. What happens? (a) write succeeds (b) T is rolled back (c) write ignored (Thomas) (d) T waits</summary>
+<div class="answer"><p><b>Answer: (b) T is rolled back</b></p><p>A younger transaction (TS 12) has already read X, so T's write would come too late. The Thomas write rule only helps when TS(T) &lt; W-TS(X), not R-TS.</p></div></details>
+</section>
+
+<section id="c11">
+<h3>C11. Recovery: Logs, Checkpoints &amp; Shadow Paging</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>After a crash, the database reads its <b>log</b> (a diary of every change) to finish committed work (<b>redo</b>) and cancel unfinished work (<b>undo</b>).</p></div>
+
+<h4>Key rules</h4>
+<ul>
+<li>Log records: &lt;T start&gt;, &lt;T, X, old value, new value&gt;, &lt;T commit&gt;.</li>
+<li><b>Write-ahead logging (WAL):</b> the log record must reach stable storage <b>before</b> the data change does.</li>
+<li><b>Deferred update</b> (no-undo / redo): changes are written only after commit, so recovery needs only <b>redo</b>.</li>
+<li><b>Immediate update</b> (undo / redo): changes may reach disk before commit, so recovery needs both.</li>
+<li>After a crash: transactions with <b>start and commit</b> in the log → <b>redo</b>; with start but <b>no commit</b> → <b>undo</b>.</li>
+<li>A <b>checkpoint</b> limits how far back recovery has to look: transactions that committed before the last checkpoint need nothing.</li>
+<li><b>Shadow paging:</b> keep a shadow page table and swap it in on commit. No log, no undo/redo, but causes fragmentation and needs garbage collection.</li>
+<li><b>ARIES</b> recovery has three passes: analysis, redo, undo.</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">Worked example (immediate update)</span><p>Log: &lt;T1 start&gt; &lt;T1, A, 10, 20&gt; &lt;T1 commit&gt; &lt;checkpoint&gt; &lt;T2 start&gt; &lt;T2, B, 5, 15&gt; &lt;T3 start&gt; &lt;T3, C, 1, 2&gt; &lt;T3 commit&gt; — crash.<br>
+T1 committed before the checkpoint: <b>nothing</b>. T3 committed after it: <b>redo</b> (C = 2). T2 never committed: <b>undo</b> (B back to 5).</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>The WAL protocol requires: (a) data written before log (b) log written before data (c) no log (d) log only at commit</summary>
+<div class="answer"><p><b>Answer: (b) log written before data</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Deferred database modification needs: (a) undo only (b) redo only (c) both (d) neither</summary>
+<div class="answer"><p><b>Answer: (b) redo only</b></p><p>Nothing reaches the database before commit, so there is nothing to undo.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Shadow paging requires: (a) undo only (b) redo only (c) both (d) neither undo nor redo</summary>
+<div class="answer"><p><b>Answer: (d) neither</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The main purpose of a checkpoint is to: (a) prevent deadlocks (b) reduce recovery time (c) improve query speed (d) lock tables</summary>
+<div class="answer"><p><b>Answer: (b) reduce recovery time</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>In the worked example above, which transaction(s) are undone? (a) T1 (b) T2 (c) T3 (d) T2 and T3</summary>
+<div class="answer"><p><b>Answer: (b) T2</b></p><p>Only T2 has a start record without a commit.</p></div></details>
+</section>
+
+<section id="c12">
+<h3>C12. Indexing, B/B+ Trees &amp; Hashing Numericals</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>An index is the book's index: it tells you which page (block) to open instead of reading every page. The numericals count <b>block accesses</b>, because reading a disk block is the slow part.</p></div>
+
+<h4>Index types</h4>
+<div class="table-wrap"><table>
+<tr><th>Index</th><th>Built on</th><th>Dense or sparse</th><th>How many per file</th></tr>
+<tr><td>Primary</td><td>Ordering <b>key</b> field</td><td>Sparse (one entry per block)</td><td>At most one</td></tr>
+<tr><td>Clustering</td><td>Ordering <b>non-key</b> field</td><td>Sparse (one entry per distinct value)</td><td>At most one (primary or clustering, not both)</td></tr>
+<tr><td>Secondary</td><td>Non-ordering field</td><td><b>Dense</b> (one entry per record)</td><td>Many</td></tr>
+</table></div>
+
+<h4>Formulas</h4>
+<ul>
+<li>Blocking factor: <b>bfr = ⌊B ÷ R⌋</b> (block size ÷ record size).</li>
+<li>Data blocks: <b>b = ⌈r ÷ bfr⌉</b> (r records).</li>
+<li>Binary search on a sorted file: <b>⌈log₂ b⌉</b> block accesses.</li>
+<li>With a single-level primary index of b<sub>i</sub> blocks: <b>⌈log₂ b<sub>i</sub>⌉ + 1</b> accesses (+1 for the data block).</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>r = 30,000 records, B = 1024 bytes, R = 100 bytes. bfr = 10, so b = 3,000 blocks. Binary search: ⌈log₂ 3000⌉ = <b>12</b> accesses.<br>
+Primary index with key 9 bytes + pointer 6 bytes = 15-byte entries: index bfr = ⌊1024 ÷ 15⌋ = 68. Entries = 3,000 (one per data block), so index blocks = ⌈3000 ÷ 68⌉ = 45. Search = ⌈log₂ 45⌉ + 1 = 6 + 1 = <b>7</b> accesses.</p></div>
+
+<h4>B-tree vs B+ tree</h4>
+<ul>
+<li><b>B+ tree:</b> data pointers only in leaves; leaves linked together, so <b>range queries</b> and sequential access are fast; internal nodes hold more keys, so the tree is shorter. Used by almost every DBMS.</li>
+<li><b>B-tree:</b> data pointers in every node; a search can stop early, but range scans are slower.</li>
+<li>Order m (max m children): max keys per node = <b>m − 1</b>; a non-root internal node has at least <b>⌈m/2⌉</b> children, i.e. at least <b>⌈m/2⌉ − 1</b> keys; the root needs only 1 key.</li>
+</ul>
+
+<h4>Order numericals (block size B, key K, block pointer P, record pointer Pr)</h4>
+<ul>
+<li>B+ tree internal node (order p): <b>p·P + (p − 1)·K ≤ B</b></li>
+<li>B+ tree leaf (p<sub>leaf</sub> keys): <b>p<sub>leaf</sub>·(K + Pr) + P ≤ B</b> (one P links to the next leaf)</li>
+<li>B-tree node: <b>p·P + (p − 1)·(K + Pr) ≤ B</b></li>
+</ul>
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>B = 512, K = 9, P = 6, Pr = 7.<br>
+B+ internal: 6p + 9(p − 1) ≤ 512 → 15p ≤ 521 → <b>p = 34</b>.<br>
+B+ leaf: 16·p<sub>leaf</sub> + 6 ≤ 512 → <b>p<sub>leaf</sub> = 31</b>.<br>
+B-tree: 6p + 16(p − 1) ≤ 512 → 22p ≤ 528 → <b>p = 24</b>.</p></div>
+
+<h4>Hashing</h4>
+<p><b>Static hashing</b> uses a fixed number of buckets (overflow chains when full). <b>Dynamic hashing</b> grows: <b>extendible hashing</b> (directory doubles, uses global and local depth) and <b>linear hashing</b> (buckets split one at a time). Hashing is great for equality search (=) but useless for range queries.</p>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which index is always dense? (a) primary (b) clustering (c) secondary (d) none</summary>
+<div class="answer"><p><b>Answer: (c) secondary</b></p><p>The file isn't sorted on that field, so every record needs its own entry.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>B+ trees are preferred for range queries because: (a) they are binary (b) leaves are linked (c) they have no internal nodes (d) they use hashing</summary>
+<div class="answer"><p><b>Answer: (b) leaves are linked</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Block size 4096 bytes, record size 200 bytes. Blocking factor? (a) 19 (b) 20 (c) 21 (d) 2048</summary>
+<div class="answer"><p><b>Answer: (b) 20</b></p><p>⌊4096 ÷ 200⌋ = ⌊20.48⌋ = 20.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A B-tree of order 5: maximum and minimum keys in a non-root node? (a) 5 and 3 (b) 4 and 2 (c) 4 and 3 (d) 5 and 2</summary>
+<div class="answer"><p><b>Answer: (b) 4 and 2</b></p><p>Max = m − 1 = 4. Min = ⌈5/2⌉ − 1 = 2.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>B = 1024, K = 10, block pointer P = 8. Order p of a B+ tree internal node? (a) 56 (b) 57 (c) 58 (d) 64</summary>
+<div class="answer"><p><b>Answer: (b) 57</b></p><p>8p + 10(p − 1) ≤ 1024 → 18p ≤ 1034 → p ≤ 57.4, so p = 57.</p></div></details>
+</section>
+
+<section id="c13">
+<h3>C13. Data Warehousing, OLAP &amp; Data Mining</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Bank IT and UGC NET papers ask a lot about this. A <b>data warehouse</b> is a separate, read-mostly database that collects history from many systems for reports and analysis.</p>
+<p class="analogy">Your day-to-day bank database is the cash counter (fast small transactions). The warehouse is the yearly account book (big summaries).</p></div>
+
+<h4>OLTP vs OLAP</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>OLTP</th><th>OLAP</th></tr>
+<tr><td>Purpose</td><td>Day-to-day transactions</td><td>Analysis and reports</td></tr>
+<tr><td>Data</td><td>Current, detailed</td><td>Historical, summarised</td></tr>
+<tr><td>Design</td><td>Normalised</td><td>Denormalised (star/snowflake)</td></tr>
+<tr><td>Queries</td><td>Short reads/writes</td><td>Long, complex reads</td></tr>
+<tr><td>Example</td><td>ATM withdrawal</td><td>Branch-wise yearly deposit trend</td></tr>
+</table></div>
+
+<h4>Warehouse facts</h4>
+<ul>
+<li><b>Bill Inmon</b> (father of data warehousing): a warehouse is <b>subject-oriented, integrated, time-variant and non-volatile</b>. <b>Ralph Kimball</b> introduced dimensional modelling (bottom-up, data marts first).</li>
+<li><b>ETL</b> = Extract, Transform, Load. A <b>data mart</b> is a small warehouse for one department.</li>
+<li><b>Star schema:</b> one central <b>fact table</b> (measures such as amount, quantity) surrounded by denormalised <b>dimension tables</b> (time, branch, product).</li>
+<li><b>Snowflake schema:</b> dimensions are normalised into sub-tables. <b>Fact constellation</b> (galaxy): several fact tables share dimensions.</li>
+<li>OLAP operations: <b>roll-up</b> (aggregate up: city → state), <b>drill-down</b> (opposite), <b>slice</b> (fix one dimension), <b>dice</b> (fix several, giving a sub-cube), <b>pivot</b> (rotate the view).</li>
+<li>OLAP storage: <b>MOLAP</b> (multidimensional cube), <b>ROLAP</b> (relational tables), <b>HOLAP</b> (hybrid).</li>
+</ul>
+
+<h4>Data mining</h4>
+<ul>
+<li><b>KDD</b> (knowledge discovery in databases) process: selection → preprocessing → transformation → data mining → interpretation.</li>
+<li>Tasks: <b>classification</b> (labelled classes, e.g. decision trees), <b>clustering</b> (no labels, e.g. k-means), <b>association rules</b> (Apriori), regression, outlier detection.</li>
+<li><b>Support</b>(X→Y) = transactions containing X and Y ÷ all transactions. <b>Confidence</b>(X→Y) = transactions containing X and Y ÷ transactions containing X.</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">Worked example</span><p>10 transactions; bread appears in 5, and bread with butter in 3. Support(bread→butter) = 3/10 = <b>30%</b>. Confidence = 3/5 = <b>60%</b>.</p></div>
+
+<h4>Practice set</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which is not a characteristic of a data warehouse (Inmon)? (a) subject-oriented (b) integrated (c) volatile (d) time-variant</summary>
+<div class="answer"><p><b>Answer: (c) volatile</b></p><p>A warehouse is non-volatile: data is loaded and read, not updated in place.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>The central table in a star schema is the: (a) dimension table (b) fact table (c) lookup table (d) bridge table</summary>
+<div class="answer"><p><b>Answer: (b) fact table</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Moving from city-level to state-level sales totals is: (a) drill-down (b) roll-up (c) slice (d) pivot</summary>
+<div class="answer"><p><b>Answer: (b) roll-up</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>The Apriori algorithm is used for: (a) classification (b) clustering (c) association rule mining (d) regression</summary>
+<div class="answer"><p><b>Answer: (c) association rule mining</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Clustering differs from classification because clustering: (a) needs labelled data (b) does not need labelled data (c) only works on numbers (d) is a type of regression</summary>
+<div class="answer"><p><b>Answer: (b) does not need labelled data</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>20 transactions: milk in 8, milk and bread together in 6. Confidence of milk → bread? (a) 30% (b) 40% (c) 75% (d) 60%</summary>
+<div class="answer"><p><b>Answer: (c) 75%</b></p><p>6 ÷ 8 = 0.75. Support would be 6 ÷ 20 = 30%.</p></div></details>
+</section>
+
+<section id="c14">
+<h3>C14. Mixed Mock Test (20 Questions)</h3>
+<p>Set a timer for <b>20 minutes</b>. Note your answers on paper, then open each one. Score +1 for right, −0.25 for wrong, 0 for skipped.</p>
+<details class="qa"><summary><span class="lvl b">Q1</span>A table has 6 columns and 10 rows. Its degree is: (a) 10 (b) 6 (c) 60 (d) 16</summary>
+<div class="answer"><p><b>Answer: (b) 6</b></p><p>Degree = columns, cardinality = rows.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Q2</span>Which normal form is based on multivalued dependencies? (a) 3NF (b) BCNF (c) 4NF (d) 5NF</summary>
+<div class="answer"><p><b>Answer: (c) 4NF</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q3</span>Which command removes a user's privileges? (a) DELETE (b) REVOKE (c) DROP (d) ROLLBACK</summary>
+<div class="answer"><p><b>Answer: (b) REVOKE</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q4</span>The relational algebra operation equivalent to SQL's WHERE clause is: (a) π (b) σ (c) ρ (d) ×</summary>
+<div class="answer"><p><b>Answer: (b) σ (select)</b></p></div></details>
+<details class="qa"><summary><span class="lvl b">Q5</span>A weak entity set is shown as a: (a) double ellipse (b) double rectangle (c) dashed rectangle (d) double diamond</summary>
+<div class="answer"><p><b>Answer: (b) double rectangle</b></p><p>Its identifying relationship is the double diamond.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Q6</span>R(A, B, C) has candidate key A. Number of super keys? (a) 2 (b) 3 (c) 4 (d) 7</summary>
+<div class="answer"><p><b>Answer: (c) 4</b></p><p>2<sup>3−1</sup> = 4: A, AB, AC, ABC.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Q7</span>Column dept has values A, A, B, NULL. <code>SELECT COUNT(DISTINCT dept)</code> returns: (a) 2 (b) 3 (c) 4 (d) 1</summary>
+<div class="answer"><p><b>Answer: (a) 2</b></p><p>DISTINCT removes the duplicate A; COUNT skips NULL.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Q8</span>T1 and T2 each have 2 operations. Number of possible schedules: (a) 4 (b) 6 (c) 12 (d) 24</summary>
+<div class="answer"><p><b>Answer: (b) 6</b></p><p>4! ÷ (2! × 2!) = 6.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Q9</span>Which is true about 2PL? (a) it prevents deadlocks (b) it guarantees conflict serializability (c) it avoids cascading rollback (d) it needs timestamps</summary>
+<div class="answer"><p><b>Answer: (b)</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Q10</span>Decomposition of R into R1 and R2 is lossless if: (a) R1 ∩ R2 = ∅ (b) R1 ∩ R2 is a key of R1 or R2 (c) R1 ∪ R2 ≠ R (d) both are in BCNF</summary>
+<div class="answer"><p><b>Answer: (b)</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Q11</span>R(A, B, C), F = {A→B, B→C}, key A. Highest normal form: (a) 1NF (b) 2NF (c) 3NF (d) BCNF</summary>
+<div class="answer"><p><b>Answer: (b) 2NF</b></p><p>Transitive dependency B→C breaks 3NF; no partial dependency since the key is a single attribute.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Q12</span>In wound-wait, an older transaction requests a lock held by a younger one: (a) older waits (b) younger is aborted (c) older is aborted (d) deadlock</summary>
+<div class="answer"><p><b>Answer: (b) younger is aborted</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Q13</span>The main purpose of a checkpoint in a log is to: (a) speed up queries (b) reduce recovery time (c) remove locks (d) compress the log</summary>
+<div class="answer"><p><b>Answer: (b) reduce recovery time</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Q14</span>The linked leaves of a B+ tree mainly help with: (a) insertion (b) deletion (c) range/sequential access (d) hashing</summary>
+<div class="answer"><p><b>Answer: (c) range/sequential access</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Q15</span>Which isolation level prevents dirty reads but allows non-repeatable reads? (a) READ UNCOMMITTED (b) READ COMMITTED (c) REPEATABLE READ (d) SERIALIZABLE</summary>
+<div class="answer"><p><b>Answer: (b) READ COMMITTED</b></p></div></details>
+<details class="qa"><summary><span class="lvl i">Q16</span>Selecting a sub-cube by fixing values on several dimensions is: (a) slice (b) dice (c) roll-up (d) pivot</summary>
+<div class="answer"><p><b>Answer: (b) dice</b></p><p>Slice fixes a single dimension.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Q17</span>R(A, B, C, D, E), F = {A→BC, CD→E, B→D, E→A}. Number of candidate keys: (a) 2 (b) 3 (c) 4 (d) 5</summary>
+<div class="answer"><p><b>Answer: (c) 4</b></p><p>A, E, BC, CD (see C4).</p></div></details>
+<details class="qa"><summary><span class="lvl a">Q18</span>R(A, B) has 4 tuples and S(B, C) has 3; B is S's key and every R.B exists in S. |R ⋈ S| = (a) 3 (b) 4 (c) 7 (d) 12</summary>
+<div class="answer"><p><b>Answer: (b) 4</b></p></div></details>
+<details class="qa"><summary><span class="lvl a">Q19</span>S: R1(X) R2(X) W1(X) W2(X). The schedule is: (a) conflict serializable (b) not conflict serializable (c) serial (d) strict</summary>
+<div class="answer"><p><b>Answer: (b) not conflict serializable</b></p><p>Edges T1→T2 and T2→T1 form a cycle (the lost update problem).</p></div></details>
+<details class="qa"><summary><span class="lvl a">Q20</span>r = 30,000 records in 3,000 sorted blocks. Block accesses for binary search on the data file: (a) 10 (b) 11 (c) 12 (d) 15</summary>
+<div class="answer"><p><b>Answer: (c) 12</b></p><p>⌈log₂ 3000⌉ = 12, since 2<sup>11</sup> = 2048 &lt; 3000 ≤ 4096 = 2<sup>12</sup>.</p></div></details>
+<div class="note"><b>Scoring:</b> 16+ = exam ready · 12–15 = revise the sections where you lost marks · below 12 = redo the practice sets in C4–C10 first.</div>
+</section>
+
+<section id="c15">
+<h3>C15. Last-Minute One-Liners</h3>
+<p>Read this list on exam morning.</p>
+<ul>
+<li>Relational model: <b>E. F. Codd (1970)</b>. ER model: <b>Peter Chen (1976)</b>. Codd's rules: <b>13</b> (0–12).</li>
+<li>Degree = columns; cardinality = rows; tuple = row; attribute = column; domain = allowed values.</li>
+<li>Primary key: unique + not null, one per table. Foreign key may be NULL and may repeat.</li>
+<li>Candidate key = minimal super key. Prime attribute = part of any candidate key.</li>
+<li>TRUNCATE = DDL; DELETE = DML; GRANT/REVOKE = DCL; COMMIT/ROLLBACK/SAVEPOINT = TCL.</li>
+<li>σ = rows (WHERE), π = columns (and removes duplicates), ÷ = "for all".</li>
+<li>Fundamental RA operators: σ, π, ∪, −, ×, ρ.</li>
+<li>2NF kills partial dependency; 3NF kills transitive dependency; BCNF: every determinant is a super key; 4NF kills MVDs; 5NF kills join dependencies.</li>
+<li>Two-attribute relation → always BCNF.</li>
+<li>BCNF decomposition: always lossless, not always dependency preserving. 3NF: can be both.</li>
+<li>Lossless: common attributes must be a key of one side.</li>
+<li>COUNT(*) counts NULL rows; COUNT(col) does not. NULL = NULL is UNKNOWN. NOT IN with a NULL returns nothing.</li>
+<li>Atomicity &amp; durability → recovery manager; isolation → concurrency control; consistency → programmer + constraints.</li>
+<li>Precedence graph acyclic ⇔ conflict serializable. Conflict serializable ⇒ view serializable.</li>
+<li>View serializable but not conflict serializable ⇒ blind writes.</li>
+<li>Strict ⊂ cascadeless ⊂ recoverable.</li>
+<li>2PL → serializable, not deadlock-free. Conservative 2PL → deadlock-free. Strict 2PL → no cascading rollback.</li>
+<li>Wait-die: old waits, young dies. Wound-wait: old wounds, young waits. The older transaction is never rolled back.</li>
+<li>Timestamp ordering: deadlock-free, may starve. Thomas write rule ignores obsolete writes.</li>
+<li>WAL: log before data. Deferred update: redo only. Shadow paging: no undo, no redo.</li>
+<li>Secondary index: always dense. Primary/clustering: sparse, at most one per file.</li>
+<li>B+ tree: data in leaves, leaves linked, best for range queries. Order m → max m − 1 keys per node.</li>
+<li>Warehouse (Inmon): subject-oriented, integrated, time-variant, non-volatile. Star schema centre = fact table.</li>
+<li>Roll-up = aggregate up; drill-down = into detail; slice = one dimension; dice = several.</li>
+<li>Apriori → association rules; k-means → clustering; decision tree → classification.</li>
+</ul>
 </section>
 
 <!-- ================= REVISION ================= -->

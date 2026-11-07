@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe Technical Product Consultant — Interview Prep</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>Start Here</h2>
+  <nav>
+    <a href="#s1">1 · The Role &amp; the Rounds</a>
+    <a href="#s2">2 · Your 1.25-Day Plan</a>
+  </nav>
+
+  <h2>Web Basics</h2>
+  <nav>
+    <a href="#s3">3 · HTML, DOM, JavaScript, jQuery</a>
+    <a href="#s4">4 · HTTP, Cookies &amp; DevTools</a>
+    <a href="#s5">5 · APIs: REST, SOAP, PHP, Perl</a>
+    <a href="#s6">6 · SQL for This Role</a>
+  </nav>
+
+  <h2>Digital Marketing</h2>
+  <nav>
+    <a href="#s7">7 · Marketing &amp; Analytics Words</a>
+    <a href="#s8">8 · Tag Management &amp; Data Layer</a>
+  </nav>
+
+  <h2>Adobe Experience Cloud</h2>
+  <nav>
+    <a href="#s9">9 · The Product Map</a>
+    <a href="#s10">10 · Adobe Analytics — Core</a>
+    <a href="#s11">11 · Analytics — Data In &amp; Out</a>
+    <a href="#s12">12 · Adobe Target</a>
+    <a href="#s13">13 · AEP, Web SDK &amp; the Rest</a>
+    <a href="#s14">14 · Debugging Toolkit</a>
+  </nav>
+
+  <h2>Support Work</h2>
+  <nav>
+    <a href="#s15">15 · How Support Works</a>
+    <a href="#s16">16 · 15 Troubleshooting Scenarios</a>
+    <a href="#s17">17 · Calls, Emails &amp; Hard Customers</a>
+  </nav>
+
+  <h2>Interview Questions</h2>
+  <nav>
+    <a href="#s18">18 · Technical Q&amp;A</a>
+    <a href="#s19">19 · Adobe Product Q&amp;A</a>
+    <a href="#s20">20 · HR &amp; Behavioural</a>
+    <a href="#s21">21 · Questions on Your Resume</a>
+    <a href="#s22">22 · Last-Hour Cheat Sheet</a>
+  </nav>
+  <h2>Topic Pages</h2>
+  <nav>
+    <a href="adobe-aep-kit.html">★ AEP Interview Kit (HR) →</a>
+    <a href="adobe-hands-on.html">★ Hands-On HTML &amp; JS →</a>
+    <a href="adobe-tpc-web-basics.html">Web Basics →</a>
+    <a href="adobe-tpc-digital-marketing.html">Digital Marketing →</a>
+    <a href="adobe-tpc-experience-cloud.html">Adobe Experience Cloud →</a>
+    <a href="adobe-tpc-support.html">Support Work →</a>
+    <a href="adobe-tpc-interview.html">Interview Questions →</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><span aria-current="page">Adobe — Technical Product Consultant</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe — Technical Product Consultant</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Everything for the Adobe <b>Technical Product Consultant</b> (Digital Marketing support, night shift) interview, built from the job description. Only topics you can learn in under an hour each: web basics you already know, the Adobe Experience Cloud products in plain words, how support work runs, 15 troubleshooting scenarios, and 115+ interview questions with answers you can say in the room. Start with the <a href="#s2">1.25-day plan</a>. For round-by-round practice with "how to answer" guidance, open the <a href="adobe-tpc-interview.html">interview questions page</a>.</p>
+
+<div class="lc-box trap"><span class="lc-label">Interview tomorrow: start here</span><p>HR's preparation kit says the role is <b>Technical Support Consultant — Adobe Experience Platform</b>, face-to-face at Noida Sector 25A, with HTML and JavaScript tested hands-on and no looking anything up. Study these two pages first: <a href="adobe-aep-kit.html">AEP Interview Kit</a> (the kit's 8 questions, AEP depth, STAR stories, checklist) · <a href="adobe-hands-on.html">Hands-On HTML &amp; JS</a> (coding drills and simple logic problems).</p></div>
+
+<div class="lc-box key"><span class="lc-label">Topic pages — go deeper</span><p>Each part below is a summary. For the full version with more examples, quick checks and topic interview questions, open the topic pages: <a href="adobe-tpc-web-basics.html">Web Basics</a> · <a href="adobe-tpc-digital-marketing.html">Digital Marketing</a> · <a href="adobe-tpc-experience-cloud.html">Adobe Experience Cloud</a> · <a href="adobe-tpc-support.html">Support Work</a> · <a href="adobe-tpc-interview.html">Interview Questions</a>.</p></div>
+
+<!-- ================= START HERE ================= -->
+<div class="part">Part 1 — Start Here</div>
+
+<section id="s1">
+<h3>1. The Role &amp; the Rounds</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Big companies (banks, airlines, retailers) pay Adobe for marketing software: <b>Adobe Analytics</b> to measure their website, <b>Adobe Target</b> to test and personalise pages, and other tools. When something breaks, or a customer doesn't know how to do something, they open a <b>support case</b>.</p>
+<p>You are the person who picks up that case by <b>phone or email</b>, finds out what is wrong, fixes it or explains it, and logs everything. If it's a real product bug, you prove it and pass it to Adobe engineering.</p>
+<p class="analogy">Think of a doctor in a hospital's night emergency ward. Patients (customers) arrive with symptoms ("my report shows zero visits"). You ask questions, run tests (debugger, network tab), find the cause, treat it, and write the case notes.</p></div>
+
+<h4>What the job description really asks for</h4>
+<div class="table-wrap"><table>
+<tr><th>JD line</th><th>What it means in practice</th><th>Section</th></tr>
+<tr><td>Technical support via phone and email, log all interactions</td><td>Every call and email is written into the case, so the next person can continue</td><td><a href="#s15">15</a>, <a href="#s17">17</a></td></tr>
+<tr><td>Validate and report bug reports</td><td>Reproduce the problem yourself before sending it to engineering</td><td><a href="#s15">15</a></td></tr>
+<tr><td>HTML, JavaScript, web services, Web 2.0</td><td>Read a web page's code and see what tracking code is running</td><td><a href="#s3">3</a>, <a href="#s4">4</a></td></tr>
+<tr><td>DTM, Tag Management</td><td>Adobe's tag manager (DTM → Launch → now "Tags")</td><td><a href="#s8">8</a></td></tr>
+<tr><td>SQL, APIs, SOAP, REST, PHP, data insertion and reporting APIs</td><td>Customers send data to Adobe and pull reports out through APIs</td><td><a href="#s5">5</a>, <a href="#s6">6</a>, <a href="#s11">11</a></td></tr>
+<tr><td>Diagnose and fix analytic implementation issues</td><td>"Why is my data missing / doubled / wrong?" — the core of the job</td><td><a href="#s14">14</a>, <a href="#s16">16</a></td></tr>
+<tr><td>Adobe Analytics, Target, AEP, Audience Manager</td><td>Know what each product does and its key words</td><td><a href="#s9">9</a>–<a href="#s13">13</a></td></tr>
+<tr><td>Identify trends, communicate them</td><td>Many customers report the same issue → raise it to the team early</td><td><a href="#s15">15</a></td></tr>
+<tr><td>Night shift 8 PM–7 AM IST, weekend rotation</td><td>You support US customers. Say a clear "yes" in the interview</td><td><a href="#s20">20</a></td></tr>
+</table></div>
+
+<h4>The rounds you should expect</h4>
+<p>Adobe's exact process changes by team, but for this role it is usually some mix of these:</p>
+<div class="table-wrap"><table>
+<tr><th>Round</th><th>What they test</th><th>How to win it</th></tr>
+<tr><td>Online test (sometimes)</td><td>Aptitude, English, basic web/SQL MCQs, sometimes a written customer email</td><td>Sections <a href="#s3">3</a>–<a href="#s6">6</a>, and the email template in <a href="#s17">17</a></td></tr>
+<tr><td>Technical round</td><td>HTML/JS, HTTP, cookies, APIs, SQL queries, tag management, Adobe Analytics basics</td><td>Sections <a href="#s18">18</a> and <a href="#s19">19</a></td></tr>
+<tr><td>Scenario / role-play round</td><td>"A customer says their data dropped to zero. What do you do?" Sometimes a mock call</td><td>Use the 5-step method in <a href="#s16">16</a>. Think aloud.</td></tr>
+<tr><td>Managerial / HR</td><td>Night shift, why support, why Adobe, pressure handling, communication</td><td>Section <a href="#s20">20</a></td></tr>
+</table></div>
+
+<div class="lc-box key"><span class="lc-label">The one thing they hire for</span><p>They don't expect a fresher to know every Adobe product. They hire someone who <b>stays calm, asks the right questions, checks facts before answering, explains clearly, and writes good notes</b>. Show that in every answer and you win even when you don't know a product detail.</p></div>
+<div class="lc-box trap"><span class="lc-label">When you don't know something</span><p>Never guess. Say: <i>"I haven't worked with that yet. Here's how I'd find out: I'd check Experience League documentation, reproduce it in the debugger, and ask a senior colleague. I'd tell the customer when to expect an update."</i> This is the exact behaviour a support role wants.</p></div>
+</section>
+
+<section id="s2">
+<h3>2. Your 1.25-Day Plan</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>About <b>11 focused hours</b>. You already know HTML, JavaScript, APIs and SQL, so those get only a quick refresh. Most time goes to the new parts: Adobe products, tag management, and support scenarios, because that's where interviews for this role are decided.</p></div>
+
+<h4>Day 1 (about 8 hours)</h4>
+<div class="table-wrap"><table>
+<tr><th>Time</th><th>Do this</th><th>Done when</th></tr>
+<tr><td>Hour 1</td><td>Sections <a href="#s1">1</a>, <a href="#s7">7</a>, <a href="#s9">9</a>: the role, marketing words, product map</td><td>You can name 6 Adobe products and what each does</td></tr>
+<tr><td>Hour 2</td><td>Section <a href="#s8">8</a> tag management + the 20-minute hands-on below</td><td>You've seen a real Adobe Analytics call in your own browser</td></tr>
+<tr><td>Hours 3–4</td><td>Sections <a href="#s10">10</a> and <a href="#s11">11</a>: Adobe Analytics</td><td>You can explain prop vs eVar vs event, s.t() vs s.tl(), visit vs visitor</td></tr>
+<tr><td>Hour 5</td><td>Sections <a href="#s12">12</a>, <a href="#s13">13</a>, <a href="#s14">14</a>: Target, AEP, debugging</td><td>You can explain flicker, A4T, Web SDK, and how to debug a page</td></tr>
+<tr><td>Hour 6</td><td>Sections <a href="#s3">3</a>–<a href="#s6">6</a>: quick web, HTTP, API, SQL refresh</td><td>Status codes, cookies, REST vs SOAP, GROUP BY queries at your fingertips</td></tr>
+<tr><td>Hours 7–8</td><td>Sections <a href="#s15">15</a>, <a href="#s16">16</a>, <a href="#s17">17</a>: support process and scenarios</td><td>You can talk through any scenario with the 5-step method</td></tr>
+</table></div>
+
+<h4>Day 2 morning (about 3 hours) — interview day or the day before</h4>
+<div class="table-wrap"><table>
+<tr><th>Time</th><th>Do this</th></tr>
+<tr><td>Hour 1</td><td>Section <a href="#s20">20</a> and <a href="#s21">21</a>: say your "tell me about yourself", "why Adobe" and "night shift" answers <b>out loud</b> 3 times each</td></tr>
+<tr><td>Hour 2</td><td>Sections <a href="#s18">18</a> and <a href="#s19">19</a>: open every question, answer before revealing, mark the ones you missed</td></tr>
+<tr><td>Hour 3</td><td>Redo the missed ones, then read <a href="#s22">22</a> (cheat sheet). Stop studying 1 hour before the interview.</td></tr>
+</table></div>
+
+<h4>The 20-minute hands-on (do this — it impresses interviewers)</h4>
+<ol>
+<li>Open <b>Chrome</b>, go to <code>adobe.com</code> (it uses Adobe's own tools).</li>
+<li>Press <b>F12</b> → <b>Network</b> tab → in the filter box type <code>interact</code>, then try <code>b/ss</code>. Reload the page. The requests you see are analytics data being sent to Adobe.</li>
+<li>Click one request → <b>Payload</b> tab. You'll see the data: page name, URL, visitor ID and more.</li>
+<li>In the <b>Console</b> type <code>_satellite.buildInfo</code> and press Enter. If the site uses Adobe Tags, you'll see when its tag library was built and for which environment.</li>
+<li>Install the free <b>Adobe Experience Platform Debugger</b> extension from the Chrome Web Store. Open it on adobe.com and look at the Summary, Analytics and Target tabs.</li>
+</ol>
+<div class="note"><b>Why this matters:</b> in the interview you can say "I used the Adobe Experience Platform Debugger and the Network tab to look at how adobe.com sends data." That one sentence tells them you've done the actual job's first step.</div>
+
+<h4>Free resources, if you have spare time</h4>
+<ul>
+<li><b>Experience League</b> (<code>experienceleague.adobe.com</code>): Adobe's free documentation and video tutorials. Search "Adobe Analytics basics", "Tags overview", "Adobe Target basics".</li>
+<li><b>Adobe Experience Platform Debugger</b>: free Chrome extension, described above.</li>
+<li>Your own notes: <a href="../notes/databases.html#s9">SQL grouping</a>, <a href="../notes/javascript.html">JavaScript</a>, <a href="../notes/computer-networks.html">Networks</a>, <a href="../notes/php.html">PHP</a>, <a href="../notes/english-communication.html">English for work</a>.</li>
+</ul>
+</section>
+
+<!-- ================= WEB BASICS ================= -->
+<div class="part">Part 2 — Web Basics</div>
+<p class="note"><b>Full topic page:</b> <a href="adobe-tpc-web-basics.html">Web Basics →</a></p>
+
+<section id="s3">
+<h3>3. HTML, DOM, JavaScript, jQuery</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Tracking code is just JavaScript running on a web page. To debug tracking, you need to read HTML, know when scripts run, and use the browser console. You already know this from web development; this is the angle the interview takes.</p></div>
+
+<h4>What matters for tracking</h4>
+<ul>
+<li><b>&lt;script&gt; in &lt;head&gt;</b> runs before the page shows. Tag manager code usually goes in the head so tracking starts early.</li>
+<li><b>async</b> scripts download in parallel and run as soon as they arrive (order not guaranteed). <b>defer</b> scripts run after the HTML is parsed, in order. Synchronous scripts block the page until they run.</li>
+<li><b>DOM</b> (Document Object Model): the page as a tree of objects JavaScript can read and change. A "click" rule in a tag manager listens to DOM events.</li>
+<li><b>Page load events, in order</b>: script in head runs → <code>DOMContentLoaded</code> (HTML parsed, "DOM Ready") → <code>load</code> (images and everything loaded, "Window Loaded"). Tag managers let you fire a tag on each of these.</li>
+<li><b>Single Page App (SPA)</b>: React/Angular sites change the URL without a full page reload. Normal page-load tracking fires only once, so you must track "virtual page views" on route change (History Change event or a data layer push).</li>
+<li><b>Console</b>: run JavaScript live on any page (<code>console.log</code>, check variables like <code>window.adobeDataLayer</code> or <code>_satellite</code>).</li>
+</ul>
+
+<h4>jQuery and AngularJS in 2 minutes</h4>
+<pre><code>// jQuery: a short way to select elements and handle events
+$('#buyBtn').on('click', function () {
+  console.log('Buy clicked');
+});
+$(document).ready(fn);   // same idea as DOMContentLoaded
+
+// Plain JavaScript version of the same
+document.querySelector('#buyBtn').addEventListener('click', () =&gt; {...});</code></pre>
+<p><b>AngularJS</b> (version 1, from Google) is an older JavaScript framework using two-way data binding (<code>ng-model</code>, <code>ng-click</code>). Modern <b>Angular</b> (2+) is a rewrite in TypeScript. Both build SPAs, so they need route-change tracking. You know React, which solves the same problems: say "I've built SPAs in React and Next.js, so I understand the virtual page view problem."</p>
+
+<h4>Web 2.0 and web services</h4>
+<ul>
+<li><b>Web 2.0</b>: the interactive web, where pages update without reloading (AJAX), users create content, and sites talk to each other through APIs.</li>
+<li><b>AJAX</b>: JavaScript calling the server in the background (<code>fetch</code>, <code>XMLHttpRequest</code>) and updating part of the page.</li>
+<li><b>Web services</b>: programs talking over HTTP: SOAP (XML) and REST (usually JSON). See <a href="#s5">section 5</a>.</li>
+</ul>
+
+<h4>Mobile and video, in one line each</h4>
+<ul>
+<li><b>Mobile apps</b> don't run JavaScript tags; they use an SDK (a library inside the app) that sends the same kind of data. Adobe's is the <b>AEP Mobile SDK</b>, which also tracks "lifecycle" metrics like launches, installs, and crashes.</li>
+<li><b>Video tracking</b> measures plays, pauses, time watched, and ads. Adobe's media tracking sends small "heartbeat" pings at regular intervals while the video plays, so it knows how long people really watched.</li>
+</ul>
+</section>
+
+<section id="s4">
+<h3>4. HTTP, Cookies &amp; DevTools</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Every analytics hit is an <b>HTTP request</b> from the visitor's browser to Adobe's servers. Every visitor is recognised by a <b>cookie</b>. If you understand requests and cookies, you can explain most "my data is wrong" problems.</p></div>
+
+<h4>HTTP methods and status codes</h4>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Use</th></tr>
+<tr><td>GET</td><td>Read data. Classic Adobe Analytics hits were GET requests for a tiny image</td></tr>
+<tr><td>POST</td><td>Send data in the body. Long hits and the Web SDK use POST</td></tr>
+<tr><td>PUT / PATCH</td><td>Replace / partly update a resource</td></tr>
+<tr><td>DELETE</td><td>Remove a resource</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Meaning</th><th>Support angle</th></tr>
+<tr><td>200 OK / 204 No Content</td><td>Success</td><td>The hit reached Adobe. If data is still missing, the problem is in settings or processing, not collection</td></tr>
+<tr><td>301 / 302</td><td>Redirect (permanent / temporary)</td><td>Redirects can drop campaign query parameters</td></tr>
+<tr><td>304</td><td>Not modified (use cached copy)</td><td>Normal for cached files</td></tr>
+<tr><td>400</td><td>Bad request</td><td>Malformed API call or payload</td></tr>
+<tr><td>401 / 403</td><td>Not authenticated / not allowed</td><td>Expired token, wrong API credentials, or missing product permission</td></tr>
+<tr><td>404</td><td>Not found</td><td>Wrong URL; a tag library file missing on the server</td></tr>
+<tr><td>429</td><td>Too many requests</td><td>API rate limit hit; slow down and retry</td></tr>
+<tr><td>500 / 502 / 503 / 504</td><td>Server error / bad gateway / unavailable / timeout</td><td>Server side; check status page, retry, escalate if it continues</td></tr>
+</table></div>
+
+<h4>Cookies — the most asked topic</h4>
+<ul>
+<li>A <b>cookie</b> is a small text value the browser stores for a website and sends back with each request. Analytics uses it to recognise a returning visitor.</li>
+<li><b>First-party cookie</b>: set by the site you're on (<code>shop.com</code>). <b>Third-party cookie</b>: set by another domain inside the page (an ad network). Browsers now block most third-party cookies, so tracking relies on first-party cookies.</li>
+<li><b>Adobe's visitor cookie</b>: the Experience Cloud ID (ECID) is stored in a first-party cookie named <code>AMCV_&lt;orgID&gt;@AdobeOrg</code>. Older setups used <code>s_vi</code>.</li>
+<li><b>Cookie deleted or blocked = new visitor.</b> That's why unique visitors are always slightly inflated.</li>
+<li><b>Safari ITP</b> (Intelligent Tracking Prevention) limits cookies set by JavaScript to 7 days, so a Safari user who returns after 8 days looks new. Fix: set the cookie server-side, or use first-party collection through a CNAME (a subdomain like <code>metrics.shop.com</code> pointing to Adobe).</li>
+<li><b>Consent</b>: under GDPR and similar laws, many sites don't fire tracking until the visitor accepts cookies. A consent banner change is a common cause of a sudden data drop.</li>
+<li>Other storage: <b>localStorage</b> (stays until cleared, not sent to server), <b>sessionStorage</b> (cleared when the tab closes).</li>
+</ul>
+
+<h4>Browser DevTools — your main support tool</h4>
+<div class="table-wrap"><table>
+<tr><th>Tab</th><th>Use it to</th></tr>
+<tr><td>Network</td><td>See every request. Filter <code>b/ss</code> (Adobe Analytics), <code>interact</code> or <code>collect</code> (Web SDK), <code>delivery</code> (Target), <code>demdex</code> (Audience Manager / ID service). Check status code and payload</td></tr>
+<tr><td>Console</td><td>See JavaScript errors (an error can stop tags from running); run <code>_satellite</code> commands</td></tr>
+<tr><td>Application</td><td>See cookies (AMCV_, s_cc, s_sq) and localStorage</td></tr>
+<tr><td>Elements</td><td>Read the HTML; check the tag manager embed code is in the head</td></tr>
+</table></div>
+<p><b>HAR file</b>: a saved recording of all network traffic (Network tab → right-click → "Save all as HAR"). Support teams ask customers for a HAR file to see exactly what the browser sent. It can contain private data (cookies, tokens), so treat it as confidential.</p>
+<p><b>Charles / Fiddler</b>: tools that capture traffic from any app (including mobile apps), when browser DevTools are not enough.</p>
+</section>
+
+<section id="s5">
+<h3>5. APIs: REST, SOAP, PHP, Perl</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>An <b>API</b> lets one program ask another program for data or send data to it. Adobe customers use APIs to <b>send</b> data into Adobe Analytics (data insertion) and to <b>pull</b> reports out (reporting API).</p></div>
+
+<h4>REST vs SOAP</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>REST</th><th>SOAP</th></tr>
+<tr><td>What it is</td><td>An architectural style using normal HTTP</td><td>A strict protocol with rules</td></tr>
+<tr><td>Data format</td><td>Usually JSON (also XML)</td><td>Always XML, wrapped in an "envelope"</td></tr>
+<tr><td>Contract</td><td>Documentation (often OpenAPI/Swagger)</td><td>WSDL file describes every operation</td></tr>
+<tr><td>Uses HTTP verbs?</td><td>Yes: GET, POST, PUT, DELETE</td><td>Mostly POST to one endpoint</td></tr>
+<tr><td>State</td><td>Stateless</td><td>Can be stateful</td></tr>
+<tr><td>Weight</td><td>Light, fast, easy to test</td><td>Heavier, but has built-in standards for security (WS-Security)</td></tr>
+<tr><td>Where you see it</td><td>Most modern APIs, including Adobe Analytics 2.0 API</td><td>Banks, older enterprise systems, older Adobe Analytics APIs</td></tr>
+</table></div>
+
+<pre><code>// REST + JSON
+GET /api/reports?rsid=shopprod&amp;date=2026-11-01
+{ "pageViews": 1200, "visits": 430 }
+
+&lt;!-- SOAP + XML --&gt;
+&lt;soap:Envelope&gt;
+  &lt;soap:Body&gt;
+    &lt;GetReport&gt;&lt;rsid&gt;shopprod&lt;/rsid&gt;&lt;/GetReport&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</code></pre>
+
+<h4>Authentication words</h4>
+<ul>
+<li><b>API key</b>: a simple identifier for the calling app.</li>
+<li><b>OAuth 2.0</b>: you get an <b>access token</b> first, then send it in the <code>Authorization: Bearer &lt;token&gt;</code> header. Tokens expire, so an "it worked yesterday, 401 today" problem is often an expired token.</li>
+<li>Adobe APIs are set up in the <b>Adobe Developer Console</b>. Server-to-server integrations now use <b>OAuth Server-to-Server</b> credentials; the older <b>JWT</b> credentials were deprecated.</li>
+</ul>
+
+<h4>How you debug an API problem</h4>
+<ol>
+<li>Reproduce the exact call in <b>Postman</b> (same URL, headers, body).</li>
+<li>Read the <b>status code</b> and error message (400 = request wrong, 401/403 = credentials or permission, 429 = rate limit, 5xx = server).</li>
+<li>Check the request against the documentation: required fields, date formats, IDs.</li>
+<li>If the call is correct and still fails, collect the request, response, time (with timezone) and request ID, and escalate.</li>
+</ol>
+
+<h4>PHP and Perl in five minutes</h4>
+<p><b>PHP</b>: a server-side language that builds web pages (WordPress, many older sites). It runs on the server, so it can print tracking variables into the page or send data straight to an API.</p>
+<pre><code>&lt;?php
+$pageName = "home";
+echo "&lt;script&gt;window.digitalData = { page: '$pageName' };&lt;/script&gt;";
+
+// Sending data to an API from PHP
+$ch = curl_init("https://example.com/api");
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, $xml);
+curl_exec($ch);
+?&gt;</code></pre>
+<p><b>Perl</b>: an older scripting language known for text processing and regular expressions; used for log processing and server scripts. You only need to recognise it: <code>my $name = "Adobe"; print "Hello $name\n";</code>. Variables start with <code>$</code> (scalar), <code>@</code> (array), <code>%</code> (hash).</p>
+<div class="note"><b>Honest line for the interview:</b> "I have used PHP at a basic level and recognise Perl syntax. My strongest languages are JavaScript and SQL, and I pick up new ones quickly, as I did moving from Java to Node.js."</div>
+</section>
+
+<section id="s6">
+<h3>6. SQL for This Role</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Analytics data is rows of "hits": one row per page view or click. Most SQL questions in this interview are "count something, group it, filter it". If you know <code>GROUP BY</code>, <code>HAVING</code>, <code>JOIN</code> and <code>COUNT(DISTINCT)</code>, you're covered. Full explanation: <a href="../notes/databases.html#s9">Grouping &amp; Aggregates</a>.</p></div>
+
+<p>Imagine a table <code>hits(hit_id, visitor_id, visit_id, page, hit_time, revenue, country)</code>.</p>
+<pre><code>-- 1. Page views per page, most viewed first
+SELECT page, COUNT(*) AS page_views
+FROM hits
+GROUP BY page
+ORDER BY page_views DESC;
+
+-- 2. Unique visitors per day
+SELECT DATE(hit_time) AS day, COUNT(DISTINCT visitor_id) AS visitors
+FROM hits
+GROUP BY DATE(hit_time);
+
+-- 3. Pages with more than 1,000 views (HAVING filters groups)
+SELECT page, COUNT(*) AS views
+FROM hits
+GROUP BY page
+HAVING COUNT(*) &gt; 1000;
+
+-- 4. Top 5 countries by revenue
+SELECT country, SUM(revenue) AS revenue
+FROM hits
+WHERE revenue IS NOT NULL
+GROUP BY country
+ORDER BY revenue DESC
+LIMIT 5;
+
+-- 5. Find duplicate hits (same visitor, page, and second)
+SELECT visitor_id, page, hit_time, COUNT(*)
+FROM hits
+GROUP BY visitor_id, page, hit_time
+HAVING COUNT(*) &gt; 1;
+
+-- 6. Bounce: visits with exactly one hit
+SELECT COUNT(*) AS bounced_visits
+FROM (SELECT visit_id FROM hits GROUP BY visit_id HAVING COUNT(*) = 1) v;
+
+-- 7. Visitors in the orders table but missing from analytics (LEFT JOIN)
+SELECT o.order_id
+FROM orders o
+LEFT JOIN hits h ON h.hit_id = o.hit_id
+WHERE h.hit_id IS NULL;</code></pre>
+
+<div class="lc-box key"><span class="lc-label">Five rules they test</span>
+<p><b>WHERE</b> filters rows before grouping; <b>HAVING</b> filters groups after. <b>COUNT(*)</b> counts rows; <b>COUNT(col)</b> skips NULLs; <b>COUNT(DISTINCT col)</b> counts unique values. <b>INNER JOIN</b> keeps matches only; <b>LEFT JOIN</b> keeps every left row. <b>NULL = NULL</b> is not true; use <code>IS NULL</code>. <b>Primary key</b> is unique and not null.</p></div>
+<p><b>Where SQL appears in Adobe's world</b>: raw Adobe Analytics <b>Data Feeds</b> are loaded into a customer's database and queried with SQL; <b>AEP Query Service</b> lets you run SQL directly on Experience Platform data; and support engineers use SQL to compare Adobe numbers with a customer's own database (for example, orders).</p>
+<p><b>Database management words</b>: index (speeds up lookups), normalisation (no duplicated data), transaction and ACID (all-or-nothing changes), backup and restore, and user permissions (GRANT / REVOKE).</p>
+</section>
+
+<!-- ================= DIGITAL MARKETING ================= -->
+<div class="part">Part 3 — Digital Marketing</div>
+<p class="note"><b>Full topic page:</b> <a href="adobe-tpc-digital-marketing.html">Digital Marketing →</a></p>
+
+<section id="s7">
+<h3>7. Marketing &amp; Analytics Words</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Your customers are marketers. They'll say "our conversion rate dropped" or "the campaign isn't attributing". You must understand their words, even if you never ran a campaign.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>Digital analytics</td><td>Measuring what people do on a website or app: visits, clicks, purchases</td></tr>
+<tr><td>Page view / hit</td><td>One page loaded / any single piece of data sent (page view, click, video ping)</td></tr>
+<tr><td>Visit (session)</td><td>A group of hits from one visitor, ending after a period of inactivity (Adobe: 30 minutes)</td></tr>
+<tr><td>Unique visitor</td><td>One browser/device, recognised by a cookie, counted once in a period</td></tr>
+<tr><td>Bounce rate</td><td>Share of visits that saw only one page and left</td></tr>
+<tr><td>Conversion</td><td>A goal completed: purchase, sign-up, form submit</td></tr>
+<tr><td>Conversion rate</td><td>Conversions ÷ visits (or visitors) × 100</td></tr>
+<tr><td>Funnel</td><td>The steps to a goal (product → cart → checkout → purchase) and how many drop at each</td></tr>
+<tr><td>CRO</td><td>Conversion Rate Optimisation: improving pages so more visitors convert, usually by testing</td></tr>
+<tr><td>A/B test</td><td>Show version A to half the visitors and B to the other half; keep the winner</td></tr>
+<tr><td>Multivariate test (MVT)</td><td>Test several elements at once (headline × image × button) to find the best combination</td></tr>
+<tr><td>Personalisation</td><td>Showing different content to different audiences (new vs returning, city, past purchases)</td></tr>
+<tr><td>Decisioning</td><td>Automatically choosing the best offer or content for each person, often with rules or machine learning</td></tr>
+<tr><td>Campaign / tracking code</td><td>A code in the URL that tells which ad or email brought the visitor (<code>?cid=email_nov</code>; Google uses <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>)</td></tr>
+<tr><td>Marketing channel</td><td>Where traffic came from: paid search, natural search, email, social, display, direct</td></tr>
+<tr><td>Attribution</td><td>Deciding which channel gets credit for a sale: first touch, last touch, linear (equal share), and others</td></tr>
+<tr><td>Segment / audience</td><td>A group of visitors with something in common ("mobile users from Delhi who added to cart")</td></tr>
+<tr><td>KPI</td><td>Key Performance Indicator: the main number a team watches</td></tr>
+<tr><td>First-, second-, third-party data</td><td>Your own customer data / another company's first-party data shared with you / data bought from outside providers</td></tr>
+<tr><td>DMP vs CDP</td><td>DMP (Data Management Platform) builds anonymous audiences for ads, cookie-based. CDP (Customer Data Platform) builds a single known-customer profile from all sources</td></tr>
+<tr><td>Campaign planning, creative, UX</td><td>Planning which message goes to whom and when / the actual ad or email design / how easy the site is to use</td></tr>
+</table></div>
+<div class="note"><b>Other vendors in the JD:</b> <b>Google</b> (Google Analytics 4, Google Tag Manager), <b>Tealium</b> (tag manager "iQ" and CDP "AudienceStream"), <b>Salesforce</b> (CRM and Marketing Cloud), <b>Pega</b> (decisioning and customer engagement). Adobe customers often connect Adobe tools with these, so you just need to know what each is.</div>
+</section>
+
+<section id="s8">
+<h3>8. Tag Management &amp; Data Layer</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A website may run 20 tracking tools. Instead of developers pasting 20 scripts into every page, they paste <b>one</b> tag manager script. Marketers then add, change, and remove tracking from a web interface, without a site release.</p>
+<p>The <b>data layer</b> is a JavaScript object on the page that holds facts about the page and user (page name, product, price, logged-in or not). The tag manager reads from it and sends the values to the tools.</p>
+<p class="analogy">The data layer is a notice board on each page. The website pins up facts; the tag manager reads the board and tells each tool what it needs. Tools never dig through the page themselves.</p></div>
+
+<h4>Adobe's tag manager — the name changes</h4>
+<p><b>DTM</b> (Dynamic Tag Management, retired) → <b>Adobe Launch</b> → now called <b>Tags</b> inside <b>Adobe Experience Platform Data Collection</b>. Same idea throughout. The JD says DTM; in the interview say "DTM, which was replaced by Launch, now called Tags".</p>
+
+<h4>The building blocks of Adobe Tags</h4>
+<div class="table-wrap"><table>
+<tr><th>Piece</th><th>What it is</th><th>Example</th></tr>
+<tr><td>Property</td><td>The container for one website or app</td><td>"shop.com website"</td></tr>
+<tr><td>Extension</td><td>A plugin that adds a tool's abilities</td><td>Core, Adobe Analytics, Adobe Target, Web SDK, ECID</td></tr>
+<tr><td>Data element</td><td>A named variable that reads a value from the page</td><td>"Page Name" reads <code>digitalData.page.name</code>; "Campaign" reads the <code>cid</code> query parameter</td></tr>
+<tr><td>Rule</td><td><b>When</b> (event) + <b>if</b> (conditions) → <b>do</b> (actions)</td><td>When "Buy" is clicked, if the page is product → set event, send beacon</td></tr>
+<tr><td>Library</td><td>A bundle of changes you build and publish</td><td>"November release"</td></tr>
+<tr><td>Environment</td><td>Where a library runs: Development → Staging → Production, each with its own embed code</td><td>Test on staging before going live</td></tr>
+</table></div>
+<p><b>Common rule events</b>: Library Loaded (page top), Page Bottom, DOM Ready, Window Loaded, Click, Direct Call (fired by code: <code>_satellite.track('addToCart')</code>), Custom Event, Data Element Changed, History Change (for SPAs).</p>
+<p><b>Publishing flow</b>: build a library in Development → submit → build for Staging and test → approve → publish to Production. A change "not working on the live site" is often a change that was never published to Production.</p>
+
+<h4>The data layer in code</h4>
+<pre><code>// Older style (W3C "digitalData" object)
+window.digitalData = {
+  page: { name: "product:running-shoes", type: "product" },
+  user: { loggedIn: true },
+  product: [{ id: "SKU123", price: 2499 }]
+};
+
+// Adobe Client Data Layer (event-driven array)
+window.adobeDataLayer = window.adobeDataLayer || [];
+adobeDataLayer.push({ event: "addToCart", product: { id: "SKU123", price: 2499 } });
+
+// Google Tag Manager style
+dataLayer.push({ event: "add_to_cart", value: 2499 });</code></pre>
+
+<h4>Same ideas, different tools</h4>
+<div class="table-wrap"><table>
+<tr><th>Idea</th><th>Adobe Tags</th><th>Google Tag Manager</th><th>Tealium iQ</th></tr>
+<tr><td>Container</td><td>Property</td><td>Container</td><td>Profile</td></tr>
+<tr><td>When to fire</td><td>Rule event + conditions</td><td>Trigger</td><td>Load rule</td></tr>
+<tr><td>What to fire</td><td>Rule action</td><td>Tag</td><td>Tag</td></tr>
+<tr><td>Variable</td><td>Data element</td><td>Variable</td><td>Data layer variable</td></tr>
+<tr><td>Test mode</td><td>Dev/Staging environments, Debugger</td><td>Preview mode</td><td>Dev/QA environments</td></tr>
+<tr><td>Library file</td><td>launch-xxxx.min.js</td><td>gtm.js</td><td>utag.js</td></tr>
+</table></div>
+<div class="lc-box key"><span class="lc-label">Your strongest talking point</span><p>Your GTM project maps one-to-one onto Adobe Tags. Say: <i>"I set up tags, triggers, and variables in Google Tag Manager and tested them in Preview mode. Adobe Tags uses the same model with rules, events, and data elements, so I could apply that quickly."</i></p></div>
+</section>
+
+<!-- ================= ADOBE EXPERIENCE CLOUD ================= -->
+<div class="part">Part 4 — Adobe Experience Cloud</div>
+<p class="note"><b>Full topic page:</b> <a href="adobe-tpc-experience-cloud.html">Adobe Experience Cloud →</a></p>
+
+<section id="s9">
+<h3>9. The Product Map</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Adobe Experience Cloud</b> is Adobe's set of marketing products for businesses (different from Creative Cloud, which has Photoshop). The products cover one cycle: <b>collect data → understand it → build audiences → show the right content → measure again</b>.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Product</th><th>What it does</th><th>One-line memory hook</th></tr>
+<tr><td><b>Adobe Analytics</b></td><td>Measures website and app behaviour; reports and analysis in Analysis Workspace</td><td>"What happened on my site?"</td></tr>
+<tr><td><b>Adobe Target</b></td><td>A/B tests and personalisation of web content</td><td>"Which version works best, and for whom?"</td></tr>
+<tr><td><b>Tags</b> (Launch, formerly DTM)</td><td>Tag manager that deploys all the tracking code</td><td>"The delivery truck for tracking code"</td></tr>
+<tr><td><b>Adobe Experience Platform (AEP)</b></td><td>The data foundation: collects data from all sources into standard schemas and builds one customer profile</td><td>"The central data warehouse for customers"</td></tr>
+<tr><td><b>Real-Time CDP</b></td><td>Customer Data Platform on AEP: builds audiences and sends them to ad and email tools</td><td>"Who is this customer, right now?"</td></tr>
+<tr><td><b>Audience Manager</b></td><td>Older DMP: builds anonymous, cookie-based audiences for advertising</td><td>"Audiences for ads" (being replaced by Real-Time CDP)</td></tr>
+<tr><td><b>Customer Journey Analytics (CJA)</b></td><td>Analysis Workspace on top of AEP data, joining web, app, call-centre and store data</td><td>"Analytics across every channel"</td></tr>
+<tr><td><b>Adobe Campaign</b></td><td>Plans and sends email, SMS and direct-mail campaigns</td><td>"Send the right email to the right list"</td></tr>
+<tr><td><b>Journey Optimizer (AJO)</b></td><td>Real-time, event-triggered customer journeys across channels</td><td>"Send a message the moment something happens"</td></tr>
+<tr><td><b>Adobe Experience Manager (AEM)</b></td><td>Content management system for websites and digital assets</td><td>"Where the website pages are built"</td></tr>
+<tr><td><b>Experience Cloud ID Service (ECID)</b></td><td>Gives each visitor one shared ID used across all Adobe products</td><td>"The visitor's Adobe passport"</td></tr>
+</table></div>
+<div class="note"><b>How they connect, in one sentence:</b> Tags puts the code on the page → the page sends data with an ECID → Analytics reports it, Target personalises with it, and AEP/Real-Time CDP joins it with other data to build audiences that Campaign or AJO can message.</div>
+</section>
+
+<section id="s10">
+<h3>10. Adobe Analytics — Core</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The website sends a small request to Adobe for every page view or click, carrying variables (page name, product, campaign). Adobe stores it in a <b>report suite</b>, processes it, and shows it in reports.</p>
+<p class="analogy">Every hit is a postcard: the address is the report suite, and the message is the variables. Adobe's sorting office (processing) files each postcard into the right reports.</p></div>
+
+<h4>Key terms</h4>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Report suite (RSID)</td><td>A separate data container, often one per site or environment (prod and dev). Data sent to the wrong RSID shows in the wrong place</td></tr>
+<tr><td>Virtual report suite</td><td>A filtered view of a report suite (for example, only India traffic), without sending data twice</td></tr>
+<tr><td>AppMeasurement.js</td><td>The classic Adobe Analytics JavaScript library, object usually called <code>s</code></td></tr>
+<tr><td>Image request / beacon</td><td>The hit itself. In the Network tab its URL contains <code>/b/ss/&lt;rsid&gt;/</code></td></tr>
+<tr><td>Tracking server</td><td>The domain hits go to, e.g. <code>metrics.shop.com</code> (first-party CNAME) or an Adobe domain</td></tr>
+<tr><td>Dimension</td><td>A description you break data down by: page, country, browser, campaign</td></tr>
+<tr><td>Metric</td><td>A number: page views, visits, orders, revenue</td></tr>
+</table></div>
+
+<h4>s.t() vs s.tl() — asked in almost every interview</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th><code>s.t()</code></th><th><code>s.tl()</code></th></tr>
+<tr><td>Name</td><td>Page view call</td><td>Link tracking call</td></tr>
+<tr><td>Counts a page view?</td><td>Yes</td><td>No</td></tr>
+<tr><td>Use for</td><td>Page loads, SPA virtual page views</td><td>Clicks, downloads, exit links, video, form events</td></tr>
+<tr><td>Which variables sent?</td><td>All set variables</td><td>Only those listed in <code>s.linkTrackVars</code> and <code>s.linkTrackEvents</code></td></tr>
+<tr><td>Example</td><td><code>s.pageName="home"; s.t();</code></td><td><code>s.tl(this, 'o', 'Buy Button');</code> where 'o' = custom, 'd' = download, 'e' = exit</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Classic bug</span><p>A customer sets <code>s.eVar5</code> before <code>s.tl()</code> but it never shows in reports. Cause: <code>eVar5</code> was not listed in <code>s.linkTrackVars</code>, so it wasn't sent. Check the beacon in the Network tab to prove it.</p></div>
+
+<h4>Props, eVars and events</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>Prop (traffic variable)</th><th>eVar (conversion variable)</th><th>Event (success event)</th></tr>
+<tr><td>Type</td><td>Dimension</td><td>Dimension</td><td>Metric (a counter)</td></tr>
+<tr><td>Remembers its value?</td><td>No: only the hit it's set on</td><td>Yes: persists until it expires</td><td>—</td></tr>
+<tr><td>Typical use</td><td>Page-level detail: site section, page type</td><td>Values that should get credit for later success: campaign, internal search term, login status</td><td>Counting actions: sign-up, add to cart, purchase</td></tr>
+<tr><td>Example</td><td><code>s.prop1="blog"</code></td><td><code>s.eVar1="summer_sale"</code></td><td><code>s.events="event1,purchase"</code></td></tr>
+<tr><td>Limit (varies by contract)</td><td>Up to 75</td><td>Up to 250</td><td>Up to 1,000</td></tr>
+</table></div>
+<p><b>eVar settings</b> (set by an admin in the report suite):</p>
+<ul>
+<li><b>Expiration</b>: when the eVar forgets its value: page view, visit, a time period (e.g. 30 days), after a specific event (e.g. purchase), or never.</li>
+<li><b>Allocation</b>: which value gets credit if it changes: <b>Most Recent</b> (last value wins) or <b>Original Value</b> (first value wins).</li>
+</ul>
+<p class="analogy">An eVar is like a sticky note on the visitor: "came from summer_sale email". When they buy two days later, the sale is credited to that email. A prop is written on one page only and is gone on the next.</p>
+
+<h4>Standard e-commerce events and the products string</h4>
+<p>Built-in events: <code>prodView</code>, <code>scOpen</code> (cart opened), <code>scAdd</code>, <code>scRemove</code>, <code>scView</code>, <code>scCheckout</code>, <code>purchase</code>.</p>
+<pre><code>s.events   = "purchase";
+s.products = ";SKU123;2;4998,;SKU456;1;999";   // category;product;quantity;total price
+s.purchaseID = "ORD-88812";                    // stops the same order being counted twice
+s.t();</code></pre>
+<p><b>purchaseID</b> is important: if a customer refreshes the thank-you page, the same purchase fires again. With a unique purchaseID, Adobe counts it once.</p>
+
+<h4>Visits and visitors</h4>
+<ul>
+<li>A <b>visit</b> ends after <b>30 minutes of inactivity</b> (also after 12 hours, or 2,500 hits).</li>
+<li>A <b>unique visitor</b> is identified by the visitor ID cookie. New device, new browser, incognito, or cleared cookies = new visitor.</li>
+<li>The ID comes from the <b>Experience Cloud ID Service (ECID)</b>. It's shared with Target and other Adobe tools, which is what lets them work together.</li>
+</ul>
+
+<h4>How data is processed (order matters)</h4>
+<ol>
+<li>Hit is collected.</li>
+<li><b>VISTA rules</b>: custom server-side rules Adobe engineering sets up for some customers.</li>
+<li><b>Processing rules</b>: admin-made rules that copy, set or clean variables (for example, "copy the cid query parameter into eVar1"). <b>Not retroactive</b>: only new data is affected.</li>
+<li><b>Marketing channel</b> processing rules decide the channel.</li>
+<li>Data is stored and appears in reports, usually within about an hour (Real-time reports are faster for a few chosen metrics).</li>
+</ol>
+<div class="lc-box trap"><span class="lc-label">Remember</span><p>Most changes in Adobe Analytics are <b>not retroactive</b>: processing rules, eVar settings, marketing channel rules. Past data can't be reprocessed by these. <b>Classifications</b> and <b>segments</b> work on past data too, because they are applied at report time or as lookup tables.</p></div>
+
+<h4>Analysis Workspace — where customers live</h4>
+<ul>
+<li><b>Freeform table</b>: drag dimensions and metrics to build any report.</li>
+<li><b>Segments</b>: filters with three container levels: <b>Hit</b> (single page view), <b>Visit</b> (whole session), <b>Visitor</b> (all their visits). "Visitors who purchased" includes all their hits, even before the purchase.</li>
+<li><b>Calculated metrics</b>: your own formulas (revenue ÷ visits).</li>
+<li><b>Visualisations</b>: fallout (funnel drop-off), flow (path), cohort (retention), line and bar charts.</li>
+<li><b>Attribution IQ</b>: compare attribution models (first touch, last touch, linear, U-shaped, time decay, and more).</li>
+</ul>
+</section>
+
+<section id="s11">
+<h3>11. Analytics — Data In &amp; Out</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Data doesn't only come from tags on a page. Customers also <b>push</b> data in from servers and files, and <b>pull</b> data out into Excel, databases or their own apps. The JD's "data insertion and reporting APIs" are exactly this.</p></div>
+
+<h4>Ways to get data IN</h4>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>What it is</th><th>When used</th></tr>
+<tr><td>JavaScript (AppMeasurement or Web SDK)</td><td>Tags on the page</td><td>Normal website tracking</td></tr>
+<tr><td>Mobile SDK</td><td>Library inside iOS/Android apps</td><td>App tracking</td></tr>
+<tr><td><b>Data Insertion API</b></td><td>Server sends hits to Adobe over HTTP (XML via POST, or GET)</td><td>Server-side tracking, kiosks, systems without JavaScript</td></tr>
+<tr><td><b>Bulk Data Insertion API</b></td><td>Upload many hits at once as compressed CSV files</td><td>Historical or offline data, large batches</td></tr>
+<tr><td><b>Data Sources</b></td><td>Upload summary or offline data (e.g. call-centre orders, ad costs)</td><td>Joining offline data to web data</td></tr>
+<tr><td><b>Classifications</b></td><td>Upload a lookup table that adds details to a value (tracking code "em_123" → Channel: Email, Campaign: Diwali)</td><td>Making codes readable; works on past data too</td></tr>
+</table></div>
+
+<h4>Ways to get data OUT</h4>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>What it is</th></tr>
+<tr><td><b>Analysis Workspace</b></td><td>The main reporting interface</td></tr>
+<tr><td><b>Report Builder</b></td><td>An Excel add-in that pulls Adobe data into spreadsheets</td></tr>
+<tr><td><b>Data Warehouse</b></td><td>Requests large, detailed reports delivered by email or FTP</td></tr>
+<tr><td><b>Data Feeds</b></td><td>Raw, hit-level data files delivered hourly or daily, loaded into the customer's own database</td></tr>
+<tr><td><b>Analytics 2.0 API (Reporting API)</b></td><td>REST + JSON API to run reports from code. The older 1.4 API (REST and SOAP versions) is retired</td></tr>
+<tr><td>Scheduled projects / alerts</td><td>Workspace sends reports on a schedule, or alerts when a metric moves unusually (anomaly detection)</td></tr>
+</table></div>
+
+<div class="lc-box key"><span class="lc-label">Common support question</span><p>"Why don't the numbers in Workspace match the Data Feed / Data Warehouse?" Usual causes: different date range or <b>timezone</b>, segments applied in one place only, <b>bot filtering</b> or exclusions applied in reports but raw in the feed, and the feed including hits that reports exclude. Always compare the same report suite, dates, timezone, and filters first.</p></div>
+</section>
+
+<section id="s12">
+<h3>12. Adobe Target</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Target changes what visitors see on a page. It can split traffic to test two versions (A/B), or show different content to different audiences (personalisation). The Target library on the page asks Adobe "what should this visitor see?" and swaps the content before the visitor notices.</p></div>
+
+<h4>Activity types</h4>
+<div class="table-wrap"><table>
+<tr><th>Activity</th><th>What it does</th></tr>
+<tr><td>A/B Test</td><td>Split visitors between versions; measure which converts better</td></tr>
+<tr><td>Auto-Allocate</td><td>A/B test that automatically sends more traffic to the winning version</td></tr>
+<tr><td>Auto-Target</td><td>Machine learning picks the best version for each visitor</td></tr>
+<tr><td>Experience Targeting (XT)</td><td>Rule-based personalisation: "if visitor is from Mumbai, show Mumbai banner"</td></tr>
+<tr><td>Multivariate Test (MVT)</td><td>Tests combinations of several page elements</td></tr>
+<tr><td>Recommendations</td><td>"Customers who viewed this also viewed…" product suggestions</td></tr>
+<tr><td>Automated Personalization (AP)</td><td>Machine learning mixes offers per visitor</td></tr>
+</table></div>
+
+<h4>Key words</h4>
+<ul>
+<li><b>at.js</b>: Target's JavaScript library (replaced the old mbox.js). Newer setups use the <b>Web SDK</b> instead.</li>
+<li><b>mbox</b> (marketing box) or <b>location</b>: a named spot on the page where Target can change content. <code>target-global-mbox</code> is the default page-wide one.</li>
+<li><b>VEC</b> (Visual Experience Composer): point-and-click editor to change a page. <b>Form-Based Composer</b>: for code-based or non-web changes.</li>
+<li><b>Audience</b>: who sees an activity. <b>Experience</b>: a version. <b>Offer</b>: a piece of content. <b>Goal metric</b>: what counts as success.</li>
+<li><b>Profile</b>: what Target remembers about a visitor (profile scripts can store custom values).</li>
+</ul>
+
+<h4>Flicker — the most common Target issue</h4>
+<p><b>Flicker</b> (or "flash of original content") is when the visitor briefly sees the original page before Target swaps in the test version.</p>
+<ul>
+<li><b>Cause</b>: Target loads too late, usually because it's loaded asynchronously or low in the page.</li>
+<li><b>Fix</b>: load the Target library early in the <code>&lt;head&gt;</code>, and use a <b>pre-hiding snippet</b>: a small CSS rule that hides the page (or just the changed area) until Target responds, with a timeout so the page always shows eventually.</li>
+</ul>
+
+<h4>A4T — Analytics for Target</h4>
+<p>A4T makes <b>Adobe Analytics the reporting source</b> for Target activities, so test results use the full Analytics metrics and segments.</p>
+<ul>
+<li>It works by stitching the Target call and the Analytics hit together with a shared <b>Supplemental Data ID (SDID)</b>.</li>
+<li><b>Common issue</b>: A4T data missing or mismatched because the Target call and the Analytics hit had different SDIDs, the Analytics hit didn't fire on that page, or the libraries are outdated or loaded in the wrong order.</li>
+</ul>
+
+<h4>Debugging Target</h4>
+<ul>
+<li>Network filter <code>delivery</code> (at.js 2.x calls Target's delivery API) or <code>interact</code> (Web SDK).</li>
+<li>Add <code>?mboxDisable=1</code> to the URL to turn Target off and see the original page; <code>?mboxDebug=1</code> for debug output.</li>
+<li>Adobe Experience Platform Debugger → Target tab shows which activities and experiences were delivered.</li>
+<li>"My test isn't showing": check the activity is live (not draft), the visitor matches the audience, the URL matches the activity's page, and the visitor isn't already in a different experience (Target keeps visitors in the same experience).</li>
+</ul>
+</section>
+
+<section id="s13">
+<h3>13. AEP, Web SDK &amp; the Rest</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Adobe is moving from many separate libraries (one for Analytics, one for Target, one for IDs) to <b>one library, the Web SDK</b>, that sends data once to Adobe's <b>Edge Network</b>. From there it's forwarded to Analytics, Target and Experience Platform. You'll meet both the old and new setups in support.</p></div>
+
+<h4>Old setup vs new setup</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>Old (still common)</th><th>New</th></tr>
+<tr><td>Libraries</td><td>AppMeasurement.js (Analytics) + at.js (Target) + VisitorAPI.js (ECID) + DIL (Audience Manager)</td><td>One library: <b>Web SDK</b> (<code>alloy.js</code>)</td></tr>
+<tr><td>Calls</td><td>Separate call per product</td><td>One call to the Edge Network</td></tr>
+<tr><td>Network filter</td><td><code>b/ss</code>, <code>delivery</code>, <code>demdex</code></td><td><code>interact</code> or <code>collect</code></td></tr>
+<tr><td>Data format</td><td>Product-specific variables (eVar1, prop2)</td><td><b>XDM</b> (standard schema), mapped to products</td></tr>
+<tr><td>Routing</td><td>Configured in each library</td><td>A <b>datastream</b> decides where the data goes (which report suite, Target, AEP)</td></tr>
+</table></div>
+<pre><code>// Web SDK: send one event
+alloy("sendEvent", {
+  xdm: {
+    eventType: "web.webpagedetails.pageViews",
+    web: { webPageDetails: { name: "home" } }
+  }
+});</code></pre>
+
+<h4>Adobe Experience Platform (AEP) words</h4>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>XDM (Experience Data Model)</td><td>Adobe's standard format for data, so all sources look the same</td></tr>
+<tr><td>Schema</td><td>The structure of a dataset. Two main classes: <b>Individual Profile</b> (who someone is) and <b>ExperienceEvent</b> (what they did, with a timestamp)</td></tr>
+<tr><td>Dataset</td><td>A table of data stored in AEP, following a schema</td></tr>
+<tr><td>Identity namespace / identity graph</td><td>Types of IDs (ECID, email, CRM ID) and the map linking them to one person</td></tr>
+<tr><td>Real-Time Customer Profile</td><td>One merged view of each customer from every source</td></tr>
+<tr><td>Segmentation (audiences)</td><td>Groups of profiles; can be evaluated in batch, streaming, or on the edge</td></tr>
+<tr><td>Destinations</td><td>Where audiences are sent: ad platforms, email tools, cloud storage</td></tr>
+<tr><td>Sandbox</td><td>A separate AEP environment (prod and dev)</td></tr>
+<tr><td>Query Service</td><td>Run SQL on data stored in AEP</td></tr>
+<tr><td>Datastream</td><td>Server-side configuration telling the Edge Network where to forward data</td></tr>
+</table></div>
+
+<h4>The rest, in one line each</h4>
+<ul>
+<li><b>Audience Manager</b>: DMP with <b>traits</b> (one fact, e.g. "visited shoes page"), <b>segments</b> (traits combined with rules), and <b>destinations</b> (where segments go). Its calls go to <code>demdex.net</code>. Being replaced by Real-Time CDP.</li>
+<li><b>Customer Journey Analytics</b>: Workspace on AEP data, so you can analyse web + app + call centre + store together.</li>
+<li><b>Adobe Campaign</b>: email and cross-channel campaign management (Campaign Classic and Campaign Standard / v8).</li>
+<li><b>Journey Optimizer</b>: triggered, real-time journeys ("send a push notification 10 minutes after cart abandonment").</li>
+<li><b>AEM</b>: content management; builds the pages where tags run.</li>
+<li><b>Mobile</b>: AEP Mobile SDK in apps; debug with <b>Adobe Experience Platform Assurance</b> (formerly Project Griffon), which shows events from a test device live.</li>
+<li><b>Media / video</b>: Streaming Media tracking: plays, chapters, ad breaks, completes, and time spent via heartbeat pings.</li>
+</ul>
+</section>
+
+<section id="s14">
+<h3>14. Debugging Toolkit</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Ninety per cent of implementation issues are solved by looking at <b>what the browser actually sent</b>. These tools show you exactly that.</p></div>
+
+<h4>Tools</h4>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>What it shows</th></tr>
+<tr><td><b>Adobe Experience Platform Debugger</b> (Chrome/Firefox extension)</td><td>Every Adobe call on the page (Analytics, Target, ECID, Audience Manager, Web SDK) in readable form; Tags rules that fired; lets you <b>switch the Tags environment</b> (test a staging library on the live site) and turn on console logging</td></tr>
+<tr><td><b>Browser Network tab</b></td><td>Raw requests, status codes and payloads</td></tr>
+<tr><td><b>Browser Console</b></td><td>JavaScript errors, <code>_satellite</code> commands</td></tr>
+<tr><td><b>Assurance</b></td><td>Live events from a mobile app or web session for debugging</td></tr>
+<tr><td><b>Charles / Fiddler</b></td><td>Capture traffic from mobile apps or desktop software</td></tr>
+<tr><td><b>Postman</b></td><td>Re-run API calls to reproduce API errors</td></tr>
+<tr><td><b>HAR file</b></td><td>A customer's recorded network traffic you can open in DevTools</td></tr>
+</table></div>
+
+<h4>Network filters to remember</h4>
+<div class="table-wrap"><table>
+<tr><th>Type in Network filter</th><th>Finds</th></tr>
+<tr><td><code>b/ss</code></td><td>Adobe Analytics hits (AppMeasurement)</td></tr>
+<tr><td><code>interact</code> or <code>collect</code></td><td>Web SDK calls to the Edge Network</td></tr>
+<tr><td><code>delivery</code></td><td>Adobe Target calls (at.js 2.x)</td></tr>
+<tr><td><code>demdex</code></td><td>ID service / Audience Manager calls</td></tr>
+<tr><td><code>launch</code> or <code>assets.adobedtm.com</code></td><td>The Tags library file loading</td></tr>
+</table></div>
+
+<h4>Tags console commands</h4>
+<pre><code>_satellite.setDebug(true);   // print which rules fire, in the console (then reload)
+_satellite.buildInfo;        // when the library was built, and for which environment
+_satellite.getVar('Page Name');   // read a data element's current value
+_satellite.track('addToCart');    // fire a Direct Call rule manually</code></pre>
+
+<h4>Reading an Analytics hit — what to check</h4>
+<ul>
+<li><b>Status</b> 200 or 204? If blocked or failed, it's a collection problem (ad blocker, consent, network).</li>
+<li><b>Report suite</b> in the URL (<code>/b/ss/<b>shopprod</b>/</code>): is it the production RSID or a dev one?</li>
+<li><b>pageName</b> (<code>pageName=</code>), <b>events</b> (<code>events=</code>), <b>eVars</b> (<code>v1=</code>, <code>v2=</code>…), <b>props</b> (<code>c1=</code>, <code>c2=</code>…), <b>products</b> (<code>products=</code>).</li>
+<li><b>Link call?</b> <code>pe=lnk_o</code> (custom), <code>lnk_d</code> (download), <code>lnk_e</code> (exit) with <code>pev2=</code> link name.</li>
+<li><b>Visitor ID</b>: <code>mid=</code> (ECID) present?</li>
+<li>Does it fire <b>once</b>, not twice?</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">The order to debug in</span><p><b>1.</b> Is the tag library loading? → <b>2.</b> Did the rule fire? → <b>3.</b> Did the request go out with status 200? → <b>4.</b> Are the right values in it? → <b>5.</b> Is it going to the right report suite? → <b>6.</b> Are report suite settings (eVar settings, processing rules, bot rules) changing it? → <b>7.</b> Is it just processing delay? Stop at the first "no" — that's your problem.</p></div>
+</section>
+
+<!-- ================= SUPPORT WORK ================= -->
+<div class="part">Part 5 — Support Work</div>
+<p class="note"><b>Full topic page:</b> <a href="adobe-tpc-support.html">Support Work →</a></p>
+
+<section id="s15">
+<h3>15. How Support Works</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Every customer problem becomes a <b>case</b> (ticket). The case has a priority, a deadline for first response (the SLA), and a full written history. You own it from start to finish, even when you need help from others.</p></div>
+
+<h4>Case lifecycle</h4>
+<pre><code>New → Assigned → In Progress → Waiting on Customer → Resolved → Closed
+                     ↓
+              Escalated to Engineering (if it's a product bug)</code></pre>
+
+<h4>Priority levels</h4>
+<div class="table-wrap"><table>
+<tr><th>Priority</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>P1 — Critical</td><td>Production down, major business impact, no workaround</td><td>No Analytics data collected for the whole site since the morning</td></tr>
+<tr><td>P2 — High</td><td>Major feature broken, business affected, partial workaround</td><td>Purchase revenue missing from reports during a sale</td></tr>
+<tr><td>P3 — Medium</td><td>Minor feature issue, workaround exists</td><td>One eVar shows wrong values on one page</td></tr>
+<tr><td>P4 — Low</td><td>How-to question, documentation, enhancement request</td><td>"How do I build a segment for mobile users?"</td></tr>
+</table></div>
+<p><b>SLA</b> (Service Level Agreement): the promised <b>response time</b> (first reply) and target update frequency by priority. P1 gets the fastest response. Always reply within SLA, even if you only say "I'm investigating and will update you by 2 AM."</p>
+
+<h4>What a good case note looks like</h4>
+<pre><code>Case #12345 | P2 | Customer: Acme Retail
+Issue:    Revenue in Adobe Analytics 30% lower than order system, 1–3 Nov.
+Checked:  - Debugger on checkout: purchase event fires, status 200.
+          - purchaseID present. products string correct.
+          - Found: thank-you page fires TWO rules; second overwrites s.products
+            with empty value on Safari only.
+Next:     Sent customer steps to disable duplicate rule in Tags; asked them
+          to publish to staging and confirm.
+Status:   Waiting on customer. Next update due 4 Nov, 10:00 PM IST.</code></pre>
+<p>Log <b>every</b> call and email: what the customer said, what you checked, what you found, what's next, and when. The JD says this explicitly.</p>
+
+<h4>Validating a bug report — before it goes to engineering</h4>
+<ol>
+<li><b>Understand</b> the exact problem: expected vs actual result.</li>
+<li><b>Collect details</b>: URL, report suite / org ID, date and time with timezone, browser and version, screenshots, HAR file or debugger output, steps to reproduce.</li>
+<li><b>Reproduce</b> it yourself. If you can't, ask for more detail.</li>
+<li><b>Isolate</b>: is it the customer's implementation (their code, their settings) or the Adobe product? Most cases are implementation.</li>
+<li><b>Search</b> known issues, release notes, and the knowledge base. Check whether other customers reported it.</li>
+<li><b>Escalate</b> with a clean report: summary, impact, steps to reproduce, expected vs actual, evidence, what you already ruled out.</li>
+<li><b>Keep the customer updated</b> and share the workaround if there is one.</li>
+</ol>
+
+<h4>Spotting trends</h4>
+<p>If three customers report the same symptom in one night (for example, Target calls failing with 5xx errors), that's not three cases, it's possibly <b>one incident</b>. Check the status page, tell your team lead immediately, and link the cases. The JD calls this "identify trends and communicate them to affected parties".</p>
+
+<h4>Escalation — when and how</h4>
+<ul>
+<li><b>Escalate</b> when: it's a confirmed product bug, it needs access you don't have, it's P1 and not quickly solvable, or SLA is at risk.</li>
+<li><b>Never escalate empty-handed.</b> Always include what you checked and what you found.</li>
+<li>Escalating isn't failing. Owning the case means making sure it gets solved, not solving everything alone.</li>
+</ul>
+
+<h4>Documentation</h4>
+<p>When you solve something new, write a short <b>knowledge base article</b>: symptom, cause, fix, how to verify. The next engineer (or customer) solves it in minutes. The JD asks you to "maintain accurate product documentation". You wrote runbooks at RDX, which is the same skill.</p>
+</section>
+
+<section id="s16">
+<h3>16. 15 Troubleshooting Scenarios</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The scenario round is "here's a customer problem, walk me through it". The interviewer cares more about your <b>method</b> than the exact answer. Use these 5 steps every time, out loud.</p></div>
+<div class="lc-box key"><span class="lc-label">The 5-step method</span>
+<p><b>1. Understand</b>: ask clarifying questions (what, since when, which pages, which report suite, all browsers or one?).<br>
+<b>2. Reproduce</b>: open the page with the Debugger and Network tab.<br>
+<b>3. Isolate</b>: library loading? rule firing? request sent? values right? settings? processing delay?<br>
+<b>4. Fix or escalate</b>: give the fix, or a workaround and escalate with evidence.<br>
+<b>5. Communicate and document</b>: explain clearly, set the next update time, log the case.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Core</span>1. "We see zero data in Adobe Analytics since this morning."</summary>
+<div class="answer">
+<p><b>Ask</b>: whole site or some pages? All report suites? Any release or Tags publish yesterday? Treat as P1 if it's the whole production site.</p>
+<p><b>Check</b>: open the site with the Debugger. (a) Is the Tags library loading (no 404)? (b) Are <code>b/ss</code> or <code>interact</code> calls firing? (c) Status 200? (d) Is the report suite in the call the production one? (e) Any JavaScript error in the console stopping the code? (f) Did a consent banner change block tracking? (g) Is the tracking server / CNAME certificate valid?</p>
+<p><b>Likely causes</b>: site release removed the embed code, a Tags library published with a broken rule, wrong report suite ID, consent change, or certificate expiry on a first-party tracking domain.</p>
+<p><b>Communicate</b>: give a first update quickly, even before the fix: "I've confirmed calls aren't reaching Adobe since 9:40 AM; investigating the embed code now; next update in 30 minutes."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>2. "Page views doubled overnight."</summary>
+<div class="answer">
+<p><b>Check</b>: does each page load send <b>two</b> <code>s.t()</code> calls? Common causes: tracking hard-coded on the page <i>and</i> added through Tags; two rules both sending a page view; Tags embed code added twice; an SPA firing both on page load and on History Change.</p>
+<p><b>Also check</b>: is it real traffic? Look at the breakdown by user agent or IP — a bot can also double traffic. Enable or update bot rules if so.</p>
+<p><b>Fix</b>: remove the duplicate; past data can't be undone, so suggest annotating the date range in Workspace.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>3. "My eVar isn't showing any data."</summary>
+<div class="answer">
+<p><b>Check in order</b>: Is the eVar <b>enabled</b> in report suite settings? Is it in the beacon (<code>v5=</code>)? If set on a link call, is it in <code>s.linkTrackVars</code>? Is a processing rule overwriting it? Is the customer looking at the right report suite and date? Is it set <b>after</b> the beacon was sent (timing)? Has enough time passed for processing?</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>4. "Revenue in Adobe is lower than our order system."</summary>
+<div class="answer">
+<p><b>Explain first</b>: a small gap (a few per cent) is normal. Ad blockers, cookie consent declines, users closing the tab before the thank-you page loads, and back-office orders (phone orders, refunds) never reach analytics.</p>
+<p><b>Check for bigger gaps</b>: does purchase fire on every thank-you page? Is the products string format correct (price is <b>total</b> for the line, not unit price)? Currency setting? Is purchaseID deduplicating legitimate separate orders? Payment redirect to a third-party site and back losing the visit?</p>
+<p><b>Method</b>: compare one day order by order (use purchaseID in Data Warehouse vs order IDs in their database, with a SQL LEFT JOIN) to find which orders are missing and what they have in common.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>5. "A Tags rule isn't firing."</summary>
+<div class="answer">
+<p><b>Check</b>: <code>_satellite.setDebug(true)</code> and reload: does the console say the rule fired, or that a condition failed? Was the library with this rule <b>published to the environment</b> being tested (<code>_satellite.buildInfo</code>)? Is the event timing right (rule on DOM Ready but the data layer fills later)? Is the CSS selector for a click rule still valid after a site redesign? Use the Debugger to switch to the staging library and test safely.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>6. "Our Target test shows the original page for a second, then changes."</summary>
+<div class="answer">
+<p>That's <b>flicker</b>. Check how the Target library is loaded: if it's async or at the bottom of the page, the original content shows first. <b>Fix</b>: load it early in the head, and add the pre-hiding snippet (hides the page or the changed area until Target responds, with a timeout). Also check the Tags library itself loads synchronously or with pre-hiding if Target is deployed through Tags.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Core</span>7. "Unique visitors are much higher than expected."</summary>
+<div class="answer">
+<p><b>Check</b>: is the ECID / visitor cookie being set and kept? Look for the <code>mid=</code> value changing on every page (cookie not saved). Causes: cookie blocked by consent settings, Safari ITP limiting cookies to 7 days, cookie set on the wrong domain, users moving between domains (shop.com → pay-shop.com) without cross-domain ID sharing, or a bot. Breaking unique visitors down by browser usually shows the pattern (e.g. only Safari).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>8. "Link click tracking works on some links but not others."</summary>
+<div class="answer">
+<p>For links that open a new page, the browser may leave before the hit is sent. Check the hit in the Network tab with "Preserve log" turned on. Fixes: AppMeasurement waits briefly for tracked links; the Web SDK and newer libraries can use the browser's <b>sendBeacon</b> to send data reliably on exit. Also check the click rule's selector matches all the links.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>9. "A4T report shows no data for our Target activity."</summary>
+<div class="answer">
+<p>A4T needs the Target call and the Analytics hit to share the same <b>SDID</b> on the same page. Check in the Debugger that both calls fire and carry the same supplemental data ID; check the Analytics hit isn't delayed or missing on that page; confirm library versions support A4T and the activity's reporting source is set to Analytics with the correct report suite.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>10. "Campaign tracking codes aren't showing in reports."</summary>
+<div class="answer">
+<p>Check the landing URL keeps the query parameter (<code>?cid=...</code>) after redirects. Check the data element or plugin reading it (query string parameter name must match exactly, case too). Check the value is in the hit as <code>v0=</code> (the campaign variable). Then check classifications if they expect readable names, and marketing channel rules if channel is wrong.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>11. "Our single-page app only records the first page."</summary>
+<div class="answer">
+<p>In an SPA the URL changes without reloading, so page-load rules fire once. Fix: trigger a page view on route change, using a <b>History Change</b> event in Tags, or better, having the app push a data layer event (<code>adobeDataLayer.push({event: "pageView", ...})</code>) after each route loads. Also clear variables between virtual page views (<code>s.clearVars()</code>), or old values carry over.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>12. "Data Insertion API calls return errors."</summary>
+<div class="answer">
+<p>Reproduce the call in Postman. Read the response: malformed XML, missing required fields (report suite, visitor ID or IP, page name or URL), or a timestamp problem (timestamp-enabled report suites require a timestamp; others reject it). Check the endpoint and tracking server. Collect a sample request and response before escalating.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>13. "Workspace numbers don't match our Data Warehouse export."</summary>
+<div class="answer">
+<p>Compare like with like: same report suite, date range, <b>timezone</b>, segment, metric definition. Differences often come from segments applied in one only, bot filtering, Data Warehouse handling of "Unspecified" rows, or comparing visits in one with visitors in the other.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>14. "Customer wants a feature the product doesn't have, and is angry."</summary>
+<div class="answer">
+<p>Acknowledge the business need, be honest that the product doesn't do it today, then offer the <b>closest workaround</b> (for example, a calculated metric, a classification, an API export). Log a feature request on their behalf and explain how it's reviewed. Never promise it will be built. The JD says to "delight customers despite product limitations" — that's this answer.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>15. "It's 3 AM, a P1 comes in, and you also have two P3 cases due."</summary>
+<div class="answer">
+<p>P1 first. Acknowledge it within SLA, start investigating, and post regular updates. Send short holding updates on the P3 cases ("I'm on an urgent case; I'll update you by 9 AM IST"), so they don't breach. If the P1 needs more hands or engineering, escalate early and inform the team lead. Document everything for the morning handover.</p></div></details>
+</section>
+
+<section id="s17">
+<h3>17. Calls, Emails &amp; Hard Customers</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>You're the voice of Adobe to a frustrated customer at 2 AM. Technical skill solves the case; communication keeps the customer. The JD says "good written and communication skills" first for a reason.</p></div>
+
+<h4>Phone call structure</h4>
+<ol>
+<li><b>Greet and identify</b>: "Thank you for calling Adobe Support, this is Laeba. May I have your case number or organisation name?"</li>
+<li><b>Listen fully</b>, without interrupting. Take notes.</li>
+<li><b>Restate</b>: "So, since yesterday's release, purchases aren't showing in Analytics for the India site. Is that right?"</li>
+<li><b>Ask clarifying questions</b>: since when, which pages, what changed, business impact.</li>
+<li><b>Investigate or set expectations</b>: screen-share if possible, or explain next steps and timing.</li>
+<li><b>Summarise and close</b>: what was done, what's next, who does what, when the next update comes.</li>
+<li><b>Log it</b> in the case straight away.</li>
+</ol>
+
+<h4>Email template (use in a written test)</h4>
+<pre><code>Subject: Case 12345 – Missing purchase data on India site – Update
+
+Hi Priya,
+
+Thank you for the details and the HAR file.
+
+What I found:
+The purchase event is firing correctly, but since 2 November a second
+rule ("Checkout – Legacy") also runs on the thank-you page and clears the
+products variable before the hit is sent. This is why revenue is missing.
+
+Next steps:
+1. Disable the "Checkout – Legacy" rule in your Tags property.
+2. Publish the change to Staging and place a test order.
+3. Share the Debugger screenshot of the purchase call, and I will verify it.
+
+Data collected before the fix cannot be recovered, but new orders will
+report correctly once the change is published to Production.
+
+I will check back with you by 10:00 PM IST tomorrow. Please reply here
+if you have any questions.
+
+Best regards,
+Laeba Firdous
+Adobe Customer Support</code></pre>
+<div class="note"><b>Email rules:</b> clear subject with case number · thank them · what you found (plain words) · numbered next steps · honest about limits · next update time · polite close. No jargon dumps, no blame.</div>
+
+<h4>Handling an angry customer — LEAP</h4>
+<ul>
+<li><b>L</b>isten without interrupting; let them finish.</li>
+<li><b>E</b>mpathise: "I understand. Losing revenue data during your sale is serious."</li>
+<li><b>A</b>pologise for the experience (not blame): "I'm sorry you've had to deal with this."</li>
+<li><b>P</b>roblem-solve: "Here's what I'm doing right now, and I'll update you by 3 AM."</li>
+</ul>
+
+<h4>Phrases that work</h4>
+<div class="table-wrap"><table>
+<tr><th>Instead of</th><th>Say</th></tr>
+<tr><td>"I don't know."</td><td>"Let me find that out for you. I'll confirm by…"</td></tr>
+<tr><td>"That's not our problem."</td><td>"This is coming from your site's code. Here's exactly what to change."</td></tr>
+<tr><td>"It's impossible."</td><td>"The product doesn't support that today. The closest option is…"</td></tr>
+<tr><td>"Calm down."</td><td>"I understand why this is frustrating. Let's fix it together."</td></tr>
+<tr><td>"You did it wrong."</td><td>"I found the cause: one setting needs to change."</td></tr>
+</table></div>
+
+<h4>Explaining technical things simply</h4>
+<p>Customers range from developers to marketers. Match their level. For a marketer: "The tracking code on your thank-you page runs twice, and the second run erases the order details." For a developer: "Two rules fire on the thank-you page; the second sets <code>s.products</code> to an empty string before <code>s.t()</code>."</p>
+</section>
+
+<!-- ================= INTERVIEW QUESTIONS ================= -->
+<div class="part">Part 6 — Interview Questions</div>
+<p class="note"><b>Full topic page:</b> <a href="adobe-tpc-interview.html">Interview Questions →</a></p>
+
+<section id="s18">
+<h3>18. Technical Q&amp;A</h3>
+<p>Answer each one aloud before opening it. Short answers are better than long ones in the room: answer, give one example, stop.</p>
+
+<h4>HTML &amp; JavaScript</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>1. What is the DOM?</summary>
+<div class="answer"><p>The Document Object Model is the browser's tree representation of the HTML page. JavaScript uses it to read and change elements, and to listen for events like clicks. Tag managers use DOM events to know when to fire tags.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>2. Difference between async and defer on a script tag?</summary>
+<div class="answer"><p>Both download the script without blocking the page. <b>async</b> runs it as soon as it arrives, in any order. <b>defer</b> runs it after the HTML is parsed, in the order written. A normal script blocks parsing until it downloads and runs.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>3. DOMContentLoaded vs window load?</summary>
+<div class="answer"><p><code>DOMContentLoaded</code> fires when the HTML is parsed and the DOM is ready. <code>load</code> fires later, when images, styles and everything else have loaded. In Adobe Tags these are the "DOM Ready" and "Window Loaded" events.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>4. == vs === in JavaScript?</summary>
+<div class="answer"><p><code>==</code> converts types before comparing (<code>"5" == 5</code> is true). <code>===</code> compares value and type with no conversion (<code>"5" === 5</code> is false). Use <code>===</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>5. var, let and const?</summary>
+<div class="answer"><p><code>var</code> is function-scoped and can be redeclared. <code>let</code> and <code>const</code> are block-scoped; <code>const</code> can't be reassigned. Modern code uses <code>const</code> by default and <code>let</code> when the value changes.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>6. What is event bubbling?</summary>
+<div class="answer"><p>An event on an element (a click on a button) also fires on its parents, up to the document. Tag managers often listen at the document level and check the clicked element, which is why click rules still work for buttons added later.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>7. What is a single-page application, and why is it hard to track?</summary>
+<div class="answer"><p>An SPA (React, Angular) loads once and changes views with JavaScript, updating the URL without reloading. Page-load tracking fires only once, so you must send a page view on every route change, through a History Change event or a data layer push, and clear old variables between views.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>8. What is jQuery, and is it still used?</summary>
+<div class="answer"><p>A JavaScript library that made selecting elements, handling events and AJAX easy across browsers (<code>$('#id').on('click', fn)</code>). Modern browsers do most of this natively, but many enterprise sites still use it, so you see it often when debugging customer sites.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>9. AngularJS vs Angular vs React?</summary>
+<div class="answer"><p>AngularJS (1.x) is the older Google framework with two-way binding. Angular (2+) is a full rewrite in TypeScript. React is a library for building UI with components. All three build SPAs. I've built with React and Next.js, so I understand the same component and routing ideas.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>10. What is AJAX?</summary>
+<div class="answer"><p>Calling the server from JavaScript in the background (<code>fetch</code> or <code>XMLHttpRequest</code>) and updating part of the page without a reload. It's the basis of "Web 2.0" interactive sites.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>11. A JavaScript error appears on the page. Can it affect tracking?</summary>
+<div class="answer"><p>Yes. An uncaught error can stop the rest of a script from running, so a tag may never fire. I'd check the console, find which script throws, and see if it runs before the tracking code. Tag managers isolate rules, but custom code inside a rule can still break that rule.</p></div></details>
+
+<h4>HTTP, cookies, browsers</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>12. What happens when you type a URL and press Enter?</summary>
+<div class="answer"><p>DNS turns the domain into an IP address; the browser opens a TCP connection and a TLS (HTTPS) handshake; it sends an HTTP request; the server replies with HTML; the browser parses it, loads CSS, JS and images, builds the DOM and renders the page. Tracking scripts load and send their hits during this process.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>13. GET vs POST?</summary>
+<div class="answer"><p>GET puts data in the URL, is meant for reading, can be cached and has URL length limits. POST sends data in the body, is used for creating or sending larger data. Classic Analytics hits used GET (and POST for long ones); the Web SDK uses POST.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>14. Explain 401, 403, 404, 500, 503.</summary>
+<div class="answer"><p>401: not authenticated (missing or expired token). 403: authenticated but not allowed. 404: not found. 500: server error. 503: service unavailable (overloaded or maintenance).</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>15. First-party vs third-party cookies?</summary>
+<div class="answer"><p>First-party cookies are set by the site you're visiting; third-party cookies by another domain embedded in the page. Browsers block most third-party cookies now, so analytics relies on first-party cookies, like Adobe's AMCV cookie for the Experience Cloud ID.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>16. Cookies vs localStorage vs sessionStorage?</summary>
+<div class="answer"><p>Cookies are small, have an expiry, and are sent to the server with every request. localStorage holds more data, stays until cleared, and isn't sent to the server. sessionStorage is like localStorage but cleared when the tab closes.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>17. What is Safari ITP and how does it affect analytics?</summary>
+<div class="answer"><p>Intelligent Tracking Prevention limits cookies set by JavaScript to 7 days. A visitor who returns after a week looks new, inflating unique visitors and breaking long attribution windows. Mitigations: set the ID cookie server-side, or collect data on a first-party subdomain (CNAME).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>18. What is a HAR file and why would support ask for one?</summary>
+<div class="answer"><p>A recording of every network request the browser made, exported from DevTools. It shows exactly what was sent and received, so we can debug a customer's issue without access to their environment. It may contain cookies and tokens, so it's handled as confidential.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>19. What is CORS?</summary>
+<div class="answer"><p>Cross-Origin Resource Sharing: a browser rule that blocks a page from reading responses from another domain unless that server allows it with headers like <code>Access-Control-Allow-Origin</code>. A CORS error in the console means the server didn't allow the caller's origin.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>20. What is a CDN?</summary>
+<div class="answer"><p>A Content Delivery Network: servers around the world that cache files close to users, making pages load faster. Adobe Tags libraries are served from a CDN (<code>assets.adobedtm.com</code>), which is why a new publish can take a few minutes to show everywhere.</p></div></details>
+
+<h4>APIs &amp; web services</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>21. What is an API?</summary>
+<div class="answer"><p>A defined way for one program to request data or actions from another. For example, the Adobe Analytics Reporting API lets a customer's system pull report data without opening the interface.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>22. REST vs SOAP?</summary>
+<div class="answer"><p>REST is a style using normal HTTP verbs, usually JSON, stateless and lightweight. SOAP is a strict protocol: XML envelopes, a WSDL contract, usually POST to one endpoint, with built-in standards like WS-Security. REST is the modern default; SOAP still appears in banks and older enterprise systems.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>23. JSON vs XML?</summary>
+<div class="answer"><p>Both carry structured data. JSON is lighter and maps directly to JavaScript objects. XML uses tags, supports attributes and schemas, and is more verbose. Adobe's Data Insertion API uses XML; the Analytics 2.0 API uses JSON.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>24. An API worked yesterday and returns 401 today. Why?</summary>
+<div class="answer"><p>Most likely the access token expired, the credentials were rotated or revoked, or the user's product permissions changed. I'd generate a fresh token, test in Postman, and check the integration in the Adobe Developer Console.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>25. What is idempotency?</summary>
+<div class="answer"><p>Calling an operation many times has the same effect as calling it once. GET, PUT and DELETE are idempotent; POST usually isn't. In analytics, <code>purchaseID</code> plays a similar role: the same order sent twice is counted once.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>26. What is rate limiting, and what does 429 mean?</summary>
+<div class="answer"><p>The server limits how many requests a client can make in a period. 429 Too Many Requests means you hit that limit: slow down, add retries with waiting (backoff), and batch requests.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>27. What is a webhook?</summary>
+<div class="answer"><p>The reverse of polling: the server calls your URL when something happens (for example, "report ready"). You receive a POST with the details.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>28. What is PHP used for? How is it different from JavaScript?</summary>
+<div class="answer"><p>PHP runs on the server and builds pages before they reach the browser (WordPress, many older sites). Browser JavaScript runs on the visitor's device after the page loads. PHP can print the data layer into the page, or send data server-side to an API.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>29. What is Perl known for?</summary>
+<div class="answer"><p>A scripting language strong at text processing and regular expressions, used for log parsing and server scripts. Variables use <code>$</code> for single values, <code>@</code> for arrays and <code>%</code> for hashes.</p></div></details>
+
+<h4>SQL &amp; data</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>30. WHERE vs HAVING?</summary>
+<div class="answer"><p>WHERE filters individual rows before grouping; HAVING filters groups after GROUP BY, so it can use aggregates like COUNT. "Pages with more than 1,000 views" needs HAVING.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>31. COUNT(*) vs COUNT(col) vs COUNT(DISTINCT col)?</summary>
+<div class="answer"><p>COUNT(*) counts all rows; COUNT(col) skips NULLs in that column; COUNT(DISTINCT col) counts unique non-NULL values. Page views = COUNT(*), unique visitors = COUNT(DISTINCT visitor_id).</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>32. INNER JOIN vs LEFT JOIN?</summary>
+<div class="answer"><p>INNER JOIN keeps only rows that match in both tables. LEFT JOIN keeps every row from the left table and fills NULLs where there's no match. To find orders missing from analytics: orders LEFT JOIN hits, WHERE hit is NULL.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>33. Write a query for the top 5 pages by unique visitors last week.</summary>
+<div class="answer"><pre><code>SELECT page, COUNT(DISTINCT visitor_id) AS visitors
+FROM hits
+WHERE hit_time &gt;= CURRENT_DATE - INTERVAL '7 days'
+GROUP BY page
+ORDER BY visitors DESC
+LIMIT 5;</code></pre></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>34. How would you find duplicate rows?</summary>
+<div class="answer"><p>GROUP BY the columns that should be unique, and keep groups with HAVING COUNT(*) &gt; 1. For duplicate orders: <code>SELECT order_id, COUNT(*) FROM orders GROUP BY order_id HAVING COUNT(*) &gt; 1;</code></p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>35. What is an index, and when can it hurt?</summary>
+<div class="answer"><p>A sorted lookup structure that makes searches on a column fast, like a book index. It costs storage and slows inserts and updates, because the index must be updated too. I cut API response time by 35% at Xellerate using composite indexes on frequently filtered columns.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>36. How would you statistically check whether an A/B test result is real?</summary>
+<div class="answer"><p>Compare conversion rates of A and B and test whether the difference is <b>statistically significant</b>, typically with a chi-square or two-proportion z-test, looking for a confidence level like 95% (p-value below 0.05). Also check sample size is large enough and the test ran for full weeks to avoid day-of-week effects. Adobe Target reports confidence and lift for this.</p></div></details>
+</section>
+
+<section id="s19">
+<h3>19. Adobe Product Q&amp;A</h3>
+
+<h4>Experience Cloud &amp; tag management</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>1. What is Adobe Experience Cloud?</summary>
+<div class="answer"><p>Adobe's suite of marketing and customer-experience products for businesses: Analytics, Target, Experience Platform and Real-Time CDP, Audience Manager, Campaign, Journey Optimizer and Experience Manager. Together they collect data, analyse it, build audiences and deliver personalised experiences.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>2. What is a tag manager, and why use one?</summary>
+<div class="answer"><p>A tool that puts one script on the site and manages all tracking tags from a web interface. Marketers can add or change tracking without a website release, tags load consistently, and there's testing and version control before going live.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>3. What is DTM? What replaced it?</summary>
+<div class="answer"><p>Dynamic Tag Management was Adobe's first tag manager. It was retired and replaced by Adobe Launch, which is now called Tags in Adobe Experience Platform Data Collection.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>4. Explain rules, data elements and extensions in Adobe Tags.</summary>
+<div class="answer"><p><b>Extensions</b> add abilities (Analytics, Target, Web SDK). <b>Data elements</b> are named variables that read values from the page (a data layer field, a cookie, a query parameter). <b>Rules</b> say when something happens (event), if conditions are met, then do actions (set variables, send a beacon).</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>5. What is a data layer?</summary>
+<div class="answer"><p>A JavaScript object on the page that holds structured information about the page, user and products. Tags read from it instead of scraping the page, so tracking doesn't break when the design changes. Examples: <code>digitalData</code>, <code>adobeDataLayer</code>, GTM's <code>dataLayer</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>6. Explain the Tags publishing workflow.</summary>
+<div class="answer"><p>Changes go into a library, built to the Development environment for testing, then submitted and built to Staging for QA, then approved and published to Production. Each environment has its own embed code, so you can test safely before going live.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>7. What is a Direct Call rule?</summary>
+<div class="answer"><p>A rule triggered from code with <code>_satellite.track('name')</code>, instead of a browser event. Developers use it when they know exactly when something happened, like a successful form submit after server validation.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>8. How do you test a Tags change on the live site without publishing?</summary>
+<div class="answer"><p>Use the Adobe Experience Platform Debugger to replace the production library with the development or staging library in your own browser only. You see the change on the real site, and no visitor is affected.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>9. Compare Adobe Tags with Google Tag Manager.</summary>
+<div class="answer"><p>Same model with different names: Adobe rules ≈ GTM triggers plus tags, data elements ≈ variables, property ≈ container, environments and the Debugger ≈ Preview mode. Adobe Tags has native extensions for Adobe products and built-in staging environments.</p></div></details>
+
+<h4>Adobe Analytics</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>10. What is a report suite?</summary>
+<div class="answer"><p>A separate container where Adobe Analytics stores and reports data, identified by a report suite ID. Companies usually have one per site or region, plus dev report suites for testing.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>11. Prop vs eVar?</summary>
+<div class="answer"><p>A prop is a traffic variable that applies only to the hit it's set on. An eVar is a conversion variable that persists until it expires, so it can get credit for later success events. Campaign codes are eVars, because you want the purchase two days later credited to the campaign.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>12. What is a success event?</summary>
+<div class="answer"><p>A metric that counts an action: sign-up, add to cart, purchase. Set in <code>s.events</code>. Standard e-commerce ones are prodView, scAdd, scCheckout and purchase; custom ones are event1, event2 and so on.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>13. s.t() vs s.tl()?</summary>
+<div class="answer"><p><code>s.t()</code> sends a page view and counts it. <code>s.tl()</code> sends a link-tracking hit, which doesn't count a page view; it's for clicks, downloads and exit links, and sends only variables listed in <code>linkTrackVars</code> and <code>linkTrackEvents</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>14. Visit vs visitor vs page view?</summary>
+<div class="answer"><p>A page view is one page load. A visit is a session that ends after 30 minutes of inactivity. A unique visitor is one browser or device identified by its cookie. One visitor can have many visits, and each visit many page views.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>15. What are eVar expiration and allocation?</summary>
+<div class="answer"><p>Expiration is how long the eVar keeps its value: page view, visit, a time period, a specific event, or never. Allocation decides which value gets credit when it changes during that time: Most Recent (last value) or Original Value (first value).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>16. What is the products string?</summary>
+<div class="answer"><p><code>s.products</code> holds product details: <code>category;product;quantity;price;events;eVars</code>, with commas between products. Price is the total for that line (quantity × unit price). It's used with commerce events like purchase.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>17. Why use purchaseID?</summary>
+<div class="answer"><p>It deduplicates orders. If the thank-you page reloads, the purchase fires again; with the same purchaseID, Adobe counts it once.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>18. What are processing rules? Are they retroactive?</summary>
+<div class="answer"><p>Admin-configured rules that set, copy or modify variables as data is processed, for example copying a query parameter into an eVar. They are not retroactive: only data collected after the rule is saved is affected.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>19. What are classifications?</summary>
+<div class="answer"><p>Lookup tables that add details to a variable's values, like mapping tracking code "em_123" to Channel = Email, Campaign = Diwali Sale. They apply to past data too, because they're applied at report time.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>20. Hit, visit and visitor segment containers?</summary>
+<div class="answer"><p>A hit container includes only the matching hits. A visit container includes every hit in visits where the rule matched. A visitor container includes every hit from visitors who ever matched. "Visitors who purchased" includes their browsing before the purchase too.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>21. What is the ECID?</summary>
+<div class="answer"><p>The Experience Cloud ID: a persistent visitor ID from the Experience Cloud Identity Service, stored in a first-party cookie (AMCV_). Analytics, Target and other Adobe products use it so they recognise the same visitor, which enables features like A4T and shared audiences.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>22. Data Warehouse vs Data Feeds vs Reporting API?</summary>
+<div class="answer"><p>Data Warehouse delivers large, detailed reports you request, by email or FTP. Data Feeds deliver raw hit-level data files hourly or daily for loading into your own database. The Reporting API (2.0, REST/JSON) runs reports from code.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>23. What is the Data Insertion API?</summary>
+<div class="answer"><p>A way to send hits to Adobe Analytics from a server, without JavaScript, using XML over HTTP. It's used for server-side tracking, offline systems and devices. The Bulk Data Insertion API uploads many hits at once as CSV files.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>24. What is a virtual report suite?</summary>
+<div class="answer"><p>A filtered view of an existing report suite, defined by a segment, for example only India traffic. You can give teams access to just their data without sending it twice.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>25. Name some attribution models.</summary>
+<div class="answer"><p>First touch, last touch, linear (equal credit), participation (full credit to every touch), U-shaped (40% first, 40% last, 20% middle), J-shaped, inverse J, time decay (recent touches get more), custom, and algorithmic (data-driven). Attribution IQ in Workspace lets you compare them.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>26. Why might data take time to appear in reports?</summary>
+<div class="answer"><p>Hits pass through collection and processing (VISTA rules, processing rules, marketing channels) before reports update. Standard latency is usually under about an hour but can be longer during heavy load. Real-time reports show a few chosen metrics within minutes.</p></div></details>
+
+<h4>Target, AEP, Audience Manager</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>27. What does Adobe Target do?</summary>
+<div class="answer"><p>It tests and personalises web and app content: A/B tests, multivariate tests, rule-based experience targeting, and machine-learning personalisation like Auto-Target and Recommendations.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>28. What is flicker, and how do you fix it?</summary>
+<div class="answer"><p>The original content flashes before Target swaps in the test version, because Target loads late. Fix it by loading the Target library early in the head (synchronously, or with a pre-hiding snippet that hides the page or the changed area until Target responds, with a timeout).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>29. What is A4T?</summary>
+<div class="answer"><p>Analytics for Target: Adobe Analytics is the reporting source for Target activities. The Target call and the Analytics hit are joined by a shared Supplemental Data ID (SDID), so test results can use all Analytics metrics and segments.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>30. A/B test vs Experience Targeting vs Auto-Target?</summary>
+<div class="answer"><p>A/B test: split traffic randomly and find a winner. Experience Targeting: rules decide who sees what (no winner, it's personalisation). Auto-Target: machine learning picks the best experience for each visitor.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>31. What is Adobe Experience Platform?</summary>
+<div class="answer"><p>Adobe's data foundation. It collects data from every source into standard XDM schemas, links identities into one Real-Time Customer Profile, and powers apps like Real-Time CDP, Customer Journey Analytics and Journey Optimizer.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>32. What is the Web SDK, and why is Adobe moving to it?</summary>
+<div class="answer"><p>One JavaScript library (<code>alloy.js</code>) that replaces the separate Analytics, Target, ID and Audience Manager libraries. It sends one call to Adobe's Edge Network in XDM format, and a datastream forwards it to each product. That means a smaller page, fewer calls, and consistent data.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>33. What is XDM?</summary>
+<div class="answer"><p>Experience Data Model: Adobe's standard schema format for customer data. Profile data uses the Individual Profile class; behavioural data uses the ExperienceEvent class. Because every source follows it, data from different systems can be combined.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>34. What is Audience Manager? Trait vs segment?</summary>
+<div class="answer"><p>Adobe's DMP for building audiences, mainly for advertising. A trait is one qualifying fact ("visited the shoes page"); a segment combines traits with rules ("shoe page visitors from Delhi in the last 30 days") and is sent to destinations. Real-Time CDP is replacing it.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>35. DMP vs CDP?</summary>
+<div class="answer"><p>A DMP works with anonymous, cookie-based data, mostly for ad targeting, with short-lived profiles. A CDP builds persistent, known-customer profiles from first-party data across all channels, for personalisation and messaging. With third-party cookies disappearing, CDPs like Real-Time CDP are taking over.</p></div></details>
+</section>
+
+<section id="s20">
+<h3>20. HR &amp; Behavioural</h3>
+<p>Use <b>STAR</b>: Situation (one line), Task (your job), Action (what <i>you</i> did; the longest part), Result (outcome, a number if possible). Under 2 minutes each.</p>
+<div class="lc-box trap"><span class="lc-label">Use your real stories</span><p>The facts here (clients, 94%, 35%, 95+ APIs) are from your resume. The stories for "difficult client" and "mistake" are <b>templates</b>: swap in a real moment from your own work, keeping the same structure. Interviewers ask follow-up questions, and a real story holds up.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>1. Tell me about yourself.</summary>
+<div class="answer">
+<p>"I'm Laeba, a Computer Science graduate from SGT University, 2026, with a CGPA of 8.53.</p>
+<p>I currently work as a Web Developer at RDX Digital Solutions, where I've built and shipped over ten websites for clients like TCS, SBI, ICICI and YES Bank. That work includes speeding up pages by 94% and setting up automated deployments to AWS. Before that I interned as a backend developer at Xellerate AI, building more than 95 REST APIs, and at Smile Returns on a healthcare SaaS platform.</p>
+<p>Across these roles, the part I enjoy most is debugging: finding why something isn't working and explaining it clearly to the client. I've also worked with tag management and event tracking using Google Tag Manager and GA4.</p>
+<p>That's why this role excites me. It combines web technology, analytics and direct customer problem-solving, on Adobe products used by the world's biggest brands."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>2. Why Adobe?</summary>
+<div class="answer"><p>"Adobe Experience Cloud is the industry leader in digital analytics and personalisation. Supporting it means working on real implementations at the world's largest brands, which is the fastest way to learn this field deeply. I also value Adobe's focus on learning: Experience League and the certification paths give a clear growth path from support into consulting or solution architecture."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>3. This role is a fixed night shift, 8 PM to 7 AM, with weekend rotation. Are you comfortable?</summary>
+<div class="answer"><p>"Yes, completely. I understand the role supports customers in other time zones, and I've thought about it seriously. I can plan my routine around it, and I have no commitments that conflict. Weekend and holiday rotation is fine too."</p>
+<p class="analogy">Say this clearly and confidently, with no hesitation. Any doubt here can end the interview.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>4. You're a developer. Why a support role?</summary>
+<div class="answer"><p>"At RDX, I've found the part I enjoy most is debugging client issues and explaining fixes, not only writing new features. This role uses my development background every day: reading JavaScript, checking network calls, testing APIs. And it adds the customer side, which I want to grow. Technical support on enterprise products is also a strong path into consulting and solutions roles."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>5. What do you know about this role?</summary>
+<div class="answer"><p>"I'd be supporting Adobe Digital Marketing customers, mainly on products like Adobe Analytics, Target and tag management, by phone and email. I'd troubleshoot implementation issues, validate bug reports before escalating them to engineering, educate customers on the products, log every interaction in the case, and spot trends across cases. It's a night shift supporting global customers."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>6. Tell me about a time you solved a difficult technical problem.</summary>
+<div class="answer"><p><b>S</b>: At Xellerate, users complained that the platform was slow. <b>T</b>: I was asked to find out why. <b>A</b>: I measured which API calls were slowest, found queries running once per item in a loop (the N+1 problem), and filters on columns with no index. I combined the queries into single joined queries and added composite indexes. <b>R</b>: Average API response time dropped by 35%.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>7. Tell me about a time you explained something technical to a non-technical person.</summary>
+<div class="answer"><p>"At RDX, a client asked why their site felt slow on mobile. Instead of talking about bundles and image formats, I compared it to a delivery truck carrying unnecessary boxes. I showed them that oversized images were the boxes, then fixed them with WebP conversion and lazy loading. Load performance improved by 94%, and the client understood exactly what changed and why."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>8. Tell me about a difficult client or customer.</summary>
+<div class="answer"><p>"A client at RDX was frustrated that a release was delayed and called while upset. I listened first, acknowledged the delay, and explained the exact cause: a QA issue on their payment page. I gave a clear plan with a date, and I sent short daily updates until release. The site launched on the revised date, and the client continued with us for the next project. I learned that regular updates calm people more than anything else."</p>
+<p class="analogy">Adapt to a real situation you remember. Keep the structure: listen → acknowledge → explain → plan → update.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>9. How do you handle multiple urgent tasks?</summary>
+<div class="answer"><p>"I sort by impact and deadline. Anything affecting production or many users comes first. For the rest, I send a short update so nobody is left waiting without information. If two things are truly urgent at once, I tell my lead early rather than letting one miss its deadline."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>10. Tell me about a mistake you made.</summary>
+<div class="answer"><p>"Early at RDX, I deployed a change without testing it on a mobile viewport, and a client's menu broke on phones. I noticed within an hour, rolled it back, fixed it, and told the client what happened. After that I added a mobile check to my release checklist, and later helped automate checks in our CI/CD pipeline. I now always verify before I call something done."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>11. What would you do if you didn't know the answer to a customer's question?</summary>
+<div class="answer"><p>"I'd be honest that I need to check, tell them when they'll hear back, and then research it: documentation on Experience League, the knowledge base, reproducing it myself, and asking a senior colleague. Then I'd follow up on time, and document the answer so the next person knows it."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>12. What are your strengths?</summary>
+<div class="answer"><p>"Structured debugging: I narrow a problem step by step instead of guessing. Clear documentation: I wrote runbooks for every project at RDX, which reduced repeat questions. And staying calm with clients under pressure."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>13. What is your weakness?</summary>
+<div class="answer"><p>"I used to try to solve everything myself before asking for help, which sometimes cost time. I've learned to set myself a time limit: if I'm stuck after a reasonable effort, I ask, bringing what I've already checked. In support, that's especially important for meeting SLAs."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>14. How do you handle pressure or stress?</summary>
+<div class="answer"><p>"I break the problem into small steps and focus on the next one, and I keep people updated so the pressure doesn't build from silence. During client release weeks at RDX, that habit helped me deliver on time without mistakes."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>15. Describe working in a team across locations.</summary>
+<div class="answer"><p>"Both my internships were remote. At Smile Returns I worked in Agile sprints with daily standups, turning client requirements into designs with product and QA. I kept my updates written and clear, so anyone in any time zone could pick up where I left off. That's directly useful for global support handovers."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>16. How would you keep learning Adobe products?</summary>
+<div class="answer"><p>"Experience League courses and documentation, hands-on practice in a sandbox, and working towards an Adobe Analytics certification. And every case is a learning opportunity: I'd document new issues so the knowledge stays with the team."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>17. Where do you see yourself in 5 years?</summary>
+<div class="answer"><p>"Becoming an expert on Adobe Experience Cloud: first a strong support consultant who handles complex cases, then moving towards a senior technical consultant or solutions role, helping large customers design their implementations."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>18. Why should we hire you?</summary>
+<div class="answer"><p>"I bring a developer's understanding of how websites, JavaScript and APIs work, experience with enterprise clients like SBI and ICICI, hands-on tag management, and the habit of debugging methodically and explaining clearly. I'm fully committed to the night shift and to learning Adobe's products quickly."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>19. What is your notice period, and when can you join?</summary>
+<div class="answer"><p>Give the real answer from your RDX contract. If it's flexible, say so: "My notice period is [X] weeks, and I can try to shorten it if needed."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>20. What are your salary expectations?</summary>
+<div class="answer"><p>"I'm looking for a fair package in line with Adobe's standard range for this role, including the night-shift allowance. The learning and growth matter most to me, so I'm flexible." If pressed for a number, give a range you've researched and are happy with.</p></div></details>
+</section>
+
+<section id="s21">
+<h3>21. Questions on Your Resume</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Interviewers pick lines from your resume and ask "tell me more". Every line must have a 30-second story. These are the ones they're most likely to pick for this role.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Likely</span>1. "You added analytics and tag manager tracking to client websites." Explain.</summary>
+<div class="answer"><p>Only keep this line on the resume if it's true. If it is, describe it specifically: which tool (GTM, GA4), which events (page views, form submits, button clicks), how you tested them (Preview mode, Network tab), and one problem you fixed (a tag not firing, a duplicate event).</p>
+<p>If you haven't done it at work, remove the line and talk about your project instead.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Likely</span>2. Walk me through your Website Event Tracking project.</summary>
+<div class="answer"><p>"I built a small website and added Google Tag Manager. I created tags for page views and button clicks that send events to GA4, using triggers based on click IDs and variables for page details. I tested every tag in GTM Preview mode, found two button clicks that didn't fire because the trigger selector didn't match, fixed them, and confirmed the events in GA4's real-time report."</p>
+<p>Follow-up to expect: "How would this work in Adobe Tags?" → rules (event + condition + action), data elements, the Analytics extension, and the Debugger instead of Preview mode.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Likely</span>3. Walk me through your A/B test report.</summary>
+<div class="answer"><p>"I used a public A/B test dataset, loaded it into a database, and used SQL to count visitors and conversions for each version and calculate conversion rates. I compared them and summarised which version performed better, with a recommendation, in a short Excel report."</p>
+<p>Follow-up: "How do you know the difference isn't luck?" → statistical significance (see Technical Q36), and sample size.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Likely</span>4. How did you improve page load by 94%?</summary>
+<div class="answer"><p>"I measured the pages first and found that large images and one big JavaScript bundle caused most of the delay. I converted images to WebP, lazy-loaded images below the fold, and split the JavaScript so each page loads only what it needs." Bonus link to this role: tag managers and tracking scripts also affect page speed, which is why async loading matters.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Likely</span>5. What did the CI/CD pipeline do?</summary>
+<div class="answer"><p>"Every push ran build and test steps automatically and deployed to AWS, replacing a manual multi-step process. It reduced release mistakes." Link: this is like the Tags publishing flow, with Development, Staging and Production environments.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Likely</span>6. What were the 95+ APIs? Any problem you debugged?</summary>
+<div class="answer"><p>"REST APIs on Node.js and Supabase for a startup–investor platform: onboarding, profile matching, document exchange. The biggest problem was slow responses, which I fixed with indexes and by removing N+1 queries, cutting response time by 35%. I tested and reproduced issues in Postman, which is exactly how I'd debug a customer's API problem here."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Likely</span>7. Explain role-based access for 10+ roles.</summary>
+<div class="answer"><p>"Each user role (founder, investor, admin and others) could see only certain data. I enforced this with PostgreSQL row-level security, so the database itself blocks access even if the application code has a bug." Link: Adobe products also use product profiles and permissions; a 403 error is often a permissions issue.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Likely</span>8. What did you do to protect medical records at Smile Returns?</summary>
+<div class="answer"><p>"Files were private, and users got time-limited signed URLs that stop working after a short time, so links couldn't be shared or reused." Link: handling sensitive data carefully, like customer HAR files.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Likely</span>9. Your skills say SOAP and PHP basics. How much do you know?</summary>
+<div class="answer"><p>Be honest and specific: "I understand SOAP's XML envelope and WSDL and how it differs from REST, and I've read and written basic PHP. My strongest languages are JavaScript and SQL." Never claim more than you can answer.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Likely</span>10. Have you used Adobe Analytics?</summary>
+<div class="answer"><p>"Not in production yet. I've worked hands-on with GTM and GA4, and I've studied Adobe Analytics concepts: report suites, props versus eVars, s.t versus s.tl, processing rules. I also used the Adobe Experience Platform Debugger to inspect how adobe.com sends Analytics and Web SDK calls. The concepts carry over directly, and I'm ready to go deeper quickly."</p></div></details>
+
+<h4>Questions to ask them at the end</h4>
+<p>Always ask 2–3. It shows interest and seriousness.</p>
+<ul>
+<li>"Which products does this team support most: Analytics, Target, or the newer Experience Platform products?"</li>
+<li>"What does training look like in the first few months, and when would I start handling cases independently?"</li>
+<li>"What does success look like for someone in this role after six months?"</li>
+<li>"How does the team hand over cases between night and day shifts?"</li>
+<li>"Is there support for Adobe certifications?"</li>
+</ul>
+</section>
+
+<section id="s22">
+<h3>22. Last-Hour Cheat Sheet</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Prop vs eVar</td><td>Prop = this hit only. eVar = persists until expiry, gets credit for later events</td></tr>
+<tr><td>s.t() vs s.tl()</td><td>Page view vs link hit (no page view; needs linkTrackVars / linkTrackEvents)</td></tr>
+<tr><td>Visit</td><td>Ends after 30 min inactivity (or 12 hours / 2,500 hits)</td></tr>
+<tr><td>Visitor ID</td><td>ECID in the AMCV_ first-party cookie; shared across Adobe products</td></tr>
+<tr><td>Network filters</td><td><code>b/ss</code> Analytics · <code>interact</code>/<code>collect</code> Web SDK · <code>delivery</code> Target · <code>demdex</code> ID / Audience Manager</td></tr>
+<tr><td>Hit parameters</td><td><code>v1</code> = eVar1 · <code>c1</code> = prop1 · <code>events</code> · <code>products</code> · <code>pageName</code> · <code>pe=lnk_o</code> = link · <code>mid</code> = ECID · <code>v0</code> = campaign</td></tr>
+<tr><td>Tags</td><td>DTM → Launch → Tags. Property, extensions, data elements, rules (event + condition + action), libraries, Dev → Staging → Prod</td></tr>
+<tr><td>Tags console</td><td><code>_satellite.setDebug(true)</code> · <code>_satellite.buildInfo</code> · <code>_satellite.getVar()</code> · <code>_satellite.track()</code></td></tr>
+<tr><td>Not retroactive</td><td>Processing rules, eVar settings, marketing channel rules. Retroactive: classifications, segments</td></tr>
+<tr><td>Data in</td><td>JS tags, Mobile SDK, Data Insertion API (XML), Bulk Data Insertion (CSV), Data Sources, Classifications</td></tr>
+<tr><td>Data out</td><td>Workspace, Report Builder (Excel), Data Warehouse, Data Feeds (raw hits), Reporting API 2.0 (REST/JSON)</td></tr>
+<tr><td>Target</td><td>A/B, Auto-Allocate, Auto-Target, XT, MVT, Recommendations. at.js, VEC, mbox. Flicker → load early + pre-hiding snippet</td></tr>
+<tr><td>A4T</td><td>Analytics as Target's reporting source; joined by the same SDID</td></tr>
+<tr><td>AEP</td><td>XDM schemas (Profile + ExperienceEvent), datasets, identity graph, Real-Time Profile, segments, destinations, Query Service (SQL)</td></tr>
+<tr><td>Web SDK</td><td>alloy.js, one call to the Edge Network, datastream routes it to Analytics, Target and AEP</td></tr>
+<tr><td>Debug order</td><td>Library loads? → rule fires? → request sent (200)? → right values? → right report suite? → settings? → processing delay?</td></tr>
+<tr><td>Scenario method</td><td>Understand → Reproduce → Isolate → Fix or escalate → Communicate and document</td></tr>
+<tr><td>Priorities</td><td>P1 production down · P2 major feature broken · P3 minor with workaround · P4 how-to</td></tr>
+<tr><td>Angry customer</td><td>LEAP: Listen, Empathise, Apologise, Problem-solve. Always give the next update time</td></tr>
+<tr><td>REST vs SOAP</td><td>REST: style, HTTP verbs, JSON, stateless. SOAP: protocol, XML envelope, WSDL, WS-Security</td></tr>
+<tr><td>Status codes</td><td>200 ok · 301/302 redirect · 400 bad request · 401 not logged in · 403 forbidden · 404 · 429 rate limit · 5xx server</td></tr>
+<tr><td>SQL</td><td>WHERE before grouping, HAVING after · COUNT(DISTINCT) for unique visitors · LEFT JOIN + IS NULL finds missing rows</td></tr>
+<tr><td>Night shift</td><td>Clear, confident "yes"</td></tr>
+</table></div>
+<div class="lc-box key"><span class="lc-label">Walking into the room</span><p>Be calm and structured. Think aloud in scenarios. Say "I'd verify that first" instead of guessing. Mention the Debugger and Network tab. Ask your 2–3 questions at the end. You don't need to know everything; you need to show you'd handle anything.</p></div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

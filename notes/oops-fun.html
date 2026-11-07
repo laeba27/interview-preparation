@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOPs — Fun Notes</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+  .def{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+    background:var(--panel);padding:9px 14px;margin:12px 0;font-size:15px;}
+  .def b:first-child{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>Basics</h2>
+  <nav>
+    <a href="#s1">1 · OOP Hai Kya?</a>
+    <a href="#s2">2 · Object</a>
+    <a href="#s3">3 · Class, Constructor &amp; new</a>
+  </nav>
+
+  <h2>The 4 Pillars</h2>
+  <nav>
+    <a href="#s4">4 · Encapsulation</a>
+    <a href="#s5">5 · Abstraction</a>
+    <a href="#s6">6 · Inheritance</a>
+    <a href="#s7">7 · Polymorphism</a>
+    <a href="#s8">8 · Pillars Side by Side</a>
+  </nav>
+
+  <h2>JS Special</h2>
+  <nav>
+    <a href="#s9">9 · Prototype &amp; Prototype Chain</a>
+    <a href="#s10">10 · Static, Getters &amp; Setters</a>
+    <a href="#s11">11 · Composition vs Inheritance</a>
+    <a href="#s12">12 · SOLID in Bachcha Language</a>
+  </nav>
+
+  <h2>Interview Special</h2>
+  <nav>
+    <a href="#s13">13 · Guess the Output</a>
+    <a href="#s14">14 · Classic Codes</a>
+    <a href="#s15">15 · Interview Questions</a>
+    <a href="#s16">16 · Yaad Rakhne Wali Chaat</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="javascript-fun.html">JavaScript Fun Notes</a></li><li><span aria-current="page">OOPs</span></li></ol></nav>
+<header class="top">
+  <h1>OOPs — Fun Notes 🧸</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Object-Oriented Programming, ek bachche ki tarah. Har topic mein: <b>definition</b> (interview mein English mein yahi bolna hai), <b>bachche wali kahani</b>, <b>chhota code</b> (JavaScript), aur <b>interviewer ka favourite</b>. Concepts har language mein same hain; jahan Java alag hai, wahan bataya hai. Pehle ye padhna ho toh: <a href="javascript-fun.html">JavaScript Fun Notes</a>.</p>
+
+<div class="lc-box key"><span class="lc-label">Sabse zaroori 30 seconds</span><p>OOP ke <b>4 pillars</b>: <b>E</b>ncapsulation 💊, <b>A</b>bstraction 📺, <b>I</b>nheritance 👨‍👧, <b>P</b>olymorphism 🎭. Yaad rakhne ka trick: <b>"A PIE"</b> 🥧 (Abstraction, Polymorphism, Inheritance, Encapsulation).</p></div>
+
+<!-- ================= BASICS ================= -->
+<div class="part">Part 1 — Basics</div>
+
+<section id="s1">
+<h3>1. OOP Hai Kya? 🤔</h3>
+<div class="def"><b>Definition:</b> Object-Oriented Programming is a way of writing code where we group related <b>data</b> (properties) and <b>behaviour</b> (methods) together into <b>objects</b>, modelled on real-world things. It makes code reusable, organised and easier to maintain.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Socho tumhare paas bahut saare khilone hain 🧸🚗🤖. <b>Bina OOP</b> ke = sab khilone, unke cells, remote, manual ek bade dher mein pade hain. Dhundhte-dhundhte thak jaoge.</p>
+<p><b>OOP</b> ke saath = har khilona apne <b>dabbe</b> mein, apne remote aur cells ke saath. Car ke dabbe mein car ki cheezein, robot ke dabbe mein robot ki. Saaf-suthra! 📦</p></div>
+<div class="table-wrap"><table>
+<tr><th></th><th>Procedural (bina OOP)</th><th>OOP</th></tr>
+<tr><td>Socha kaise</td><td>Steps ki list: pehle ye, phir ye</td><td>Cheezon (objects) ke hisaab se</td></tr>
+<tr><td>Data aur functions</td><td>Alag-alag pade hain</td><td>Ek saath, object ke andar</td></tr>
+<tr><td>Bada project</td><td>Jaldi uljha hua</td><td>Organised, reuse aasaan</td></tr>
+<tr><td>Example</td><td>C</td><td>Java, C++, Python, JavaScript</td></tr>
+</table></div>
+<p class="note"><b>Why OOP? (interview line)</b> "It helps with reusability through inheritance, security through encapsulation, simplicity through abstraction, and flexibility through polymorphism."</p>
+</section>
+
+<section id="s2">
+<h3>2. Object 🐶</h3>
+<div class="def"><b>Definition:</b> An object is a real-world entity in code. It has <b>properties</b> (what it has, its state) and <b>methods</b> (what it can do, its behaviour).</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Tumhara <b>pet dog Bruno</b> 🐶 ek object hai.</p>
+<p><b>Properties</b> (uske paas kya hai): naam = Bruno, rang = bhoora, umar = 3.</p>
+<p><b>Methods</b> (wo kya karta hai): bhaunkna 🗣️, poonch hilana, khana khaana.</p>
+<p>Trick: properties = <b>noun</b> (naam wali cheez), methods = <b>verb</b> (kaam).</p></div>
+<pre><code>const bruno = {
+  name: "Bruno",            // property
+  color: "brown",           // property
+  bark() {                  // method
+    return `${this.name} says Woof! 🐶`;
+  }
+};
+console.log(bruno.name);    // "Bruno"
+console.log(bruno.bark());  // "Bruno says Woof! 🐶"</code></pre>
+<p>Par agar 100 kutte banane hon? Har baar ye poora likhna padega. 😩 Isliye aata hai <b>class</b>.</p>
+</section>
+
+<section id="s3">
+<h3>3. Class, Constructor &amp; new 🍪</h3>
+<div class="def"><b>Definition:</b> A <b>class</b> is a blueprint or template for creating objects. An <b>object</b> is an <b>instance</b> of a class. The <b>constructor</b> is a special method that runs automatically when an object is created with <code>new</code>, to set its starting values.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>🍪 <b>Class</b> = cookie banane ka <b>saancha</b> (cookie cutter). Saancha khud khaaya nahi jaata.</p>
+<p>🍪🍪🍪 <b>Objects</b> = saanche se bani <b>asli cookies</b>. Ek saancha, hazaar cookies, har ek pe alag topping.</p>
+<p>👩‍🍳 <b>Constructor</b> = cookie bante hi uspe topping lagana: "is cookie pe chocolate, us pe strawberry".</p>
+<p>🪄 <b>new</b> = jaadu ka shabd jo saanche se nayi cookie nikalta hai.</p></div>
+<pre><code>class Dog {
+  constructor(name, color) {    // cookie banate hi chalega
+    this.name = name;
+    this.color = color;
+  }
+  bark() {
+    return `${this.name} says Woof!`;
+  }
+}
+
+const bruno = new Dog("Bruno", "brown");
+const tommy = new Dog("Tommy", "white");
+console.log(bruno.bark());   // "Bruno says Woof!"
+console.log(tommy.bark());   // "Tommy says Woof!"
+console.log(bruno instanceof Dog);   // true</code></pre>
+
+<div class="lc-box trap"><span class="lc-label">Interviewer ka favourite ⭐ — "new" karta kya hai?</span><p><b>4 steps:</b> 1. Ek naya khaali object banata hai <code>{}</code>. 2. Us object ko class ke <b>prototype</b> se jod deta hai (taaki methods mil sakein). 3. Constructor chalata hai, jisme <code>this</code> = naya object. 4. Wo object return kar deta hai.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>Class vs Object — ek line mein?</summary>
+<div class="answer"><p>"A class is a blueprint; an object is a real instance created from it. A class doesn't take memory for data until objects are created." Cookie cutter vs cookie. 🍪</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Kya ek class mein do constructor ho sakte hain?</summary>
+<div class="answer"><p><b>JavaScript mein nahi</b>: ek class mein sirf ek <code>constructor</code> (do likhoge toh SyntaxError). Alag inputs handle karne ho toh default values use karo. <b>Java mein haan</b>: wahan <b>constructor overloading</b> hoti hai (alag parameters wale kai constructors).</p></div></details>
+</section>
+
+<!-- ================= 4 PILLARS ================= -->
+<div class="part">Part 2 — The 4 Pillars 🏛️</div>
+
+<section id="s4">
+<h3>4. Encapsulation 💊</h3>
+<div class="def"><b>Definition:</b> Encapsulation means wrapping data and the methods that work on it into one unit (a class), and <b>restricting direct access</b> to the data. Outside code changes the data only through controlled methods. This is also called data hiding.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>💊 <b>Capsule wali dawai</b>: kadwi dawai andar band hai, bahar sirf meetha cover. Tum seedha dawai ko haath nahi lagate.</p>
+<p>🐷 Ya socho tumhari <b>gullak</b>: paise andar safe hain. Paisa daalna ho toh <b>slot</b> se (method), nikaalna ho toh mummy ki permission se. Koi bhi aake andar haath daal ke paise nahi badal sakta!</p></div>
+<pre><code>class Gullak {
+  #money = 0;                    // # = private, bahar se koi chhoo nahi sakta
+
+  deposit(amount) {
+    if (amount &lt;= 0) return "Sirf positive paisa daalo 🙅";
+    this.#money += amount;
+    return `Daal diye ₹${amount}`;
+  }
+
+  withdraw(amount) {
+    if (amount &gt; this.#money) return "Itne paise nahi hain 😢";
+    this.#money -= amount;
+    return `Nikaale ₹${amount}`;
+  }
+
+  get balance() {                // sirf dekh sakte ho, badal nahi sakte
+    return this.#money;
+  }
+}
+
+const g = new Gullak();
+console.log(g.deposit(100));   // "Daal diye ₹100"
+console.log(g.withdraw(500));  // "Itne paise nahi hain 😢"
+console.log(g.balance);        // 100
+console.log(g.money);          // undefined (koi public "money" hai hi nahi)
+// g.#money = 1000000;         // ❌ SyntaxError: private field bahar se nahi</code></pre>
+<div class="lc-box key"><span class="lc-label">Access modifiers (Java wala sawaal)</span><p><b>public</b> = sab dekh sakte hain. <b>private</b> = sirf class ke andar. <b>protected</b> = class aur uske bachche (subclasses). <b>default</b> = same package. JavaScript mein sirf public aur <code>#private</code> hai; <code>_name</code> (underscore) sirf ek "please mat chhoona" wala ishaara hai, asli lock nahi.</p></div>
+</section>
+
+<section id="s5">
+<h3>5. Abstraction 📺</h3>
+<div class="def"><b>Definition:</b> Abstraction means showing only the <b>essential features</b> and hiding the complex implementation details. The user knows <b>what</b> an object does, not <b>how</b> it does it.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>📺 <b>TV remote</b>: tum button dabate ho, channel badal jaata hai. Andar kaunse wires, signals, chips hain, tumhe pata hi nahi, aur zaroorat bhi nahi!</p>
+<p>🚗 <b>Car</b>: papa sirf steering, brake, accelerator chalate hain. Engine ke andar petrol kaise jalta hai, wo chhupa hua hai.</p></div>
+<pre><code>class CoffeeMachine {
+  makeCoffee() {                 // bahar wala sirf ye button dekhta hai ☕
+    this.#boilWater();
+    this.#grindBeans();
+    this.#mix();
+    return "☕ Coffee ready!";
+  }
+  #boilWater() { /* complicated heating logic */ }
+  #grindBeans() { /* complicated grinding logic */ }
+  #mix() { /* complicated mixing logic */ }
+}
+console.log(new CoffeeMachine().makeCoffee());   // "☕ Coffee ready!"</code></pre>
+
+<h4>Abstract class (JS mein jugaad)</h4>
+<p>Abstract class = <b>adhoora saancha</b>. Isse seedha cookie nahi bana sakte; pehle koi bachcha class use poora karegi. Java mein <code>abstract</code> keyword hai; JS mein ye trick:</p>
+<pre><code>class Shape {
+  constructor() {
+    if (new.target === Shape) throw new Error("Shape is abstract! Seedha mat banao 🙅");
+  }
+  area() { throw new Error("area() bachcha class mein likho"); }
+}
+class Square extends Shape {
+  constructor(side) { super(); this.side = side; }
+  area() { return this.side * this.side; }
+}
+console.log(new Square(4).area());   // 16
+// new Shape();                      // ❌ Error: Shape is abstract!</code></pre>
+<details class="qa"><summary><span class="lvl i">Medium</span>Abstract class vs Interface? (Java)</summary>
+<div class="answer"><p><b>Abstract class</b> = adhoora saancha: kuch methods poore likhe, kuch khaali; ek class sirf <b>ek</b> abstract class extend kar sakti hai; variables aur constructor ho sakte hain. <b>Interface</b> = sirf <b>niyamon ki list</b> ("tumhe ye methods banane hi padenge"); ek class <b>kai</b> interfaces implement kar sakti hai. JavaScript mein interface keyword nahi hai (TypeScript mein hai).</p></div></details>
+</section>
+
+<section id="s6">
+<h3>6. Inheritance 👨‍👧</h3>
+<div class="def"><b>Definition:</b> Inheritance lets a child class (subclass) <b>reuse</b> the properties and methods of a parent class (superclass), and add or change its own. It represents an <b>"is-a"</b> relationship: a Dog <b>is an</b> Animal.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>👨‍👧 Tumhe papa se <b>aankhen</b> mili, mummy se <b>hasi</b>. Tumne wo khud nahi banayi, <b>virasat</b> mein mili. Upar se tumhari apni cheez bhi hai: tum dance karti ho 💃, jo papa nahi karte!</p>
+<p><code>extends</code> = "main iska bachcha hoon". <code>super()</code> = "pehle papa ka kaam karo, phir mera".</p></div>
+<pre><code>class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+  eat() { return `${this.name} is eating 🍖`; }
+  speak() { return `${this.name} makes a sound`; }
+}
+
+class Dog extends Animal {
+  constructor(name, breed) {
+    super(name);              // papa (Animal) ka constructor pehle
+    this.breed = breed;       // phir apni cheez
+  }
+  speak() {                   // papa ka method badal diya (overriding)
+    return `${this.name} barks 🐶`;
+  }
+  fetch() { return `${this.name} fetches the ball 🎾`; }   // sirf Dog ka
+}
+
+const d = new Dog("Bruno", "Labrador");
+console.log(d.eat());     // "Bruno is eating 🍖"   (papa se mila)
+console.log(d.speak());   // "Bruno barks 🐶"      (khud ka version)
+console.log(d.fetch());   // "Bruno fetches the ball 🎾"
+console.log(d instanceof Dog, d instanceof Animal);   // true true</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Kahani</th><th>JS mein?</th></tr>
+<tr><td>Single</td><td>Papa → bachcha</td><td>✅</td></tr>
+<tr><td>Multilevel</td><td>Dada → Papa → bachcha</td><td>✅</td></tr>
+<tr><td>Hierarchical</td><td>Ek papa → kai bachche</td><td>✅</td></tr>
+<tr><td>Multiple</td><td>Ek bachcha → do papa ki class 😵</td><td>❌ (JS aur Java dono mein classes ke liye nahi; Java mein interfaces se, JS mein mixins se)</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Interviewer ka favourite ⭐</span><p>Child ke constructor mein <code>this</code> use karne se <b>pehle</b> <code>super()</code> bulana zaroori hai, warna ReferenceError. Pehle papa paida hoga, phir bachcha! 😄 Aur <code>super.speak()</code> se papa ka method bhi bula sakte ho.</p></div>
+</section>
+
+<section id="s7">
+<h3>7. Polymorphism 🎭</h3>
+<div class="def"><b>Definition:</b> Polymorphism means "many forms": the same method name behaves differently depending on the object. <b>Method overriding</b> (runtime polymorphism) is when a child class gives its own version of a parent's method. <b>Method overloading</b> (compile-time polymorphism) is multiple methods with the same name but different parameters.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>🎭 Tumhari <b>mummy</b> ek hi insaan hain, par ghar mein <b>mummy</b>, office mein <b>boss</b>, nani ke ghar <b>beti</b>. Ek insaan, kai roop!</p>
+<p>🗣️ Teacher bole "<b>sab apni awaaz nikalo</b>": kutta "woof", billi "meow", gaay "moo". Ek hi command <code>speak()</code>, har jaanwar ka alag jawab.</p></div>
+<pre><code>class Animal { speak() { return "..."; } }
+class Dog extends Animal { speak() { return "Woof 🐶"; } }
+class Cat extends Animal { speak() { return "Meow 🐱"; } }
+class Cow extends Animal { speak() { return "Moo 🐄"; } }
+
+const zoo = [new Dog(), new Cat(), new Cow()];
+zoo.forEach(animal =&gt; console.log(animal.speak()));
+// Woof 🐶
+// Meow 🐱
+// Moo 🐄
+// Ek hi line, teen alag jawab: yahi polymorphism hai 🎭</code></pre>
+
+<h4>Overloading: JS mein jugaad</h4>
+<p>Java mein same naam ke 2 methods alag parameters ke saath ho sakte hain. JS mein <b>baad wala pehle wale ko mita deta hai</b>, toh ek hi method mein check karte hain:</p>
+<pre><code>class Calculator {
+  add(a, b, c) {
+    if (c === undefined) return a + b;       // 2 numbers
+    return a + b + c;                        // 3 numbers
+  }
+}
+const calc = new Calculator();
+console.log(calc.add(1, 2));      // 3
+console.log(calc.add(1, 2, 3));   // 6</code></pre>
+<div class="table-wrap"><table>
+<tr><th></th><th>Overloading</th><th>Overriding</th></tr>
+<tr><td>Kya</td><td>Same naam, <b>alag parameters</b></td><td>Same naam, same parameters, <b>child mein naya kaam</b></td></tr>
+<tr><td>Kahan</td><td>Same class mein</td><td>Parent aur child class mein</td></tr>
+<tr><td>Kab decide</td><td>Compile time (Java)</td><td>Runtime</td></tr>
+<tr><td>JS mein</td><td>❌ asli nahi, jugaad se</td><td>✅</td></tr>
+<tr><td>Kahani</td><td>Ek hi "add" button, 2 ya 3 number</td><td>Papa ka speak, bachche ka apna speak</td></tr>
+</table></div>
+</section>
+
+<section id="s8">
+<h3>8. Pillars Side by Side 🏛️</h3>
+<div class="table-wrap"><table>
+<tr><th>Pillar</th><th>Ek line</th><th>Kahani</th><th>JS mein kaise</th></tr>
+<tr><td>Encapsulation 💊</td><td>Data ko band karo, sirf methods se access</td><td>Gullak / capsule</td><td><code>#private</code>, getters/setters</td></tr>
+<tr><td>Abstraction 📺</td><td>Kya karta hai dikhao, kaise chhupao</td><td>TV remote / car</td><td>Simple public methods, private helpers</td></tr>
+<tr><td>Inheritance 👨‍👧</td><td>Parent ki cheezein bachche ko</td><td>Papa ki aankhen</td><td><code>extends</code>, <code>super</code></td></tr>
+<tr><td>Polymorphism 🎭</td><td>Ek naam, kai roop</td><td>Mummy ghar/office / jaanwar ki awaaz</td><td>Method overriding</td></tr>
+</table></div>
+<details class="qa"><summary><span class="lvl a">Hard</span>Encapsulation vs Abstraction? (sabse confusing sawaal)</summary>
+<div class="answer">
+<p><b>Abstraction</b> = <b>design level</b>: "user ko kya dikhana hai?" Complexity chhupao. (TV pe sirf buttons.)</p>
+<p><b>Encapsulation</b> = <b>implementation level</b>: "data ko kaise bachana hai?" Data ko lock karo. (TV ka cover screw se band, koi wires na chhede.)</p>
+<p><b>Say this:</b> "Abstraction hides complexity by showing only what's needed. Encapsulation hides data by bundling it with methods and restricting access. Abstraction is about <i>what</i> to show; encapsulation is about <i>protecting how</i> it's stored."</p></div></details>
+</section>
+
+<!-- ================= JS SPECIAL ================= -->
+<div class="part">Part 3 — JS Special</div>
+
+<section id="s9">
+<h3>9. Prototype &amp; Prototype Chain 📖</h3>
+<div class="def"><b>Definition:</b> JavaScript uses <b>prototype-based inheritance</b>. Every object has a hidden link to another object called its <b>prototype</b>. If a property isn't found on the object, JS looks up the <b>prototype chain</b> until it finds it or reaches <code>null</code>. The <code>class</code> keyword is <b>syntactic sugar</b> over prototypes.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>📖 Tumhe <b>gajar ka halwa</b> ki recipe chahiye. Pehle <b>apni</b> notebook dekhi, nahi mili. Phir <b>mummy</b> ki dekhi, nahi mili. Phir <b>nani</b> ki recipe book mein mil gayi! 🎉 Yahi prototype chain hai: tum → mummy → nani → ... → khatam (<code>null</code>).</p>
+<p>Fayda: recipe ek hi jagah likhi hai (nani ki book), par saare bachche use kar sakte hain. Har bachche ki notebook mein copy nahi karni padti. Memory bachti hai!</p></div>
+<pre><code>class Dog {
+  constructor(name) { this.name = name; }
+  bark() { return "Woof"; }
+}
+const bruno = new Dog("Bruno");
+
+console.log(bruno.hasOwnProperty("name"));   // true  (apni notebook mein)
+console.log(bruno.hasOwnProperty("bark"));   // false (nani ki book = prototype mein)
+console.log(Object.getPrototypeOf(bruno) === Dog.prototype);   // true
+console.log(typeof Dog);                      // "function" 😲 class asal mein function hai
+
+// Chain: bruno → Dog.prototype → Object.prototype → null
+console.log(bruno.toString());               // "[object Object]" (Object.prototype se mila)</code></pre>
+
+<h4>Purana tareeka (class se pehle, ES5)</h4>
+<pre><code>function Animal(name) { this.name = name; }
+Animal.prototype.speak = function () { return this.name + " makes a sound"; };
+
+function Dog(name) { Animal.call(this, name); }       // super() jaisa
+Dog.prototype = Object.create(Animal.prototype);       // extends jaisa
+Dog.prototype.constructor = Dog;
+Dog.prototype.speak = function () { return this.name + " barks"; };
+
+console.log(new Dog("Tommy").speak());   // "Tommy barks"</code></pre>
+<details class="qa"><summary><span class="lvl i">Medium</span><code>__proto__</code> vs <code>prototype</code>?</summary>
+<div class="answer"><p><code>prototype</code> ek property hai jo <b>functions/classes</b> par hoti hai: "mere bachchon ki recipe book". <code>__proto__</code> har <b>object</b> par hota hai: "meri mummy kaun hai?" Toh <code>bruno.__proto__ === Dog.prototype</code> → true. Modern code mein <code>Object.getPrototypeOf()</code> use karo.</p></div></details>
+</section>
+
+<section id="s10">
+<h3>10. Static, Getters &amp; Setters 🏫</h3>
+<div class="def"><b>Definition:</b> A <b>static</b> property or method belongs to the <b>class itself</b>, not to its objects; you call it on the class name. <b>Getters</b> and <b>setters</b> are special methods that run when a property is read or assigned, so you can add checks.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>🏫 <b>Static</b> = <b>school ka naam</b>. Sab bachchon ka same hai, toh har bachche ke bag mein likhne ki zaroorat nahi; school ke gate pe ek baar likh do. <code>Math.max()</code> bhi static hai: <code>new Math()</code> nahi karte!</p>
+<p>🚪 <b>Getter/Setter</b> = darwaze pe <b>chowkidaar</b>. Andar jaane (set) se pehle check karta hai: "umar negative? Andar nahi aaoge!"</p></div>
+<pre><code>class Student {
+  static school = "DPS";          // sabka same 🏫
+  static count = 0;               // kitne bachche bane
+
+  #age = 0;
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;               // ye setter chalayega 👇
+    Student.count++;
+  }
+  get age() { return this.#age; }
+  set age(value) {
+    if (value &lt; 0) throw new Error("Umar negative nahi ho sakti 🙅");
+    this.#age = value;
+  }
+  static info() { return `${Student.count} students in ${Student.school}`; }
+}
+
+const s1 = new Student("Riya", 10);
+const s2 = new Student("Aarav", 11);
+console.log(Student.info());    // "2 students in DPS"
+console.log(s1.school);         // undefined (static object pe nahi, class pe hai)
+console.log(s1.age);            // 10 (getter chala)
+// s1.age = -5;                 // ❌ Error: Umar negative nahi ho sakti 🙅</code></pre>
+</section>
+
+<section id="s11">
+<h3>11. Composition vs Inheritance 🧱</h3>
+<div class="def"><b>Definition:</b> <b>Inheritance</b> is an "is-a" relationship (a Dog is an Animal). <b>Composition</b> is a "has-a" relationship: an object is built by combining other objects (a Car has an Engine). A common rule is "prefer composition over inheritance", because it's more flexible.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>👨‍👧 <b>Inheritance</b> = family: jo papa se mila, wo mila, badal nahi sakte.</p>
+<p>🧱 <b>Composition</b> = <b>LEGO</b>: robot banana hai? Pahiye ka block lagao, haath ka block lagao, laser ka block lagao. Kal pahiye hata ke pankh laga do! 🦅 Bahut flexible.</p></div>
+<pre><code>// Composition: chhote "kaam" ke blocks
+const canFly  = obj =&gt; ({ ...obj, fly:  () =&gt; `${obj.name} is flying 🦅` });
+const canSwim = obj =&gt; ({ ...obj, swim: () =&gt; `${obj.name} is swimming 🏊` });
+
+const duck = canSwim(canFly({ name: "Donald" }));    // duck ud bhi sakti, tair bhi
+console.log(duck.fly());    // "Donald is flying 🦅"
+console.log(duck.swim());   // "Donald is swimming 🏊"
+
+// Has-a with classes
+class Engine { start() { return "Vroom 🚗"; } }
+class Car {
+  constructor() { this.engine = new Engine(); }   // Car HAS an Engine
+  drive() { return this.engine.start(); }
+}
+console.log(new Car().drive());   // "Vroom 🚗"</code></pre>
+<p class="note"><b>Kyun composition?</b> Inheritance mein agar "Bird" class mein <code>fly()</code> hai toh penguin 🐧 bhi fly karega (galat!). Composition mein jisko jo chahiye, wahi block lagao.</p>
+</section>
+
+<section id="s12">
+<h3>12. SOLID in Bachcha Language 🧱</h3>
+<p>Kabhi-kabhi poocha jaata hai. Ek-ek line yaad rakho:</p>
+<div class="table-wrap"><table>
+<tr><th>Letter</th><th>Naam</th><th>Kahani</th><th>Interview line</th></tr>
+<tr><td><b>S</b></td><td>Single Responsibility</td><td>Ek bachcha, ek duty: monitor sirf monitor, chef sirf khana 👨‍🍳</td><td>A class should have only one reason to change</td></tr>
+<tr><td><b>O</b></td><td>Open/Closed</td><td>Naya khilona laao, purana todo mat 🧸</td><td>Open for extension, closed for modification</td></tr>
+<tr><td><b>L</b></td><td>Liskov Substitution</td><td>Papa ki jagah bachcha bheja toh bhi kaam chalna chahiye</td><td>A subclass should be usable wherever its parent is expected</td></tr>
+<tr><td><b>I</b></td><td>Interface Segregation</td><td>Bachche ko poora menu mat do, sirf uske kaam ki cheez 🍦</td><td>Don't force classes to implement methods they don't use</td></tr>
+<tr><td><b>D</b></td><td>Dependency Inversion</td><td>Charger kisi bhi socket mein lage, ek specific mein nahi 🔌</td><td>Depend on abstractions, not concrete classes</td></tr>
+</table></div>
+</section>
+
+<!-- ================= INTERVIEW SPECIAL ================= -->
+<div class="part">Part 4 — Interview Special</div>
+
+<section id="s13">
+<h3>13. Guess the Output 🎮</h3>
+<p>Pehle socho, phir kholo. Har sahi jawab = ek laddoo 🟡.</p>
+
+<details class="qa"><summary><span class="lvl b">Easy</span><code>class A {}; console.log(typeof A);</code></summary>
+<div class="answer"><p><b>"function"</b>. Class JS mein ek special function hi hai (syntactic sugar).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>Kaun pehle print hoga?</summary>
+<div class="answer">
+<pre><code>class Parent { constructor() { console.log("Parent"); } }
+class Child extends Parent {
+  constructor() { super(); console.log("Child"); }
+}
+new Child();</code></pre>
+<p><b>Parent, Child</b>. <code>super()</code> pehle papa ka constructor chalata hai.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>Static puzzle</summary>
+<div class="answer">
+<pre><code>class Kid { static school = "DPS"; }
+const k = new Kid();
+console.log(k.school, Kid.school);</code></pre>
+<p><b>undefined "DPS"</b>. Static cheez class ki hai, object ki nahi.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>super() bhool gaye</summary>
+<div class="answer">
+<pre><code>class Animal { constructor() { this.legs = 4; } }
+class Dog extends Animal {
+  constructor() { this.name = "Bruno"; }
+}
+new Dog();</code></pre>
+<p><b>ReferenceError</b>: "Must call super constructor in derived class before accessing 'this'". Bachcha papa se pehle paida nahi ho sakta! 😄</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>Method ko variable mein nikala</summary>
+<div class="answer">
+<pre><code>class Counter {
+  constructor() { this.count = 5; }
+  show() { return this.count; }
+}
+const c = new Counter();
+const fn = c.show;
+console.log(fn());</code></pre>
+<p><b>TypeError</b>: Cannot read properties of undefined (reading 'count'). Method ko object se alag kiya toh <code>this</code> kho gaya (class ke andar strict mode hota hai, toh <code>this</code> = undefined). Fix: <code>const fn = c.show.bind(c);</code> ya method ko arrow function bana do.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>Override + super.method()</summary>
+<div class="answer">
+<pre><code>class Animal { speak() { return "I am an animal"; } }
+class Dog extends Animal {
+  speak() { return super.speak() + " and I bark"; }
+}
+console.log(new Dog().speak());</code></pre>
+<p><b>"I am an animal and I bark"</b>. <code>super.speak()</code> ne papa ka version bulaya, phir bachche ne apni line jodi.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>Prototype pe method baad mein joda</summary>
+<div class="answer">
+<pre><code>class Dog {}
+const d = new Dog();
+Dog.prototype.bark = function () { return "Woof"; };
+console.log(d.bark(), d.hasOwnProperty("bark"));</code></pre>
+<p><b>"Woof" false</b>. <code>d</code> pehle ban gaya tha, phir bhi bark mil gaya, kyunki wo nani ki book (prototype) mein dhundhta hai, aur wahan baad mein likh diya gaya. Par wo <code>d</code> ki apni property nahi hai.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>Shared array ka jhol</summary>
+<div class="answer">
+<pre><code>function Kid() {}
+Kid.prototype.toys = [];
+const a = new Kid();
+const b = new Kid();
+a.toys.push("car");
+console.log(b.toys);</code></pre>
+<p><b>["car"]</b> 😱. <code>toys</code> prototype pe hai, toh saare bachche <b>ek hi</b> array share kar rahe hain (ek TV remote wali kahani!). Fix: har object ka apna array constructor mein banao: <code>this.toys = []</code>.</p></div></details>
+</section>
+
+<section id="s14">
+<h3>14. Classic Codes Interviewers Love 🏆</h3>
+
+<h4>1. Bank Account (encapsulation ka sabse famous example) 🏦</h4>
+<pre><code>class BankAccount {
+  #balance;
+  constructor(owner, balance = 0) {
+    this.owner = owner;
+    this.#balance = balance;
+  }
+  deposit(amount) {
+    if (amount &lt;= 0) throw new Error("Invalid amount");
+    this.#balance += amount;
+    return this.#balance;
+  }
+  withdraw(amount) {
+    if (amount &gt; this.#balance) throw new Error("Insufficient balance");
+    this.#balance -= amount;
+    return this.#balance;
+  }
+  getBalance() { return this.#balance; }
+}
+
+const acc = new BankAccount("Laeba", 1000);
+acc.deposit(500);
+acc.withdraw(200);
+console.log(acc.getBalance());   // 1300</code></pre>
+
+<h4>2. Shapes: abstraction + inheritance + polymorphism ek saath 🔷</h4>
+<pre><code>class Shape {
+  area() { throw new Error("Implement area()"); }
+  describe() { return `${this.constructor.name} with area ${this.area().toFixed(2)}`; }
+}
+class Circle extends Shape {
+  constructor(r) { super(); this.r = r; }
+  area() { return Math.PI * this.r ** 2; }
+}
+class Rectangle extends Shape {
+  constructor(w, h) { super(); this.w = w; this.h = h; }
+  area() { return this.w * this.h; }
+}
+
+[new Circle(2), new Rectangle(3, 4)].forEach(s =&gt; console.log(s.describe()));
+// "Circle with area 12.57"
+// "Rectangle with area 12.00"</code></pre>
+
+<h4>3. Employee → Manager (super call + override) 👩‍💼</h4>
+<pre><code>class Employee {
+  constructor(name, salary) { this.name = name; this.salary = salary; }
+  getPay() { return this.salary; }
+  intro() { return `I am ${this.name}`; }
+}
+class Manager extends Employee {
+  constructor(name, salary, bonus) {
+    super(name, salary);
+    this.bonus = bonus;
+  }
+  getPay() { return super.getPay() + this.bonus; }        // override + papa ka use
+  intro() { return super.intro() + " and I manage a team"; }
+}
+const m = new Manager("Riya", 50000, 10000);
+console.log(m.getPay());   // 60000
+console.log(m.intro());    // "I am Riya and I manage a team"</code></pre>
+
+<h4>4. Method chaining (return this) ⛓️</h4>
+<p>Train ke dibbe 🚂: har method <code>this</code> wapas deta hai, toh agla dibba jud jaata hai.</p>
+<pre><code>class Calc {
+  constructor() { this.value = 0; }
+  add(n) { this.value += n; return this; }
+  sub(n) { this.value -= n; return this; }
+  mul(n) { this.value *= n; return this; }
+}
+console.log(new Calc().add(5).mul(2).sub(3).value);   // 7</code></pre>
+
+<h4>5. Count objects with static 🔢</h4>
+<pre><code>class Robot {
+  static count = 0;
+  constructor(name) {
+    this.name = name;
+    Robot.count++;
+  }
+}
+new Robot("R1"); new Robot("R2"); new Robot("R3");
+console.log(Robot.count);   // 3</code></pre>
+
+<h4>6. Singleton (sirf ek hi object) 👑</h4>
+<p>School ka <b>ek hi principal</b> hota hai. Kitni baar bhi "naya principal" maango, wahi milega.</p>
+<pre><code>class Principal {
+  static #instance = null;
+  constructor(name) {
+    if (Principal.#instance) return Principal.#instance;   // pehle se hai? wahi do
+    this.name = name;
+    Principal.#instance = this;
+  }
+}
+const p1 = new Principal("Mrs. Sharma");
+const p2 = new Principal("Mr. Verma");
+console.log(p1 === p2, p2.name);   // true "Mrs. Sharma"</code></pre>
+
+<h4>7. Stack class (plates ka dher 🍽️, last in first out)</h4>
+<pre><code>class Stack {
+  #items = [];
+  push(x) { this.#items.push(x); return this; }
+  pop() { return this.#items.pop(); }
+  peek() { return this.#items[this.#items.length - 1]; }
+  isEmpty() { return this.#items.length === 0; }
+  get size() { return this.#items.length; }
+}
+const plates = new Stack();
+plates.push("🍽️1").push("🍽️2").push("🍽️3");
+console.log(plates.pop());    // "🍽️3" (jo last aayi, wo pehle gayi)
+console.log(plates.peek());   // "🍽️2"
+console.log(plates.size);     // 2</code></pre>
+
+<h4>8. Queue class (canteen ki line 🧍🧍🧍, first in first out)</h4>
+<pre><code>class Queue {
+  #items = [];
+  enqueue(x) { this.#items.push(x); }
+  dequeue() { return this.#items.shift(); }
+  front() { return this.#items[0]; }
+  get size() { return this.#items.length; }
+}
+const line = new Queue();
+line.enqueue("Riya"); line.enqueue("Aarav"); line.enqueue("Kabir");
+console.log(line.dequeue());   // "Riya" (jo pehle aaya, use pehle samosa 🥟)
+console.log(line.front());     // "Aarav"</code></pre>
+
+<div class="lc-box key"><span class="lc-label">Code likhte waqt bolo</span><p>"I'll make the balance <b>private</b> so it can't be changed directly — that's encapsulation. The child class <b>extends</b> the parent to reuse code — inheritance. Each shape <b>overrides</b> area() — polymorphism." Har code mein pillar ka naam bolna = extra marks. ⭐</p></div>
+</section>
+
+<section id="s15">
+<h3>15. Interview Questions 🎤</h3>
+<details class="qa"><summary><span class="lvl b">Must</span>What is OOP? What are its 4 pillars?</summary>
+<div class="answer"><p><b>Say this:</b> "OOP is a programming style where we model code as objects that combine data and behaviour. Its four pillars are <b>encapsulation</b> — bundling data with methods and restricting direct access; <b>abstraction</b> — showing only what's necessary and hiding complexity; <b>inheritance</b> — a child class reusing a parent's properties and methods; and <b>polymorphism</b> — the same method behaving differently for different objects, like each animal's speak()."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>Class vs object?</summary>
+<div class="answer"><p>"A class is a blueprint; an object is an instance of that class with real values. One Dog class can create many dog objects." 🍪</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What is a constructor?</summary>
+<div class="answer"><p>"A special method that runs automatically when an object is created with <code>new</code>. It initialises the object's properties. In a child class, it must call <code>super()</code> before using <code>this</code>."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Common</span>Overloading vs overriding?</summary>
+<div class="answer"><p>"Overloading is the same method name with different parameters in the same class, decided at compile time — Java supports it, JavaScript doesn't natively. Overriding is a child class replacing a parent's method with the same signature, decided at runtime."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Common</span>Encapsulation vs abstraction?</summary>
+<div class="answer"><p>"Abstraction hides <i>complexity</i> — the user sees what an object does, not how. Encapsulation hides <i>data</i> — it bundles data with methods and restricts direct access. A TV remote is abstraction; the sealed TV cover is encapsulation."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Common</span>is-a vs has-a?</summary>
+<div class="answer"><p>"is-a is inheritance: a Dog is an Animal. has-a is composition: a Car has an Engine. Composition is often preferred because it's more flexible and avoids deep inheritance chains."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Common</span>Is JavaScript object-oriented?</summary>
+<div class="answer"><p>"Yes, but it's <b>prototype-based</b>, not class-based like Java. Objects inherit directly from other objects through the prototype chain. The <code>class</code> keyword, added in ES6, is syntactic sugar over prototypes — <code>typeof</code> a class is 'function'."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Common</span>What does the super keyword do?</summary>
+<div class="answer"><p>"<code>super()</code> calls the parent's constructor; <code>super.method()</code> calls the parent's version of a method, which is useful when overriding but still wanting the parent's behaviour."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Common</span>What is a static method? Example?</summary>
+<div class="answer"><p>"A method that belongs to the class, not its instances, so you call it on the class name. <code>Math.max()</code> and <code>Array.isArray()</code> are static methods. It's used for utilities or shared data like an object counter."</p></div></details>
+<details class="qa"><summary><span class="lvl a">Deep</span>Why doesn't Java or JS support multiple inheritance of classes?</summary>
+<div class="answer"><p>"Because of the <b>diamond problem</b>: if two parents have the same method, the child wouldn't know which to use. Java solves it with interfaces; JavaScript uses mixins or composition." 💎 Kahani: do papa ne alag-alag "speak" sikhaya, bachcha confuse! 😵</p></div></details>
+<details class="qa"><summary><span class="lvl a">Deep</span>Real-life example of OOP in your work?</summary>
+<div class="answer"><p><b>Say this (adapt to what's true for you):</b> "In my backend work, I modelled each user role with shared base behaviour, and kept sensitive data, like tokens, behind methods instead of exposing it directly. React components also follow these ideas: each component encapsulates its own state and exposes a simple interface through props."</p></div></details>
+</section>
+
+<section id="s16">
+<h3>16. Yaad Rakhne Wali Chaat 🍿</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Kahani</th><th>Interview line</th></tr>
+<tr><td>OOP</td><td>Har khilona apne dabbe mein 📦</td><td>Code organised as objects with data + behaviour</td></tr>
+<tr><td>Object</td><td>Bruno: naam (noun) + bhaunkna (verb) 🐶</td><td>Properties + methods</td></tr>
+<tr><td>Class</td><td>Cookie ka saancha 🍪</td><td>Blueprint for objects</td></tr>
+<tr><td>Constructor / new</td><td>Topping lagana / jaadu ka shabd 🪄</td><td>Initialises a new instance</td></tr>
+<tr><td>Encapsulation</td><td>Gullak / capsule 💊</td><td>Bundle data + methods, restrict access (#private)</td></tr>
+<tr><td>Abstraction</td><td>TV remote 📺</td><td>Show what, hide how</td></tr>
+<tr><td>Inheritance</td><td>Papa ki aankhen 👨‍👧</td><td>extends + super; is-a</td></tr>
+<tr><td>Polymorphism</td><td>Mummy: ghar/office; jaanwar ki awaaz 🎭</td><td>Same method, different behaviour (overriding)</td></tr>
+<tr><td>Overloading vs overriding</td><td>2 ya 3 number / bachche ka apna speak</td><td>Compile-time, same class / runtime, parent–child</td></tr>
+<tr><td>Prototype chain</td><td>Meri notebook → mummy → nani ki book 📖</td><td>Property lookup up the chain; class = sugar</td></tr>
+<tr><td>Static</td><td>School ka naam 🏫</td><td>Belongs to the class, not objects</td></tr>
+<tr><td>Getter / setter</td><td>Darwaze pe chowkidaar 🚪</td><td>Controlled read/write with checks</td></tr>
+<tr><td>Composition</td><td>LEGO 🧱</td><td>has-a; prefer over deep inheritance</td></tr>
+<tr><td>Multiple inheritance</td><td>Do papa, confused bachcha 💎</td><td>Diamond problem; use interfaces / mixins</td></tr>
+<tr><td>Singleton</td><td>Ek hi principal 👑</td><td>Only one instance ever</td></tr>
+</table></div>
+<p class="note"><b>Aur padhna hai?</b> <a href="javascript-fun.html">← JavaScript Fun Notes</a> · <a href="../interview-questions/adobe-hands-on.html">Adobe Hands-On HTML &amp; JS</a></p>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe AEP — Hands-On HTML &amp; JavaScript</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>The Round</h2>
+  <nav>
+    <a href="#s1">1 · How the Hands-On Round Works</a>
+    <a href="#s2">2 · Think Aloud &amp; When Stuck</a>
+  </nav>
+
+  <h2>HTML &amp; CSS</h2>
+  <nav>
+    <a href="#s3">3 · Skeleton &amp; Semantic HTML</a>
+    <a href="#s4">4 · Forms</a>
+    <a href="#s5">5 · Tables, Links, Scripts, data-*</a>
+    <a href="#s6">6 · CSS Essentials</a>
+    <a href="#s7">7 · Fix-This HTML</a>
+  </nav>
+
+  <h2>JavaScript Core</h2>
+  <nav>
+    <a href="#s8">8 · var, let, const &amp; Hoisting</a>
+    <a href="#s9">9 · Scope, Closures &amp; this</a>
+    <a href="#s10">10 · Types, Equality, Truthy/Falsy</a>
+    <a href="#s11">11 · Arrays &amp; Objects</a>
+  </nav>
+
+  <h2>DOM &amp; Events</h2>
+  <nav>
+    <a href="#s12">12 · Selecting &amp; Changing the DOM</a>
+    <a href="#s13">13 · Events, Bubbling &amp; Delegation</a>
+    <a href="#s14">14 · Mini Task: Form Without Reload</a>
+  </nav>
+
+  <h2>Async &amp; APIs</h2>
+  <nav>
+    <a href="#s15">15 · Promises &amp; the Event Loop</a>
+    <a href="#s16">16 · fetch, JSON &amp; CORS</a>
+  </nav>
+
+  <h2>Practice</h2>
+  <nav>
+    <a href="#s17">17 · Debug This (10 Snippets)</a>
+    <a href="#s18">18 · Logic Problems (the "DSA" Part)</a>
+    <a href="#s19">19 · DevTools Live</a>
+    <a href="#s20">20 · Interview Questions</a>
+    <a href="#s21">21 · One-Screen Revision</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">Hands-On HTML &amp; JS</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe AEP — Hands-On HTML &amp; JavaScript</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">The drill sheet for the face-to-face technical round. The interviewer tests HTML and JavaScript hands-on, with no looking anything up, and keeps asking follow-ups. Everything here is something you should be able to <b>write, explain and debug from memory</b>. Read the code, then cover it and write it yourself on paper. Back to the <a href="adobe-tpc.html">main prep page</a>.</p>
+
+<div class="lc-box key"><span class="lc-label">The level to expect</span><p>This is a support consultant role, not a software engineer role. Expect <b>"write a form", "what does this print", "why is this button not working", "fetch this API and show the result", "reverse a string"</b>. You will not get trees, graphs or dynamic programming. Clear thinking and clear explanation matter more than speed.</p></div>
+
+<!-- ================= THE ROUND ================= -->
+<div class="part">Part 1 — The Round</div>
+
+<section id="s1">
+<h3>1. How the Hands-On Round Works</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The interviewer wants to see that you can actually <b>read and write</b> web code, because in the job you'll open customer websites, read their HTML and JavaScript, and find why data isn't reaching Adobe.</p>
+<p class="analogy">It's like a driving test, not a written test: they watch you drive, and they care more about safe, steady driving than speed.</p></div>
+
+<h4>The five kinds of task</h4>
+<div class="table-wrap"><table>
+<tr><th>Task</th><th>Example</th><th>What they watch</th></tr>
+<tr><td>Write a snippet</td><td>"Write a signup form with email validation"</td><td>Correct tags, labels, attributes, clean structure</td></tr>
+<tr><td>Predict the output</td><td>"What does this loop print?"</td><td>Do you understand scope, hoisting, async order</td></tr>
+<tr><td>Debug a snippet</td><td>"This click handler doesn't work. Why?"</td><td>A calm, step-by-step method</td></tr>
+<tr><td>Small logic problem</td><td>"Count the vowels in a string"</td><td>Can you turn a problem into simple steps</td></tr>
+<tr><td>Use DevTools</td><td>"Open this site and show me the analytics request"</td><td>Comfort with Console, Network, Elements</td></tr>
+</table></div>
+
+<div class="lc-box trap"><span class="lc-label">Instant reject</span><p>Looking anything up, reading from notes, or bluffing. If you don't know, say so and reason it out loud. A Principal Consultant will catch a made-up answer immediately.</p></div>
+</section>
+
+<section id="s2">
+<h3>2. Think Aloud &amp; When Stuck</h3>
+<h4>The 5-step method for every coding question</h4>
+<ol>
+<li><b>Restate:</b> "So I need a function that takes a string and returns it reversed. Should I handle empty strings?"</li>
+<li><b>Plan in words:</b> "I'll turn it into an array of characters, reverse it, and join it back."</li>
+<li><b>Write</b> the code, naming variables clearly (<code>reversed</code>, not <code>x</code>).</li>
+<li><b>Test with an example:</b> walk through <code>"abc"</code> line by line and say what each variable holds.</li>
+<li><b>Edge cases:</b> empty input, one character, spaces, uppercase, <code>null</code>.</li>
+</ol>
+
+<h4>Phrases that keep you strong when stuck</h4>
+<ul>
+<li>"Let me think about this for a moment." (Silence for 10 seconds is fine.)</li>
+<li>"I'll start with the simple version that works, then improve it."</li>
+<li>"I don't remember the exact method name, but the idea is… In real work I'd confirm it in the documentation."</li>
+<li>"My first guess is X, because… Let me check it with an example."</li>
+<li>"I haven't used that exact feature, but here's how I'd approach it."</li>
+</ul>
+<p class="note">Interviewers often help if you're thinking aloud. They can't help if you go silent.</p>
+</section>
+
+<!-- ================= HTML & CSS ================= -->
+<div class="part">Part 2 — HTML &amp; CSS</div>
+
+<section id="s3">
+<h3>3. Skeleton &amp; Semantic HTML</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Every page has the same skeleton: a <b>head</b> with information <i>about</i> the page, and a <b>body</b> with what the visitor sees. Semantic elements are tags whose names describe their meaning, like <code>&lt;nav&gt;</code> or <code>&lt;footer&gt;</code>, instead of a <code>&lt;div&gt;</code> for everything.</p></div>
+
+<h4>Write this from memory</h4>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Running Shoes | Shop&lt;/title&gt;
+  &lt;meta name="description" content="Lightweight running shoes for daily training."&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;a href="/" class="logo"&gt;Shop&lt;/a&gt;
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/men"&gt;Men&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/women"&gt;Women&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="products"&gt;
+      &lt;h1&gt;Running Shoes&lt;/h1&gt;
+      &lt;article class="product" data-sku="SKU123"&gt;
+        &lt;h2&gt;Air Light&lt;/h2&gt;
+        &lt;p&gt;Rs 2,499&lt;/p&gt;
+        &lt;button type="button" id="addToCart"&gt;Add to cart&lt;/button&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+    &lt;aside&gt;Free delivery above Rs 999&lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Shop&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<div class="table-wrap"><table>
+<tr><th>Piece</th><th>What it does</th></tr>
+<tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Tells the browser to use modern HTML5 rules (standards mode)</td></tr>
+<tr><td><code>lang="en"</code></td><td>Language for screen readers and search engines</td></tr>
+<tr><td><code>meta charset</code></td><td>Character encoding, so ₹, é and emojis display correctly</td></tr>
+<tr><td><code>meta viewport</code></td><td>Makes the page fit mobile screens</td></tr>
+<tr><td><code>&lt;title&gt;</code></td><td>Browser tab and search result title; often used as a fallback page name in analytics</td></tr>
+<tr><td><code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code></td><td>Top and bottom areas of a page or a section</td></tr>
+<tr><td><code>&lt;nav&gt;</code></td><td>Main navigation links</td></tr>
+<tr><td><code>&lt;main&gt;</code></td><td>The main content; only one per page</td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>A themed group of content, usually with a heading</td></tr>
+<tr><td><code>&lt;article&gt;</code></td><td>Content that makes sense on its own: a product card, blog post, comment</td></tr>
+<tr><td><code>&lt;aside&gt;</code></td><td>Side content: offers, related links</td></tr>
+</table></div>
+
+<h4>Why semantic HTML matters (say all three)</h4>
+<ul>
+<li><b>Accessibility:</b> screen readers let blind users jump to <code>&lt;nav&gt;</code> or <code>&lt;main&gt;</code>.</li>
+<li><b>SEO:</b> search engines understand the structure and headings.</li>
+<li><b>Maintenance and tracking:</b> code is easier to read, and tag rules can target meaningful elements like <code>nav a</code> or <code>article[data-sku]</code>.</li>
+</ul>
+
+<h4>Block vs inline</h4>
+<p><b>Block</b> elements start on a new line and take the full width: <code>div, p, h1–h6, section, ul, form</code>. <b>Inline</b> elements sit inside a line: <code>span, a, strong, img, button, input</code>.</p>
+</section>
+
+<section id="s4">
+<h3>4. Forms</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A form collects input and sends it somewhere. In support work, forms matter because "form submit" and "lead" tracking break often.</p></div>
+
+<pre><code>&lt;form id="signup" action="/subscribe" method="post" novalidate&gt;
+  &lt;label for="name"&gt;Full name&lt;/label&gt;
+  &lt;input type="text" id="name" name="fullName" required&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" placeholder="you@example.com" required&gt;
+
+  &lt;label for="phone"&gt;Phone&lt;/label&gt;
+  &lt;input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="10 digits"&gt;
+
+  &lt;label for="city"&gt;City&lt;/label&gt;
+  &lt;select id="city" name="city"&gt;
+    &lt;option value=""&gt;Choose…&lt;/option&gt;
+    &lt;option value="noida"&gt;Noida&lt;/option&gt;
+    &lt;option value="delhi"&gt;Delhi&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;p&gt;Plan:&lt;/p&gt;
+  &lt;label&gt;&lt;input type="radio" name="plan" value="free" checked&gt; Free&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="plan" value="pro"&gt; Pro&lt;/label&gt;
+
+  &lt;label&gt;&lt;input type="checkbox" name="consent" value="yes" required&gt; I agree to the terms&lt;/label&gt;
+
+  &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<div class="table-wrap"><table>
+<tr><th>Attribute</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Unique name of the element on the page, used by CSS, JavaScript and <code>label for</code></td></tr>
+<tr><td><code>name</code></td><td>The key sent to the server: <code>email=you@example.com</code>. Without a name, the field is not submitted.</td></tr>
+<tr><td><code>label for="email"</code></td><td>Links the label to the input with <code>id="email"</code>. Clicking the label focuses the input; screen readers read it.</td></tr>
+<tr><td><code>action</code> / <code>method</code></td><td>Where the data goes and how (GET puts it in the URL, POST in the body)</td></tr>
+<tr><td><code>required</code>, <code>pattern</code>, <code>type="email"</code></td><td>Built-in browser validation</td></tr>
+<tr><td><code>novalidate</code></td><td>Turns off browser validation so your JavaScript can do it</td></tr>
+<tr><td>Radio buttons with the same <code>name</code></td><td>Only one can be selected</td></tr>
+<tr><td><code>button type="submit"</code></td><td>Submits the form. A button inside a form is <b>submit by default</b>; use <code>type="button"</code> for other buttons.</td></tr>
+</table></div>
+
+<div class="lc-box trap"><span class="lc-label">Classic issue</span><p>"Our form submit event fires, but no lead shows in reports." The page reloads (or redirects) on submit, so the tracking request is cancelled before it finishes. Fixes: track on the thank-you page, use a beacon (<code>navigator.sendBeacon</code> or the Web SDK's <code>documentUnloading</code>), or have the site push a data layer event after successful submission.</p></div>
+</section>
+
+<section id="s5">
+<h3>5. Tables, Links, Scripts &amp; data-*</h3>
+<h4>Table</h4>
+<pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Shoes&lt;/td&gt;&lt;td&gt;2499&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Bag&lt;/td&gt;&lt;td&gt;999&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<p><code>tr</code> is a row, <code>th</code> a header cell, <code>td</code> a data cell. Use tables for data, never for page layout.</p>
+
+<h4>Links and images</h4>
+<pre><code>&lt;a href="https://partner.com" target="_blank" rel="noopener"&gt;Partner site&lt;/a&gt;
+&lt;a href="/brochure.pdf" download&gt;Download brochure&lt;/a&gt;
+&lt;a href="mailto:help@shop.com"&gt;Email us&lt;/a&gt;
+&lt;img src="shoe.webp" alt="Blue running shoe" width="400" height="300" loading="lazy"&gt;</code></pre>
+<ul>
+<li><code>target="_blank"</code> opens a new tab; <code>rel="noopener"</code> stops the new page from controlling yours.</li>
+<li><code>alt</code> describes the image for screen readers and shows if the image fails.</li>
+<li><code>loading="lazy"</code> loads the image only when it's near the screen.</li>
+</ul>
+
+<h4>Script loading: say this clearly</h4>
+<div class="table-wrap"><table>
+<tr><th>Tag</th><th>Downloads</th><th>Runs</th></tr>
+<tr><td><code>&lt;script src&gt;</code></td><td>Stops HTML parsing while downloading</td><td>Immediately, in order</td></tr>
+<tr><td><code>&lt;script async&gt;</code></td><td>In parallel with parsing</td><td>As soon as downloaded, in any order</td></tr>
+<tr><td><code>&lt;script defer&gt;</code></td><td>In parallel with parsing</td><td>After HTML is parsed, in order</td></tr>
+</table></div>
+<p class="note">Adobe Tags is usually loaded <b>async</b> in the head. Target needs to load early (often synchronously, or with a pre-hiding snippet) to avoid flicker.</p>
+
+<h4>data-* attributes</h4>
+<pre><code>&lt;button class="btn" data-sku="SKU123" data-track="add-to-cart"&gt;Add&lt;/button&gt;
+
+&lt;script&gt;
+  const btn = document.querySelector('[data-track="add-to-cart"]');
+  console.log(btn.dataset.sku);    // "SKU123"
+  console.log(btn.dataset.track);  // "add-to-cart"
+&lt;/script&gt;</code></pre>
+<p>Custom data you attach to elements. <code>data-sku</code> becomes <code>dataset.sku</code>; <code>data-product-name</code> becomes <code>dataset.productName</code>. They're the best target for tracking rules because designers rarely rename them.</p>
+</section>
+
+<section id="s6">
+<h3>6. CSS Essentials</h3>
+<h4>Selectors (also used in tag rules and <code>querySelector</code>)</h4>
+<div class="table-wrap"><table>
+<tr><th>Selector</th><th>Matches</th></tr>
+<tr><td><code>p</code></td><td>All <code>&lt;p&gt;</code> elements</td></tr>
+<tr><td><code>.btn</code></td><td>Elements with class <code>btn</code></td></tr>
+<tr><td><code>#checkout</code></td><td>The element with id <code>checkout</code></td></tr>
+<tr><td><code>nav a</code></td><td>Any <code>&lt;a&gt;</code> inside <code>&lt;nav&gt;</code> (descendant)</td></tr>
+<tr><td><code>ul &gt; li</code></td><td><code>&lt;li&gt;</code> that are direct children of <code>&lt;ul&gt;</code></td></tr>
+<tr><td><code>.btn.primary</code></td><td>Elements with <b>both</b> classes</td></tr>
+<tr><td><code>a[href$=".pdf"]</code></td><td>Links ending in .pdf (<code>^=</code> starts with, <code>*=</code> contains)</td></tr>
+<tr><td><code>[data-track]</code></td><td>Anything with a <code>data-track</code> attribute</td></tr>
+<tr><td><code>li:first-child</code>, <code>a:hover</code></td><td>Pseudo-classes: position or state</td></tr>
+</table></div>
+
+<h4>Specificity (who wins when rules conflict)</h4>
+<p>Inline style &gt; <code>#id</code> &gt; <code>.class</code>, <code>[attr]</code>, <code>:hover</code> &gt; element <code>p</code>. If equal, the rule written <b>later</b> wins. <code>!important</code> beats everything (avoid it).</p>
+<pre><code>#title { color: red; }      /* wins: id */
+.heading { color: blue; }
+h1 { color: green; }</code></pre>
+
+<h4>Box model</h4>
+<p>Every element is a box: <b>content → padding → border → margin</b> (inside to outside). <code>box-sizing: border-box</code> makes <code>width</code> include padding and border, which is easier to reason about.</p>
+
+<h4>Display, position, flex (short)</h4>
+<ul>
+<li><code>display: none</code> removes the element; <code>visibility: hidden</code> hides it but keeps its space.</li>
+<li><code>position: relative</code> (offset from normal place), <code>absolute</code> (relative to nearest positioned parent), <code>fixed</code> (to the screen), <code>sticky</code> (sticks while scrolling).</li>
+<li>Flexbox for rows and columns:</li>
+</ul>
+<pre><code>.header {
+  display: flex;
+  justify-content: space-between;  /* along the row */
+  align-items: center;             /* across the row */
+  gap: 16px;
+}</code></pre>
+<p class="note">Target's pre-hiding snippet uses <code>opacity: 0</code> on the body until offers load. That's the CSS link to "flicker" questions.</p>
+</section>
+
+<section id="s7">
+<h3>7. Fix-This HTML</h3>
+<p>Try each one before opening the answer.</p>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>Fix 1: Clicking the label doesn't focus the input.</summary>
+<div class="answer">
+<pre><code>&lt;label for="mail"&gt;Email&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;</code></pre>
+<p><b>Bug:</b> <code>for="mail"</code> doesn't match <code>id="email"</code>. <b>Fix:</b> make them the same: <code>for="email"</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>Fix 2: The form submits but the server never receives the email.</summary>
+<div class="answer">
+<pre><code>&lt;form action="/subscribe" method="post"&gt;
+  &lt;input type="email" id="email"&gt;
+  &lt;button&gt;Join&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p><b>Bug:</b> the input has no <code>name</code>, so it isn't sent. <b>Fix:</b> <code>&lt;input type="email" id="email" name="email"&gt;</code>. Also add a <code>&lt;label&gt;</code> and <code>type="submit"</code> on the button to be explicit.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>Fix 3: The "Show details" button reloads the page.</summary>
+<div class="answer">
+<pre><code>&lt;form id="order"&gt;
+  &lt;button onclick="showDetails()"&gt;Show details&lt;/button&gt;
+  &lt;button type="submit"&gt;Place order&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p><b>Bug:</b> a button inside a form is <code>type="submit"</code> by default, so it submits the form and reloads. <b>Fix:</b> <code>&lt;button type="button" onclick="showDetails()"&gt;</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>Fix 4: Find all the problems.</summary>
+<div class="answer">
+<pre><code>&lt;div id="product"&gt;
+  &lt;img src="shoe.jpg"&gt;
+  &lt;p&gt;Price: &lt;b&gt;Rs 2499&lt;/p&gt;&lt;/b&gt;
+  &lt;span id="product"&gt;In stock&lt;/span&gt;
+  &lt;a href="cart.html" target="_blank"&gt;Cart
+&lt;/div&gt;</code></pre>
+<ol>
+<li><code>&lt;img&gt;</code> has no <code>alt</code>.</li>
+<li>Wrong nesting: <code>&lt;b&gt;</code> must close before <code>&lt;/p&gt;</code>: <code>&lt;p&gt;Price: &lt;b&gt;Rs 2499&lt;/b&gt;&lt;/p&gt;</code>.</li>
+<li>Duplicate <code>id="product"</code>. IDs must be unique; <code>getElementById</code> returns only the first one.</li>
+<li><code>&lt;a&gt;</code> isn't closed.</li>
+<li><code>target="_blank"</code> without <code>rel="noopener"</code>.</li>
+<li>Better semantics: <code>&lt;article&gt;</code> instead of the outer <code>&lt;div&gt;</code>.</li>
+</ol></div></details>
+</section>
+
+<!-- ================= JAVASCRIPT CORE ================= -->
+<div class="part">Part 3 — JavaScript Core</div>
+
+<section id="s8">
+<h3>8. var, let, const &amp; Hoisting</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>var</b> is the old way: it belongs to the whole function and can be used before its line (as <code>undefined</code>). <b>let</b> belongs only to the block <code>{ }</code> it's in. <b>const</b> is like let, but you can't point it at a new value.</p>
+<p class="analogy">var is a notice on the building's main board: everyone in the building sees it. let and const are notes inside one room.</p></div>
+
+<div class="table-wrap"><table>
+<tr><th></th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr>
+<tr><td>Re-assign</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Re-declare in same scope</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Before its line</td><td><code>undefined</code></td><td>ReferenceError</td><td>ReferenceError</td></tr>
+<tr><td>Use when</td><td>Avoid in new code</td><td>Value will change</td><td>Default choice</td></tr>
+</table></div>
+
+<h4>Predict the output</h4>
+<pre><code>console.log(a);   // undefined   (var is hoisted, value isn't)
+var a = 5;
+
+console.log(b);   // ReferenceError: Cannot access 'b' before initialization
+let b = 5;</code></pre>
+<p>let and const are also hoisted, but they sit in the <b>temporal dead zone</b> until their line runs, so touching them early throws an error.</p>
+
+<pre><code>greet();                 // "Hello"  (function declarations are fully hoisted)
+function greet() { console.log("Hello"); }
+
+sayHi();                 // TypeError: sayHi is not a function
+var sayHi = function () { console.log("Hi"); };</code></pre>
+
+<pre><code>const user = { name: "Riya" };
+user.name = "Asha";      // OK: changing what's inside
+console.log(user.name);  // "Asha"
+user = {};               // TypeError: Assignment to constant variable.</code></pre>
+
+<h4>The most famous question: var in a loop</h4>
+<pre><code>for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 0);
+}
+// 3 3 3
+
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() =&gt; console.log(j), 0);
+}
+// 0 1 2</code></pre>
+<p><b>Why:</b> with <code>var</code> there is one <code>i</code> shared by all three callbacks. By the time they run, the loop has finished and <code>i</code> is 3. With <code>let</code>, each loop round gets its own new <code>j</code>.</p>
+<div class="lc-box key"><span class="lc-label">Support angle</span><p>The same bug appears when a site attaches click tracking to several buttons in a <code>var</code> loop: every button reports the last index. Switching to <code>let</code> (or <code>forEach</code>) fixes it.</p></div>
+</section>
+
+<section id="s9">
+<h3>9. Scope, Closures &amp; this</h3>
+<h4>Closure</h4>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A closure is a function that <b>remembers the variables around it</b>, even after the outer function has finished.</p>
+<p class="analogy">A backpack: the inner function carries the variables it needs wherever it goes.</p></div>
+<pre><code>function makeCounter() {
+  let count = 0;               // private: nothing outside can touch it
+  return function () {
+    count++;
+    return count;
+  };
+}
+
+const counter = makeCounter();
+console.log(counter());  // 1
+console.log(counter());  // 2
+const other = makeCounter();
+console.log(other());    // 1  (its own separate count)</code></pre>
+<p><b>Real uses:</b> private data, counters, event handlers that remember settings, and the module pattern used by older tracking libraries.</p>
+
+<h4>this (short version)</h4>
+<ul>
+<li>In a regular function called as <code>obj.method()</code>, <code>this</code> is <code>obj</code>.</li>
+<li>An arrow function has no own <code>this</code>; it uses the <code>this</code> of where it was written.</li>
+<li>In an event listener written as a regular function, <code>this</code> is the element.</li>
+</ul>
+<pre><code>const shop = {
+  label: "Shop",
+  regular() { return this.label; },
+  arrow: () =&gt; this.label
+};
+console.log(shop.regular());  // "Shop"
+console.log(shop.arrow());    // undefined  (arrow takes this from outside the object)</code></pre>
+
+<pre><code>const timer = {
+  seconds: 0,
+  start() {
+    setTimeout(function () {
+      this.seconds++;            // this is NOT timer here
+      console.log(this.seconds); // NaN
+    }, 100);
+  },
+  startFixed() {
+    setTimeout(() =&gt; {
+      this.seconds++;            // arrow keeps timer's this
+      console.log(this.seconds); // 1
+    }, 100);
+  }
+};</code></pre>
+</section>
+
+<section id="s10">
+<h3>10. Types, Equality &amp; Truthy/Falsy</h3>
+<h4>== vs ===</h4>
+<p><code>===</code> checks value <b>and</b> type. <code>==</code> converts types first, which gives surprises. Always use <code>===</code>.</p>
+<pre><code>console.log(0 == "0");            // true
+console.log(0 === "0");           // false
+console.log(0 == "");             // true
+console.log("0" == "");           // false
+console.log(null == undefined);   // true
+console.log(null === undefined);  // false
+console.log(NaN === NaN);         // false  (use Number.isNaN)</code></pre>
+
+<h4>typeof quirks</h4>
+<pre><code>console.log(typeof "hi");        // "string"
+console.log(typeof 42);          // "number"
+console.log(typeof NaN);         // "number"
+console.log(typeof null);        // "object"   (an old bug, kept forever)
+console.log(typeof []);          // "object"   (use Array.isArray)
+console.log(typeof {});          // "object"
+console.log(typeof undefined);   // "undefined"
+console.log(typeof function(){});// "function"
+console.log(Array.isArray([]));  // true</code></pre>
+
+<h4>Falsy values (only these 8)</h4>
+<p><code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Everything else is truthy, including <code>"0"</code>, <code>"false"</code>, <code>[]</code> and <code>{}</code>.</p>
+
+<h4>Type conversion</h4>
+<pre><code>console.log("5" + 3);   // "53"  (+ with a string joins)
+console.log("5" - 3);   // 2     (- converts to number)
+console.log(true + 1);  // 2
+console.log(Number("42px"));      // NaN
+console.log(parseInt("42px"));    // 42</code></pre>
+
+<h4>null vs undefined</h4>
+<p><b>undefined</b>: a value was never given (declared but not set, missing property, missing argument). <b>null</b>: deliberately "no value". In tracking, an eVar showing as empty often comes from reading an <code>undefined</code> data layer property.</p>
+</section>
+
+<section id="s11">
+<h3>11. Arrays &amp; Objects</h3>
+<h4>Array methods on a cart (tracking-style data)</h4>
+<pre><code>const cart = [
+  { sku: "A1", price: 500,  qty: 2 },
+  { sku: "B2", price: 1200, qty: 1 },
+  { sku: "C3", price: 300,  qty: 0 }
+];
+
+cart.map(item =&gt; item.sku);                 // ["A1", "B2", "C3"]
+cart.filter(item =&gt; item.qty &gt; 0);          // the A1 and B2 objects
+cart.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);  // 2200
+cart.find(item =&gt; item.price &gt; 1000);       // { sku: "B2", price: 1200, qty: 1 }
+cart.findIndex(item =&gt; item.sku === "C3");  // 2
+cart.some(item =&gt; item.qty === 0);          // true
+cart.every(item =&gt; item.price &gt; 0);         // true
+["A1", "B2"].includes("B2");                // true
+cart.forEach(item =&gt; console.log(item.sku)); // logs each; returns undefined</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Returns</th><th>Changes the original?</th></tr>
+<tr><td><code>map</code></td><td>New array, same length</td><td>No</td></tr>
+<tr><td><code>filter</code></td><td>New array, only matches</td><td>No</td></tr>
+<tr><td><code>reduce</code></td><td>One value</td><td>No</td></tr>
+<tr><td><code>find</code></td><td>First match or <code>undefined</code></td><td>No</td></tr>
+<tr><td><code>forEach</code></td><td><code>undefined</code></td><td>No (just loops)</td></tr>
+<tr><td><code>push / pop / shift / unshift</code></td><td>Length / removed item</td><td>Yes</td></tr>
+<tr><td><code>sort / reverse / splice</code></td><td>The array</td><td>Yes</td></tr>
+<tr><td><code>slice</code></td><td>A copy of part</td><td>No</td></tr>
+</table></div>
+
+<h4>Objects, destructuring, spread</h4>
+<pre><code>const event = { type: "click", page: { name: "home", url: "/" } };
+
+const { type, page: { name } } = event;
+console.log(type, name);           // "click" "home"
+
+const copy = { ...event, type: "view" };
+console.log(copy.type, event.type); // "view" "click"  (shallow copy)
+
+const [first, ...rest] = [10, 20, 30];
+console.log(first, rest);          // 10 [20, 30]
+
+console.log(Object.keys(event));   // ["type", "page"]
+for (const key in event) console.log(key);  // type, page</code></pre>
+
+<h4>Optional chaining and ??</h4>
+<pre><code>const data = { page: { name: "home" } };
+console.log(data.user?.id);        // undefined (no error)
+console.log(data.user.id);         // TypeError: Cannot read properties of undefined (reading 'id')
+
+console.log(0 || 10);              // 10  (|| replaces any falsy value)
+console.log(0 ?? 10);              // 0   (?? replaces only null/undefined)</code></pre>
+<p class="note">"Cannot read properties of undefined" is the single most common error you'll see on customer sites. It means the code reached into something that wasn't there yet, often a data layer value that loads later.</p>
+</section>
+
+<!-- ================= DOM & EVENTS ================= -->
+<div class="part">Part 4 — DOM &amp; Events</div>
+
+<section id="s12">
+<h3>12. Selecting &amp; Changing the DOM</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The DOM is the browser's live tree of the page. JavaScript finds elements in the tree, reads them, changes them, and adds new ones.</p></div>
+
+<pre><code>document.getElementById("addToCart");        // one element or null
+document.querySelector(".product");          // first match or null
+document.querySelectorAll(".product");       // NodeList of all matches (can be empty)
+document.querySelectorAll("a[href$='.pdf']").length;  // count PDF links</code></pre>
+
+<h4>Read and change</h4>
+<pre><code>const title = document.querySelector("h1");
+title.textContent = "Sale on Shoes";        // safe: treats it as plain text
+title.innerHTML = "&lt;em&gt;Sale&lt;/em&gt; on Shoes"; // parses HTML
+title.classList.add("highlight");
+title.classList.remove("old");
+title.classList.toggle("open");
+title.setAttribute("data-track", "hero");
+title.style.color = "red";</code></pre>
+<div class="lc-box trap"><span class="lc-label">textContent vs innerHTML</span><p>Never put user input into <code>innerHTML</code>. If a user types <code>&lt;img src=x onerror="alert(1)"&gt;</code>, it runs as code. That's an <b>XSS</b> (cross-site scripting) attack. Use <code>textContent</code> for text.</p></div>
+
+<h4>Render a list from an array (very likely task)</h4>
+<pre><code>&lt;ul id="list"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const products = ["Shoes", "Bag", "Watch"];
+  const ul = document.getElementById("list");
+
+  products.forEach(name =&gt; {
+    const li = document.createElement("li");
+    li.textContent = name;
+    ul.appendChild(li);
+  });
+&lt;/script&gt;</code></pre>
+<p><b>Follow-up "make it faster for 1,000 items":</b> build the items in a <code>DocumentFragment</code> and append once, so the page re-draws one time instead of 1,000.</p>
+
+<h4>Remove an element</h4>
+<pre><code>document.querySelector(".banner").remove();</code></pre>
+</section>
+
+<section id="s13">
+<h3>13. Events, Bubbling &amp; Delegation</h3>
+<pre><code>const btn = document.getElementById("addToCart");
+
+btn.addEventListener("click", function (event) {
+  console.log(event.type);     // "click"
+  console.log(event.target);   // the element clicked
+  console.log(this === btn);   // true (regular function)
+});</code></pre>
+
+<h4>Bubbling</h4>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A click on a button also "bubbles up" to its parent, then the parent's parent, up to <code>document</code>. So a listener on a parent hears clicks on all its children.</p>
+<p class="analogy">A complaint goes to the team lead, then the manager, then the director. Anyone along the chain can respond.</p></div>
+
+<h4>Delegation: one listener for many (and future) items</h4>
+<pre><code>// Works even for &lt;li&gt; items added later
+document.getElementById("list").addEventListener("click", (e) =&gt; {
+  const li = e.target.closest("li");
+  if (!li) return;
+  console.log("Clicked:", li.textContent);
+});</code></pre>
+<p>This is how tag managers track clicks: they listen on <code>document</code> and check what was clicked.</p>
+
+<h4>preventDefault vs stopPropagation</h4>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Stops</th><th>Example</th></tr>
+<tr><td><code>e.preventDefault()</code></td><td>The browser's default action</td><td>Form doesn't reload, link doesn't navigate</td></tr>
+<tr><td><code>e.stopPropagation()</code></td><td>The bubbling up to parents</td><td>Parent listeners never hear the click</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Support angle</span><p>If a site's developer adds <code>stopPropagation()</code> to a button, a tag manager listening on <code>document</code> never hears the click, and the click rule silently stops working. Check this in Elements → Event Listeners.</p></div>
+
+<h4>Page load events</h4>
+<ul>
+<li><code>DOMContentLoaded</code>: HTML is parsed and the DOM is ready. Images may still be loading.</li>
+<li><code>load</code>: everything, including images and iframes, has loaded.</li>
+</ul>
+<pre><code>document.addEventListener("DOMContentLoaded", () =&gt; {
+  // safe to query elements here
+});</code></pre>
+</section>
+
+<section id="s14">
+<h3>14. Mini Task: Form Without Reload</h3>
+<p><b>Task:</b> "Build a newsletter form. Validate the email. Show a success or error message without reloading the page."</p>
+<pre><code>&lt;form id="newsletter" novalidate&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+  &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+  &lt;p id="message" role="status"&gt;&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const form = document.getElementById("newsletter");
+  const emailInput = document.getElementById("email");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", (e) =&gt; {
+    e.preventDefault();                       // stop the page reload
+    const email = emailInput.value.trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!valid) {
+      message.textContent = "Please enter a valid email.";
+      message.style.color = "crimson";
+      return;
+    }
+
+    message.textContent = "Thanks! You're subscribed.";
+    message.style.color = "green";
+    form.reset();
+  });
+&lt;/script&gt;</code></pre>
+<p><b>Explain it in 4 lines:</b> I listen for the form's <code>submit</code> event, stop the default reload with <code>preventDefault</code>, check the email with a simple pattern, and show a message with <code>textContent</code>. <code>role="status"</code> makes screen readers announce the message.</p>
+<p><b>Likely follow-up:</b> "Now send it to an API." Add a <code>fetch</code> POST (section 16) inside the handler, make it <code>async</code>, and show the message only after <code>response.ok</code>. "And track it?" Push a data layer event after success, e.g. <code>adobeDataLayer.push({ event: "newsletterSignup" })</code>.</p>
+</section>
+
+<!-- ================= ASYNC ================= -->
+<div class="part">Part 5 — Async &amp; APIs</div>
+
+<section id="s15">
+<h3>15. Promises &amp; the Event Loop</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>JavaScript does one thing at a time. Slow work (network calls, timers) is handed off to the browser, and JavaScript keeps going. When the slow work finishes, its callback waits in a queue and runs when JavaScript is free.</p>
+<p class="analogy">Ordering at a food court: you get a buzzer (a Promise) and keep chatting. When the buzzer goes off, you collect your food.</p></div>
+
+<h4>Three styles, same job</h4>
+<pre><code>// 1. Callback
+setTimeout(() =&gt; console.log("done"), 1000);
+
+// 2. Promise with then/catch
+fetch("/api/user")
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data))
+  .catch(err =&gt; console.error(err));
+
+// 3. async/await (easiest to read)
+async function loadUser() {
+  try {
+    const res = await fetch("/api/user");
+    const data = await res.json();
+    console.log(data);
+  } catch (err) {
+    console.error(err);
+  }
+}</code></pre>
+<p>A Promise has three states: <b>pending</b>, <b>fulfilled</b> (resolved), <b>rejected</b>. <code>await</code> pauses only inside the <code>async</code> function, not the whole page.</p>
+
+<h4>The classic ordering question</h4>
+<pre><code>console.log("1");
+setTimeout(() =&gt; console.log("2"), 0);
+Promise.resolve().then(() =&gt; console.log("3"));
+console.log("4");
+// 1 4 3 2</code></pre>
+<p><b>Why:</b> normal code runs first (1, 4). Then <b>promise callbacks</b> (the microtask queue) run before <b>timer callbacks</b> (the task queue), so 3 comes before 2, even with a 0 ms timer.</p>
+
+<h4>Run in parallel</h4>
+<pre><code>const [user, orders] = await Promise.all([
+  fetch("/api/user").then(r =&gt; r.json()),
+  fetch("/api/orders").then(r =&gt; r.json())
+]);  // fails if any one fails; Promise.allSettled waits for all</code></pre>
+</section>
+
+<section id="s16">
+<h3>16. fetch, JSON &amp; CORS</h3>
+<h4>AJAX in one line</h4>
+<p>AJAX means the page talks to a server <b>in the background</b> and updates part of the page without reloading. Today it's done with <code>fetch</code> (older: <code>XMLHttpRequest</code>). The Adobe Web SDK sends events to the Edge Network this way.</p>
+
+<h4>GET, the right way</h4>
+<pre><code>async function getUser(id) {
+  try {
+    const res = await fetch(`https://api.example.com/users/${id}`);
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);   // fetch does NOT reject on 404 or 500
+    }
+    const data = await res.json();
+    return data;
+  } catch (err) {
+    console.error("Request failed:", err.message);
+    return null;
+  }
+}</code></pre>
+<div class="lc-box trap"><span class="lc-label">Remember</span><p><code>fetch</code> only rejects on a <b>network failure</b> (offline, DNS, CORS block). A 404 or 500 still "succeeds", so you must check <code>res.ok</code> (true for 200–299) or <code>res.status</code>.</p></div>
+
+<h4>POST with headers and a JSON body</h4>
+<pre><code>async function sendEvent(token) {
+  const res = await fetch("https://api.example.com/events", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    },
+    body: JSON.stringify({ event: "purchase", orderId: "A1001", revenue: 2499 })
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}</code></pre>
+<p class="note">Adobe Experience Platform APIs work the same way, with extra headers: <code>Authorization: Bearer &lt;token&gt;</code>, <code>x-api-key</code>, <code>x-gw-ims-org-id</code> and <code>x-sandbox-name</code>. A missing or wrong one is a common cause of 401/403 errors.</p>
+
+<h4>JSON</h4>
+<pre><code>const obj = { name: "Riya", tags: ["vip"] };
+const text = JSON.stringify(obj);     // '{"name":"Riya","tags":["vip"]}'
+const back = JSON.parse(text);        // back to an object
+console.log(back.tags[0]);            // "vip"
+
+function safeParse(text) {
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    console.error("Bad JSON:", err.message);
+    return null;
+  }
+}
+console.log(safeParse("{name: 'Riya'}"));  // null (keys and strings need double quotes)</code></pre>
+<p>JSON rules: double quotes only, no trailing commas, no comments, no functions or <code>undefined</code>.</p>
+
+<h4>XMLHttpRequest (know it exists)</h4>
+<pre><code>const xhr = new XMLHttpRequest();
+xhr.open("GET", "/api/user");
+xhr.onload = () =&gt; {
+  if (xhr.status === 200) console.log(JSON.parse(xhr.responseText));
+};
+xhr.onerror = () =&gt; console.error("Network error");
+xhr.send();</code></pre>
+
+<h4>CORS in plain words</h4>
+<p>The browser blocks JavaScript on <code>shop.com</code> from reading responses from <code>api.other.com</code> <b>unless that server allows it</b> with a header like <code>Access-Control-Allow-Origin: https://shop.com</code>. For non-simple requests (custom headers, JSON POST), the browser first sends an <code>OPTIONS</code> "preflight" request. A CORS error is fixed on the <b>server</b>, not in the page code. Tools like Postman don't enforce CORS, which is why "it works in Postman but not in the browser".</p>
+
+<h4>Sending a tracking event that survives page exit</h4>
+<pre><code>link.addEventListener("click", () =&gt; {
+  const data = JSON.stringify({ event: "exitLink", url: link.href });
+  navigator.sendBeacon("https://collect.example.com/event", data);  // queued even if the page unloads
+});</code></pre>
+<p>A normal <code>fetch</code> can be cancelled when the page navigates away. <code>sendBeacon</code> (or <code>fetch</code> with <code>keepalive: true</code>) hands the request to the browser so it still gets sent.</p>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<div class="part">Part 6 — Debug This</div>
+
+<section id="s17">
+<h3>17. Debug This (10 Snippets)</h3>
+<p>For each one: say what you'd <b>see</b>, the <b>cause</b>, and the <b>fix</b>. That three-part answer is exactly what they want.</p>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>1. "The status always shows 'OK'."</summary>
+<div class="answer">
+<pre><code>let status = 404;
+if (status = 200) {
+  console.log("OK");
+}</code></pre>
+<p><b>Cause:</b> <code>=</code> assigns 200 to <code>status</code>; 200 is truthy, so the condition is always true. <b>Fix:</b> <code>if (status === 200)</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>2. "Cannot set properties of null (setting 'textContent')."</summary>
+<div class="answer">
+<pre><code>&lt;head&gt;
+  &lt;script&gt;
+    document.getElementById("price").textContent = "Rs 999";
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p id="price"&gt;&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+<p><b>Cause:</b> the script runs before the browser has created <code>#price</code>, so <code>getElementById</code> returns <code>null</code>. The same error happens with a wrong selector, like <code>querySelector("price")</code> without the <code>#</code>. <b>Fix:</b> move the script to the end of <code>body</code>, add <code>defer</code>, or wrap it in <code>DOMContentLoaded</code>. Then check the selector is right.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>3. "The product name shows as undefined."</summary>
+<div class="answer">
+<pre><code>const data = { product: { name: "Shoes" } };
+console.log(data.prodcut);        // undefined
+console.log(data.prodcut.name);   // TypeError: Cannot read properties of undefined</code></pre>
+<p><b>Cause:</b> typo: <code>prodcut</code> instead of <code>product</code>. JavaScript doesn't warn about missing properties; it returns <code>undefined</code>, and the next <code>.name</code> crashes. <b>How I'd find it:</b> <code>console.log(data)</code> and compare the real keys. Same pattern in tracking: a data element reading <code>digitalData.page.pageName</code> when the site uses <code>pagename</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>4. "The response is a Promise, not the data."</summary>
+<div class="answer">
+<pre><code>async function load() {
+  const res = fetch("/api/user");
+  const data = res.json();     // TypeError: res.json is not a function
+  console.log(data.name);
+}</code></pre>
+<p><b>Cause:</b> missing <code>await</code>. <code>fetch</code> returns a Promise, not a response. <b>Fix:</b> <code>const res = await fetch(...)</code> and <code>const data = await res.json()</code>, plus a <code>res.ok</code> check.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. "Errors show 'Loaded!' even when the server fails."</summary>
+<div class="answer">
+<pre><code>fetch("/api/orders")
+  .then(res =&gt; res.json())
+  .then(data =&gt; showMessage("Loaded!"))
+  .catch(() =&gt; showMessage("Failed"));</code></pre>
+<p><b>Cause:</b> <code>fetch</code> doesn't reject on 404/500, so the error page's body is treated as data (or <code>res.json()</code> throws on an HTML error page, giving a confusing JSON error). <b>Fix:</b> <code>.then(res =&gt; { if (!res.ok) throw new Error(res.status); return res.json(); })</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>6. "Every button reports 'Button 3 clicked'."</summary>
+<div class="answer">
+<pre><code>var buttons = document.querySelectorAll(".tab");   // 3 buttons
+for (var i = 0; i &lt; buttons.length; i++) {
+  buttons[i].addEventListener("click", function () {
+    console.log("Button " + i + " clicked");
+  });
+}</code></pre>
+<p><b>Cause:</b> <code>var i</code> is shared by all handlers; when you click, the loop has finished and <code>i</code> is 3. <b>Fix:</b> <code>let i</code>, or <code>buttons.forEach((btn, index) =&gt; ...)</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>7. "New items added to the list don't respond to clicks."</summary>
+<div class="answer">
+<pre><code>document.querySelectorAll(".item").forEach(el =&gt; {
+  el.addEventListener("click", () =&gt; console.log(el.textContent));
+});
+addItemFromServer();   // adds a new .item later</code></pre>
+<p><b>Cause:</b> listeners are attached only to items that existed at that moment. <b>Fix:</b> event delegation: one listener on the parent, then <code>e.target.closest(".item")</code>. This is also why tag manager click rules on SPAs work best with delegation.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>8. "SyntaxError when parsing the API data."</summary>
+<div class="answer">
+<pre><code>const res = await fetch("/api/user");
+const data = await res.json();
+const user = JSON.parse(data);   // SyntaxError: "[object Object]" is not valid JSON</code></pre>
+<p><b>Cause:</b> <code>res.json()</code> already returns an object. <code>JSON.parse</code> turns it into the string <code>"[object Object]"</code> and fails. <b>Fix:</b> remove <code>JSON.parse</code>; use <code>data</code> directly. Only parse when you have a <b>string</b>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>9. "The timer shows NaN."</summary>
+<div class="answer">
+<pre><code>const timer = {
+  seconds: 0,
+  start() {
+    setTimeout(function () {
+      this.seconds++;
+      console.log(this.seconds);   // NaN
+    }, 1000);
+  }
+};
+timer.start();</code></pre>
+<p><b>Cause:</b> inside a regular function passed to <code>setTimeout</code>, <code>this</code> is not <code>timer</code> (it's <code>window</code> in a browser). <code>undefined + 1</code> is <code>NaN</code>. <b>Fix:</b> use an arrow function, which keeps the outer <code>this</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>10. "The list is slow, and buttons inside it stop working."</summary>
+<div class="answer">
+<pre><code>const list = document.getElementById("list");
+items.forEach(item =&gt; {
+  list.innerHTML += `&lt;li&gt;${item.name} &lt;button&gt;Buy&lt;/button&gt;&lt;/li&gt;`;
+});</code></pre>
+<p><b>Cause:</b> each <code>innerHTML +=</code> re-parses and rebuilds the <b>whole</b> list, which is slow and throws away any event listeners on existing elements. If <code>item.name</code> comes from users, it's also an XSS risk. <b>Fix:</b> create elements with <code>createElement</code> and <code>textContent</code>, append through a <code>DocumentFragment</code>, and use event delegation for the buttons.</p></div></details>
+</section>
+
+<div class="part">Part 7 — Logic Problems</div>
+
+<section id="s18">
+<h3>18. Logic Problems (the "DSA" Part)</h3>
+<div class="plain"><span class="plain-label">Relax about DSA</span>
+<p>For a technical support consultant, "DSA" means <b>simple string and array logic</b>: loops, conditions, an object used as a counter. If you can do the 17 below and explain them, you're fully covered. Write the simple version first; mention a faster one only if asked.</p></div>
+
+<h4>Big-O in plain words</h4>
+<div class="table-wrap"><table>
+<tr><th>Notation</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>O(1)</td><td>Same time, whatever the size</td><td>Read <code>arr[0]</code>, look up a key in an object</td></tr>
+<tr><td>O(n)</td><td>Grows with the input; one loop</td><td>Sum an array, count vowels</td></tr>
+<tr><td>O(n log n)</td><td>Sorting</td><td><code>arr.sort()</code></td></tr>
+<tr><td>O(n²)</td><td>A loop inside a loop</td><td>Compare every pair; <code>includes</code> inside a loop</td></tr>
+</table></div>
+<p class="note">The trick that turns most O(n²) answers into O(n): <b>use an object, Map or Set to remember what you've seen.</b></p>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>1. Reverse a string</summary>
+<div class="answer">
+<p><b>Approach:</b> split into characters, reverse, join. Without built-ins: loop from the end.</p>
+<pre><code>function reverse(str) {
+  return str.split("").reverse().join("");
+}
+
+function reverseManual(str) {
+  let result = "";
+  for (let i = str.length - 1; i &gt;= 0; i--) {
+    result += str[i];
+  }
+  return result;
+}
+
+console.log(reverse("adobe"));        // "eboda"
+console.log(reverseManual("adobe"));  // "eboda"</code></pre>
+<p><b>Time:</b> O(n). <b>Follow-up:</b> "Why not <code>str.reverse()</code>?" Strings have no <code>reverse</code>; only arrays do. "Emojis?" Use <code>[...str]</code> instead of <code>split("")</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>2. Check a palindrome</summary>
+<div class="answer">
+<p><b>Approach:</b> lower-case, remove non-letters and digits, compare with its reverse. Or two pointers moving inward.</p>
+<pre><code>function isPalindrome(str) {
+  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+  let left = 0, right = clean.length - 1;
+  while (left &lt; right) {
+    if (clean[left] !== clean[right]) return false;
+    left++;
+    right--;
+  }
+  return true;
+}
+
+console.log(isPalindrome("Madam"));                            // true
+console.log(isPalindrome("A man, a plan, a canal: Panama"));   // true
+console.log(isPalindrome("Adobe"));                            // false</code></pre>
+<p><b>Time:</b> O(n). <b>Follow-up:</b> "Why two pointers?" No extra reversed copy, and it stops early at the first mismatch.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>3. Count vowels</summary>
+<div class="answer">
+<pre><code>function countVowels(str) {
+  let count = 0;
+  for (const ch of str.toLowerCase()) {
+    if ("aeiou".includes(ch)) count++;
+  }
+  return count;
+}
+
+console.log(countVowels("Adobe Experience"));  // 8</code></pre>
+<p><b>Time:</b> O(n). <b>One-liner:</b> <code>(str.match(/[aeiou]/gi) || []).length</code>; the <code>|| []</code> handles no matches, because <code>match</code> returns <code>null</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>4. Character frequency</summary>
+<div class="answer">
+<pre><code>function charCount(str) {
+  const counts = {};
+  for (const ch of str) {
+    counts[ch] = (counts[ch] || 0) + 1;
+  }
+  return counts;
+}
+
+console.log(charCount("hello"));  // { h: 1, e: 1, l: 2, o: 1 }</code></pre>
+<p><b>Time:</b> O(n). <b>Follow-up:</b> "Most frequent character?" Loop over the object and keep the key with the highest count. A <code>Map</code> also works and keeps insertion order for any key type.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. First non-repeating character</summary>
+<div class="answer">
+<p><b>Approach:</b> two passes: count every character, then return the first with count 1.</p>
+<pre><code>function firstUnique(str) {
+  const counts = {};
+  for (const ch of str) counts[ch] = (counts[ch] || 0) + 1;
+  for (const ch of str) {
+    if (counts[ch] === 1) return ch;
+  }
+  return null;
+}
+
+console.log(firstUnique("swiss"));   // "w"
+console.log(firstUnique("aabb"));    // null</code></pre>
+<p><b>Time:</b> O(n). Two loops one after another is still O(n), not O(n²).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>6. Remove duplicates from an array</summary>
+<div class="answer">
+<pre><code>const nums = [1, 2, 2, 3, 1, 4];
+
+console.log([...new Set(nums)]);   // [1, 2, 3, 4]
+
+function unique(arr) {
+  const seen = {};
+  const result = [];
+  for (const n of arr) {
+    if (!seen[n]) {
+      seen[n] = true;
+      result.push(n);
+    }
+  }
+  return result;
+}
+console.log(unique(nums));         // [1, 2, 3, 4]</code></pre>
+<p><b>Time:</b> O(n). <b>Follow-up:</b> "Using <code>filter</code>?" <code>arr.filter((n, i) =&gt; arr.indexOf(n) === i)</code> works but is O(n²) because <code>indexOf</code> loops each time.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>7. Largest and second largest</summary>
+<div class="answer">
+<p><b>Approach:</b> one pass, keeping the top two. Sorting works too, but it's O(n log n) and duplicates need care.</p>
+<pre><code>function topTwo(arr) {
+  let first = -Infinity, second = -Infinity;
+  for (const n of arr) {
+    if (n &gt; first) {
+      second = first;
+      first = n;
+    } else if (n &gt; second &amp;&amp; n !== first) {
+      second = n;
+    }
+  }
+  return [first, second];
+}
+
+console.log(topTwo([10, 5, 20, 8, 20]));  // [20, 10]</code></pre>
+<p><b>Time:</b> O(n). <b>Edge cases:</b> all equal values or one element: <code>second</code> stays <code>-Infinity</code>; say you'd return <code>null</code> there.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>8. Sum and average</summary>
+<div class="answer">
+<pre><code>function stats(arr) {
+  if (arr.length === 0) return { sum: 0, avg: 0 };
+  const sum = arr.reduce((total, n) =&gt; total + n, 0);
+  return { sum, avg: sum / arr.length };
+}
+
+console.log(stats([4, 8, 15, 16, 23, 42]));  // { sum: 108, avg: 18 }</code></pre>
+<p><b>Time:</b> O(n). <b>Follow-up:</b> "Why the 0 in reduce?" It's the starting value; without it, an empty array throws an error.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>9. FizzBuzz</summary>
+<div class="answer">
+<pre><code>for (let i = 1; i &lt;= 15; i++) {
+  if (i % 15 === 0) console.log("FizzBuzz");
+  else if (i % 3 === 0) console.log("Fizz");
+  else if (i % 5 === 0) console.log("Buzz");
+  else console.log(i);
+}
+// 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</code></pre>
+<p><b>Key point:</b> check 15 (both) <b>first</b>, otherwise 15 prints "Fizz".</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>10. Find the missing number from 1 to n</summary>
+<div class="answer">
+<p><b>Approach:</b> the sum of 1..n is <code>n × (n + 1) / 2</code>. Subtract the actual sum.</p>
+<pre><code>function missingNumber(arr, n) {
+  const expected = (n * (n + 1)) / 2;
+  const actual = arr.reduce((a, b) =&gt; a + b, 0);
+  return expected - actual;
+}
+
+console.log(missingNumber([1, 2, 4, 5, 6], 6));  // 3</code></pre>
+<p><b>Time:</b> O(n), no extra memory. <b>Alternative:</b> put the numbers in a Set and check 1..n.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>11. Two Sum</summary>
+<div class="answer">
+<p><b>Approach:</b> for each number, the partner you need is <code>target − num</code>. Remember each number's index in a Map; if the partner is already there, you're done.</p>
+<pre><code>function twoSum(nums, target) {
+  const seen = new Map();          // number -&gt; index
+  for (let i = 0; i &lt; nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+  return null;
+}
+
+console.log(twoSum([2, 7, 11, 15], 9));  // [0, 1]
+console.log(twoSum([3, 2, 4], 6));       // [1, 2]</code></pre>
+<p><b>Time:</b> O(n). <b>Say first:</b> "The brute force is two nested loops, O(n²). Using a Map brings it to O(n)."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>12. Anagram check</summary>
+<div class="answer">
+<pre><code>function isAnagram(a, b) {
+  const clean = s =&gt; s.toLowerCase().replace(/[^a-z]/g, "").split("").sort().join("");
+  return clean(a) === clean(b);
+}
+
+console.log(isAnagram("listen", "silent"));  // true
+console.log(isAnagram("Adobe", "abode"));    // true
+console.log(isAnagram("hello", "world"));    // false</code></pre>
+<p><b>Time:</b> O(n log n) because of sorting. <b>Faster:</b> count characters of the first string, subtract for the second, and check every count is 0: O(n).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>13. Capitalise each word</summary>
+<div class="answer">
+<pre><code>function titleCase(str) {
+  return str
+    .split(" ")
+    .map(word =&gt; word ? word[0].toUpperCase() + word.slice(1).toLowerCase() : word)
+    .join(" ");
+}
+
+console.log(titleCase("adobe experience PLATFORM"));  // "Adobe Experience Platform"</code></pre>
+<p><b>Edge case:</b> the <code>word ?</code> check handles double spaces, which create empty strings.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>14. Flatten a nested array</summary>
+<div class="answer">
+<pre><code>const nested = [1, [2, [3, [4]]], 5];
+
+console.log(nested.flat(Infinity));   // [1, 2, 3, 4, 5]
+
+function flatten(arr) {
+  const result = [];
+  for (const item of arr) {
+    if (Array.isArray(item)) result.push(...flatten(item));
+    else result.push(item);
+  }
+  return result;
+}
+console.log(flatten(nested));         // [1, 2, 3, 4, 5]</code></pre>
+<p><b>Explain recursion simply:</b> "If the item is an array, I flatten it with the same function and add its items; otherwise I add the item."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>15. Count words in a sentence</summary>
+<div class="answer">
+<pre><code>function countWords(str) {
+  return str.trim().split(/\s+/).filter(Boolean).length;
+}
+
+console.log(countWords("  Hello   world from  Adobe "));  // 4
+console.log(countWords(""));                              // 0</code></pre>
+<p><b>Why <code>filter(Boolean)</code>:</b> <code>"".split(/\s+/)</code> gives <code>[""]</code>, which would count as 1 word.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>16. Parse a query string (very relevant to tracking)</summary>
+<div class="answer">
+<p><b>Approach:</b> drop the <code>?</code>, split on <code>&amp;</code>, then split each pair on <code>=</code> and decode it.</p>
+<pre><code>function parseQuery(qs) {
+  const result = {};
+  const clean = qs.startsWith("?") ? qs.slice(1) : qs;
+  if (!clean) return result;
+  for (const pair of clean.split("&amp;")) {
+    const [key, value = ""] = pair.split("=");
+    result[decodeURIComponent(key)] = decodeURIComponent(value.replace(/\+/g, " "));
+  }
+  return result;
+}
+
+console.log(parseQuery("?cid=email_nov&amp;size=7&amp;utm_source=news%20letter"));
+// { cid: "email_nov", size: "7", utm_source: "news letter" }
+
+// Built-in way
+const params = new URLSearchParams("?cid=email_nov&amp;size=7");
+console.log(params.get("cid"));   // "email_nov"</code></pre>
+<p><b>Support angle:</b> this is how a tag reads a campaign code like <code>cid</code> from the URL. If a redirect drops the query string, campaign tracking is lost.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>17. Validate an email (simple)</summary>
+<div class="answer">
+<pre><code>function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+console.log(isValidEmail("riya@shop.com"));   // true
+console.log(isValidEmail("riya@shop"));       // false
+console.log(isValidEmail("riya shop@x.com")); // false</code></pre>
+<p><b>Read the pattern aloud:</b> "Some characters that aren't spaces or @, then @, then more of those, a dot, and more." <b>Say:</b> "A perfect email regex is very complex; in real projects I'd use this simple check plus a confirmation email."</p></div></details>
+</section>
+
+<div class="part">Part 8 — DevTools</div>
+
+<section id="s19">
+<h3>19. DevTools Live</h3>
+<p>Open DevTools with <b>F12</b> or <b>Cmd + Option + I</b> (Mac). Practise on adobe.com tonight so your hands know where things are.</p>
+
+<h4>Console commands to know by heart</h4>
+<div class="table-wrap"><table>
+<tr><th>Type this</th><th>What it shows</th></tr>
+<tr><td><code>document.querySelectorAll("a").length</code></td><td>How many links are on the page</td></tr>
+<tr><td><code>$0</code></td><td>The element currently selected in Elements</td></tr>
+<tr><td><code>$("h1")</code>, <code>$$("a")</code></td><td>DevTools shortcuts for querySelector / querySelectorAll (if the page hasn't redefined <code>$</code>, e.g. with jQuery)</td></tr>
+<tr><td><code>getEventListeners($0)</code></td><td>Listeners attached to the selected element</td></tr>
+<tr><td><code>copy(window.adobeDataLayer)</code></td><td>Copies a value to the clipboard to paste into a ticket</td></tr>
+<tr><td><code>console.table(window.adobeDataLayer)</code></td><td>Shows an array of objects as a table</td></tr>
+<tr><td><code>window.adobeDataLayer</code> / <code>window.digitalData</code></td><td>The page's data layer</td></tr>
+<tr><td><code>typeof alloy</code></td><td><code>"function"</code> if the Web SDK is loaded</td></tr>
+<tr><td><code>_satellite.buildInfo</code></td><td>Adobe Tags library build date and environment</td></tr>
+<tr><td><code>_satellite.setDebug(true)</code></td><td>Turns on Tags rule logging in the console (then reload)</td></tr>
+<tr><td><code>s.version</code></td><td>AppMeasurement (Adobe Analytics) version, if the <code>s</code> object exists</td></tr>
+<tr><td><code>document.cookie</code></td><td>Cookies readable by JavaScript</td></tr>
+</table></div>
+
+<h4>Network tab: reading a request</h4>
+<ol>
+<li>Tick <b>Preserve log</b> (keeps requests across page loads) and, if needed, <b>Disable cache</b>.</li>
+<li>Filter: <code>interact</code> or <code>edge.adobedc.net</code> (Web SDK / AEP), <code>b/ss</code> (Analytics), <code>delivery</code> (Target), <code>demdex</code> (ID service).</li>
+<li>Click the request and read: <b>Headers</b> (URL, method, status code), <b>Payload</b> (what was sent: the XDM event), <b>Response</b> or <b>Preview</b> (what came back, including errors or warnings).</li>
+<li>Right-click → <b>Copy as cURL</b> to replay it; export a <b>HAR</b> file to attach to a ticket.</li>
+</ol>
+<div class="table-wrap"><table>
+<tr><th>Status</th><th>What it usually means</th></tr>
+<tr><td>(blocked) / (canceled)</td><td>Ad blocker, consent tool, or the page navigated away</td></tr>
+<tr><td>200 / 204</td><td>Received. Data may still be wrong, so check the payload.</td></tr>
+<tr><td>400</td><td>Bad request: invalid JSON or a field that doesn't match the schema</td></tr>
+<tr><td>401 / 403</td><td>Token missing or expired / no permission</td></tr>
+<tr><td>404</td><td>Wrong URL or ID (for example, a wrong datastream ID)</td></tr>
+<tr><td>5xx</td><td>Server-side problem; check the status page and escalate if it continues</td></tr>
+</table></div>
+
+<h4>Elements and Application</h4>
+<ul>
+<li><b>Elements:</b> inspect an element, double-click to edit text or attributes live, check the <b>Event Listeners</b> pane, right-click → Copy → Copy selector.</li>
+<li><b>Application:</b> Cookies (look for <code>AMCV_…</code> for the Experience Cloud ID and <code>kndctr_…</code> cookies for the Web SDK), Local Storage, Session Storage. You can delete a cookie to test as a new visitor.</li>
+<li><b>Console errors in red:</b> one uncaught error can stop the rest of a script, including tracking code after it.</li>
+</ul>
+</section>
+
+<div class="part">Part 9 — Practice</div>
+
+<section id="s20">
+<h3>20. Interview Questions</h3>
+<p>Pattern: <b>explain in your own words → small example → why it matters for a customer.</b></p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>1. Explain the structure of an HTML document.</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Understanding, not memorised tags.</p>
+<p><b>How to answer:</b> Top to bottom, with the reason for each part, then a support example.</p>
+<p><b>Say this:</b> "It starts with the doctype so the browser uses standards mode. Inside <code>html</code> there's the <code>head</code>, with information about the page: charset, viewport, title, stylesheets and scripts. The <code>body</code> holds what users see, ideally with semantic tags like <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code> and <code>footer</code>, which helps accessibility and SEO. When I debug a tag that isn't firing, I check where the tag manager script sits in the head and whether the element a rule targets actually exists in the DOM when the rule runs."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>2. What's the difference between let, var and const?</summary>
+<div class="answer">
+<p><b>Say this:</b> "<code>var</code> is function-scoped and hoisted, so it's <code>undefined</code> before its line. <code>let</code> and <code>const</code> are block-scoped and throw an error if used before their line. <code>const</code> can't be reassigned, but an object inside it can still be changed. The classic bug is a <code>var</code> loop with <code>setTimeout</code> or click handlers: all of them see the final value. Using <code>let</code> gives each round its own copy. I use <code>const</code> by default and <code>let</code> when the value changes."</p>
+<p><b>Follow-up ready:</b> write the loop example from section 8 and say "3 3 3" vs "0 1 2".</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>3. What is AJAX, and how does it work?</summary>
+<div class="answer">
+<p><b>Say this:</b> "AJAX lets a page exchange data with a server in the background, without reloading. JavaScript sends a request with <code>fetch</code> or <code>XMLHttpRequest</code>, keeps the page responsive while waiting, then gets the response, usually JSON, and updates part of the page. The Adobe Web SDK works this way: it sends events to the Edge Network asynchronously. If a customer reports missing data, I'd filter the Network tab for <code>interact</code> and check whether the call fired, its status code and the response."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>4. What is the DOM?</summary>
+<div class="answer">
+<p><b>Say this:</b> "The DOM is the browser's live tree of the page, built from the HTML. JavaScript can read and change it. It's different from View Source: View Source is what the server sent, and the DOM is the current page after scripts changed it. Tracking rules work on the DOM, so I always inspect in Elements, not View Source."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. What is event bubbling, and what is event delegation?</summary>
+<div class="answer">
+<p><b>Say this:</b> "When you click an element, the event also travels up to each parent. Delegation uses that: one listener on a parent checks <code>event.target</code> to see what was clicked. It handles elements added later and uses less memory. Tag managers track clicks this way, which is why a site calling <code>stopPropagation()</code> can break click tracking."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>6. == vs ===?</summary>
+<div class="answer">
+<p><b>Say this:</b> "<code>===</code> compares value and type with no conversion. <code>==</code> converts types first, so <code>0 == ""</code> is true. I always use <code>===</code>. In tracking, comparing a string <code>"1"</code> from the URL with the number 1 is a common source of conditions that never match."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>7. What is a closure? Give an example.</summary>
+<div class="answer">
+<p><b>Say this:</b> "A closure is a function that remembers the variables from where it was created, even after the outer function has returned. For example, a <code>makeCounter</code> function returns an inner function that increases a private <code>count</code>; each counter keeps its own value. Closures are used for private data and in event handlers that need to remember settings." Then write the counter from section 9.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>8. Explain promises and async/await.</summary>
+<div class="answer">
+<p><b>Say this:</b> "A promise represents a value that will arrive later. It's pending, then fulfilled or rejected. <code>.then</code> handles success and <code>.catch</code> handles errors. <code>async/await</code> is a cleaner way to write the same thing: <code>await</code> pauses inside that function until the promise settles, and I wrap it in <code>try/catch</code>. With <code>fetch</code>, I also check <code>response.ok</code>, because a 404 or 500 doesn't reject."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>9. What does this print, and why? (console.log / setTimeout / Promise)</summary>
+<div class="answer">
+<p><b>Say this:</b> "1, 4, 3, 2. Synchronous code runs first, so 1 and 4. Then the microtask queue, which holds promise callbacks, so 3. Then the task queue, which holds timers, so 2, even with a 0 millisecond delay."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>10. How would you troubleshoot an API call returning 403?</summary>
+<div class="answer">
+<p><b>Say this:</b> "403 means the server knows who I am but I'm not allowed; 401 would mean authentication failed. I'd confirm the token is valid and not expired, check the Authorization header format, then check permissions: for Adobe Experience Platform, whether the API credential's product profile in the Admin Console includes the needed permissions and the right sandbox, and whether the <code>x-api-key</code>, <code>x-gw-ims-org-id</code> and <code>x-sandbox-name</code> headers are correct. I'd read the error body for the exact message, and reproduce in Postman to isolate it from the customer's code."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>11. textContent vs innerHTML?</summary>
+<div class="answer">
+<p><b>Say this:</b> "<code>textContent</code> sets plain text; <code>innerHTML</code> parses HTML. <code>innerHTML</code> with user input can run injected scripts, which is XSS, so I use <code>textContent</code> unless I'm inserting trusted HTML. <code>innerHTML +=</code> in a loop is also slow and removes existing event listeners."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>12. A click tracking rule works on the homepage but not on the product page. How do you debug?</summary>
+<div class="answer">
+<p><b>Say this:</b> "First I'd reproduce it on the product page with Preserve log on and filter the Network tab for the tracking call. If no request fires, I'd check in the Console whether the rule's selector matches anything: <code>document.querySelectorAll('selector').length</code>. Often the element has a different class or id there, is added later by JavaScript, or sits inside an iframe. Then I'd check Event Listeners for <code>stopPropagation</code>, and look for red console errors that stop scripts. With <code>_satellite.setDebug(true)</code> I can see whether the rule's conditions pass. Once I find the cause, I'd suggest a stable <code>data-*</code> attribute or a data layer event."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>13. What is CORS, and how do you fix a CORS error?</summary>
+<div class="answer">
+<p><b>Say this:</b> "CORS is a browser security rule: a page can only read responses from another origin if that server allows it with <code>Access-Control-Allow-Origin</code>. For JSON POSTs or custom headers, the browser sends an OPTIONS preflight first. The fix is on the server, by allowing the origin, methods and headers. It's why something works in Postman but not in the browser: Postman doesn't apply CORS."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>14. Write a function that fetches a list of users and shows their names on the page.</summary>
+<div class="answer">
+<p><b>Say this while writing:</b> "I'll make it async, check <code>res.ok</code>, and build the list with <code>textContent</code> so it's safe."</p>
+<pre><code>async function showUsers() {
+  const list = document.getElementById("users");
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/users");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const users = await res.json();
+    const fragment = document.createDocumentFragment();
+    users.forEach(user =&gt; {
+      const li = document.createElement("li");
+      li.textContent = user.name;
+      fragment.appendChild(li);
+    });
+    list.appendChild(fragment);
+  } catch (err) {
+    list.textContent = "Could not load users.";
+    console.error(err);
+  }
+}
+showUsers();</code></pre>
+<p><b>Edge cases to mention:</b> loading state, empty list, error message, and not using <code>innerHTML</code> with API data.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>15. You don't know the answer to a question. What do you do?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I haven't worked with that directly, so I don't want to guess. Here's how I'd reason about it… and in a real case I'd confirm in the Experience League documentation or ask a senior colleague before telling the customer." Honest and structured beats a confident wrong answer every time.</p></div></details>
+</section>
+
+<section id="s21">
+<h3>21. One-Screen Revision</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>HTML skeleton</td><td>doctype → html lang → head (charset, viewport, title, css, script defer) → body (header, nav, main, section/article, aside, footer)</td></tr>
+<tr><td>Semantic HTML</td><td>Accessibility, SEO, readable code and stable tracking targets</td></tr>
+<tr><td>Forms</td><td><code>name</code> is what gets sent; <code>label for</code> = input <code>id</code>; buttons in forms submit by default</td></tr>
+<tr><td>Scripts</td><td>normal blocks · async any order · defer after parse, in order</td></tr>
+<tr><td>Selectors</td><td><code>#id .class tag [attr] parent child parent&gt;child a[href$=".pdf"]</code>; id &gt; class &gt; tag</td></tr>
+<tr><td>var / let / const</td><td>function vs block scope; var loop → 3 3 3, let loop → 0 1 2; TDZ</td></tr>
+<tr><td>Closure</td><td>Function remembers outer variables (makeCounter)</td></tr>
+<tr><td>this</td><td>obj.method() → obj; arrow uses outer this; setTimeout(function) loses it</td></tr>
+<tr><td>Equality</td><td>Always ===; typeof null is "object"; NaN !== NaN; 8 falsy values</td></tr>
+<tr><td>Arrays</td><td>map (transform), filter (keep), reduce (combine), find (first), forEach returns undefined</td></tr>
+<tr><td>Safe access</td><td><code>a?.b</code>, <code>x ?? default</code>; "Cannot read properties of undefined" = missing data</td></tr>
+<tr><td>DOM</td><td>querySelector returns null if not found; textContent safe, innerHTML XSS risk</td></tr>
+<tr><td>Events</td><td>Bubbling → delegation with <code>closest()</code>; preventDefault (default action) vs stopPropagation (bubbling)</td></tr>
+<tr><td>Event loop</td><td>sync → microtasks (promises) → tasks (timers): 1 4 3 2</td></tr>
+<tr><td>fetch</td><td>await fetch → check res.ok → await res.json(); try/catch; doesn't reject on 404/500</td></tr>
+<tr><td>JSON</td><td>stringify ↔ parse; double quotes; parse only strings</td></tr>
+<tr><td>CORS</td><td>Browser rule; fixed on the server; preflight OPTIONS</td></tr>
+<tr><td>Logic problems</td><td>Restate → plan → code → test → edge cases; use an object/Map/Set to go from O(n²) to O(n)</td></tr>
+<tr><td>DevTools</td><td>Console (<code>_satellite</code>, <code>alloy</code>, <code>adobeDataLayer</code>), Network (interact, b/ss, Preserve log), Elements (Event Listeners), Application (cookies)</td></tr>
+</table></div>
+
+<p class="note"><b>Next:</b> <a href="adobe-tpc.html">← Main prep page</a> · <a href="adobe-aep-kit.html">AEP Interview Kit →</a></p>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

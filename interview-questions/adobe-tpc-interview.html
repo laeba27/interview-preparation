@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe Technical Product Consultant — Interview Questions</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>Before You Start</h2>
+  <nav>
+    <a href="#s1">1 · How to Answer Anything</a>
+  </nav>
+
+  <h2>By Round</h2>
+  <nav>
+    <a href="#s2">2 · Round 1 — Screening &amp; HR Call</a>
+    <a href="#s3">3 · Round 2 — Technical: Web &amp; APIs</a>
+    <a href="#s4">4 · Round 2 — Technical: Analytics &amp; Tags</a>
+    <a href="#s5">5 · Round 2 — Live SQL</a>
+    <a href="#s6">6 · Round 3 — Scenarios</a>
+    <a href="#s7">7 · Round 3 — Mock Call &amp; Email Test</a>
+    <a href="#s8">8 · Round 4 — Managerial</a>
+  </nav>
+
+  <h2>Finish Strong</h2>
+  <nav>
+    <a href="#s9">9 · Tricky &amp; Curveball Questions</a>
+    <a href="#s10">10 · Your Questions &amp; Closing</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">Interview Questions</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe TPC — Interview Questions</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">70 questions for the Adobe <b>Technical Product Consultant</b> interview, in the order the rounds usually run. Every question shows <b>what they're really checking</b>, <b>how to structure your answer</b>, <b>what to say</b>, and <b>what to avoid</b>. Cover the answer, say yours out loud, then open it and compare. For the concepts behind the answers, see the <a href="adobe-tpc.html">prep notes</a>.</p>
+
+<!-- ================= BEFORE YOU START ================= -->
+<div class="part">Part 1 — Before You Start</div>
+
+<section id="s1">
+<h3>1. How to Answer Anything</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Most interview answers fail because they're too long, too vague, or a guess. Four simple patterns fix that. Pick the right one for the question, and every answer sounds organised.</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Question type</th><th>Pattern</th><th>Example opener</th></tr>
+<tr><td>Technical concept ("What is an eVar?")</td><td><b>Define → Example → Why it matters in support</b></td><td>"An eVar is… For example… In support, this matters because…"</td></tr>
+<tr><td>Past experience ("Tell me about a time…")</td><td><b>STAR</b>: Situation, Task, Action, Result</td><td>"At RDX, a client… I was responsible for… I… As a result…"</td></tr>
+<tr><td>Scenario ("A customer says…")</td><td><b>Understand → Reproduce → Isolate → Fix or escalate → Communicate</b></td><td>"First I'd ask a few questions to understand the impact…"</td></tr>
+<tr><td>Opinion ("Why Adobe?")</td><td><b>PREP</b>: Point, Reason, Example, Point again</td><td>"Mainly because… The reason is… For example… So…"</td></tr>
+</table></div>
+
+<h4>Rules for the room</h4>
+<ul>
+<li><b>Answer first, then explain.</b> Start with the direct answer in one sentence, then add detail.</li>
+<li><b>30 seconds for facts, under 2 minutes for stories.</b> Stop and let them ask more.</li>
+<li><b>Think aloud in scenarios.</b> They're scoring your method, not just the final answer.</li>
+<li><b>Never guess.</b> Use the "I don't know" line below. It's a strength in a support role.</li>
+<li><b>Tie back to the job.</b> End technical answers with how it helps a customer.</li>
+<li><b>Use numbers from your resume</b>: 10+ sites, 94%, 95+ APIs, 35%, 30%, 10+ roles.</li>
+</ul>
+
+<div class="lc-box key"><span class="lc-label">The "I don't know" line</span><p><i>"I haven't worked with that directly. Here's how I'd approach it: I'd check the Experience League documentation, reproduce it in a test page with the Debugger, and confirm with a senior colleague before answering the customer. I'd tell the customer exactly when to expect an update."</i></p></div>
+
+<div class="lc-box trap"><span class="lc-label">Phone or video round tips</span><p>Headphones, quiet room, camera at eye level, resume and this page open. Smile while speaking; it changes your tone. Pause after the question for one breath before answering. If the line is bad, say so politely and ask them to repeat. This is how you'd handle a real customer call too.</p></div>
+</section>
+
+<!-- ================= ROUND 1 ================= -->
+<div class="part">Part 2 — Round 1: Screening &amp; HR Call</div>
+
+<section id="s2">
+<h3>2. Round 1 — Screening &amp; HR Call</h3>
+<p>Usually 15–30 minutes with a recruiter. They're checking communication, basic fit, the night shift, and logistics. Clear, confident, short answers win.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>1. Introduce yourself.</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Can you communicate clearly, and does your background match the role?</p>
+<p><b>How to answer:</b> Present → Past → Why this role. About 60–90 seconds. Don't repeat your whole resume.</p>
+<p><b>Say this:</b> "I'm Laeba Firdous, a Computer Science graduate from SGT University with a CGPA of 8.53. I'm currently a Web Developer at RDX Digital Solutions, where I've delivered over ten websites for enterprise clients like TCS, SBI and ICICI, including improving page performance by 94% and automating deployments to AWS. Before that, I interned as a backend developer at Xellerate AI, where I built more than 95 REST APIs, and at Smile Returns, a healthcare SaaS company. What I enjoy most in all of these is debugging, finding why something isn't working and explaining the fix to the client. I've also worked hands-on with tag management and event tracking in Google Tag Manager and GA4. That's why this role appeals to me: it combines web technology, analytics, and customer problem-solving on Adobe's products."</p>
+<p><b>Avoid:</b> Starting from school, listing every technology, or saying "As you can see on my resume…".</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>2. This is a fixed night shift, 8 PM to 7 AM, with weekend rotation. Is that okay?</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Will you accept the role and stay, or quit in two months?</p>
+<p><b>How to answer:</b> A clear yes, then one line showing you've thought it through.</p>
+<p><b>Say this:</b> "Yes, I'm completely comfortable with it. I understand the team supports customers in other time zones, and I've already thought about how I'd plan my routine around it. Weekend and holiday rotation is fine as well."</p>
+<p><b>Avoid:</b> "I'll try", "I think I can manage", or asking if it can change later. Any hesitation is a red flag for this role.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>3. Why are you looking for a change? You joined RDX only in March.</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Are you a job-hopper, or running from a problem?</p>
+<p><b>How to answer:</b> Positive and forward-looking. Talk about what you're moving <i>towards</i>, never complain about your current company.</p>
+<p><b>Say this:</b> "RDX has been a great learning experience, and I've delivered a lot there. But I've realised the part of my work I enjoy most is debugging and helping clients solve problems, and I want to build a long-term career in digital analytics and customer-facing technical work. A role supporting Adobe Experience Cloud at Adobe itself is exactly that, so it's the right next step rather than just a change."</p>
+<p><b>Avoid:</b> Salary as the main reason, or anything negative about your manager or company.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>4. Why do you want this role?</summary>
+<div class="answer">
+<p><b>How to answer:</b> PREP. Connect three things: your skills, what the role needs, and your goal.</p>
+<p><b>Say this:</b> "Three reasons. First, it uses what I already do well: reading web code, debugging network calls and APIs, and explaining fixes to clients. Second, it puts me on Adobe Experience Cloud, which is used by the world's biggest brands, so the learning is deep and valuable. Third, technical support on enterprise products is a strong path into consulting and solutions roles, which is where I want to grow."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>5. Why Adobe?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Adobe Experience Cloud leads the market in analytics and personalisation, and supporting it means seeing real implementations at the largest brands every day. I also like that Adobe invests in learning: Experience League, certifications, and clear growth paths. And on a personal level, Adobe has a strong reputation for culture and for treating employees well, which matters for a long-term career."</p>
+<p><b>Avoid:</b> "Because Adobe is a big company" or "I use Photoshop" (that's Creative Cloud, not this product line).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>6. What do you know about this role?</summary>
+<div class="answer">
+<p><b>How to answer:</b> Show you read the job description. Mention 4–5 duties in your own words.</p>
+<p><b>Say this:</b> "I'd provide phone and email support to Adobe's Digital Marketing customers, mainly on products like Adobe Analytics, Target, and tag management. That means troubleshooting implementation problems, validating bug reports before passing them to engineering, educating customers on the products, logging every interaction in the case, and spotting trends across cases. It's a night shift supporting global customers within service levels."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Common</span>7. What are your salary expectations?</summary>
+<div class="answer">
+<p><b>How to answer:</b> Let them name a range first if possible. If you must give a number, give a researched range you're genuinely happy with.</p>
+<p><b>Say this:</b> "I'd expect a package in line with Adobe's standard range for this role and experience level, including the night-shift allowance. Could you share the budgeted range? I'm flexible, because the role and the learning matter most to me."</p>
+<p><b>Avoid:</b> A random number, or a figure far below what you'd actually accept.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Common</span>8. What is your notice period?</summary>
+<div class="answer">
+<p><b>Say this:</b> Your real notice period from your RDX contract, plus "I can check whether it can be shortened if needed." Know the exact number before the call.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Common</span>9. Are you comfortable working from the office location for this role?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Yes, I'm comfortable with the location and the working arrangement for this role." Check the location in the job posting or with the recruiter beforehand, and plan the night commute if it's office-based.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Common</span>10. Do you have any other offers or interviews?</summary>
+<div class="answer">
+<p><b>Say this:</b> Be honest but keep Adobe first: "I'm in conversations with a couple of companies, but this role is my first preference because it matches exactly what I want to do."</p></div></details>
+</section>
+
+<!-- ================= ROUND 2 ================= -->
+<div class="part">Part 3 — Round 2: Technical</div>
+
+<section id="s3">
+<h3>3. Round 2 — Technical: Web &amp; APIs</h3>
+<p>Pattern for every answer here: <b>define → example → why it matters for a customer</b>.</p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>11. How does a website send data to an analytics tool? Walk me through it end to end.</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Do you understand the full chain you'll be debugging every day?</p>
+<p><b>How to answer:</b> Walk step by step, in order, like a flow.</p>
+<p><b>Say this:</b> "The page loads the tag manager's script from the head. The website fills a data layer with page details like page name and product. The tag manager's rules fire on events such as page load or a click, read the data layer through data elements, and set analytics variables. The analytics library then sends an HTTP request to the vendor's collection server, with the visitor ID from a first-party cookie. The server processes the hit, applies rules, and the data appears in reports. When something breaks, I check each of these steps in order."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>12. What is a cookie, and why does analytics depend on it?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A cookie is a small value the browser stores for a site and sends back with each request. Analytics stores a visitor ID in a first-party cookie, so it can recognise the same visitor across pages and visits. If the cookie is blocked or deleted, the same person looks like a new visitor, which inflates unique visitors. Adobe stores its Experience Cloud ID in the AMCV cookie."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>13. How do you check which tracking tags are running on a page?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I open DevTools and look at the Network tab, filtering by the vendor's pattern: <code>b/ss</code> for Adobe Analytics, <code>interact</code> for the Web SDK, <code>delivery</code> for Target, <code>collect</code> for Google. I check the status code and the payload. For Adobe, the Adobe Experience Platform Debugger shows the same calls in a readable form, plus which Tags rules fired. In the console, <code>_satellite.buildInfo</code> confirms the Tags library and environment."</p>
+<p><b>Bonus:</b> Mention you tried this on adobe.com. It shows initiative.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>14. Explain async vs defer, and why it matters for tags.</summary>
+<div class="answer">
+<p><b>Say this:</b> "Both download scripts without blocking the page. Async runs as soon as the script arrives, in any order; defer runs after the HTML is parsed, in order. For tracking it matters because timing changes what data is available. For example, Target needs to load early to avoid flicker, while most analytics can load asynchronously so it doesn't slow the page."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>15. REST vs SOAP, and when would you see each?</summary>
+<div class="answer">
+<p><b>Say this:</b> "REST is an architectural style over HTTP, using verbs like GET and POST, usually with JSON, and it's stateless and lightweight. SOAP is a strict protocol with XML envelopes, a WSDL contract, and built-in standards like WS-Security. Most modern APIs, including Adobe Analytics' 2.0 API, are REST. SOAP still appears in banks and older enterprise systems, and older Adobe APIs had SOAP versions."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>16. A customer's API call fails. How do you troubleshoot it?</summary>
+<div class="answer">
+<p><b>How to answer:</b> Steps, in order.</p>
+<p><b>Say this:</b> "First I get the exact request: endpoint, headers, body, and the response with the time. I reproduce it in Postman. Then I read the status code: 400 means the request itself is wrong, so I compare it to the documentation; 401 or 403 means credentials or permissions, often an expired token; 429 is a rate limit; 5xx is server-side, so I retry and check the status page. If the request is correct and still fails, I escalate with the request, response, timestamp, and request ID. I used Postman daily for this while building 95+ APIs at Xellerate."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>17. What do 401, 403, 404, 429 and 503 tell you as a support person?</summary>
+<div class="answer">
+<p><b>Say this:</b> "401: not authenticated, so check the token. 403: authenticated but not permitted, so check product permissions. 404: wrong URL or missing file, for example a Tags library that wasn't published. 429: too many requests, so slow down and retry. 503: the service is unavailable, so it's server-side; check the status page and escalate if it continues."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>18. What is a single-page app, and what tracking problem does it cause?</summary>
+<div class="answer">
+<p><b>Say this:</b> "An SPA, built with React or Angular, loads once and changes views without a full page reload. Page-load tracking fires only once, so later pages are missed. The fix is to send a virtual page view on every route change, using a History Change event or a data layer push from the app, and to clear old variables between views. I've built SPAs in React and Next.js, so I know where those route changes happen."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>19. How would you explain what a HAR file is to a customer, and why you need it?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd say: a HAR file is a recording of everything your browser sent and received while loading the page. It lets me see exactly what your site sent to Adobe, without needing access to your systems. I'd give simple steps: open DevTools, Network tab, reload, right-click, 'Save all as HAR'. And I'd mention it can contain session details, so they should share it only through the support case."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>20. What is CORS, and what would a CORS error look like?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Cross-Origin Resource Sharing is a browser security rule: a page can't read a response from another domain unless that server allows the page's origin through headers like <code>Access-Control-Allow-Origin</code>. In the console you'd see a red error saying the request was blocked by CORS policy. The fix is on the server's configuration, not in the page's code."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>21. Your resume says PHP and SOAP basics. How comfortable are you?</summary>
+<div class="answer">
+<p><b>How to answer:</b> Honest and specific. Never claim more than you can defend.</p>
+<p><b>Say this:</b> "At a basic level. I can read and write simple PHP, for example outputting a data layer or making a cURL request to an API, and I understand SOAP's XML envelope and WSDL. My strongest languages are JavaScript and SQL. I learn quickly; I moved from Java to Node.js during my internships."</p></div></details>
+</section>
+
+<section id="s4">
+<h3>4. Round 2 — Technical: Analytics &amp; Tags</h3>
+<p>If you haven't used Adobe Analytics at work, say so once, then show the concepts clearly. Clear concepts beat pretending.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>22. Have you worked with Adobe Analytics?</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Honesty, and how close you are to being ready.</p>
+<p><b>Say this:</b> "Not in a production role yet. I've worked hands-on with Google Tag Manager and GA4, setting up tags, triggers, and variables and testing them in Preview mode. I've studied Adobe Analytics concepts like report suites, props and eVars, s.t and s.tl, and processing rules. I also used the Adobe Experience Platform Debugger to inspect how adobe.com sends its Analytics and Web SDK calls. The concepts transfer directly, and I'm ready to go deep quickly."</p>
+<p><b>Avoid:</b> Claiming production experience you don't have. They will ask a follow-up that exposes it.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>23. What's the difference between a prop and an eVar? Give an example.</summary>
+<div class="answer">
+<p><b>Say this:</b> "A prop is a traffic variable that applies only to the hit it's set on. An eVar is a conversion variable that persists until it expires, so it can take credit for later success events. Example: a campaign code. If someone lands from an email on Monday and buys on Wednesday, an eVar set on Monday still gets credit for Wednesday's purchase. A prop would only describe Monday's page view. In support, a common question is 'why doesn't my prop show revenue?' — that's why."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>24. s.t() vs s.tl()?</summary>
+<div class="answer">
+<p><b>Say this:</b> "<code>s.t()</code> sends a page view and counts it. <code>s.tl()</code> sends a link-tracking hit for clicks, downloads, or exit links, and doesn't count a page view. The key gotcha is that <code>s.tl()</code> only sends variables listed in <code>linkTrackVars</code> and <code>linkTrackEvents</code>, so an eVar set before a link call can silently go missing. That's one of the most common support cases."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>25. What is a data layer, and why is it better than reading the page directly?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A data layer is a JavaScript object where the website puts structured facts: page name, product, price, login status. The tag manager reads from it. It's better than scraping the HTML because tracking doesn't break when the design changes, and developers control exactly what values are sent. Adobe's version is the Adobe Client Data Layer; Google uses <code>dataLayer</code>."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>26. Explain Adobe Tags: rules, data elements, extensions.</summary>
+<div class="answer">
+<p><b>Say this:</b> "Extensions add capabilities, like the Analytics, Target, or Web SDK extension. Data elements are named variables that read values from the page: a data layer field, a cookie, a URL parameter. Rules define when something happens, under what conditions, and what to do: for example, when the Buy button is clicked, if it's a product page, set the add-to-cart event and send a beacon. It's the same model I used in Google Tag Manager, with triggers, tags, and variables."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>27. How would you implement add-to-cart tracking on an e-commerce site?</summary>
+<div class="answer">
+<p><b>How to answer:</b> Data layer first, then the tag manager, then testing. That shows good practice.</p>
+<p><b>Say this:</b> "I'd ask developers to push a data layer event when an item is added, with product ID, quantity and price. In Tags, I'd create data elements for those values and a rule triggered by that data layer event. The action sets the <code>scAdd</code> event and the products string, then sends a link-tracking call, since it's not a new page. I'd test in a development library with the Debugger, confirm the event and product appear in the hit, and only then publish through staging to production."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>28. A Tags change works in staging but not on the live site. Why?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Most often the library with that change was never published to Production, so I'd check <code>_satellite.buildInfo</code> on the live site. Other causes: the production embed code points to a different property, CDN caching delaying the new file for a few minutes, or the live page being different (different element IDs, or data layer values that staging didn't have)."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>29. What is the ECID, and why does it matter?</summary>
+<div class="answer">
+<p><b>Say this:</b> "The Experience Cloud ID is the persistent visitor ID from Adobe's Identity Service, stored in a first-party cookie. All Adobe products use it, so Analytics, Target, and the rest recognise the same visitor. Features like A4T and shared audiences depend on it. If it changes on every page, unique visitors inflate and integrations break."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>30. What is Adobe Target flicker, and how is it fixed?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Flicker is when the visitor briefly sees the original content before Target swaps in the test version. It happens when Target loads too late. The fix is to load the Target library early in the head and use a pre-hiding snippet, which hides the page or just the tested area until Target responds, with a timeout so the page always appears."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>31. What are processing rules and classifications? Which is retroactive?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Processing rules modify data as it's processed, for example copying a URL parameter into an eVar. They're not retroactive. Classifications are lookup tables that add details to values, like mapping a tracking code to channel and campaign name. They apply to past data too. So if a customer asks to fix historical data, classifications can help with labelling, but processing rules can't."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>32. What is the Web SDK, and how is it different from the older setup?</summary>
+<div class="answer">
+<p><b>Say this:</b> "The older setup used separate libraries for Analytics, Target, and the ID service, each sending its own calls. The Web SDK, <code>alloy.js</code>, is one library sending one call to Adobe's Edge Network in XDM format, and a datastream forwards the data to Analytics, Target, and Experience Platform. In the Network tab you'd look for <code>interact</code> instead of <code>b/ss</code>."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>33. Name the main Adobe Experience Cloud products and what they do.</summary>
+<div class="answer">
+<p><b>Say this:</b> "Adobe Analytics measures web and app behaviour. Target runs A/B tests and personalisation. Tags deploys the tracking code. Experience Platform is the data foundation that builds unified customer profiles, with Real-Time CDP for audiences and Customer Journey Analytics for cross-channel analysis. Audience Manager is the older DMP. Campaign and Journey Optimizer send messages. Experience Manager is the content management system."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>34. Workspace shows 10,000 visits but a Data Warehouse export shows 9,400. Why?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd first make sure we're comparing like with like: same report suite, date range, timezone, segment, and metric. Common causes are a segment applied in one but not the other, timezone differences shifting hits across days, bot filtering, or how each handles unspecified values. I'd align the settings, re-run both, and narrow down to a single day to find exactly where they differ."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>35. How would you decide if an A/B test result is real?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd compare conversion rates and check statistical significance, for example with a chi-square or two-proportion test, looking for around 95% confidence. I'd also check the sample size is large enough and the test ran full weeks, to avoid weekday effects. Adobe Target shows lift and confidence for this. In my A/B test project, I calculated conversion rates per version with SQL before making a recommendation."</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. Round 2 — Live SQL</h3>
+<p><b>How to answer live SQL:</b> say the logic first ("I need one row per page, so GROUP BY page, then count"), then write it. Ask about table names and columns if they're not given. Table used: <code>hits(hit_id, visitor_id, visit_id, page, hit_time, revenue, country)</code>.</p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>36. Page views per page, highest first.</summary>
+<div class="answer"><pre><code>SELECT page, COUNT(*) AS page_views
+FROM hits
+GROUP BY page
+ORDER BY page_views DESC;</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>37. Unique visitors per country.</summary>
+<div class="answer"><pre><code>SELECT country, COUNT(DISTINCT visitor_id) AS visitors
+FROM hits
+GROUP BY country;</code></pre>
+<p><b>Say:</b> "COUNT(DISTINCT) because one visitor has many hits."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>38. Pages viewed more than 500 times yesterday.</summary>
+<div class="answer"><pre><code>SELECT page, COUNT(*) AS views
+FROM hits
+WHERE DATE(hit_time) = CURRENT_DATE - 1
+GROUP BY page
+HAVING COUNT(*) &gt; 500;</code></pre>
+<p><b>Say:</b> "WHERE filters the rows to yesterday before grouping; HAVING filters the groups after counting."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>39. Find duplicate hits.</summary>
+<div class="answer"><pre><code>SELECT visitor_id, page, hit_time, COUNT(*) AS copies
+FROM hits
+GROUP BY visitor_id, page, hit_time
+HAVING COUNT(*) &gt; 1;</code></pre>
+<p><b>Say:</b> "This is how I'd confirm a double-firing tag in raw data."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>40. Orders in our database that never reached analytics.</summary>
+<div class="answer"><pre><code>SELECT o.order_id
+FROM orders o
+LEFT JOIN hits h ON h.order_id = o.order_id
+WHERE h.order_id IS NULL;</code></pre>
+<p><b>Say:</b> "LEFT JOIN keeps every order; where there's no matching hit, the hit columns are NULL. That gives the missing orders, and then I'd look for what they have in common, like a browser or payment method."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>41. Top 3 pages by revenue in each country.</summary>
+<div class="answer"><pre><code>SELECT country, page, revenue
+FROM (
+  SELECT country, page, SUM(revenue) AS revenue,
+         ROW_NUMBER() OVER (PARTITION BY country ORDER BY SUM(revenue) DESC) AS rn
+  FROM hits
+  GROUP BY country, page
+) t
+WHERE rn &lt;= 3;</code></pre>
+<p><b>Say:</b> "GROUP BY gets revenue per country and page; the window function ranks pages within each country; then I keep the top 3." If you blank on window functions, say the logic aloud — that still earns credit.</p></div></details>
+</section>
+
+<!-- ================= ROUND 3 ================= -->
+<div class="part">Part 4 — Round 3: Scenarios &amp; Role-Play</div>
+
+<section id="s6">
+<h3>6. Round 3 — Scenarios</h3>
+<div class="lc-box key"><span class="lc-label">Use this every time, out loud</span><p><b>1. Understand</b> (ask questions, judge priority) → <b>2. Reproduce</b> (Debugger, Network tab) → <b>3. Isolate</b> (library? rule? request? values? settings? delay?) → <b>4. Fix or escalate</b> (with evidence) → <b>5. Communicate</b> (next update time) and document.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>42. "Our Adobe Analytics shows zero data since this morning." What do you do?</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Method, priority sense, and calm under pressure.</p>
+<p><b>Say this:</b> "First, I'd understand the impact: is it the whole site or some pages, all report suites, and did anything change, like a release or a Tags publish? If the whole production site is affected, I'd treat it as P1. Then I'd open the site with the Debugger and Network tab. I'd check whether the Tags library loads, whether Analytics calls fire, whether they return 200, and whether they go to the correct report suite. I'd also look for JavaScript errors and consent banner changes. Once I find the break — say the embed code was removed in last night's release — I'd tell the customer exactly what to restore. I'd send a first update quickly, even before the fix, with the next update time, and log every step in the case."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>43. "Our page views doubled overnight."</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd check whether each page load now sends two page-view calls, using the Network tab. Common causes: tracking hard-coded on the page and also deployed through Tags, two rules both sending a page view, the embed code added twice, or an SPA firing on both load and route change. I'd also rule out bot traffic by breaking the data down by user agent. Once found, the duplicate is removed. Past data can't be undone, so I'd suggest annotating that date range in Workspace."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>44. "Revenue in Adobe is 20% lower than our order system."</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd first set expectations: a small gap is normal because of ad blockers, consent declines, and offline or phone orders. But 20% is high, so I'd investigate. I'd test a purchase with the Debugger: does the purchase event fire, is the products string correct, with price as the line total, and is purchaseID set? Then I'd compare one day order by order, using purchaseID from Data Warehouse against their order IDs with a SQL LEFT JOIN, to find which orders are missing and what they share — maybe a payment redirect or one browser."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>45. "Your product is broken. Our numbers are right and Adobe's are wrong."</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Can you stay neutral, avoid blaming, and use evidence?</p>
+<p><b>Say this:</b> "I wouldn't argue or defend. I'd say: 'I understand, let's find exactly where the numbers differ.' Then I'd agree on one specific comparison: one day, one metric, same timezone and filters. Then I'd trace the data with evidence from the Debugger and a sample of records. If it's an implementation issue, I'd show them the exact cause and fix. If I find a genuine product bug, I'd validate it and escalate to engineering with full evidence, and keep them updated. Either way, the customer sees we're on their side."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>46. A customer insists you escalate to your manager right away.</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd stay calm and acknowledge the frustration. I'd ask what's most urgent for them and explain what I'm already doing and when they'll hear back. If they still want it, I'd involve my lead professionally, with a clear summary of the case, so the customer doesn't have to repeat themselves. Escalating isn't a failure; making sure the customer feels heard is part of owning the case."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>47. A customer asks you to write custom JavaScript for their site.</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd explain politely what support covers: diagnosing issues with how the product works and guiding them on correct implementation, with documentation and examples. Writing and maintaining their site's custom code is usually outside support scope, so for that I'd point them to their implementation partner or Adobe Consulting Services. I'd still give them a clear explanation of what needs to change, so they're not left stuck."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>48. You gave a customer wrong advice yesterday. What do you do?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd contact them immediately, own it clearly — 'I need to correct something I told you yesterday' — and give the correct guidance with steps. If they already acted on it, I'd help them undo it. Then I'd note it in the case and check what led to the mistake, so I verify that kind of answer before giving it next time. Honesty early keeps trust; hiding it destroys it."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>49. You're near the end of your shift and a P1 case is still open.</summary>
+<div class="answer">
+<p><b>Say this:</b> "I wouldn't just leave it. I'd update the case with everything checked, findings, next steps, and the customer's contact details, then do a live handover with the next shift's engineer. I'd tell the customer who's taking over and when they'll hear next. If I'm close to a fix, I'd tell my lead and stay a little longer if needed."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>50. Three customers report the same Target error in one night.</summary>
+<div class="answer">
+<p><b>Say this:</b> "That's a pattern, not three separate issues, so it might be a wider incident. I'd check the Adobe status page, compare the three cases for a common factor (same region, library version, time), and alert my team lead right away. I'd link the cases and send all three customers a consistent update. The JD calls this identifying trends and communicating them to affected parties."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>51. The customer wants a feature the product doesn't have and is very unhappy.</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd acknowledge the business need behind the request, then be honest that the product doesn't support it today. I'd offer the closest workaround — for example, a calculated metric, a classification, or an API export into their own report. I'd log a feature request on their behalf and explain how requests are reviewed, without promising it'll be built. The goal is that they leave with a way forward, even with a product limitation."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>52. You can't reproduce the customer's problem at all.</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd ask for more context: exact URL, time with timezone, browser and version, logged in or not, steps they followed, and a HAR file or screen recording. Many issues depend on conditions like a specific browser, consent choice, region, or user type. I'd try to match their conditions. If it's still not reproducible, I'd suggest monitoring with clear evidence-collection steps, and keep the case open rather than closing it as 'can't reproduce'."</p></div></details>
+</section>
+
+<section id="s7">
+<h3>7. Round 3 — Mock Call &amp; Email Test</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Some interviewers play a customer on a "call", or give you 15–20 minutes to write a reply email. They check your structure, tone, and clarity, not product depth. Practise these once aloud and once in writing.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>53. Role-play: "Hi, our Analytics reports have shown no data since 9 AM. This is urgent."</summary>
+<div class="answer">
+<p><b>Sample call:</b></p>
+<pre><code>YOU:  Thank you for calling Adobe Support, this is Laeba. I understand
+      this is urgent. May I have your name, company and case number?
+CUST: Rahul, from ShopKart. No case yet.
+YOU:  Thanks, Rahul. I'll create one now. So since 9 AM today, Analytics
+      shows no data. Is that for the whole website or some pages?
+CUST: The whole site.
+YOU:  Understood. That's high priority. Was anything changed recently,
+      like a website release or a Tags publish?
+CUST: There was a release last night.
+YOU:  That's helpful. Could you share your website URL? I'll check
+      what the site is sending right now while we're on the call.
+      ... I can see the page loads, but the Adobe Tags script isn't
+      on it anymore, so no data is being sent.
+CUST: So data is lost?
+YOU:  Data from this morning can't be recovered, I'm sorry about that.
+      The good news is we know the cause. Your developers need to add
+      the Tags embed code back into the page head. I'll email you the
+      exact code and the steps right after this call.
+      Once it's live, I'll verify the data with you.
+      Is there anything else affected?
+CUST: No, that's it.
+YOU:  I'll send the email within 15 minutes and check back with you
+      at 1 PM your time. Thank you, Rahul.
+[Then: log everything in the case immediately.]</code></pre>
+<p><b>What makes this strong:</b> greet → empathise → identify → restate → ask about changes → investigate live → explain cause simply → honest about lost data → clear next steps and time → log it.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>54. Role-play: an angry customer shouting that your product ruined their campaign report.</summary>
+<div class="answer">
+<p><b>How to answer:</b> LEAP — Listen, Empathise, Apologise for the experience, Problem-solve.</p>
+<p><b>Say this:</b> Let them finish without interrupting. Then: "I completely understand. Having wrong numbers during a campaign is stressful, and I'm sorry you're dealing with this. Let me help fix it right now. Can you tell me which report and which dates look wrong?" Then move to facts and next steps, and give a specific next update time.</p>
+<p><b>Avoid:</b> "Calm down", "That's not our fault", or matching their tone.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>55. Written test: reply to "Our eVar3 is empty in reports since last week. Please fix ASAP."</summary>
+<div class="answer">
+<pre><code>Subject: Case 45678 – eVar3 not populating – Findings and next steps
+
+Hi Meera,
+
+Thank you for reaching out, and I'm sorry for the trouble with your
+reports.
+
+I reviewed your product pages with the Adobe Experience Platform
+Debugger. eVar3 is set before the link-tracking call, but it is not
+listed in linkTrackVars, so it is not included when the call is sent.
+This started after the rule "Product Click" was updated on 28 October.
+
+To fix it:
+1. Open the "Product Click" rule in your Tags property.
+2. In the Analytics "Set Variables" action, make sure eVar3 is included
+   for this link call.
+3. Publish to Staging, test a product click, and confirm eVar3 appears
+   in the call.
+4. Publish to Production.
+
+Data from 28 October until the fix cannot be filled in retroactively,
+but new data will report correctly once the change is live.
+
+I'll follow up on Thursday at 10:00 AM your time. If you'd like, I can
+also join a short call to verify the change together.
+
+Best regards,
+Laeba Firdous
+Adobe Customer Support</code></pre>
+<p><b>Checklist they mark:</b> case number in subject · thanks and empathy · plain explanation of cause · numbered steps · honest about data limits · next update time · offer of help · professional sign-off · no spelling mistakes.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>56. Written test: the customer asks for something support can't provide.</summary>
+<div class="answer">
+<p><b>How to answer:</b> Thank → acknowledge the need → say clearly what's not possible → give the alternative → next step.</p>
+<p><b>Sample core paragraph:</b> "I understand you'd like Adobe to restore the data from 1–3 November. Unfortunately, data that was never sent to Adobe can't be recovered, as it was not collected during that period. What we can do is make sure tracking is fully restored and add a note in Workspace marking those dates, so your reports clearly explain the gap. I've also included steps to set up an alert, so you're notified immediately if data drops again."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>57. How do you explain a technical issue to a non-technical marketer?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd drop the jargon and use the effect they care about. Instead of 'the second rule sets s.products to empty before s.t()', I'd say 'the tracking code on the thank-you page runs twice, and the second time it erases the order details, so revenue is missing.' Then I'd tell them exactly what to ask their developer to change. At RDX, I explained image optimisation to clients the same way, focusing on the result rather than the technique."</p></div></details>
+</section>
+
+<!-- ================= ROUND 4 ================= -->
+<div class="part">Part 5 — Round 4: Managerial</div>
+
+<section id="s8">
+<h3>8. Round 4 — Managerial</h3>
+<p>The manager checks ownership, attitude, consistency on night shifts, and whether you'll grow. Use <b>STAR</b> and keep each story under 2 minutes. <b>Replace sample stories with your real ones</b>, keeping the structure.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>58. Tell me about a difficult technical problem you solved.</summary>
+<div class="answer">
+<p><b>Say this (STAR):</b> "At Xellerate, users said the platform felt slow (S). I was asked to find out why (T). I measured which API calls were slowest and found queries running once per item in a loop, the N+1 problem, plus filters on unindexed columns. I combined the queries into single joined queries and added composite indexes (A). Average API response time dropped by 35% (R). It taught me to measure first rather than guess, which is exactly how I'd approach a customer's issue."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>59. Tell me about a time you owned something beyond your role.</summary>
+<div class="answer">
+<p><b>Say this:</b> "At RDX, handovers to clients kept generating the same questions. It wasn't assigned to me, but I started writing a deployment runbook and technical documentation for every project I delivered. Repeat handover questions dropped noticeably, and the team started using the same format. In this role, I'd do the same with knowledge base articles for new issues."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>60. How will you stay consistent and motivated on night shifts?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A fixed routine: consistent sleep hours, meals planned around the shift, and staying active. Fixed nights without rotation actually help, because the body adjusts. For motivation, the work itself helps: every case is a real problem for a real company, and solving it is satisfying. I'd also keep a learning goal each week, like one Experience League course."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>61. Tell me about a time you learned something new quickly.</summary>
+<div class="answer">
+<p><b>Say this:</b> "At Smile Returns, I joined a Next.js and Supabase codebase I hadn't used before. I read the documentation, studied existing features, and shipped my first feature within the first sprint. Since then I've done the same with Google Tag Manager and GA4. I learn fastest by doing a small real task first, which is how I'd learn Adobe's products: hands-on, alongside real cases."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>62. Tell me about feedback you received and what you did with it.</summary>
+<div class="answer">
+<p><b>Say this:</b> "A senior colleague told me my status updates were too technical for clients. I started writing a one-line plain summary at the top of every update, then the technical detail below for those who wanted it. Clients replied with fewer follow-up questions. That habit fits directly into writing support emails."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>63. Describe a disagreement with a teammate.</summary>
+<div class="answer">
+<p><b>How to answer:</b> Show respect, focus on facts, and a good outcome. Never make the other person the villain.</p>
+<p><b>Say this:</b> "During an internship, a teammate and I disagreed on whether to optimise a query or add caching. Instead of arguing, we measured both on real data. The query fix solved most of the problem with less complexity, so we went with it and kept caching as a later option. I learned that agreeing on how to measure ends most disagreements."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>64. Support work can be repetitive. How will you handle that?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I see repetition as a signal. If the same issue keeps coming, I'd write a knowledge base article or a checklist so it's solved faster, and flag it to the team as a possible product improvement. Each customer is also different, so even similar cases have new details to learn from."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Common</span>65. What would you do in your first 30, 60 and 90 days?</summary>
+<div class="answer">
+<p><b>Say this:</b> "First 30 days: complete the training, learn the case tools and processes, shadow senior consultants, and start on simpler cases. By 60 days: handle standard Analytics and Tags cases independently within SLA, and build my debugging speed. By 90 days: take on more complex cases, contribute a knowledge base article or two, and work towards an Adobe Analytics certification."</p></div></details>
+</section>
+
+<!-- ================= FINISH STRONG ================= -->
+<div class="part">Part 6 — Finish Strong</div>
+
+<section id="s9">
+<h3>9. Tricky &amp; Curveball Questions</h3>
+
+<details class="qa"><summary><span class="lvl a">Tricky</span>66. You have no Adobe product experience. Why should we choose you?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Because the hard part of this role isn't memorising product menus, it's debugging web implementations and communicating clearly, and that's what I've been doing. I understand JavaScript, network calls, APIs and SQL from building production systems for clients like SBI and ICICI. I've done tag management in GTM, which uses the same model as Adobe Tags. And I've already started on Adobe: I've studied the core concepts and used the Debugger on live sites. You'd be training product knowledge on top of a strong technical base."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Tricky</span>67. You're a developer. Won't you get bored and leave for a development job?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I've thought about that. I'm choosing this deliberately: the part of development I enjoy most is debugging and working with clients, and this role is mostly that. My development skills don't go unused here; I'll use them every day reading customer code and network calls. My long-term goal is consulting and solutions work on Adobe Experience Cloud, and this role is the best foundation for it."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Tricky</span>68. Rate yourself out of 10 in JavaScript and SQL.</summary>
+<div class="answer">
+<p><b>How to answer:</b> Give a modest, defensible number with evidence. Never say 10.</p>
+<p><b>Say this:</b> "JavaScript about 7: I've built production React and Node.js applications and debug browser issues comfortably, but there's always more to learn in the language's details. SQL about 7: I write joins, aggregations and window functions, and I've optimised queries with indexes for a 35% improvement."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Tricky</span>69. Explain Adobe Analytics to a 10-year-old.</summary>
+<div class="answer">
+<p><b>Say this:</b> "Imagine a shop with a helper who quietly counts how many people come in, which shelves they look at, and what they buy. At the end of the day, the shop owner gets a report and can decide where to put the best toys. Adobe Analytics is that helper for websites."</p>
+<p><b>Why they ask:</b> To test whether you can simplify — a core support skill.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Tricky</span>70. A customer asks how another company, also an Adobe client, set up their tracking. What do you say?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd politely explain that I can't share any details about other customers' implementations, because customer information is confidential. Then I'd offer to help with their own goal, by sharing best practices, documentation, and examples that fit their setup."</p>
+<p><b>Why they ask:</b> Data confidentiality and trust. Adobe operates with a strong privacy mindset.</p></div></details>
+</section>
+
+<section id="s10">
+<h3>10. Your Questions &amp; Closing</h3>
+<p>When they ask "Do you have any questions for us?", always ask 2–3. Pick from these:</p>
+<ul>
+<li>"Which products does this team handle most: Analytics, Target, or the newer Experience Platform products?"</li>
+<li>"What does training look like in the first few months, and when do new consultants start handling cases independently?"</li>
+<li>"What does success look like in this role after six months?"</li>
+<li>"How are cases handed over between the night and day shifts?"</li>
+<li>"Does the team support Adobe certifications?"</li>
+<li>"What do the best people on this team do differently?"</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Don't ask in the first rounds</span><p>Salary, leave, or "how soon can I switch teams". Save salary for the HR round, and only if they bring it up or at the offer stage.</p></div>
+
+<h4>Closing line (say this at the end of every round)</h4>
+<p><i>"Thank you for your time. I really enjoyed learning more about the role. I'm genuinely excited about it, especially the chance to work on Adobe Experience Cloud with global customers, and I'm fully comfortable with the night shift. I look forward to the next steps."</i></p>
+
+<h4>After the interview</h4>
+<ul>
+<li>Send a short thank-you email to the recruiter the same day: thanks, one line on what excited you, and that you look forward to hearing back.</li>
+<li>Write down every question you were asked, especially the ones you struggled with, and add them to your notes for the next round.</li>
+</ul>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

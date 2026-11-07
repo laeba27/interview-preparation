@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript — Fun Notes</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+  .def{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+    background:var(--panel);padding:9px 14px;margin:12px 0;font-size:15px;}
+  .def b:first-child{color:var(--accent);}
+  .emoji{font-size:1.15em;}
+</style>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>Basics</h2>
+  <nav>
+    <a href="#s1">1 · JS Hai Kya?</a>
+    <a href="#s2">2 · Variables: var, let, const</a>
+    <a href="#s3">3 · Data Types &amp; typeof</a>
+    <a href="#s4">4 · == vs ===, Truthy/Falsy</a>
+    <a href="#s5">5 · null vs undefined</a>
+    <a href="#s6">6 · Hoisting</a>
+  </nav>
+
+  <h2>Functions</h2>
+  <nav>
+    <a href="#s7">7 · Functions &amp; Arrow</a>
+    <a href="#s8">8 · Scope &amp; Closure</a>
+    <a href="#s9">9 · this</a>
+  </nav>
+
+  <h2>Arrays &amp; Objects</h2>
+  <nav>
+    <a href="#s10">10 · Array Methods</a>
+    <a href="#s11">11 · Objects, Spread &amp; Rest</a>
+    <a href="#s12">12 · Value vs Reference</a>
+  </nav>
+
+  <h2>Browser</h2>
+  <nav>
+    <a href="#s13">13 · DOM</a>
+    <a href="#s14">14 · Events &amp; Bubbling</a>
+  </nav>
+
+  <h2>Async</h2>
+  <nav>
+    <a href="#s15">15 · Callback, Promise, async/await</a>
+    <a href="#s16">16 · Event Loop</a>
+    <a href="#s17">17 · fetch &amp; JSON</a>
+  </nav>
+
+  <h2>Interview Special</h2>
+  <nav>
+    <a href="#s18">18 · Guess the Output</a>
+    <a href="#s19">19 · Classic Codes</a>
+    <a href="#s20">20 · Yaad Rakhne Wali Chaat</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="javascript.html">JavaScript</a></li><li><span aria-current="page">Fun Notes</span></li></ol></nav>
+<header class="top">
+  <h1>JavaScript — Fun Notes 🍭</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">JavaScript, ek chhote bachche ki tarah samjho. Har topic mein: <b>definition</b> (interview mein yahi bolna hai), ek <b>bachche wali kahani</b> (yaad rakhne ke liye), <b>chhota code</b>, aur <b>interviewer ka favourite</b> sawaal. End mein "Guess the Output" game aur classic codes hain jo interviewers sabse zyada poochte hain.</p>
+
+<div class="lc-box key"><span class="lc-label">Kaise padhna hai</span><p>Definition ko <b>English mein</b> zor se bolo (interview English mein hoga). Kahani sirf yaad rakhne ke liye hai. Har code ko browser Console mein khud type karo: <b>F12 → Console</b>.</p></div>
+
+<!-- ================= BASICS ================= -->
+<div class="part">Part 1 — Basics</div>
+
+<section id="s1">
+<h3>1. JS Hai Kya? 🤔</h3>
+<div class="def"><b>Definition:</b> JavaScript is a programming language that makes web pages interactive. It runs in the browser (and on servers with Node.js), and it can change the page, react to clicks, and talk to servers without reloading.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Website ek <b>gudiya</b> hai. <b>HTML</b> uski haddi (skeleton) hai, <b>CSS</b> uske kapde aur makeup, aur <b>JavaScript</b> uska dimaag. Dimaag ke bina gudiya sundar hai, par button dabao toh kuch nahi hota. 🧸</p></div>
+<pre><code>console.log("Hello duniya!");      // Console mein likhta hai
+alert("Main JavaScript hoon 👋");   // popup dikhata hai</code></pre>
+<p><b>Single-threaded:</b> JS ek time pe <b>ek hi kaam</b> karta hai, jaise ek hi chef wali kitchen. (Iska jaadu <a href="#s16">Event Loop</a> mein dekhenge.)</p>
+</section>
+
+<section id="s2">
+<h3>2. Variables: var, let, const 📦</h3>
+<div class="def"><b>Definition:</b> A variable is a named container that stores a value. <code>var</code> is function-scoped and hoisted. <code>let</code> and <code>const</code> are block-scoped. <code>const</code> can't be reassigned, but an object inside it can still change.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Variable ek <b>dabba</b> hai jis par naam likha hai.</p>
+<p>🎒 <b>var</b> = purana phata hua jhola. Cheez daalo toh <b>bahar leak</b> ho jaati hai (block ke bahar bhi dikh jaata hai).</p>
+<p>🍱 <b>let</b> = lunchbox. Jis kamre <code>{ }</code> mein rakha, wahin rahega. Andar ka khana badal sakte ho.</p>
+<p>🔒 <b>const</b> = dabbe par <b>Fevicol se chipka naam</b>. Naam kisi aur dabbe pe nahi laga sakte, par dabbe ke andar ke khilone badal sakte ho.</p></div>
+<pre><code>if (true) {
+  var a = 1;
+  let b = 2;
+}
+console.log(a);   // 1          (var leak ho gaya 🙈)
+console.log(b);   // ReferenceError: b is not defined
+
+const toys = ["car"];
+toys.push("doll");   // ✅ chalega, andar ki cheez badli
+console.log(toys);   // ["car", "doll"]
+toys = [];           // ❌ TypeError: Assignment to constant variable.</code></pre>
+
+<div class="lc-box trap"><span class="lc-label">Interviewer ka favourite ⭐</span><p>"Ye loop kya print karega?"</p></div>
+<pre><code>for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 100);
+}
+// 3 3 3   😱  (sab ek hi jhola share kar rahe hain)
+
+for (let i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 100);
+}
+// 0 1 2   😊  (har round ka apna lunchbox)</code></pre>
+<p><b>Kyun?</b> <code>var</code> ka ek hi <code>i</code> hai. Timer bajne tak loop khatam ho chuka hota hai aur <code>i</code> 3 ban chuka hai. <code>let</code> har round mein naya <code>i</code> banata hai.</p>
+<p class="note"><b>Rule:</b> Default <code>const</code>, value badalni ho toh <code>let</code>, <code>var</code> kabhi nahi.</p>
+</section>
+
+<section id="s3">
+<h3>3. Data Types &amp; typeof 🧩</h3>
+<div class="def"><b>Definition:</b> JavaScript has 7 primitive types — string, number, boolean, undefined, null, bigint, symbol — and one non-primitive type, object (arrays and functions are objects too). JS is dynamically typed: a variable can hold any type.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Primitive = <b>ek akeli toffee</b> 🍬 (ek hi value). Object = <b>toffee ka poora dabba</b> 🎁 (bahut saari cheezein, naam ke saath).</p></div>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Example</th><th><code>typeof</code> deta hai</th></tr>
+<tr><td>string</td><td><code>"Laddoo"</code></td><td>"string"</td></tr>
+<tr><td>number</td><td><code>42</code>, <code>3.14</code>, <code>NaN</code></td><td>"number"</td></tr>
+<tr><td>boolean</td><td><code>true</code> / <code>false</code></td><td>"boolean"</td></tr>
+<tr><td>undefined</td><td><code>let x;</code></td><td>"undefined"</td></tr>
+<tr><td>null</td><td><code>null</code></td><td><b>"object"</b> 🐛 (JS ki purani galti)</td></tr>
+<tr><td>bigint</td><td><code>10n</code></td><td>"bigint"</td></tr>
+<tr><td>symbol</td><td><code>Symbol("id")</code></td><td>"symbol"</td></tr>
+<tr><td>object</td><td><code>{}</code>, <code>[]</code></td><td>"object"</td></tr>
+<tr><td>function</td><td><code>function(){}</code></td><td>"function"</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Interviewer ka favourite ⭐</span><p><code>typeof null</code> → "object" (bug jo kabhi fix nahi hua). <code>typeof NaN</code> → "number" (NaN = "Not a Number", phir bhi number 😂). Array check karna ho toh <code>Array.isArray([])</code> → true.</p></div>
+</section>
+
+<section id="s4">
+<h3>4. == vs ===, Truthy/Falsy ⚖️</h3>
+<div class="def"><b>Definition:</b> <code>==</code> (loose equality) converts both values to the same type before comparing. <code>===</code> (strict equality) compares value <b>and</b> type, with no conversion. Always prefer <code>===</code>.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>😎 <b>==</b> = chalu dost. "Arre 5 aur "5" same hi toh hai yaar!"</p>
+<p>👩‍🏫 <b>===</b> = strict teacher. "Ek number hai, ek string hai. <b>Alag hai!</b>"</p></div>
+<pre><code>5 == "5"            // true   (chalu dost)
+5 === "5"           // false  (strict teacher)
+0 == false          // true
+null == undefined   // true
+null === undefined  // false</code></pre>
+
+<h4>Truthy &amp; Falsy 😇😈</h4>
+<div class="def"><b>Definition:</b> In a condition, every value becomes true or false. There are exactly <b>8 falsy values</b>: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Everything else is truthy.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Class mein sirf <b>8 bachche jhoothe</b> hain (falsy). Baaki sab sachche (truthy). Trick: <b>khaali array <code>[]</code> aur khaali object <code>{}</code> bhi sachche hain!</b> Khaali dabba bhi dabba hai. 📦</p></div>
+<pre><code>if ([]) console.log("Main sachcha hoon");   // ✅ print hoga
+if ("0") console.log("Main bhi!");          // ✅ "0" string hai, khaali nahi
+if (0) console.log("Main nahi aaunga");     // ❌</code></pre>
+</section>
+
+<section id="s5">
+<h3>5. null vs undefined 🫙</h3>
+<div class="def"><b>Definition:</b> <code>undefined</code> means a variable exists but no value has been assigned yet (JS sets it). <code>null</code> means "intentionally empty" (the programmer sets it).</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>🫙 <b>undefined</b> = mummy ne dabba diya, par usme abhi kisi ne kuch daala hi nahi.</p>
+<p>🚫 <b>null</b> = tumne <b>jaan-bujh ke</b> dabba khaali rakha: "isme kuch nahi hai, pakka."</p></div>
+<pre><code>let a;
+console.log(a);         // undefined
+let b = null;
+console.log(b);         // null
+
+const user = { name: "Riya" };
+console.log(user.age);  // undefined (aisa koi dabba hi nahi)</code></pre>
+<h4>Bonus: ?. aur ??</h4>
+<pre><code>const kid = { bag: null };
+console.log(kid.bag?.toys);    // undefined (crash nahi hua, ?. ne bachaya)
+console.log(kid.bag ?? "khaali bag");   // "khaali bag"
+console.log(0 || 10);   // 10  (|| har falsy ko hata deta hai)
+console.log(0 ?? 10);   // 0   (?? sirf null/undefined ko hatata hai)</code></pre>
+</section>
+
+<section id="s6">
+<h3>6. Hoisting 🎈</h3>
+<div class="def"><b>Definition:</b> Hoisting means declarations are processed before the code runs, as if moved to the top of their scope. <code>var</code> is hoisted with the value <code>undefined</code>. <code>let</code>/<code>const</code> are hoisted but stay in the "temporal dead zone" until their line. Function declarations are hoisted completely.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Class shuru hone se pehle teacher <b>attendance</b> leti hai, sabke naam pehle hi register mein aa jaate hain.</p>
+<p>🙋 <b>var</b> bachcha bolta hai "present!" par abhi bag khaali hai (<code>undefined</code>).</p>
+<p>🚪 <b>let/const</b> bachche <b>waiting room</b> (TDZ) mein baithe hain. Unki line aane se pehle bulaoge toh error.</p>
+<p>🦸 <b>function</b> poora ka poora ready hota hai, pehle bhi bula sakte ho.</p></div>
+<pre><code>console.log(x);   // undefined
+var x = 5;
+
+console.log(y);   // ReferenceError: Cannot access 'y' before initialization
+let y = 5;
+
+sayHi();          // "Hi!" ✅ works, function declaration fully hoisted
+function sayHi() { console.log("Hi!"); }
+
+sayBye();         // TypeError: sayBye is not a function
+var sayBye = function () { console.log("Bye"); };</code></pre>
+</section>
+
+<!-- ================= FUNCTIONS ================= -->
+<div class="part">Part 2 — Functions</div>
+
+<section id="s7">
+<h3>7. Functions &amp; Arrow Functions 🍳</h3>
+<div class="def"><b>Definition:</b> A function is a reusable block of code that takes inputs (parameters), does work, and can return an output. Functions are "first-class" in JS: you can store them in variables, pass them to other functions, and return them.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Function ek <b>Maggi recipe</b> hai 🍜. Ek baar likh lo, jitni baar chaho banao. <b>Parameter</b> = recipe mein likha "paani", <b>argument</b> = asli paani jo tumne daala. <b>return</b> = bani hui Maggi jo plate mein milti hai.</p></div>
+<pre><code>// 1. Function declaration
+function add(a, b) { return a + b; }
+
+// 2. Function expression
+const sub = function (a, b) { return a - b; };
+
+// 3. Arrow function (chhota aur cute)
+const mul = (a, b) =&gt; a * b;          // ek line = return apne aap
+const square = n =&gt; n * n;            // ek parameter = bracket optional
+
+// Default parameter
+const greet = (name = "dost") =&gt; `Hello ${name}!`;
+console.log(greet());          // "Hello dost!"
+
+// Callback: function ko doosre function mein bhejna
+[1, 2, 3].forEach(n =&gt; console.log(n * 10));   // 10 20 30</code></pre>
+<div class="lc-box trap"><span class="lc-label">Arrow vs normal: 3 farak</span><p>1. Arrow ka apna <code>this</code> nahi hota (baap se udhaar leta hai). 2. Arrow mein <code>arguments</code> object nahi hota. 3. Arrow ko <code>new</code> ke saath constructor nahi bana sakte.</p></div>
+</section>
+
+<section id="s8">
+<h3>8. Scope &amp; Closure 🎒</h3>
+<div class="def"><b>Definition:</b> Scope decides where a variable can be accessed: global, function, or block. A <b>closure</b> is when an inner function remembers the variables of its outer function, even after the outer function has finished running.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>🏠 <b>Scope</b> = ghar ke kamre. Bedroom ka khilona sirf bedroom mein milega. Par bedroom se <b>drawing room</b> (bahar wala scope) ki cheez dikh jaati hai. Andar wala bahar dekh sakta hai, bahar wala andar nahi.</p>
+<p>🎒 <b>Closure</b> = bachcha school jaata hai toh ghar ki cheezein <b>bag mein</b> le jaata hai. Ghar (outer function) band ho gaya, par bag mein cheezein abhi bhi hain.</p></div>
+<pre><code>function makeCounter() {
+  let count = 0;                 // ghar ki cheez
+  return function () {           // bachcha bag lekar nikla
+    count++;
+    return count;
+  };
+}
+const counter = makeCounter();
+console.log(counter());   // 1
+console.log(counter());   // 2
+console.log(counter());   // 3   (count bag mein safe hai 🎒)
+// console.log(count);    // ❌ ReferenceError: bahar se andar nahi dikhta</code></pre>
+<div class="lc-box key"><span class="lc-label">Closure kahan kaam aata hai?</span><p>Private data (bank balance bahar se koi na badle), counters, <code>setTimeout</code> ke andar value yaad rakhna, aur <b>debounce</b> (<a href="#s19">classic codes</a> mein hai).</p></div>
+</section>
+
+<section id="s9">
+<h3>9. this 👉</h3>
+<div class="def"><b>Definition:</b> <code>this</code> refers to the object that is calling the function. Its value depends on <b>how</b> the function is called, not where it's written. Arrow functions don't have their own <code>this</code>; they use the <code>this</code> of the surrounding code.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>"<b>Main</b> kaun hoon?" Ye depend karta hai <b>kaun bula raha hai</b>. Mummy bulaaye toh tum "beta", teacher bulaaye toh "student". Arrow function ka apna naam nahi, wo <b>apne bade bhai ka naam</b> use karta hai.</p></div>
+<pre><code>const kid = {
+  name: "Aarav",
+  normal() { return this.name; },
+  arrow: () =&gt; this.name,
+  later() {
+    setTimeout(() =&gt; console.log(this.name), 0);   // arrow: bade bhai (later) ka this
+  }
+};
+console.log(kid.normal());   // "Aarav"  (kid ne bulaya)
+console.log(kid.arrow());    // undefined (arrow ka apna this nahi, bahar wala liya)
+kid.later();                 // "Aarav"</code></pre>
+<p class="note"><code>call</code>, <code>apply</code>, <code>bind</code> se <code>this</code> zabardasti set kar sakte ho. <code>bind</code> ek nayi function deta hai jiska <code>this</code> fix hai.</p>
+</section>
+
+<!-- ================= ARRAYS ================= -->
+<div class="part">Part 3 — Arrays &amp; Objects</div>
+
+<section id="s10">
+<h3>10. Array Methods 🍬</h3>
+<div class="def"><b>Definition:</b> An array is an ordered list of values. <code>map</code> transforms every item into a new array, <code>filter</code> keeps items that pass a test, <code>reduce</code> combines all items into one value, <code>find</code> returns the first match, and <code>forEach</code> just loops (returns nothing).</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein: toffee factory 🏭</span>
+<p>🎀 <b>map</b> = har toffee ko <b>wrapper</b> mein lapeto. 5 andar, 5 bahar.</p>
+<p>🔴 <b>filter</b> = sirf <b>laal</b> toffees rakho. Kam nikal sakti hain.</p>
+<p>🐷 <b>reduce</b> = sab sikke <b>gullak</b> mein daalo, ek total.</p>
+<p>🔍 <b>find</b> = pehli laal toffee dhundho, mili toh ruk jao.</p>
+<p>📢 <b>forEach</b> = har toffee ko "hello" bolo. Kuch wapas nahi milta.</p></div>
+<pre><code>const nums = [1, 2, 3, 4, 5];
+
+nums.map(n =&gt; n * 2);               // [2, 4, 6, 8, 10]
+nums.filter(n =&gt; n % 2 === 0);      // [2, 4]
+nums.reduce((sum, n) =&gt; sum + n, 0);// 15
+nums.find(n =&gt; n &gt; 3);              // 4
+nums.includes(3);                   // true
+nums.some(n =&gt; n &gt; 4);              // true  (koi ek bhi?)
+nums.every(n =&gt; n &gt; 0);             // true  (sab ke sab?)
+nums.indexOf(4);                    // 3
+nums.slice(1, 3);                   // [2, 3]  (original safe)
+[...nums].reverse();                // [5, 4, 3, 2, 1]
+
+// Chaining: even numbers ko double karke jodo
+nums.filter(n =&gt; n % 2 === 0).map(n =&gt; n * 2).reduce((a, b) =&gt; a + b, 0);  // 12</code></pre>
+<div class="lc-box trap"><span class="lc-label">Interviewer ka favourite ⭐</span><p><b>map vs forEach?</b> map naya array return karta hai, forEach <code>undefined</code>. <b>slice vs splice?</b> slice copy deta hai (original safe), splice original ko kaat deta hai ✂️. <b>sort ka jhol:</b> <code>[10, 1, 5].sort()</code> → <code>[1, 10, 5]</code> (string ki tarah sort!). Number sort: <code>.sort((a, b) =&gt; a - b)</code>.</p></div>
+</section>
+
+<section id="s11">
+<h3>11. Objects, Destructuring, Spread &amp; Rest 🧸</h3>
+<div class="def"><b>Definition:</b> An object stores data as key–value pairs. <b>Destructuring</b> pulls values out into variables. The <b>spread</b> operator <code>...</code> expands an array or object into its items. The <b>rest</b> operator <code>...</code> collects the remaining items into one.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>Object = <b>school ID card</b>: naam, class, roll number. 🪪</p>
+<p>📤 <b>Destructuring</b> = bag se seedha wahi cheezein nikaalo jo chahiye.</p>
+<p>🎉 <b>Spread</b> = khilone ka dabba <b>ulta karke farsh pe bichha do</b>.</p>
+<p>🧺 <b>Rest</b> = "baaki sab" ek <b>jhole</b> mein daal do.</p></div>
+<pre><code>const student = { name: "Riya", age: 10, city: "Delhi" };
+
+// Destructuring
+const { name, age } = student;
+console.log(name, age);            // "Riya" 10
+
+const [first, second] = ["🍎", "🍌", "🍇"];
+console.log(first);                // "🍎"
+
+// Spread: copy + merge
+const moreInfo = { ...student, school: "DPS" };
+const all = [...[1, 2], ...[3, 4]];   // [1, 2, 3, 4]
+
+// Rest: baaki sab
+const { city, ...others } = student;
+console.log(others);               // { name: "Riya", age: 10 }
+
+const sumAll = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0);
+console.log(sumAll(1, 2, 3, 4));   // 10
+
+// Loop over an object
+for (const key in student) console.log(key, student[key]);
+Object.keys(student);     // ["name", "age", "city"]
+Object.values(student);   // ["Riya", 10, "Delhi"]
+Object.entries(student);  // [["name","Riya"], ["age",10], ["city","Delhi"]]</code></pre>
+<p class="note"><b>Trick:</b> function ke bracket mein <code>...</code> = <b>rest</b> (ikattha karo). Call karte waqt ya array/object ke andar <code>...</code> = <b>spread</b> (bikher do).</p>
+</section>
+
+<section id="s12">
+<h3>12. Value vs Reference (Shallow vs Deep Copy) 📺</h3>
+<div class="def"><b>Definition:</b> Primitives are copied <b>by value</b> (you get a separate copy). Objects and arrays are copied <b>by reference</b> (both variables point to the same object). A <b>shallow copy</b> copies only the top level; a <b>deep copy</b> copies every nested level.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>🍬 <b>Value</b> = tumne dost ko apni jaisi <b>nayi toffee</b> di. Usne kha li, tumhari safe.</p>
+<p>📺 <b>Reference</b> = do bhai-behen <b>ek hi TV ka remote</b> share karte hain. Ek ne channel badla, dono ke liye badal gaya!</p></div>
+<pre><code>let a = 5;
+let b = a;
+b = 10;
+console.log(a);   // 5  (alag toffee)
+
+const kid1 = { toy: "car" };
+const kid2 = kid1;          // same remote 📺
+kid2.toy = "doll";
+console.log(kid1.toy);      // "doll" 😱
+
+// Shallow copy: upar ka level alag, andar wala abhi bhi shared
+const orig = { name: "A", marks: { maths: 90 } };
+const shallow = { ...orig };
+shallow.marks.maths = 50;
+console.log(orig.marks.maths);   // 50 😱
+
+// Deep copy: sab kuch alag
+const deep = structuredClone(orig);
+deep.marks.maths = 100;
+console.log(orig.marks.maths);   // 50 ✅ (unchanged)
+
+console.log({} === {});          // false (do alag dabbe, chahe dikhne mein same)</code></pre>
+</section>
+
+<!-- ================= BROWSER ================= -->
+<div class="part">Part 4 — Browser</div>
+
+<section id="s13">
+<h3>13. DOM 🌳</h3>
+<div class="def"><b>Definition:</b> The DOM (Document Object Model) is a tree-like representation of the HTML page that the browser builds. JavaScript uses the DOM to find, read, change, add, and remove elements.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>DOM = page ka <b>family tree</b> 🌳. <code>html</code> dada-ji hain, <code>head</code> aur <code>body</code> unke bachche, aur <code>div</code>, <code>p</code>, <code>button</code> pote-potiyan. JS is family mein kisi ko bhi dhundh ke uske kapde badal sakta hai.</p></div>
+<pre><code>// Dhundhna 🔍
+document.getElementById("title");
+document.querySelector(".btn");         // pehla match
+document.querySelectorAll("li");        // sab matches (NodeList)
+
+// Badalna ✏️
+const h1 = document.querySelector("h1");
+h1.textContent = "Naya title";          // sirf text (safe ✅)
+h1.innerHTML = "&lt;b&gt;Bold&lt;/b&gt; title";   // HTML banta hai (user input ke saath ⚠️ XSS)
+h1.style.color = "hotpink";
+h1.classList.add("big");                // add / remove / toggle
+h1.setAttribute("data-id", "7");
+
+// Naya banana 👶
+const li = document.createElement("li");
+li.textContent = "Naya item";
+document.querySelector("ul").appendChild(li);
+
+// Hatana 🗑️
+li.remove();</code></pre>
+<div class="lc-box trap"><span class="lc-label">Interviewer ka favourite ⭐</span><p><b>textContent vs innerHTML?</b> textContent sirf text daalta hai (safe). innerHTML HTML ki tarah padhta hai, toh user ka input daaloge toh koi <code>&lt;script&gt;</code> ghusa sakta hai (XSS attack 🦹).</p></div>
+</section>
+
+<section id="s14">
+<h3>14. Events &amp; Bubbling 🫧</h3>
+<div class="def"><b>Definition:</b> An event is something that happens on the page, like a click, keypress, or form submit. <code>addEventListener</code> runs a function when it happens. <b>Bubbling</b> means the event travels up from the clicked element to its parents. <b>Event delegation</b> uses bubbling to handle events for many children with one listener on the parent.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>🫧 <b>Bubbling</b> = paani mein bulbula neeche se <b>upar</b> jaata hai. Tumne button dabaya, toh click button → div → body → document tak upar jaata hai.</p>
+<p>🧑‍🏫 <b>Delegation</b> = har bachche ke paas alag teacher nahi, ek <b>class monitor</b> sabki shikayat sunta hai. Naye bachche aaye toh bhi monitor sun lega!</p>
+<p>✋ <b>preventDefault</b> = "jo normally hota hai wo mat karo" (form submit pe page reload mat karo).</p>
+<p>🛑 <b>stopPropagation</b> = "bulbula yahin rok do, upar mat jaane do".</p></div>
+<pre><code>// Simple click
+document.querySelector("#btn").addEventListener("click", function (e) {
+  console.log("Button dabaya! 🎉", e.target);
+});
+
+// Delegation: ek listener, sab li ke liye (naye wale bhi)
+document.querySelector("#list").addEventListener("click", (e) =&gt; {
+  if (e.target.tagName === "LI") {
+    console.log("Clicked:", e.target.textContent);
+  }
+});
+
+// Form reload rokna
+document.querySelector("form").addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  console.log("Page reload nahi hua 😎");
+});</code></pre>
+<p class="note"><b>DOMContentLoaded</b> = HTML ka family tree ban gaya (images ka wait nahi). <b>load</b> = sab kuch aa gaya, images bhi.</p>
+</section>
+
+<!-- ================= ASYNC ================= -->
+<div class="part">Part 5 — Async</div>
+
+<section id="s15">
+<h3>15. Callback, Promise, async/await 🍕</h3>
+<div class="def"><b>Definition:</b> Asynchronous code lets slow tasks (network calls, timers) run without blocking the page. A <b>callback</b> is a function passed in to run later. A <b>Promise</b> is an object representing a future value; it is <b>pending</b>, then <b>fulfilled</b> or <b>rejected</b>. <b>async/await</b> is cleaner syntax for working with promises.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein: pizza order 🍕</span>
+<p>📞 <b>Callback</b> = "Pizza aa jaaye toh mujhe <b>bula lena</b>." Par agar pizza ke baad coke, phir ice-cream, phir... callback ke andar callback = <b>callback hell</b> 🔥 (seedhi tedhi ho jaati hai).</p>
+<p>🎟️ <b>Promise</b> = pizza shop ne <b>token</b> diya. Token ki 3 halat: ⏳ pending (ban raha hai), ✅ fulfilled (pizza mil gaya), ❌ rejected (cheese khatam ho gaya).</p>
+<p>📺 <b>async/await</b> = token lekar aaram se TV dekho, <code>await</code> pe ruk ke pizza lo. Code seedha-saadha dikhta hai.</p></div>
+<pre><code>// Promise banana
+const orderPizza = new Promise((resolve, reject) =&gt; {
+  const cheese = true;
+  setTimeout(() =&gt; {
+    cheese ? resolve("🍕 Pizza ready!") : reject("❌ Cheese khatam");
+  }, 1000);
+});
+
+// .then / .catch
+orderPizza
+  .then(msg =&gt; console.log(msg))
+  .catch(err =&gt; console.log(err))
+  .finally(() =&gt; console.log("Order khatam"));
+
+// async / await (same kaam, saaf code)
+async function eat() {
+  try {
+    const msg = await orderPizza;
+    console.log(msg);
+  } catch (err) {
+    console.log(err);
+  }
+}
+eat();</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Kya karta hai (bachche ki bhasha)</th></tr>
+<tr><td><code>Promise.all</code></td><td>Sab dosto ka wait karo. Ek bhi fail toh poora fail.</td></tr>
+<tr><td><code>Promise.allSettled</code></td><td>Sabka wait karo, fail ho ya pass, sabki report do.</td></tr>
+<tr><td><code>Promise.race</code></td><td>Jo pehle aaya (pass ya fail), wahi jeeta 🏁</td></tr>
+<tr><td><code>Promise.any</code></td><td>Pehla jo <b>pass</b> hua, wahi chahiye</td></tr>
+</table></div>
+</section>
+
+<section id="s16">
+<h3>16. Event Loop 🔁</h3>
+<div class="def"><b>Definition:</b> JavaScript runs on a single thread with a call stack. Slow work (timers, network) is handled by the browser. When it finishes, its callback waits in a queue. The <b>event loop</b> moves callbacks to the stack when the stack is empty. <b>Microtasks</b> (promise callbacks) run before <b>macrotasks</b> (setTimeout).</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein: ek chef wali kitchen 👨‍🍳</span>
+<p>Kitchen mein <b>ek hi chef</b> hai (single thread). Jo order abhi haath mein hai, pehle wo poora karega (call stack).</p>
+<p>Cake oven mein daala (setTimeout) toh chef wait nahi karta, aage kaam karta hai. Oven ki ghanti baji toh cake <b>line</b> mein lag gaya.</p>
+<p>Do lines hain: 🌟 <b>VIP line</b> (Promise / microtask) aur 🧍 <b>normal line</b> (setTimeout / macrotask). Chef haath khaali hone par <b>pehle poori VIP line</b> niptata hai, phir normal line.</p></div>
+<pre><code>console.log("1 🍞");
+setTimeout(() =&gt; console.log("2 🎂 (normal line)"), 0);
+Promise.resolve().then(() =&gt; console.log("3 🌟 (VIP line)"));
+console.log("4 🥛");
+
+// Output: 1 🍞, 4 🥛, 3 🌟 (VIP line), 2 🎂 (normal line)</code></pre>
+<div class="lc-box key"><span class="lc-label">Yaad rakhne ka mantra</span><p><b>Pehle seedha code → phir saare Promise → phir setTimeout.</b> setTimeout(0) ka matlab "0 second baad" nahi, "jaldi se jaldi, sab khatam hone ke baad" hai.</p></div>
+</section>
+
+<section id="s17">
+<h3>17. fetch &amp; JSON 📮</h3>
+<div class="def"><b>Definition:</b> <code>fetch()</code> makes an HTTP request and returns a Promise. <b>JSON</b> (JavaScript Object Notation) is a text format for sending data. <code>JSON.stringify()</code> turns an object into a JSON string; <code>JSON.parse()</code> turns a JSON string back into an object.</div>
+<div class="plain"><span class="plain-label">Bachche ki bhasha mein</span>
+<p>📮 <b>fetch</b> = server ko <b>chitthi</b> bhejna aur jawab ka wait karna.</p>
+<p>📦 <b>JSON</b> = chitthi bhejne ke liye khilone ko <b>packet mein pack</b> karna. <code>stringify</code> = pack karo, <code>parse</code> = packet kholo.</p></div>
+<pre><code>// GET
+async function getUser() {
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/users/1");
+    if (!res.ok) throw new Error("HTTP " + res.status);   // ⚠️ zaroori!
+    const user = await res.json();
+    console.log(user.name);
+  } catch (err) {
+    console.log("Gadbad:", err.message);
+  }
+}
+
+// POST
+fetch("/api/orders", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ item: "pizza", qty: 2 })
+});
+
+// JSON pack / unpack
+const text = JSON.stringify({ toy: "car", qty: 1 });   // '{"toy":"car","qty":1}'
+const obj = JSON.parse(text);                          // { toy: "car", qty: 1 }</code></pre>
+<div class="lc-box trap"><span class="lc-label">Interviewer ka favourite ⭐</span><p><b>fetch 404 pe fail hota hai?</b> Nahi! fetch sirf tab reject karta hai jab internet hi na ho. 404/500 pe bhi wo "resolve" hota hai, isliye <code>res.ok</code> check karna padta hai.</p></div>
+</section>
+
+<!-- ================= INTERVIEW SPECIAL ================= -->
+<div class="part">Part 6 — Interview Special</div>
+
+<section id="s18">
+<h3>18. Guess the Output 🎮</h3>
+<p>Pehle khud socho, phir khol ke dekho. Har sahi jawab = ek laddoo 🟡.</p>
+
+<details class="qa"><summary><span class="lvl b">Easy</span><code>console.log("5" + 3, "5" - 3, "5" * "2");</code></summary>
+<div class="answer"><p><b>"53" 2 10</b>. <code>+</code> ko string dikhi toh jod diya (chipka diya). <code>-</code> aur <code>*</code> sirf numbers ke liye hain, toh JS ne "5" ko number bana diya.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span><code>console.log(0.1 + 0.2 === 0.3);</code></summary>
+<div class="answer"><p><b>false</b> 😱. <code>0.1 + 0.2</code> = <code>0.30000000000000004</code>, kyunki computer decimals ko binary mein exactly store nahi kar paata. Fix: <code>Math.abs(0.1 + 0.2 - 0.3) &lt; Number.EPSILON</code> ya <code>(0.1 + 0.2).toFixed(2)</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span><code>console.log(typeof null, typeof NaN, typeof []);</code></summary>
+<div class="answer"><p><b>"object" "number" "object"</b>. Teeno JS ke famous mazaak hain.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span><code>console.log(NaN === NaN, [] == false, null == 0);</code></summary>
+<div class="answer"><p><b>false true false</b>. NaN kisi ke barabar nahi, khud ke bhi nahi (check: <code>Number.isNaN(x)</code>). <code>[] == false</code>: dono 0 ban jaate hain → true. <code>null</code> sirf <code>undefined</code> ke barabar hai (<code>==</code> mein), 0 ke nahi.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span><code>console.log([] + [], [1, 2] + [3], true + true);</code></summary>
+<div class="answer"><p><b>"" "1,23" 2</b>. Arrays <code>+</code> mein string ban jaate hain: <code>[]</code> → "", <code>[1,2]</code> → "1,2". <code>true</code> = 1, toh 1 + 1 = 2.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span><code>console.log("b" + "a" + +"a" + "a");</code></summary>
+<div class="answer"><p><b>"baNaNa"</b> 🍌. <code>+"a"</code> = "a" ko number banane ki koshish = NaN. Toh "b" + "a" + NaN + "a" = "baNaNa".</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>Hoisting puzzle</summary>
+<div class="answer">
+<pre><code>var x = 1;
+function test() {
+  console.log(x);
+  var x = 2;
+}
+test();</code></pre>
+<p><b>undefined</b>. Function ke andar wala <code>var x</code> upar hoist ho gaya (value nahi, sirf naam), aur usne bahar wale <code>x = 1</code> ko chhupa diya.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>Event loop puzzle</summary>
+<div class="answer">
+<pre><code>console.log("A");
+setTimeout(() =&gt; console.log("B"), 0);
+Promise.resolve().then(() =&gt; console.log("C"));
+(async () =&gt; {
+  console.log("D");
+  await null;
+  console.log("E");
+})();
+console.log("F");</code></pre>
+<p><b>A D F C E B</b>. Seedha code: A, D (async function ka pehla hissa turant chalta hai), F. Phir VIP line (promises): C, E. Phir normal line: B.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>Reference puzzle</summary>
+<div class="answer">
+<pre><code>const a = [1, 2, 3];
+const b = a;
+b.push(4);
+const c = [...a];
+c.push(5);
+console.log(a, c);</code></pre>
+<p><b>[1, 2, 3, 4] [1, 2, 3, 4, 5]</b>. <code>b</code> same remote hai, toh <code>a</code> bhi badla. <code>c</code> spread se bani nayi copy hai, toh <code>a</code> safe.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span><code>console.log([1, 2, 3].map(parseInt));</code></summary>
+<div class="answer"><p><b>[1, NaN, NaN]</b> 🤯. map har item ke saath index bhi bhejta hai, toh ye chalta hai <code>parseInt("1", 0)</code> → 1, <code>parseInt("2", 1)</code> → NaN (base 1 hota hi nahi), <code>parseInt("3", 2)</code> → NaN (binary mein 3 nahi hota). Fix: <code>.map(Number)</code>.</p></div></details>
+</section>
+
+<section id="s19">
+<h3>19. Classic Codes Interviewers Love 🏆</h3>
+<p>Har code ke saath: kaise sochna hai (bachche ki bhasha), code, aur ek line mein kitna tez hai (<b>O(n)</b> = jitne items, utne steps).</p>
+
+<h4>1. Reverse a string 🔄</h4>
+<p>"hello" ko sheeshe mein dekho.</p>
+<pre><code>// Short way
+const reverse = str =&gt; str.split("").reverse().join("");
+
+// Loop way (interviewer bole "without built-ins")
+function reverseLoop(str) {
+  let result = "";
+  for (let i = str.length - 1; i &gt;= 0; i--) {
+    result += str[i];
+  }
+  return result;
+}
+console.log(reverse("hello"));      // "olleh"
+console.log(reverseLoop("hello"));  // "olleh"     O(n)</code></pre>
+
+<h4>2. Palindrome check 🪞</h4>
+<p>Aage se padho ya peeche se, same: "madam", "racecar", "nitin".</p>
+<pre><code>function isPalindrome(str) {
+  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return clean === clean.split("").reverse().join("");
+}
+console.log(isPalindrome("Madam"));        // true
+console.log(isPalindrome("A man, a plan, a canal: Panama"));  // true
+console.log(isPalindrome("hello"));        // false    O(n)</code></pre>
+
+<h4>3. Count vowels 🅰️</h4>
+<pre><code>function countVowels(str) {
+  let count = 0;
+  for (const ch of str.toLowerCase()) {
+    if ("aeiou".includes(ch)) count++;
+  }
+  return count;
+}
+console.log(countVowels("JavaScript is fun"));   // 5    O(n)</code></pre>
+
+<h4>4. Character frequency 📊</h4>
+<p>Har letter ki <b>attendance</b> lagao: kitni baar aaya.</p>
+<pre><code>function charCount(str) {
+  const count = {};
+  for (const ch of str) {
+    count[ch] = (count[ch] || 0) + 1;
+  }
+  return count;
+}
+console.log(charCount("banana"));   // { b: 1, a: 3, n: 2 }    O(n)</code></pre>
+
+<h4>5. First non-repeating character 🦄</h4>
+<pre><code>function firstUnique(str) {
+  const count = {};
+  for (const ch of str) count[ch] = (count[ch] || 0) + 1;
+  for (const ch of str) if (count[ch] === 1) return ch;
+  return null;
+}
+console.log(firstUnique("aabbcdd"));   // "c"    O(n)</code></pre>
+
+<h4>6. Remove duplicates 👯</h4>
+<p><b>Set</b> = aisa club jahan ek bachcha sirf ek baar entry le sakta hai.</p>
+<pre><code>const nums = [1, 2, 2, 3, 3, 3, 4];
+
+const unique1 = [...new Set(nums)];                               // Set way
+const unique2 = nums.filter((n, i) =&gt; nums.indexOf(n) === i);     // filter way
+console.log(unique1);   // [1, 2, 3, 4]
+console.log(unique2);   // [1, 2, 3, 4]</code></pre>
+
+<h4>7. Largest and second largest 🥇🥈</h4>
+<pre><code>function topTwo(arr) {
+  let first = -Infinity, second = -Infinity;
+  for (const n of arr) {
+    if (n &gt; first) {
+      second = first;      // purana gold ab silver
+      first = n;
+    } else if (n &gt; second &amp;&amp; n !== first) {
+      second = n;
+    }
+  }
+  return [first, second];
+}
+console.log(topTwo([10, 5, 20, 8, 20]));   // [20, 10]
+console.log(Math.max(...[10, 5, 20]));     // 20 (short way)    O(n)</code></pre>
+
+<h4>8. FizzBuzz 🐝</h4>
+<p>1 se 15 tak: 3 se divide → "Fizz", 5 se → "Buzz", dono se → "FizzBuzz".</p>
+<pre><code>for (let i = 1; i &lt;= 15; i++) {
+  if (i % 15 === 0) console.log("FizzBuzz");   // pehle dono wala check!
+  else if (i % 3 === 0) console.log("Fizz");
+  else if (i % 5 === 0) console.log("Buzz");
+  else console.log(i);
+}
+// 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</code></pre>
+
+<h4>9. Factorial (loop and recursion) 🪆</h4>
+<p>5! = 5 × 4 × 3 × 2 × 1 = 120. <b>Recursion</b> = Russian doll 🪆: function apne andar khud ko bulata hai, jab tak sabse chhoti doll (base case) na aa jaaye.</p>
+<pre><code>function factLoop(n) {
+  let result = 1;
+  for (let i = 2; i &lt;= n; i++) result *= i;
+  return result;
+}
+
+function factRec(n) {
+  if (n &lt;= 1) return 1;          // base case: sabse chhoti doll
+  return n * factRec(n - 1);
+}
+console.log(factLoop(5), factRec(5));   // 120 120</code></pre>
+
+<h4>10. Fibonacci 🐰</h4>
+<p>Har number = pichhle do ka jod: 0, 1, 1, 2, 3, 5, 8, 13...</p>
+<pre><code>function fib(n) {
+  const seq = [0, 1];
+  for (let i = 2; i &lt; n; i++) {
+    seq.push(seq[i - 1] + seq[i - 2]);
+  }
+  return seq.slice(0, n);
+}
+console.log(fib(8));   // [0, 1, 1, 2, 3, 5, 8, 13]    O(n)</code></pre>
+
+<h4>11. Find the missing number 🔍</h4>
+<p>1 se n tak ek number gayab hai. Poora jod (formula) minus asli jod = gayab number.</p>
+<pre><code>function missing(arr, n) {
+  const expected = (n * (n + 1)) / 2;
+  const actual = arr.reduce((a, b) =&gt; a + b, 0);
+  return expected - actual;
+}
+console.log(missing([1, 2, 4, 5, 6], 6));   // 3    O(n)</code></pre>
+
+<h4>12. Two Sum 💑</h4>
+<p>Array mein do number dhundho jinka jod target ho. Har number ke liye socho "mera <b>jodidaar</b> (target − main) pehle aaya tha kya?" Ek <b>diary</b> (Map) mein likhte jao.</p>
+<pre><code>function twoSum(nums, target) {
+  const seen = new Map();             // number → index
+  for (let i = 0; i &lt; nums.length; i++) {
+    const partner = target - nums[i];
+    if (seen.has(partner)) return [seen.get(partner), i];
+    seen.set(nums[i], i);
+  }
+  return [];
+}
+console.log(twoSum([2, 7, 11, 15], 9));   // [0, 1]    O(n)</code></pre>
+
+<h4>13. Anagram check 🔤</h4>
+<p>Same letters, alag order: "listen" aur "silent".</p>
+<pre><code>const isAnagram = (a, b) =&gt;
+  a.toLowerCase().split("").sort().join("") ===
+  b.toLowerCase().split("").sort().join("");
+console.log(isAnagram("listen", "silent"));   // true
+console.log(isAnagram("hello", "world"));     // false</code></pre>
+
+<h4>14. Capitalize each word 🎩</h4>
+<pre><code>const capitalize = str =&gt;
+  str.split(" ").map(w =&gt; w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+console.log(capitalize("i love javascript"));   // "I Love Javascript"</code></pre>
+
+<h4>15. Flatten a nested array 🥞</h4>
+<pre><code>const nested = [1, [2, [3, [4]]], 5];
+
+console.log(nested.flat(Infinity));   // [1, 2, 3, 4, 5]  (built-in)
+
+function flatten(arr) {               // recursion way
+  const result = [];
+  for (const item of arr) {
+    if (Array.isArray(item)) result.push(...flatten(item));
+    else result.push(item);
+  }
+  return result;
+}
+console.log(flatten(nested));         // [1, 2, 3, 4, 5]</code></pre>
+
+<h4>16. Count words 📝</h4>
+<pre><code>const countWords = str =&gt; str.trim().split(/\s+/).filter(Boolean).length;
+console.log(countWords("  JS   is  super fun "));   // 4</code></pre>
+
+<h4>17. Debounce ⏳ (closure ka asli use)</h4>
+<p>Lift ka darwaza 🛗: jab tak log aate rahenge, darwaza band nahi hoga. Sab ruk gaye, <b>phir</b> darwaza band. Search box mein har letter pe API call nahi, typing rukne ke baad ek call.</p>
+<pre><code>function debounce(fn, delay) {
+  let timer;                              // closure 🎒
+  return function (...args) {
+    clearTimeout(timer);                  // naya aadmi aaya, timer reset
+    timer = setTimeout(() =&gt; fn.apply(this, args), delay);
+  };
+}
+const search = debounce(q =&gt; console.log("Searching:", q), 300);
+search("j"); search("ja"); search("jav"); search("java");
+// 300ms baad sirf ek baar: "Searching: java"</code></pre>
+
+<h4>18. Swap two variables 🔁</h4>
+<pre><code>let x = 1, y = 2;
+[x, y] = [y, x];           // destructuring jaadu
+console.log(x, y);         // 2 1</code></pre>
+
+<div class="lc-box key"><span class="lc-label">Code likhte waqt bolo (think aloud)</span><p>1. "Let me restate the problem…" 2. "My approach is…" 3. Code likho. 4. "Let me test it with an example: input "madam", output true." 5. "Edge cases: empty string, capital letters, spaces." Ye 5 steps bolne se interviewer ko tumhara dimaag dikhta hai, chahe code mein chhoti galti ho jaaye.</p></div>
+</section>
+
+<section id="s20">
+<h3>20. Yaad Rakhne Wali Chaat 🍿</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Ek line (kahani)</th><th>Interview line</th></tr>
+<tr><td>var / let / const</td><td>Phata jhola / lunchbox / Fevicol naam</td><td>var function-scoped, let/const block-scoped, const no reassign</td></tr>
+<tr><td>== vs ===</td><td>Chalu dost / strict teacher</td><td>=== checks value and type</td></tr>
+<tr><td>Falsy</td><td>Sirf 8 jhoothe bachche</td><td>false, 0, -0, 0n, "", null, undefined, NaN</td></tr>
+<tr><td>null vs undefined</td><td>Jaan-bujh ke khaali / abhi kuch daala nahi</td><td>null intentional, undefined not assigned</td></tr>
+<tr><td>Hoisting</td><td>Attendance pehle, let waiting room mein</td><td>Declarations processed first; let/const in TDZ</td></tr>
+<tr><td>Closure</td><td>School bag mein ghar ki cheez</td><td>Inner function remembers outer variables</td></tr>
+<tr><td>this</td><td>Kaun bula raha hai?</td><td>Depends on how it's called; arrow uses parent's this</td></tr>
+<tr><td>map / filter / reduce</td><td>Wrapper / laal toffee / gullak</td><td>Transform / select / combine</td></tr>
+<tr><td>Spread / rest</td><td>Dabba bikher do / baaki jhole mein</td><td>Expand items / collect remaining</td></tr>
+<tr><td>Reference</td><td>Ek TV remote</td><td>Objects copied by reference; structuredClone for deep copy</td></tr>
+<tr><td>DOM</td><td>Page ka family tree</td><td>Tree of the page that JS can change</td></tr>
+<tr><td>Bubbling / delegation</td><td>Bulbula upar / class monitor</td><td>Events go up; one parent listener for many children</td></tr>
+<tr><td>Promise</td><td>Pizza token: pending, ready, cheese khatam</td><td>Future value: pending → fulfilled / rejected</td></tr>
+<tr><td>Event loop</td><td>Ek chef, VIP line pehle</td><td>Sync code → microtasks → macrotasks</td></tr>
+<tr><td>fetch</td><td>Chitthi; 404 pe bhi resolve</td><td>Returns a Promise; check res.ok</td></tr>
+<tr><td>JSON</td><td>Pack / kholo</td><td>stringify → text, parse → object</td></tr>
+</table></div>
+<p class="note"><b>Aur padhna hai?</b> <a href="oops-fun.html">OOPs Fun Notes 🧸 →</a> · <a href="javascript.html">Full JavaScript notes</a> · <a href="javascript-last-minute.html">Last-minute JS</a> · <a href="../interview-questions/adobe-hands-on.html">Adobe Hands-On HTML &amp; JS</a></p>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

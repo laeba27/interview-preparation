@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fat Loss Plan</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0;}
+  .stat{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px;}
+  .stat .k{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+  .stat .v{font-size:22px;font-weight:700;margin-top:2px;}
+  .stat .s{font-size:12.5px;color:var(--muted);}
+  .checks{display:grid;gap:6px;margin:10px 0 4px;}
+  .checks label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);padding:8px 12px;cursor:pointer;font-size:14.5px;}
+  .checks input{width:18px;height:18px;accent-color:var(--accent);flex:none;}
+  .checks label.done{border-color:var(--accent);}
+  .checks label.done span{text-decoration:line-through;color:var(--muted);}
+  .bar{height:8px;border-radius:99px;background:var(--code-bg);overflow:hidden;margin:6px 0 2px;}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s;}
+  .bar i.over{background:#c2563a;}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0;}
+  .week div{border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 2px;font-size:12px;background:var(--panel);}
+  .week div b{display:block;font-size:15px;}
+  .week div.today{border-color:var(--accent);}
+  table.log input{width:58px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;
+    background:var(--panel);color:var(--text);font:inherit;font-size:13.5px;}
+  table.log input:focus{outline:none;border-color:var(--accent);}
+  table.log td,table.log th{white-space:nowrap;}
+  .good{color:var(--accent);font-weight:600;}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center;}
+  table.food td small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px;}
+  table.food td.n,table.food th.n{text-align:right;white-space:nowrap;}
+  table.food tr.total td{font-weight:700;border-top:2px solid var(--line);}
+  .macro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;}
+  .macro div{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px;font-size:14px;}
+  .macro div b{display:block;font-size:16px;margin-bottom:3px;}
+  .builder select,.builder input{padding:7px 9px;border:1px solid var(--line);border-radius:7px;
+    background:var(--panel);color:var(--text);font:inherit;font-size:14px;max-width:100%;}
+  .builder select{min-width:0;flex:1 1 220px;}
+  .builder input{width:72px;}
+  .meter{margin:8px 0;}
+  .meter .row{display:flex;justify-content:space-between;font-size:13.5px;}
+  .meter .row span:last-child{color:var(--muted);}
+  .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px;}
+  .x:hover{color:#c2563a;}
+</style>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>The Goal</h2>
+  <nav>
+    <a href="#s1">1 · Your Numbers &amp; Targets</a>
+    <a href="#s2">2 · How Fat Loss Works</a>
+  </nav>
+
+  <h2>Food Basics</h2>
+  <nav>
+    <a href="#s3">3 · Carbs, Protein, Fat &amp; Fibre</a>
+    <a href="#s4">4 · Grams Made Simple</a>
+    <a href="#s5">5 · Your Daily Targets</a>
+  </nav>
+
+  <h2>Your Foods</h2>
+  <nav>
+    <a href="#s6">6 · Chawal, Roti, Idli, Paratha &amp; Sabzi</a>
+    <a href="#s7">7 · Chicken, Fish &amp; Eggs</a>
+    <a href="#s8">8 · Fruits</a>
+    <a href="#s9">9 · Fibre: Where to Get It</a>
+  </nav>
+
+  <h2>Eating Plan</h2>
+  <nav>
+    <a href="#s10">10 · Build Your Plate</a>
+    <a href="#s11">11 · Three Sample Days</a>
+    <a href="#s12">12 · Plate Calculator</a>
+    <a href="#s13">13 · Avoid, Swap &amp; Festive Season</a>
+  </nav>
+
+  <h2>Exercise</h2>
+  <nav>
+    <a href="#s14">14 · Weekly Home Workout</a>
+    <a href="#s15">15 · The Exercises</a>
+  </nav>
+
+  <h2>Habits &amp; Health</h2>
+  <nav>
+    <a href="#s16">16 · Steps, Sleep &amp; Water</a>
+    <a href="#s17">17 · Health Check</a>
+    <a href="#s18">18 · Week-by-Week Checkpoints</a>
+  </nav>
+
+  <h2>Track</h2>
+  <nav>
+    <a href="#s19">19 · Today's Checklist</a>
+    <a href="#s20">20 · Weekly Measurements</a>
+    <a href="#s21">21 · Common Questions</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#personal">Personal</a></li><li><span aria-current="page">Fat Loss Plan</span></li></ol></nav>
+<header class="top">
+  <h1>Fat Loss Plan — At Home</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">An 8-week plan from 3 November to 29 December 2026, for a 24-year-old North Indian woman, 152 cm and 60 kg, with low muscle, who eats chawal, roti, idli, paratha, sabzi, chicken and fish. The goal is to lose fat, build some muscle, and lose inches. No gym, no supplements needed. New to calories and grams? Start with <a href="#s3">section 3</a>. Plan your meals with the <a href="#s12">plate calculator</a>, tick off each day in <a href="#s19">section 19</a>, and log every Tuesday in <a href="#s20">section 20</a>.</p>
+
+<div class="lc-box key"><span class="lc-label">The whole plan in one line</span><p>Eat <b>1,250–1,350 kcal</b> with <b>70–80 g protein</b> and <b>25–30 g fibre</b>, do <b>strength training 3 days</b> a week, walk <b>8,000–10,000 steps</b> daily, and <b>sleep 7–8 hours</b>. Do this about 85% of the time.</p></div>
+
+<!-- ================= THE GOAL ================= -->
+<div class="part">Part 1 — The Goal</div>
+
+<section id="s1">
+<h3>1. Your Numbers &amp; Targets</h3>
+
+<div class="stats">
+  <div class="stat"><div class="k">Height</div><div class="v">152 cm</div><div class="s">about 5 ft</div></div>
+  <div class="stat"><div class="k">Weight now</div><div class="v">60 kg</div><div class="s">BMI about 26</div></div>
+  <div class="stat"><div class="k">By 29 Dec</div><div class="v">54–55 kg</div><div class="s">realistic</div></div>
+  <div class="stat"><div class="k">Final goal</div><div class="v">50 kg</div><div class="s">BMI 21.6, by Feb–Mar</div></div>
+</div>
+
+<div class="plain"><span class="plain-label">Why not 50 kg by December</span>
+<p>Losing 10 kg in 8 weeks means more than 1.2 kg of fat every week. That needs crash dieting, and crash dieting burns <b>muscle</b>. With low muscle already, you'd end up lighter but still soft, and the weight returns quickly.</p>
+<p class="analogy">At 0.5–0.75 kg a week, you lose fat and keep your muscle, so your body gets tighter. You'll look like you lost more than the scale says.</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Measurement</th><th>Now</th><th>By 29 Dec</th><th>Final goal</th></tr>
+<tr><td>Weight</td><td>60 kg</td><td>54–55 kg</td><td>50 kg</td></tr>
+<tr><td>Bust</td><td>34"</td><td>33–34"</td><td>32–33" (optional)</td></tr>
+<tr><td>Upper belly</td><td>29"</td><td>27.5"</td><td>26"</td></tr>
+<tr><td>Waist</td><td>31"</td><td>29"</td><td>28"</td></tr>
+<tr><td>Lower belly</td><td>32"</td><td>30"</td><td>29"</td></tr>
+<tr><td>Hip</td><td>42"</td><td>40.5–41"</td><td>39"</td></tr>
+</table></div>
+<p class="note">Your numbers in <a href="#s20">section 20</a> are compared against these targets automatically.</p>
+</section>
+
+<section id="s2">
+<h3>2. How Fat Loss Works</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Your body burns about <b>1,550–1,750 kcal</b> a day (body at rest about 1,270, plus daily movement). Eat about 400–500 less than that and add walking, and your body uses stored fat for the gap.</p></div>
+<ul>
+<li><b>You can't spot-reduce.</b> Crunches don't burn belly fat. Inches come off everywhere as total fat drops. The belly and hips usually go last, so don't lose heart in weeks 2–3.</li>
+<li><b>Protein and strength training protect muscle.</b> Without them, up to a third of the weight you lose can be muscle.</li>
+<li><b>The scale moves up and down.</b> Salt, a heavy dinner, or your period can add 0.5–1.5 kg of water overnight. Look at the trend over 2–3 weeks, not a single day.</li>
+<li><b>Food is about 80% of the result.</b> You can't out-exercise a samosa and a cold drink every evening.</li>
+</ul>
+</section>
+
+<!-- ================= FOOD BASICS ================= -->
+<div class="part">Part 2 — Food Basics</div>
+
+<section id="s3">
+<h3>3. Carbs, Protein, Fat &amp; Fibre</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Calories (kcal)</b> are the energy in food, like petrol in a scooter. Your body burns some every day just to stay alive and move. Whatever you eat <b>above</b> what you burn gets stored as fat. Whatever you eat <b>below</b> it gets taken from your fat. That's the whole game.</p>
+<p>Food is made of three main things that give calories: <b>carbs</b>, <b>protein</b> and <b>fat</b>. A fourth thing, <b>fibre</b>, gives almost no calories but keeps you full. Most Indian foods are a mix: dal is carbs + protein + fibre, paneer is protein + fat, roti is mostly carbs with some fibre.</p></div>
+
+<div class="macro">
+  <div><b>🍚 Carbs</b>The body's <b>fast fuel</b> for energy and the brain. In rice, roti, idli, paratha, potato, fruit, sugar.<br><b style="display:inline">4 kcal</b> per gram</div>
+  <div><b>🍗 Protein</b>The <b>building blocks</b> for muscle, skin, hair and hormones. Keeps you full longest. In chicken, fish, eggs, dal, paneer, curd.<br><b style="display:inline">4 kcal</b> per gram</div>
+  <div><b>🧈 Fat</b><b>Slow fuel</b>; needed for hormones and some vitamins. In oil, ghee, butter, nuts, cream, fried food.<br><b style="display:inline">9 kcal</b> per gram (more than double!)</div>
+  <div><b>🥦 Fibre</b>The part of plant food your body <b>can't digest</b>. Keeps you full, helps digestion and regular potty, slows sugar spikes. In vegetables, fruit, dal, chana, whole wheat.<br><b style="display:inline">~0–2 kcal</b> per gram</div>
+</div>
+
+<h4>Why this matters for you</h4>
+<ul>
+<li><b>Fat is the sneaky one.</b> One teaspoon of oil or ghee (5 g) is 45 kcal. Ghee on 3 rotis + an oily sabzi + paratha can add 300–400 kcal without you noticing.</li>
+<li><b>Protein is your best friend.</b> It protects muscle while you lose fat and keeps hunger away. Most Indian meals are low in it, which is why you'll add chicken, fish, eggs, dal or curd to every meal.</li>
+<li><b>Carbs are not bad.</b> Rice and roti are fine. The problem is the <b>amount</b> (3 rotis + rice together) and the <b>type</b>: sugar, maida, and white rice digest fast, so you feel hungry again soon. Roti, dal, oats, vegetables and fruit digest slowly.</li>
+<li><b>Fibre makes the diet easy.</b> A high-fibre meal fills your stomach for fewer calories.</li>
+</ul>
+
+<h4>Vitamins &amp; minerals to watch (common gaps in Indian women)</h4>
+<div class="table-wrap"><table>
+<tr><th>Nutrient</th><th>Why</th><th>Where to get it</th></tr>
+<tr><td>Iron</td><td>Low iron = tiredness, hair fall, low stamina</td><td>Chicken liver, eggs, fish, palak and green leafy sabzi, rajma, chana. Have lemon or an orange with it (vitamin C helps absorption); avoid chai right after meals</td></tr>
+<tr><td>Calcium</td><td>Bones, especially while dieting</td><td>Curd, milk, paneer, ragi, til</td></tr>
+<tr><td>Vitamin D</td><td>Bones, mood, muscle</td><td>15–20 min of morning sun on arms; eggs, fish. Get it tested (section 17)</td></tr>
+<tr><td>Vitamin B12</td><td>Energy, nerves</td><td>Eggs, fish, chicken, milk, curd</td></tr>
+</table></div>
+</section>
+
+<section id="s4">
+<h3>4. Grams Made Simple</h3>
+<div class="lc-box key"><span class="lc-label">The most important idea on this page</span><p><b>"75 g protein" does NOT mean "75 g of food".</b> It means the protein <b>inside</b> the food. 100 g of cooked chicken contains about <b>31 g of protein</b>; the rest is mostly water. One katori of dal (150 g) contains about <b>8 g of protein</b>.</p></div>
+
+<h4>How your 75 g of protein adds up in a day</h4>
+<div class="table-wrap"><table class="food">
+<tr><th>Food you eat</th><th class="n">Weight of food</th><th class="n">Protein inside</th></tr>
+<tr><td>2 boiled eggs</td><td class="n">~100 g</td><td class="n">12 g</td></tr>
+<tr><td>1 katori dal</td><td class="n">150 g</td><td class="n">8 g</td></tr>
+<tr><td>1 katori curd</td><td class="n">150 g</td><td class="n">5 g</td></tr>
+<tr><td>3 rotis</td><td class="n">~120 g</td><td class="n">10.5 g</td></tr>
+<tr><td>1 palm of chicken breast (cooked)</td><td class="n">120 g</td><td class="n">37 g</td></tr>
+<tr class="total"><td>Total</td><td class="n">~640 g of food</td><td class="n">72.5 g protein</td></tr>
+</table></div>
+
+<h4>Raw vs cooked</h4>
+<ul>
+<li><b>Chicken and fish shrink</b> when cooked (they lose water): 100 g raw chicken becomes about 70–75 g cooked. This page always gives <b>cooked</b> weights unless it says "raw" or "dry".</li>
+<li><b>Rice and dal grow</b> when cooked (they absorb water): 50 g of raw rice becomes about 150 g cooked, which is one katori.</li>
+<li><b>Soya chunks and oats</b> are given as <b>dry</b> weight, because that's what you measure before cooking.</li>
+</ul>
+
+<h4>Kitchen measures</h4>
+<div class="table-wrap"><table>
+<tr><th>Measure</th><th>Roughly</th><th>Example</th></tr>
+<tr><td>1 teaspoon (tsp)</td><td>5 g / 5 ml</td><td>1 tsp oil or ghee = 45 kcal</td></tr>
+<tr><td>1 tablespoon (tbsp)</td><td>3 tsp = 15 g</td><td>1 tbsp ghee = 135 kcal</td></tr>
+<tr><td>1 katori (small bowl)</td><td>150 g / 150 ml</td><td>1 katori cooked rice ≈ 195 kcal</td></tr>
+<tr><td>1 glass</td><td>200 ml</td><td>1 glass toned milk ≈ 120 kcal</td></tr>
+<tr><td>1 medium roti</td><td>made from ~30 g atta</td><td>≈ 105 kcal without ghee</td></tr>
+<tr><td>1 small handful</td><td>20–30 g</td><td>Peanuts, roasted chana, makhana</td></tr>
+</table></div>
+
+<h4>Your hand is your measuring cup</h4>
+<div class="table-wrap"><table>
+<tr><th>Hand</th><th>Measures</th><th>Per meal</th></tr>
+<tr><td>✋ <b>Palm</b> (size and thickness)</td><td>Protein: chicken, fish, paneer ≈ 100 g cooked</td><td>1 palm</td></tr>
+<tr><td>✊ <b>Fist</b></td><td>Carbs: rice ≈ 1 katori, or 2 rotis</td><td>1 fist</td></tr>
+<tr><td>🤲 <b>Two open hands</b></td><td>Vegetables and salad</td><td>As much as you like</td></tr>
+<tr><td>👍 <b>Thumb</b></td><td>Fat: oil, ghee, butter ≈ 1 tsp; nuts ≈ 1 thumb-sized pile</td><td>1 thumb</td></tr>
+<tr><td>🫴 <b>Cupped hand</b></td><td>A fruit, or a snack portion of chana or nuts</td><td>1 cupped hand</td></tr>
+</table></div>
+<p class="note"><b>Tip:</b> an inexpensive digital kitchen scale helps a lot. Weigh your rice, chicken and oil for just 1–2 weeks. After that your eyes will know the portions, and you won't need it.</p>
+
+<h4>Reading a food label</h4>
+<ul>
+<li>Check whether the numbers are <b>per 100 g</b> or <b>per serving</b>. A "serving" is often smaller than what you actually eat.</li>
+<li>Look at <b>protein</b> (higher is better), <b>sugar</b> (lower is better) and the <b>ingredients</b> list: if maida, sugar or palm oil is in the first three, it's a treat food.</li>
+</ul>
+</section>
+
+<section id="s5">
+<h3>5. Your Daily Targets</h3>
+<div class="table-wrap"><table>
+<tr><th>Target</th><th>Amount</th><th>What it looks like</th></tr>
+<tr><td>Calories</td><td><b>1,250–1,350 kcal</b></td><td>Any of the <a href="#s11">sample days</a>. Never go below 1,200.</td></tr>
+<tr><td>Protein</td><td><b>70–80 g</b></td><td>A palm of chicken/fish + 2 eggs + dal + curd, spread over the day</td></tr>
+<tr><td>Carbs</td><td><b>140–170 g</b></td><td>3–4 rotis + 1 katori rice + 1–2 fruits (or 2–3 idlis in place of 1–2 rotis)</td></tr>
+<tr><td>Fat</td><td><b>35–45 g</b></td><td>3–4 tsp of oil/ghee for the whole day, plus what's naturally in eggs, chicken and curd</td></tr>
+<tr><td>Fibre</td><td><b>25–30 g</b></td><td>2 fruits + 2–3 katoris of sabzi + dal or rajma + salad</td></tr>
+<tr><td>Added sugar</td><td>Under 25 g (5 tsp)</td><td>Ideally none in chai</td></tr>
+<tr><td>Water</td><td>2.5–3 litres</td><td>A glass before every meal</td></tr>
+<tr><td>Salt</td><td>Under 5 g (1 tsp)</td><td>Less pickle, papad and namkeen; they hold water weight</td></tr>
+</table></div>
+
+<h4>The plate rule (no counting needed)</h4>
+<div class="plain"><span class="plain-label">Every lunch and dinner</span>
+<p><b>Half the plate:</b> sabzi or salad. <b>A quarter:</b> protein (chicken, fish, eggs, dal, paneer, curd). <b>A quarter:</b> roti or rice.</p>
+<p class="analogy">If you do only one thing from this page, do this. It automatically gives you the right calories, protein and fibre most days.</p></div>
+</section>
+
+<!-- ================= YOUR FOODS ================= -->
+<div class="part">Part 3 — Your Foods</div>
+
+<section id="s6">
+<h3>6. Chawal, Roti, Idli, Paratha &amp; Sabzi</h3>
+<p>All numbers are <b>approximate</b> for home cooking; your recipe can be 10–20% different. The last column says how often to eat it: ✅ daily · 🟡 limit the portion · 🔴 treat (once a week or less).</p>
+
+<h4>Grains &amp; breakfast (mostly carbs)</h4>
+<div class="table-wrap"><table class="food">
+<tr><th>Food</th><th class="n">Serving</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th><th></th></tr>
+<tr><td>White rice (cooked)<small>Fine at 1 katori. Low fibre, so add dal and sabzi</small></td><td class="n">1 katori (150 g)</td><td class="n">195</td><td class="n">4 g</td><td class="n">42 g</td><td class="n">0.5 g</td><td class="n">0.6 g</td><td>🟡</td></tr>
+<tr><td>Brown rice (cooked)<small>More fibre than white rice</small></td><td class="n">1 katori (150 g)</td><td class="n">165</td><td class="n">4 g</td><td class="n">35 g</td><td class="n">1.3 g</td><td class="n">2.7 g</td><td>✅</td></tr>
+<tr><td>Roti / chapati (no ghee)<small>Best daily grain: fibre + some protein</small></td><td class="n">1 medium</td><td class="n">105</td><td class="n">3.5 g</td><td class="n">21 g</td><td class="n">0.6 g</td><td class="n">3 g</td><td>✅</td></tr>
+<tr><td>Roti with 1 tsp ghee<small>The ghee adds 45 kcal per roti</small></td><td class="n">1 medium</td><td class="n">150</td><td class="n">3.5 g</td><td class="n">21 g</td><td class="n">5.6 g</td><td class="n">3 g</td><td>🟡</td></tr>
+<tr><td>Plain paratha<small>Cooked with oil/ghee: almost 2 rotis</small></td><td class="n">1 medium</td><td class="n">190</td><td class="n">4 g</td><td class="n">26 g</td><td class="n">8 g</td><td class="n">3 g</td><td>🟡</td></tr>
+<tr><td>Aloo paratha<small>Weekend treat: 1, with curd</small></td><td class="n">1 medium</td><td class="n">280</td><td class="n">6 g</td><td class="n">38 g</td><td class="n">11 g</td><td class="n">4 g</td><td>🔴</td></tr>
+<tr><td>Paneer paratha<small>More protein than aloo, still oily</small></td><td class="n">1 medium</td><td class="n">290</td><td class="n">11 g</td><td class="n">28 g</td><td class="n">15 g</td><td class="n">3 g</td><td>🟡</td></tr>
+<tr><td>Idli<small>Steamed, light. Low protein, so add egg/sambar</small></td><td class="n">1 medium</td><td class="n">58</td><td class="n">2 g</td><td class="n">12 g</td><td class="n">0.2 g</td><td class="n">0.8 g</td><td>✅</td></tr>
+<tr><td>Plain dosa<small>Ask for less oil</small></td><td class="n">1 medium</td><td class="n">130</td><td class="n">3 g</td><td class="n">20 g</td><td class="n">4 g</td><td class="n">1 g</td><td>🟡</td></tr>
+<tr><td>Masala dosa<small>Potato + oil: a full meal of calories</small></td><td class="n">1</td><td class="n">300</td><td class="n">6 g</td><td class="n">40 g</td><td class="n">13 g</td><td class="n">3 g</td><td>🔴</td></tr>
+<tr><td>Poha<small>Add peanuts/veg; pair with curd or egg</small></td><td class="n">1 plate (150 g)</td><td class="n">200</td><td class="n">4 g</td><td class="n">35 g</td><td class="n">5 g</td><td class="n">2 g</td><td>✅</td></tr>
+<tr><td>Upma<small>Add vegetables, less oil</small></td><td class="n">1 plate (150 g)</td><td class="n">220</td><td class="n">5 g</td><td class="n">32 g</td><td class="n">8 g</td><td class="n">2 g</td><td>🟡</td></tr>
+<tr><td>Oats (cooked in water/milk)<small>High fibre, keeps you full</small></td><td class="n">40 g dry</td><td class="n">150</td><td class="n">5 g</td><td class="n">27 g</td><td class="n">3 g</td><td class="n">4 g</td><td>✅</td></tr>
+<tr><td>White bread<small>Maida: low fibre</small></td><td class="n">1 slice</td><td class="n">70</td><td class="n">2 g</td><td class="n">13 g</td><td class="n">1 g</td><td class="n">0.6 g</td><td>🔴</td></tr>
+<tr><td>Brown / multigrain bread<small>Better than white; check label for maida</small></td><td class="n">1 slice</td><td class="n">70</td><td class="n">3 g</td><td class="n">12 g</td><td class="n">1 g</td><td class="n">2 g</td><td>🟡</td></tr>
+</table></div>
+
+<h4>How to eat your favourites</h4>
+<div class="table-wrap"><table>
+<tr><th>Food</th><th>Smart way</th></tr>
+<tr><td><b>Chawal</b></td><td>1 katori (a fist) at one meal, not at both lunch and dinner. Always with dal or rajma + sabzi + chicken or fish, so it isn't "only carbs". Rice + roti together? Then 1 roti, not 2.</td></tr>
+<tr><td><b>Roti</b></td><td>Your best daily grain. 2 at lunch, 1 at dinner. Skip the ghee on top (saves 45 kcal per roti). Multigrain or bajra atta adds fibre.</td></tr>
+<tr><td><b>Idli</b></td><td>Light because it's steamed, but low in protein and fibre. Have 2–3 with a full katori of sambar <b>and</b> 2 boiled eggs. Go easy on coconut chutney.</td></tr>
+<tr><td><b>Paratha</b></td><td>1 plain paratha ≈ 2 rotis. Use a <b>non-stick tawa with ½ tsp oil</b>, not ghee on both sides.</td></tr>
+<tr><td><b>Aloo paratha</b></td><td>The heaviest: ≈ 280 kcal each. Keep it for <b>one weekend breakfast</b>: 1 paratha with curd and an egg, not 2–3 with butter. Better stuffings: paneer, egg, gobhi, methi, mooli.</td></tr>
+<tr><td><b>Sabzi</b></td><td>Eat as much non-potato sabzi as you want: it's where your fibre comes from. Aloo counts as a carb, so aloo sabzi + rice + roti is too many carbs together.</td></tr>
+</table></div>
+
+<h4>Dal, sabzi, curd &amp; veg protein</h4>
+<div class="table-wrap"><table class="food">
+<tr><th>Food</th><th class="n">Serving</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th><th></th></tr>
+<tr><td>Dal (moong/masoor/arhar)<small>Protein + fibre. Eat daily</small></td><td class="n">1 katori (150 g)</td><td class="n">140</td><td class="n">8 g</td><td class="n">18 g</td><td class="n">4 g</td><td class="n">4 g</td><td>✅</td></tr>
+<tr><td>Rajma / chole<small>Very high fibre</small></td><td class="n">1 katori (150 g)</td><td class="n">200</td><td class="n">9 g</td><td class="n">28 g</td><td class="n">5 g</td><td class="n">7 g</td><td>✅</td></tr>
+<tr><td>Sambar<small>Great with idli/dosa</small></td><td class="n">1 katori (150 g)</td><td class="n">100</td><td class="n">5 g</td><td class="n">14 g</td><td class="n">3 g</td><td class="n">4 g</td><td>✅</td></tr>
+<tr><td>Dry sabzi (bhindi, gobhi, beans, lauki)<small>Fill half your plate with this</small></td><td class="n">1 katori (150 g)</td><td class="n">90</td><td class="n">2.5 g</td><td class="n">10 g</td><td class="n">5 g</td><td class="n">4 g</td><td>✅</td></tr>
+<tr><td>Aloo sabzi<small>Potato is mostly carbs; count it as your carb</small></td><td class="n">1 katori (150 g)</td><td class="n">160</td><td class="n">3 g</td><td class="n">22 g</td><td class="n">7 g</td><td class="n">3 g</td><td>🟡</td></tr>
+<tr><td>Palak paneer<small>Good protein, but fatty</small></td><td class="n">1 katori (150 g)</td><td class="n">220</td><td class="n">11 g</td><td class="n">8 g</td><td class="n">16 g</td><td class="n">3 g</td><td>🟡</td></tr>
+<tr><td>Paneer (full fat)<small>Protein, but high fat. Low-fat paneer is better</small></td><td class="n">100 g</td><td class="n">265</td><td class="n">18 g</td><td class="n">4 g</td><td class="n">20 g</td><td class="n">0 g</td><td>🟡</td></tr>
+<tr><td>Soya chunks (dry weight)<small>Cheapest veg protein</small></td><td class="n">30 g</td><td class="n">100</td><td class="n">15 g</td><td class="n">9 g</td><td class="n">0.2 g</td><td class="n">4 g</td><td>✅</td></tr>
+<tr><td>Curd / dahi<small>Good with every meal</small></td><td class="n">1 katori (150 g)</td><td class="n">95</td><td class="n">5 g</td><td class="n">7 g</td><td class="n">5 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Salad (cucumber, tomato, onion, carrot)<small>Eat first: fills you up</small></td><td class="n">1 plate</td><td class="n">25</td><td class="n">1 g</td><td class="n">5 g</td><td class="n">0.2 g</td><td class="n">2 g</td><td>✅</td></tr>
+<tr><td>Coconut chutney<small>Mostly fat; mint chutney is lighter</small></td><td class="n">2 tbsp</td><td class="n">70</td><td class="n">1 g</td><td class="n">3 g</td><td class="n">6 g</td><td class="n">1.5 g</td><td>🟡</td></tr>
+</table></div>
+</section>
+
+<section id="s7">
+<h3>7. Chicken, Fish &amp; Eggs</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Being non-vegetarian makes your protein target easy. A palm of chicken or fish gives 22–31 g of protein, about a third of your whole day. The <b>cooking method</b> matters more than the meat: the same chicken can be 165 kcal (tandoori) or 400 kcal (butter chicken).</p></div>
+<div class="table-wrap"><table class="food">
+<tr><th>Food</th><th class="n">Serving</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th><th></th></tr>
+<tr><td>Chicken breast: grilled / tandoori / tikka<small>Best protein per calorie</small></td><td class="n">100 g cooked (1 palm)</td><td class="n">165</td><td class="n">31 g</td><td class="n">0 g</td><td class="n">4 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Chicken curry (home, less oil)<small>Use 1–2 tsp oil for the whole pot share</small></td><td class="n">1 katori (~100 g chicken)</td><td class="n">230</td><td class="n">25 g</td><td class="n">6 g</td><td class="n">11 g</td><td class="n">1 g</td><td>✅</td></tr>
+<tr><td>Chicken leg/thigh, no skin<small>Juicier, a bit more fat</small></td><td class="n">100 g cooked</td><td class="n">210</td><td class="n">26 g</td><td class="n">0 g</td><td class="n">11 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Butter chicken (restaurant)<small>Cream + butter: double the calories</small></td><td class="n">1 katori</td><td class="n">400</td><td class="n">22 g</td><td class="n">10 g</td><td class="n">30 g</td><td class="n">1 g</td><td>🔴</td></tr>
+<tr><td>Fish curry (home)<small>Rohu, surmai, pomfret, basa all work</small></td><td class="n">1 katori (~100 g fish)</td><td class="n">190</td><td class="n">22 g</td><td class="n">5 g</td><td class="n">10 g</td><td class="n">1 g</td><td>✅</td></tr>
+<tr><td>Fish grilled / steamed<small>Best fish option</small></td><td class="n">100 g cooked</td><td class="n">140</td><td class="n">22 g</td><td class="n">0 g</td><td class="n">5 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Fish fry<small>Frying adds oil</small></td><td class="n">100 g</td><td class="n">230</td><td class="n">20 g</td><td class="n">6 g</td><td class="n">14 g</td><td class="n">0 g</td><td>🔴</td></tr>
+<tr><td>Egg, boiled<small>Cheap, easy protein</small></td><td class="n">1 large</td><td class="n">72</td><td class="n">6 g</td><td class="n">0.4 g</td><td class="n">5 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Egg white only<small>Pure protein, almost no calories</small></td><td class="n">1</td><td class="n">17</td><td class="n">3.6 g</td><td class="n">0.2 g</td><td class="n">0 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Egg bhurji (2 eggs, 1 tsp oil)<small>Add onion, tomato, capsicum</small></td><td class="n">1 plate</td><td class="n">190</td><td class="n">12 g</td><td class="n">4 g</td><td class="n">14 g</td><td class="n">1 g</td><td>✅</td></tr>
+<tr><td>Prawns (cooked, less oil)<small>Very lean protein</small></td><td class="n">100 g</td><td class="n">100</td><td class="n">24 g</td><td class="n">0 g</td><td class="n">1 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Mutton curry<small>High fat; once in a while</small></td><td class="n">1 katori</td><td class="n">300</td><td class="n">22 g</td><td class="n">5 g</td><td class="n">21 g</td><td class="n">1 g</td><td>🔴</td></tr>
+</table></div>
+
+<h4>Cooking method makes the difference</h4>
+<div class="table-wrap"><table>
+<tr><th>✅ Best</th><th>🟡 Okay</th><th>🔴 Avoid often</th></tr>
+<tr><td>Tandoori, grilled, tikka (air fryer or oven), steamed fish, boiled eggs, egg bhurji with 1 tsp oil</td><td>Home curry with 1–2 tsp oil, chicken thigh without skin, fish in mustard or coconut curry (small katori)</td><td>Fried chicken, fish fry, butter chicken, malai or creamy gravies, chicken with skin, mutton every week, restaurant biryani</td></tr>
+</table></div>
+
+<h4>How much and how often</h4>
+<ul>
+<li><b>Chicken or fish:</b> one palm (100–150 g cooked) at <b>one or two meals</b> a day.</li>
+<li><b>Eggs:</b> 2–3 a day is fine for most healthy people. Egg whites are pure protein if you want more.</li>
+<li><b>Fish:</b> 2–3 times a week is great; oily fish like surmai, salmon or mackerel also gives healthy fats.</li>
+<li><b>Chicken breast vs leg:</b> breast is leaner; leg is tastier with a little more fat. Both are fine without skin.</li>
+<li><b>Marinate in curd</b> (dahi, ginger-garlic, masala) and grill or air-fry: tasty, high protein, very little oil.</li>
+</ul>
+</section>
+
+<section id="s8">
+<h3>8. Fruits</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Fruits give fibre, vitamins and natural sugar. <b>2 fruits a day</b> is the sweet spot. The fibre in whole fruit slows the sugar down; juice removes the fibre, so it acts like sugar water.</p></div>
+<div class="table-wrap"><table class="food">
+<tr><th>Food</th><th class="n">Serving</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th><th></th></tr>
+<tr><td>Guava<small>Fibre champion; in season now</small></td><td class="n">1 medium</td><td class="n">68</td><td class="n">2.5 g</td><td class="n">14 g</td><td class="n">1 g</td><td class="n">5.4 g</td><td>✅</td></tr>
+<tr><td>Apple (with peel)<small>Eat the peel for fibre</small></td><td class="n">1 medium</td><td class="n">95</td><td class="n">0.5 g</td><td class="n">25 g</td><td class="n">0.3 g</td><td class="n">4.4 g</td><td>✅</td></tr>
+<tr><td>Orange / kinnow<small>Vitamin C; eat, don't juice</small></td><td class="n">1 medium</td><td class="n">62</td><td class="n">1.2 g</td><td class="n">15 g</td><td class="n">0.2 g</td><td class="n">3.1 g</td><td>✅</td></tr>
+<tr><td>Papaya<small>Light, good for digestion</small></td><td class="n">1 bowl (150 g)</td><td class="n">65</td><td class="n">0.7 g</td><td class="n">16 g</td><td class="n">0.4 g</td><td class="n">2.5 g</td><td>✅</td></tr>
+<tr><td>Pear (naashpati)<small>Very high fibre</small></td><td class="n">1 medium</td><td class="n">100</td><td class="n">0.6 g</td><td class="n">27 g</td><td class="n">0.2 g</td><td class="n">5.5 g</td><td>✅</td></tr>
+<tr><td>Pomegranate (anaar)<small>Good fibre if you chew the seeds</small></td><td class="n">½ fruit</td><td class="n">75</td><td class="n">1.5 g</td><td class="n">17 g</td><td class="n">1 g</td><td class="n">3.5 g</td><td>✅</td></tr>
+<tr><td>Watermelon<small>Mostly water: very filling, few calories</small></td><td class="n">1 bowl (150 g)</td><td class="n">45</td><td class="n">1 g</td><td class="n">11 g</td><td class="n">0.2 g</td><td class="n">0.6 g</td><td>✅</td></tr>
+<tr><td>Banana<small>Good before a workout; 1 a day is fine</small></td><td class="n">1 medium</td><td class="n">105</td><td class="n">1.3 g</td><td class="n">27 g</td><td class="n">0.4 g</td><td class="n">3.1 g</td><td>🟡</td></tr>
+<tr><td>Chikoo (sapota)<small>Sweet; limit to 1</small></td><td class="n">1 medium</td><td class="n">85</td><td class="n">0.4 g</td><td class="n">20 g</td><td class="n">1 g</td><td class="n">5 g</td><td>🟡</td></tr>
+<tr><td>Grapes<small>Easy to overeat; count a bowl</small></td><td class="n">1 bowl (150 g)</td><td class="n">100</td><td class="n">1 g</td><td class="n">27 g</td><td class="n">0.2 g</td><td class="n">1.4 g</td><td>🟡</td></tr>
+<tr><td>Mango<small>Sweet; 1 cup, not the whole box</small></td><td class="n">1 cup (165 g)</td><td class="n">100</td><td class="n">1.4 g</td><td class="n">25 g</td><td class="n">0.6 g</td><td class="n">2.6 g</td><td>🟡</td></tr>
+<tr><td>Dates (khajoor)<small>Good sweet swap; 1–2 only</small></td><td class="n">1 piece</td><td class="n">23</td><td class="n">0.2 g</td><td class="n">6 g</td><td class="n">0 g</td><td class="n">0.6 g</td><td>🟡</td></tr>
+<tr><td>Packaged fruit juice<small>Sugar without the fibre</small></td><td class="n">1 glass (200 ml)</td><td class="n">100</td><td class="n">0.5 g</td><td class="n">24 g</td><td class="n">0 g</td><td class="n">0.2 g</td><td>🔴</td></tr>
+</table></div>
+<ul>
+<li><b>Best picks now (winter):</b> guava, orange/kinnow, apple, papaya, pear, pomegranate.</li>
+<li><b>Eat it, don't drink it:</b> 1 orange = 62 kcal and 3 g fibre; 1 glass of juice = 3 oranges' sugar and almost no fibre.</li>
+<li><b>Myth:</b> "Don't eat fruit after a meal or at night." Not true for weight loss. Total calories matter, not the clock. Fruit as dessert is a great swap for mithai.</li>
+<li><b>Avoid:</b> fruit chaat with added sugar, canned fruit in syrup, "fruit drinks" and smoothies with sugar or ice cream.</li>
+</ul>
+</section>
+
+<section id="s9">
+<h3>9. Fibre: Where to Get It</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Fibre is like a broom 🧹 for your stomach and a sponge that fills it. It keeps you full, helps with regular potty, and stops the sugar rush and crash after meals. Target: <b>25–30 g a day</b>. Most people get only about half that.</p></div>
+<h4>Your top fibre foods (per serving)</h4>
+<div class="table-wrap"><table class="food"><tr><th>Food</th><th class="n">Serving</th><th class="n">Fibre</th><th class="n">kcal</th></tr>
+<tr><td>Rajma / chole</td><td class="n">1 katori (150 g)</td><td class="n">7 g</td><td class="n">200</td></tr>
+<tr><td>Pear (naashpati)</td><td class="n">1 medium</td><td class="n">5.5 g</td><td class="n">100</td></tr>
+<tr><td>Guava</td><td class="n">1 medium</td><td class="n">5.4 g</td><td class="n">68</td></tr>
+<tr><td>Chikoo (sapota)</td><td class="n">1 medium</td><td class="n">5 g</td><td class="n">85</td></tr>
+<tr><td>Roasted chana</td><td class="n">30 g (small handful)</td><td class="n">5 g</td><td class="n">110</td></tr>
+<tr><td>Apple (with peel)</td><td class="n">1 medium</td><td class="n">4.4 g</td><td class="n">95</td></tr>
+<tr><td>Oats (cooked in water/milk)</td><td class="n">40 g dry</td><td class="n">4 g</td><td class="n">150</td></tr>
+<tr><td>Dal (moong/masoor/arhar)</td><td class="n">1 katori (150 g)</td><td class="n">4 g</td><td class="n">140</td></tr>
+<tr><td>Sambar</td><td class="n">1 katori (150 g)</td><td class="n">4 g</td><td class="n">100</td></tr>
+<tr><td>Dry sabzi (bhindi, gobhi, beans, lauki)</td><td class="n">1 katori (150 g)</td><td class="n">4 g</td><td class="n">90</td></tr>
+<tr><td>Soya chunks (dry weight)</td><td class="n">30 g</td><td class="n">4 g</td><td class="n">100</td></tr>
+<tr><td>Pomegranate (anaar)</td><td class="n">½ fruit</td><td class="n">3.5 g</td><td class="n">75</td></tr>
+</table></div>
+<h4>Low in fibre (eat with high-fibre foods)</h4>
+<p>White rice (0.6 g a katori), idli (0.8 g each), white bread, maida, juice, biscuits. Pair them with dal, sambar, sabzi or salad.</p>
+<h4>An easy 25 g day</h4>
+<p>1 guava (5.4) + 1 katori rajma (7) + 2 rotis (6) + 2 katoris sabzi (8) + 1 plate salad (2) = <b>28.4 g</b>.</p>
+<p class="note">Increase fibre slowly over a week, and drink more water as you do, or you may feel gassy or bloated for a few days.</p>
+</section>
+
+<!-- ================= EATING PLAN ================= -->
+<div class="part">Part 4 — Eating Plan</div>
+
+<section id="s10">
+<h3>10. Build Your Plate</h3>
+<div class="plain"><span class="plain-label">Every meal = 3 parts</span>
+<p><b>1 protein</b> (chicken, fish, eggs, dal, paneer, curd) + <b>1 carb</b> (roti, rice, idli, paratha) + <b>lots of fibre</b> (sabzi, salad, fruit). Missing protein is the most common mistake.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Your usual meal</th><th>What's missing</th><th>Fixed version</th></tr>
+<tr><td>3–4 idlis + chutney</td><td>Protein, fibre</td><td>2–3 idlis + 1 katori sambar + 2 boiled eggs</td></tr>
+<tr><td>2 aloo parathas + butter + achaar</td><td>Too much fat and carbs; no protein</td><td>1 aloo or paneer paratha (½ tsp oil) + 1 katori curd + 1 egg</td></tr>
+<tr><td>Rice + rajma (big plate)</td><td>Portion, protein</td><td>1 katori rice + 1 katori rajma + curd + salad + grilled fish</td></tr>
+<tr><td>3 rotis with ghee + aloo sabzi</td><td>Fibre, protein; extra ghee</td><td>2 plain rotis + dry sabzi (not aloo) + dal + salad</td></tr>
+<tr><td>Rice + chicken curry</td><td>Fibre; portion</td><td>1 katori rice + 1 katori chicken curry + big bowl of sabzi or salad</td></tr>
+<tr><td>Chai + biscuits in the evening</td><td>Sugar, maida</td><td>Chai without sugar + 1 fruit or roasted chana</td></tr>
+</table></div>
+<h4>Meal timing</h4>
+<ul>
+<li>3 meals + 1 snack. Don't skip breakfast and then overeat at night.</li>
+<li>Dinner by 8 pm if you can (or before the shift starts, if you work nights).</li>
+<li>Eat the <b>salad and sabzi first</b>, then protein, then roti or rice. You'll eat less of the carbs without trying.</li>
+</ul>
+</section>
+
+<section id="s11">
+<h3>11. Three Sample Days</h3>
+<p>Each day is about 1,300 kcal with 73–86 g protein, using your usual foods. Mix and match meals between days. Load any day into the <a href="#s12">plate calculator</a> to change it.</p>
+<h4>Day A — Idli day</h4>
+<div class="table-wrap"><table class="food">
+<tr><th>Meal</th><th>What</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th></tr>
+<tr><td><b>Morning</b></td><td>Chai with milk, no sugar</td><td class="n">45</td><td class="n">2 g</td><td class="n">4 g</td><td class="n">2 g</td><td class="n">0 g</td></tr>
+<tr><td><b>Breakfast</b></td><td>3 × Idli + Sambar + 2 × Egg, boiled</td><td class="n">418</td><td class="n">23 g</td><td class="n">50.8 g</td><td class="n">13.6 g</td><td class="n">6.4 g</td></tr>
+<tr><td><b>Lunch</b></td><td>2 × Roti / chapati (no ghee) + Dal (moong/masoor/arhar) + Dry sabzi (bhindi, gobhi, beans, lauki) + Salad (cucumber, tomato, onion, carrot)</td><td class="n">465</td><td class="n">18.5 g</td><td class="n">75 g</td><td class="n">10.4 g</td><td class="n">16 g</td></tr>
+<tr><td><b>Evening</b></td><td>Guava</td><td class="n">68</td><td class="n">2.5 g</td><td class="n">14 g</td><td class="n">1 g</td><td class="n">5.4 g</td></tr>
+<tr><td><b>Dinner</b></td><td>Chicken curry (home, less oil) + Dry sabzi (bhindi, gobhi, beans, lauki)</td><td class="n">320</td><td class="n">27.5 g</td><td class="n">16 g</td><td class="n">16 g</td><td class="n">5 g</td></tr>
+<tr class="total"><td>Total</td><td></td><td class="n">1316</td><td class="n">73.5 g</td><td class="n">159.8 g</td><td class="n">43 g</td><td class="n">32.8 g</td></tr>
+</table></div>
+<h4>Day B — Weekend paratha + rice day</h4>
+<div class="table-wrap"><table class="food">
+<tr><th>Meal</th><th>What</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th></tr>
+<tr><td><b>Morning</b></td><td>Chai with milk, no sugar</td><td class="n">45</td><td class="n">2 g</td><td class="n">4 g</td><td class="n">2 g</td><td class="n">0 g</td></tr>
+<tr><td><b>Breakfast</b></td><td>Aloo paratha + Curd / dahi + Egg, boiled</td><td class="n">447</td><td class="n">17 g</td><td class="n">45.4 g</td><td class="n">21 g</td><td class="n">4 g</td></tr>
+<tr><td><b>Lunch</b></td><td>White rice (cooked) + Fish grilled / steamed + Dry sabzi (bhindi, gobhi, beans, lauki) + Salad (cucumber, tomato, onion, carrot)</td><td class="n">450</td><td class="n">29.5 g</td><td class="n">57 g</td><td class="n">10.7 g</td><td class="n">6.6 g</td></tr>
+<tr><td><b>Evening</b></td><td>Guava</td><td class="n">68</td><td class="n">2.5 g</td><td class="n">14 g</td><td class="n">1 g</td><td class="n">5.4 g</td></tr>
+<tr><td><b>Dinner</b></td><td>Chicken breast: grilled / tandoori / tikka + Dry sabzi (bhindi, gobhi, beans, lauki) + Salad (cucumber, tomato, onion, carrot)</td><td class="n">280</td><td class="n">34.5 g</td><td class="n">15 g</td><td class="n">9.2 g</td><td class="n">6 g</td></tr>
+<tr class="total"><td>Total</td><td></td><td class="n">1290</td><td class="n">85.5 g</td><td class="n">135.4 g</td><td class="n">43.9 g</td><td class="n">22 g</td></tr>
+</table></div>
+<h4>Day C — Rice + rajma day</h4>
+<div class="table-wrap"><table class="food">
+<tr><th>Meal</th><th>What</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th></tr>
+<tr><td><b>Morning</b></td><td>Chai with milk, no sugar</td><td class="n">45</td><td class="n">2 g</td><td class="n">4 g</td><td class="n">2 g</td><td class="n">0 g</td></tr>
+<tr><td><b>Breakfast</b></td><td>Egg bhurji (2 eggs, 1 tsp oil) + Roti / chapati (no ghee)</td><td class="n">295</td><td class="n">15.5 g</td><td class="n">25 g</td><td class="n">14.6 g</td><td class="n">4 g</td></tr>
+<tr><td><b>Lunch</b></td><td>White rice (cooked) + Rajma / chole + Curd / dahi + Salad (cucumber, tomato, onion, carrot)</td><td class="n">515</td><td class="n">19 g</td><td class="n">82 g</td><td class="n">10.7 g</td><td class="n">9.6 g</td></tr>
+<tr><td><b>Evening</b></td><td>Papaya</td><td class="n">65</td><td class="n">0.7 g</td><td class="n">16 g</td><td class="n">0.4 g</td><td class="n">2.5 g</td></tr>
+<tr><td><b>Dinner</b></td><td>1.5 × Fish grilled / steamed + Dry sabzi (bhindi, gobhi, beans, lauki) + Roti / chapati (no ghee)</td><td class="n">405</td><td class="n">39 g</td><td class="n">31 g</td><td class="n">13.1 g</td><td class="n">7 g</td></tr>
+<tr class="total"><td>Total</td><td></td><td class="n">1325</td><td class="n">76.2 g</td><td class="n">158 g</td><td class="n">40.8 g</td><td class="n">23.1 g</td></tr>
+</table></div>
+<p class="note">Cooking oil is included in the curry, bhurji, sabzi and paratha numbers. If you add extra ghee or butter on top, add 45 kcal per teaspoon.</p>
+</section>
+
+<section id="s12">
+<h3>12. Plate Calculator</h3>
+<p>Pick what you ate (or plan to eat), choose how many servings, and press <b>Add</b>. The totals show how close you are to today's targets. Your list is saved in this browser, one list per day.</p>
+<div class="builder">
+  <div class="tools">
+    <select id="foodPick" aria-label="Food"></select>
+    <input id="foodQty" type="number" min="0.5" step="0.5" value="1" aria-label="Servings">
+    <button class="ghost" id="addFood">Add</button>
+  </div>
+  <div class="table-wrap"><table class="food" id="plate"></table></div>
+  <div id="meters"></div>
+  <div class="tools">
+    <button class="ghost" data-day="A">Load Day A</button>
+    <button class="ghost" data-day="B">Load Day B</button>
+    <button class="ghost" data-day="C">Load Day C</button>
+    <button class="ghost" id="clearPlate">Clear today</button>
+  </div>
+</div>
+</section>
+
+<section id="s13">
+<h3>13. Avoid, Swap &amp; Festive Season</h3>
+<h4>Drinks, snacks &amp; extras</h4>
+<div class="table-wrap"><table class="food">
+<tr><th>Food</th><th class="n">Serving</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th><th></th></tr>
+<tr><td>Chai with milk, no sugar<small>Fine 1–2 cups</small></td><td class="n">1 cup</td><td class="n">45</td><td class="n">2 g</td><td class="n">4 g</td><td class="n">2 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Chai with 1 tsp sugar<small>3 cups = 60 kcal of sugar a day</small></td><td class="n">1 cup</td><td class="n">65</td><td class="n">2 g</td><td class="n">9 g</td><td class="n">2 g</td><td class="n">0 g</td><td>🟡</td></tr>
+<tr><td>Toned milk<small>Protein + calcium</small></td><td class="n">1 glass (200 ml)</td><td class="n">120</td><td class="n">6.5 g</td><td class="n">9.5 g</td><td class="n">6 g</td><td class="n">0 g</td><td>✅</td></tr>
+<tr><td>Roasted chana<small>Best evening snack</small></td><td class="n">30 g (small handful)</td><td class="n">110</td><td class="n">6 g</td><td class="n">17 g</td><td class="n">2 g</td><td class="n">5 g</td><td>✅</td></tr>
+<tr><td>Peanuts<small>Healthy fat, but calorie-dense</small></td><td class="n">20 g (small handful)</td><td class="n">115</td><td class="n">5 g</td><td class="n">3 g</td><td class="n">10 g</td><td class="n">2 g</td><td>🟡</td></tr>
+<tr><td>Roasted makhana (½ tsp ghee)<small>Light, crunchy snack</small></td><td class="n">1 cup (15 g)</td><td class="n">75</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">2.5 g</td><td class="n">1 g</td><td>✅</td></tr>
+<tr><td>Oil or ghee<small>3–4 tsp a day in total</small></td><td class="n">1 tsp (5 g)</td><td class="n">45</td><td class="n">0 g</td><td class="n">0 g</td><td class="n">5 g</td><td class="n">0 g</td><td>🟡</td></tr>
+<tr><td>Sugar<small>Empty calories</small></td><td class="n">1 tsp (5 g)</td><td class="n">20</td><td class="n">0 g</td><td class="n">5 g</td><td class="n">0 g</td><td class="n">0 g</td><td>🔴</td></tr>
+<tr><td>Samosa<small>Deep fried maida</small></td><td class="n">1</td><td class="n">260</td><td class="n">4 g</td><td class="n">30 g</td><td class="n">15 g</td><td class="n">2 g</td><td>🔴</td></tr>
+<tr><td>Namkeen / bhujia<small>Fried and salty; easy to overeat</small></td><td class="n">30 g</td><td class="n">160</td><td class="n">4 g</td><td class="n">14 g</td><td class="n">10 g</td><td class="n">1 g</td><td>🔴</td></tr>
+<tr><td>Biscuits (cream / sweet)<small>Maida + sugar + fat</small></td><td class="n">3 pieces</td><td class="n">150</td><td class="n">2 g</td><td class="n">21 g</td><td class="n">7 g</td><td class="n">0.5 g</td><td>🔴</td></tr>
+<tr><td>Gulab jamun / mithai<small>Have one on festivals</small></td><td class="n">1 piece</td><td class="n">150</td><td class="n">2 g</td><td class="n">25 g</td><td class="n">6 g</td><td class="n">0.3 g</td><td>🔴</td></tr>
+<tr><td>Cold drink<small>About 7 tsp of sugar</small></td><td class="n">1 can (300 ml)</td><td class="n">130</td><td class="n">0 g</td><td class="n">33 g</td><td class="n">0 g</td><td class="n">0 g</td><td>🔴</td></tr>
+</table></div>
+<h4>Avoid, and swap with</h4>
+<div class="table-wrap"><table>
+<tr><th>Avoid</th><th>Why</th><th>Swap with</th></tr>
+<tr><td>Sugar in chai</td><td>Empty calories, many times a day</td><td>Half a teaspoon, then none by week 3</td></tr>
+<tr><td>Namkeen, bhujia, mathri, chips</td><td>Fried, salty, very easy to overeat</td><td>Roasted chana, makhana, a small handful of peanuts</td></tr>
+<tr><td>Samosa, pakora, kachori, fried chicken, fish fry</td><td>Deep fried: oil soaks in</td><td>Paneer or chicken tikka, grilled fish, sprouts chaat</td></tr>
+<tr><td>Maida: white bread, pav, Maggi, biscuits, rusk</td><td>Low fibre, fast hunger</td><td>Roti, oats, besan chilla, brown bread</td></tr>
+<tr><td>Mithai and sweets</td><td>Sugar + ghee</td><td>A fruit, 1–2 dates, a small piece of dark chocolate</td></tr>
+<tr><td>Juice, cold drinks, sweet lassi, shakes</td><td>Liquid sugar doesn't fill you</td><td>Chaach, nimbu pani without sugar, coconut water, plain water</td></tr>
+<tr><td>Ghee or butter on top of roti, dal, paratha</td><td>45 kcal per teaspoon</td><td>Plain roti; 1 tsp ghee in cooking is fine</td></tr>
+<tr><td>Butter chicken, malai, creamy restaurant gravies</td><td>Cream + butter</td><td>Tandoori chicken, home chicken curry with less oil</td></tr>
+<tr><td>Mayonnaise, cheese spreads, cream dressings</td><td>Mostly fat</td><td>Mint chutney, curd dip, mustard</td></tr>
+<tr><td>Late-night snacking</td><td>Usually boredom, not hunger</td><td>Brush your teeth after dinner. It works.</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">"Healthy" foods that aren't</span><p>Packaged fruit juice, flavoured yogurt, granola or "diet" namkeen with sugar, protein bars full of sugar, too many dry fruits (a handful is fine; a bowl is 500+ kcal), and brown bread that's mostly maida. Check the label (section 4).</p></div>
+<div class="lc-box trap"><span class="lc-label">Festive &amp; wedding season</span><p>At a function, eat salad, tikka, dal and roti first. Have <b>one</b> small sweet, and skip the fried starters. Walk 20 minutes the next morning. One heavy day doesn't ruin anything. A heavy week does.</p></div>
+</section>
+
+<!-- ================= EXERCISE ================= -->
+<div class="part">Part 5 — Exercise</div>
+
+<section id="s14">
+<h3>14. Weekly Home Workout</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Strength training is the most important part for you, because it fixes the low-muscle problem and makes the body look firm as fat comes off. Walking does most of the fat burning. You need about 45 minutes a day and a mat.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Day</th><th>Workout</th><th>Time</th></tr>
+<tr><td>Mon</td><td>Lower body strength (A)</td><td>35–40 min</td></tr>
+<tr><td>Tue</td><td>Brisk walk, or a home walking video · <b>weigh-in day</b></td><td>40 min</td></tr>
+<tr><td>Wed</td><td>Upper body and core (B)</td><td>35–40 min</td></tr>
+<tr><td>Thu</td><td>Brisk walk or a dance workout</td><td>30–40 min</td></tr>
+<tr><td>Fri</td><td>Lower body strength (A)</td><td>35–40 min</td></tr>
+<tr><td>Sat</td><td>Full body circuit (C)</td><td>30 min</td></tr>
+<tr><td>Sun</td><td>Rest, a light walk and stretching</td><td>20 min</td></tr>
+</table></div>
+<p class="note"><b>Every session:</b> 5 minutes of warm-up first (marching on the spot, arm circles, hip circles, 10 slow squats) and 5 minutes of stretching after.</p>
+</section>
+
+<section id="s15">
+<h3>15. The Exercises</h3>
+
+<h4>A — Lower body (3 rounds, rest 60 sec between rounds)</h4>
+<div class="table-wrap"><table>
+<tr><th>Exercise</th><th>Reps</th><th>Tip</th></tr>
+<tr><td>Bodyweight squat</td><td>15</td><td>Sit back as if onto a chair; knees follow the toes</td></tr>
+<tr><td>Glute bridge</td><td>15</td><td>Squeeze the buttocks at the top for 2 seconds</td></tr>
+<tr><td>Reverse lunge</td><td>10 each leg</td><td>Step back, front knee over the ankle</td></tr>
+<tr><td>Sumo squat</td><td>15</td><td>Wide stance, toes out; works the inner thighs</td></tr>
+<tr><td>Wall sit</td><td>30–45 sec</td><td>Thighs parallel to the floor</td></tr>
+</table></div>
+
+<h4>B — Upper body &amp; core (3 rounds)</h4>
+<div class="table-wrap"><table>
+<tr><th>Exercise</th><th>Reps</th><th>Tip</th></tr>
+<tr><td>Push-up (wall, then knees, then full)</td><td>10–12</td><td>Start on the wall; move to knees when 15 feel easy</td></tr>
+<tr><td>Bent-over row with water bottles or a filled bag</td><td>12</td><td>Pull elbows back, squeeze the shoulder blades</td></tr>
+<tr><td>Overhead press with water bottles</td><td>12</td><td>Don't arch the lower back</td></tr>
+<tr><td>Plank</td><td>20–40 sec</td><td>Straight line from head to heels; breathe</td></tr>
+<tr><td>Dead bug</td><td>10 each side</td><td>Lower back stays pressed into the floor</td></tr>
+<tr><td>Bird dog</td><td>10 each side</td><td>Slow; keep the hips level</td></tr>
+</table></div>
+
+<h4>C — Full body circuit (40 sec work, 20 sec rest, 4 rounds)</h4>
+<p>Squat → knee push-up → glute bridge → mountain climbers (slow is fine) → plank. Rest 1 minute between rounds.</p>
+
+<div class="lc-box key"><span class="lc-label">How to keep progressing</span><p>Every week, add 2–3 reps <b>or</b> one more round. When squats and lunges feel easy at 20 reps, hold a backpack filled with books, or a filled water bottle in each hand. Muscle grows only when the work gets a little harder.</p></div>
+</section>
+
+<!-- ================= HABITS ================= -->
+<div class="part">Part 6 — Habits &amp; Health</div>
+
+<section id="s16">
+<h3>16. Steps, Sleep &amp; Water</h3>
+<ul>
+<li><b>Steps: 8,000–10,000 a day.</b> This one habit burns more than most workouts. Walk during phone calls, lectures and after meals (10 minutes after lunch and dinner also helps blood sugar).</li>
+<li><b>Sleep: 7–8 hours.</b> Poor sleep raises hunger hormones and cravings for sweet and fried food.</li>
+<li><b>Water: 2.5–3 litres.</b> Have a glass before each meal.</li>
+<li><b>Eat slowly.</b> It takes about 20 minutes for the brain to feel full.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">If you start the night shift (8 PM – 7 AM)</span><p>Keep the same food, just shifted. Have your main meal around 6–7 pm before the shift, a light protein snack around 1–2 am (eggs, chicken tikka, curd, roasted chana), and only something light like milk or fruit at 7 am before sleeping. Sleep in a dark room for 7 hours, and do the workout after waking up.</p></div>
+</section>
+
+<section id="s17">
+<h3>17. Health Check</h3>
+<div class="plain"><span class="plain-label">Why this matters</span>
+<p>Your lower belly (32") is bigger than your waist (31") and upper belly (29"). That pattern is common with <b>PCOS/PCOD</b> or <b>thyroid</b> problems, which are very common in young Indian women. If something like that is present and untreated, fat loss stays slow however hard you try.</p></div>
+<p>See a doctor and get tested if you have any of these:</p>
+<ul>
+<li>irregular periods, or cycles longer than 35 days</li>
+<li>acne, hair fall, or extra facial hair</li>
+<li>always feeling tired or cold</li>
+<li>no change on the scale or the tape after 4 weeks of following the plan properly</li>
+</ul>
+<p>Ask about: <b>TSH</b> (thyroid), <b>fasting blood sugar or HbA1c</b>, <b>vitamin D</b>, <b>B12</b>, <b>haemoglobin</b>. For PCOS, see a gynaecologist; they may suggest an ultrasound.</p>
+<div class="lc-box trap"><span class="lc-label">Avoid</span><p>Detox teas, fat-burner pills, 800-calorie diets, skipping meals, and "lose 10 kg in 30 days" plans. They give fast water loss, then the weight comes back.</p></div>
+</section>
+
+<section id="s18">
+<h3>18. Week-by-Week Checkpoints</h3>
+<div class="table-wrap"><table>
+<tr><th>Week</th><th>Weigh-in (Tue)</th><th>Target weight</th><th>What to expect</th></tr>
+<tr><td>Start</td><td>3 Nov</td><td>60.0 kg</td><td>Take front and side photos and all measurements today</td></tr>
+<tr><td>1</td><td>10 Nov</td><td>59.0 kg</td><td>Faster drop, partly water. Less bloating.</td></tr>
+<tr><td>2</td><td>17 Nov</td><td>58.3 kg</td><td>Clothes feel a little looser</td></tr>
+<tr><td>3</td><td>24 Nov</td><td>57.8 kg</td><td>Slower week; normal. Re-measure.</td></tr>
+<tr><td>4</td><td>1 Dec</td><td>57.2 kg</td><td>Waist down about 1"; squats feel easier</td></tr>
+<tr><td>5</td><td>8 Dec</td><td>56.6 kg</td><td>Re-measure; add a round to workouts</td></tr>
+<tr><td>6</td><td>15 Dec</td><td>56.0 kg</td><td>Visible change in photos</td></tr>
+<tr><td>7</td><td>22 Dec</td><td>55.5 kg</td><td>Re-measure</td></tr>
+<tr><td>8</td><td>29 Dec</td><td>55.0 kg</td><td>Compare photos with day one. Keep going to 50 kg.</td></tr>
+</table></div>
+<p class="note">Being 0.5 kg above target in any week is fine. If you are more than 1 kg above for two weeks in a row, check portions of rice, roti and oil first (use the <a href="#s12">plate calculator</a> for 3 days).</p>
+</section>
+
+<!-- ================= TRACK ================= -->
+<div class="part">Part 7 — Track</div>
+
+<section id="s19">
+<h3>19. Today's Checklist</h3>
+<p>Your ticks are saved in this browser, one list per day. <span id="todayLabel"></span></p>
+<div class="bar"><i id="dayBar"></i></div>
+<p class="note" id="dayScore" style="margin-top:6px">0 of 8 done</p>
+<div class="checks" id="checks"></div>
+
+<h4>This week</h4>
+<div class="week" id="week"></div>
+<p class="note">Aim for 6 of 8 on most days. That's the 85% that gets results.</p>
+</section>
+
+<section id="s20">
+<h3>20. Weekly Measurements</h3>
+<p>Every Tuesday morning, after the toilet and before eating: weigh yourself, and measure with a soft tape, snug but not tight. Measure inches every 2 weeks if weekly feels like too much. Numbers save in this browser as you type.</p>
+<div class="table-wrap"><table class="log" id="log"></table></div>
+<div class="stats" id="summary"></div>
+<div class="tools">
+  <button class="ghost" id="exportBtn">Copy my numbers</button>
+  <button class="ghost" id="resetBtn">Clear all tracking</button>
+</div>
+</section>
+
+<section id="s21">
+<h3>21. Common Questions</h3>
+<details class="qa"><summary><span class="lvl b">Food</span>Is rice bad for weight loss?</summary>
+<div class="answer"><p>No. One katori of rice (195 kcal) is about the same as two rotis (210 kcal). Rice just has less fibre and protein, so it fills you for a shorter time. Keep it to 1 katori at one meal and always eat it with dal, sabzi and chicken or fish.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Food</span>Roti or idli, which is better?</summary>
+<div class="answer"><p>Per calorie they're similar (1 roti ≈ 2 idlis), but roti has about 4 times the fibre. Idli is fine for breakfast if you add sambar and eggs for protein and fibre.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Food</span>Should I stop eating roti or rice at night?</summary>
+<div class="answer"><p>Not necessary. Total calories in the day matter, not the time. A lighter dinner helps some people sleep better and control hunger, so 1 roti (or none) with chicken or fish and a big bowl of sabzi works well.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Food</span>How much chicken or fish can I eat in a day?</summary>
+<div class="answer"><p>One palm (100–150 g cooked) at one or two meals is a good amount. Cooked as tandoori, grilled or a home curry with little oil, it's the easiest way to reach 70–80 g of protein.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Food</span>Is the sugar in fruit bad?</summary>
+<div class="answer"><p>Not in whole fruit at 2 servings a day. The fibre slows the sugar down, and fruit is full of vitamins and water. Juice is different: it removes the fibre, so avoid it.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Food</span>Do I have to count every gram forever?</summary>
+<div class="answer"><p>No. Use the plate calculator (or a kitchen scale) for the first 1–2 weeks to learn what your portions look like. After that, use the plate rule and your hand: a palm of protein, a fist of carbs, two hands of vegetables, a thumb of fat.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Food</span>Do I need protein powder?</summary>
+<div class="answer"><p>No. Chicken, fish, eggs, dal and curd easily get you to 70–80 g. Whey is only a convenience if you find it hard to reach the target. Check with a doctor first if you have any kidney problem.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Scale</span>The scale went up during my period. Did I gain fat?</summary>
+<div class="answer"><p>No. It's water, usually 0.5–1.5 kg, and it goes away within a week. Compare the same phase of your cycle, or look at the 3-week trend.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Scale</span>My weight hasn't moved for 2 weeks. What now?</summary>
+<div class="answer"><p>First check the tape: if inches are dropping, you're building muscle while losing fat, and that's working. If both are stuck, use the plate calculator for 3 days to find hidden calories (oil, sugar in chai, weekend eating), push steps up to 10,000, and add one more strength round. Still stuck after 4 weeks of honest effort? Get the tests in section 17.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Habits</span>I missed a whole day, or ate badly at a wedding.</summary>
+<div class="answer"><p>Just go back to the plan at the next meal. Don't skip meals or overdo exercise to make up for it, because that leads to another binge. One day out of 7 doesn't change the result.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Exercise</span>Will strength training make me bulky?</summary>
+<div class="answer"><p>No. Women have far less testosterone, and building bulk takes years of heavy lifting and eating extra. At home with bodyweight, it makes you firm and helps you burn more at rest.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Body</span>Will my bust reduce too?</summary>
+<div class="answer"><p>Probably a little, since breasts are partly fat. Push-ups and rows build the chest and upper back muscles, which keeps it lifted and improves posture.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Body</span>How do I get the lower belly and hips down faster?</summary>
+<div class="answer"><p>You can't target them, but these help most: steady overall fat loss, 10,000 steps, glute and core work (bridges, dead bugs, planks), less sugar and maida, enough fibre, good sleep, and a PCOS/thyroid check if your periods are irregular. These areas usually change last, often from week 5 onwards.</p></div></details>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script>
+(function () {
+  var KEY = "fitness-plan-v1";
+  var HABITS = [
+    "70 g+ protein (protein in every meal)",
+    "Stayed within portions: 1–2 rotis or 1 katori rice",
+    "No sugar, mithai or fried snacks",
+    "8,000+ steps",
+    "Workout or brisk walk done",
+    "2.5 litres of water",
+    "Dinner by 8 pm (or before the shift)",
+    "Slept 7+ hours"
+  ];
+  var START = { weight: 60, bust: 34, upper: 29, waist: 31, lower: 32, hip: 42 };
+  var TARGET = { weight: 55, bust: 34, upper: 27.5, waist: 29, lower: 30, hip: 41 };
+  var COLS = [["weight", "Weight (kg)"], ["bust", "Bust"], ["upper", "Upper belly"],
+              ["waist", "Waist"], ["lower", "Lower belly"], ["hip", "Hip"]];
+  var WEEKS = [["Start", "2026-11-03", 60.0], ["Wk 1", "2026-11-10", 59.0], ["Wk 2", "2026-11-17", 58.3],
+               ["Wk 3", "2026-11-24", 57.8], ["Wk 4", "2026-12-01", 57.2], ["Wk 5", "2026-12-08", 56.6],
+               ["Wk 6", "2026-12-15", 56.0], ["Wk 7", "2026-12-22", 55.5], ["Wk 8", "2026-12-29", 55.0]];
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  var state = load();
+  state.days = state.days || {};
+  state.log = state.log || {};
+  // Day one's numbers are already known
+  if (!state.log["2026-11-03"]) { state.log["2026-11-03"] = Object.assign({}, START); save(); }
+
+  function iso(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function pretty(s) {
+    return new Date(s + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  }
+  var today = iso(new Date());
+
+  // ---------- Daily checklist ----------
+  var checksEl = document.getElementById("checks");
+  document.getElementById("todayLabel").textContent = "Today: " +
+    new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + ".";
+
+  function renderChecks() {
+    var done = state.days[today] || [];
+    checksEl.innerHTML = "";
+    HABITS.forEach(function (h, i) {
+      var lab = document.createElement("label");
+      var on = done.indexOf(i) > -1;
+      lab.className = on ? "done" : "";
+      lab.innerHTML = '<input type="checkbox"' + (on ? " checked" : "") + "><span></span>";
+      lab.querySelector("span").textContent = h;
+      lab.querySelector("input").addEventListener("change", function (e) {
+        var list = state.days[today] || [];
+        if (e.target.checked) { if (list.indexOf(i) < 0) list.push(i); }
+        else list = list.filter(function (x) { return x !== i; });
+        state.days[today] = list;
+        save(); renderChecks(); renderWeek();
+      });
+      checksEl.appendChild(lab);
+    });
+    document.getElementById("dayBar").style.width = (done.length / HABITS.length * 100) + "%";
+    document.getElementById("dayScore").textContent = done.length + " of " + HABITS.length + " done" +
+      (done.length >= 6 ? " — great day." : "");
+  }
+
+  function renderWeek() {
+    var el = document.getElementById("week");
+    el.innerHTML = "";
+    var d = new Date();
+    var mondayOffset = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - mondayOffset);
+    for (var i = 0; i < 7; i++) {
+      var key = iso(d);
+      var n = (state.days[key] || []).length;
+      var cell = document.createElement("div");
+      if (key === today) cell.className = "today";
+      cell.innerHTML = d.toLocaleDateString("en-IN", { weekday: "short" }) +
+        "<b" + (n >= 6 ? ' class="good"' : "") + ">" + n + "/" + HABITS.length + "</b>";
+      el.appendChild(cell);
+      d.setDate(d.getDate() + 1);
+    }
+  }
+
+  // ---------- Weekly log ----------
+  var logEl = document.getElementById("log");
+  function renderLog() {
+    var html = "<tr><th>Week</th><th>Date</th><th>Target kg</th>";
+    COLS.forEach(function (c) { html += "<th>" + c[1] + "</th>"; });
+    html += "</tr>";
+    WEEKS.forEach(function (w) {
+      var row = state.log[w[1]] || {};
+      html += "<tr><td>" + w[0] + "</td><td>" + pretty(w[1]) + "</td><td>" + w[2].toFixed(1) + "</td>";
+      COLS.forEach(function (c) {
+        var v = row[c[0]];
+        html += '<td><input type="number" step="0.1" inputmode="decimal" data-date="' + w[1] +
+          '" data-k="' + c[0] + '" value="' + (v == null ? "" : v) + '"></td>';
+      });
+      html += "</tr>";
+    });
+    logEl.innerHTML = html;
+  }
+  logEl.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t.dataset.date) return;
+    var row = state.log[t.dataset.date] = state.log[t.dataset.date] || {};
+    if (t.value === "") delete row[t.dataset.k];
+    else row[t.dataset.k] = parseFloat(t.value);
+    save(); renderSummary();
+  });
+
+  function latest(k) {
+    for (var i = WEEKS.length - 1; i >= 0; i--) {
+      var r = state.log[WEEKS[i][1]];
+      if (r && r[k] != null && !isNaN(r[k])) return r[k];
+    }
+    return START[k];
+  }
+  function renderSummary() {
+    var el = document.getElementById("summary");
+    el.innerHTML = "";
+    COLS.forEach(function (c) {
+      var k = c[0], now = latest(k), lost = START[k] - now, toGo = now - TARGET[k];
+      var unit = k === "weight" ? " kg" : '"';
+      var box = document.createElement("div");
+      box.className = "stat";
+      box.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+      box.querySelector(".k").textContent = c[1].replace(" (kg)", "");
+      box.querySelector(".v").textContent = now + unit;
+      box.querySelector(".s").textContent = (lost > 0 ? "−" + lost.toFixed(1) + unit + " so far · " : "") +
+        (toGo > 0 ? toGo.toFixed(1) + unit + " to Dec target" : "Dec target reached ✓");
+      if (toGo <= 0) box.querySelector(".s").className = "s good";
+      el.appendChild(box);
+    });
+  }
+
+  document.getElementById("exportBtn").addEventListener("click", function () {
+    var lines = ["Week\tDate\t" + COLS.map(function (c) { return c[1]; }).join("\t")];
+    WEEKS.forEach(function (w) {
+      var r = state.log[w[1]] || {};
+      lines.push(w[0] + "\t" + w[1] + "\t" + COLS.map(function (c) { return r[c[0]] == null ? "" : r[c[0]]; }).join("\t"));
+    });
+    var text = lines.join("\n");
+    var btn = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+      .then(function () { btn.textContent = "Copied ✓"; })
+      .catch(function () { prompt("Copy your numbers:", text); })
+      .finally(function () { setTimeout(function () { btn.textContent = "Copy my numbers"; }, 1800); });
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!confirm("Clear all ticks and measurements saved on this browser?")) return;
+    state = { days: {}, log: { "2026-11-03": Object.assign({}, START) } };
+    save(); renderChecks(); renderWeek(); renderLog(); renderSummary();
+  });
+
+  renderChecks(); renderWeek(); renderLog(); renderSummary();
+})();
+
+// ---------- Plate calculator ----------
+(function () {
+  var FOODS = [{"id": "rice", "cat": "grain", "name": "White rice (cooked)", "serving": "1 katori (150 g)", "kcal": 195, "p": 4, "c": 42, "f": 0.5, "fib": 0.6}, {"id": "brownrice", "cat": "grain", "name": "Brown rice (cooked)", "serving": "1 katori (150 g)", "kcal": 165, "p": 4, "c": 35, "f": 1.3, "fib": 2.7}, {"id": "roti", "cat": "grain", "name": "Roti / chapati (no ghee)", "serving": "1 medium", "kcal": 105, "p": 3.5, "c": 21, "f": 0.6, "fib": 3}, {"id": "rotighee", "cat": "grain", "name": "Roti with 1 tsp ghee", "serving": "1 medium", "kcal": 150, "p": 3.5, "c": 21, "f": 5.6, "fib": 3}, {"id": "paratha", "cat": "grain", "name": "Plain paratha", "serving": "1 medium", "kcal": 190, "p": 4, "c": 26, "f": 8, "fib": 3}, {"id": "alooparatha", "cat": "grain", "name": "Aloo paratha", "serving": "1 medium", "kcal": 280, "p": 6, "c": 38, "f": 11, "fib": 4}, {"id": "paneerparatha", "cat": "grain", "name": "Paneer paratha", "serving": "1 medium", "kcal": 290, "p": 11, "c": 28, "f": 15, "fib": 3}, {"id": "idli", "cat": "grain", "name": "Idli", "serving": "1 medium", "kcal": 58, "p": 2, "c": 12, "f": 0.2, "fib": 0.8}, {"id": "dosa", "cat": "grain", "name": "Plain dosa", "serving": "1 medium", "kcal": 130, "p": 3, "c": 20, "f": 4, "fib": 1}, {"id": "masaladosa", "cat": "grain", "name": "Masala dosa", "serving": "1", "kcal": 300, "p": 6, "c": 40, "f": 13, "fib": 3}, {"id": "poha", "cat": "grain", "name": "Poha", "serving": "1 plate (150 g)", "kcal": 200, "p": 4, "c": 35, "f": 5, "fib": 2}, {"id": "upma", "cat": "grain", "name": "Upma", "serving": "1 plate (150 g)", "kcal": 220, "p": 5, "c": 32, "f": 8, "fib": 2}, {"id": "oats", "cat": "grain", "name": "Oats (cooked in water/milk)", "serving": "40 g dry", "kcal": 150, "p": 5, "c": 27, "f": 3, "fib": 4}, {"id": "bread", "cat": "grain", "name": "White bread", "serving": "1 slice", "kcal": 70, "p": 2, "c": 13, "f": 1, "fib": 0.6}, {"id": "brownbread", "cat": "grain", "name": "Brown / multigrain bread", "serving": "1 slice", "kcal": 70, "p": 3, "c": 12, "f": 1, "fib": 2}, {"id": "dal", "cat": "side", "name": "Dal (moong/masoor/arhar)", "serving": "1 katori (150 g)", "kcal": 140, "p": 8, "c": 18, "f": 4, "fib": 4}, {"id": "rajma", "cat": "side", "name": "Rajma / chole", "serving": "1 katori (150 g)", "kcal": 200, "p": 9, "c": 28, "f": 5, "fib": 7}, {"id": "sambar", "cat": "side", "name": "Sambar", "serving": "1 katori (150 g)", "kcal": 100, "p": 5, "c": 14, "f": 3, "fib": 4}, {"id": "sabzi", "cat": "side", "name": "Dry sabzi (bhindi, gobhi, beans, lauki)", "serving": "1 katori (150 g)", "kcal": 90, "p": 2.5, "c": 10, "f": 5, "fib": 4}, {"id": "aloosabzi", "cat": "side", "name": "Aloo sabzi", "serving": "1 katori (150 g)", "kcal": 160, "p": 3, "c": 22, "f": 7, "fib": 3}, {"id": "palakpaneer", "cat": "side", "name": "Palak paneer", "serving": "1 katori (150 g)", "kcal": 220, "p": 11, "c": 8, "f": 16, "fib": 3}, {"id": "paneer", "cat": "side", "name": "Paneer (full fat)", "serving": "100 g", "kcal": 265, "p": 18, "c": 4, "f": 20, "fib": 0}, {"id": "soya", "cat": "side", "name": "Soya chunks (dry weight)", "serving": "30 g", "kcal": 100, "p": 15, "c": 9, "f": 0.2, "fib": 4}, {"id": "curd", "cat": "side", "name": "Curd / dahi", "serving": "1 katori (150 g)", "kcal": 95, "p": 5, "c": 7, "f": 5, "fib": 0}, {"id": "salad", "cat": "side", "name": "Salad (cucumber, tomato, onion, carrot)", "serving": "1 plate", "kcal": 25, "p": 1, "c": 5, "f": 0.2, "fib": 2}, {"id": "chutney", "cat": "side", "name": "Coconut chutney", "serving": "2 tbsp", "kcal": 70, "p": 1, "c": 3, "f": 6, "fib": 1.5}, {"id": "chickenbreast", "cat": "nonveg", "name": "Chicken breast: grilled / tandoori / tikka", "serving": "100 g cooked (1 palm)", "kcal": 165, "p": 31, "c": 0, "f": 4, "fib": 0}, {"id": "chickencurry", "cat": "nonveg", "name": "Chicken curry (home, less oil)", "serving": "1 katori (~100 g chicken)", "kcal": 230, "p": 25, "c": 6, "f": 11, "fib": 1}, {"id": "chickenthigh", "cat": "nonveg", "name": "Chicken leg/thigh, no skin", "serving": "100 g cooked", "kcal": 210, "p": 26, "c": 0, "f": 11, "fib": 0}, {"id": "butterchicken", "cat": "nonveg", "name": "Butter chicken (restaurant)", "serving": "1 katori", "kcal": 400, "p": 22, "c": 10, "f": 30, "fib": 1}, {"id": "fishcurry", "cat": "nonveg", "name": "Fish curry (home)", "serving": "1 katori (~100 g fish)", "kcal": 190, "p": 22, "c": 5, "f": 10, "fib": 1}, {"id": "fishgrill", "cat": "nonveg", "name": "Fish grilled / steamed", "serving": "100 g cooked", "kcal": 140, "p": 22, "c": 0, "f": 5, "fib": 0}, {"id": "fishfry", "cat": "nonveg", "name": "Fish fry", "serving": "100 g", "kcal": 230, "p": 20, "c": 6, "f": 14, "fib": 0}, {"id": "egg", "cat": "nonveg", "name": "Egg, boiled", "serving": "1 large", "kcal": 72, "p": 6, "c": 0.4, "f": 5, "fib": 0}, {"id": "eggwhite", "cat": "nonveg", "name": "Egg white only", "serving": "1", "kcal": 17, "p": 3.6, "c": 0.2, "f": 0, "fib": 0}, {"id": "bhurji", "cat": "nonveg", "name": "Egg bhurji (2 eggs, 1 tsp oil)", "serving": "1 plate", "kcal": 190, "p": 12, "c": 4, "f": 14, "fib": 1}, {"id": "prawns", "cat": "nonveg", "name": "Prawns (cooked, less oil)", "serving": "100 g", "kcal": 100, "p": 24, "c": 0, "f": 1, "fib": 0}, {"id": "mutton", "cat": "nonveg", "name": "Mutton curry", "serving": "1 katori", "kcal": 300, "p": 22, "c": 5, "f": 21, "fib": 1}, {"id": "guava", "cat": "fruit", "name": "Guava", "serving": "1 medium", "kcal": 68, "p": 2.5, "c": 14, "f": 1, "fib": 5.4}, {"id": "apple", "cat": "fruit", "name": "Apple (with peel)", "serving": "1 medium", "kcal": 95, "p": 0.5, "c": 25, "f": 0.3, "fib": 4.4}, {"id": "orange", "cat": "fruit", "name": "Orange / kinnow", "serving": "1 medium", "kcal": 62, "p": 1.2, "c": 15, "f": 0.2, "fib": 3.1}, {"id": "papaya", "cat": "fruit", "name": "Papaya", "serving": "1 bowl (150 g)", "kcal": 65, "p": 0.7, "c": 16, "f": 0.4, "fib": 2.5}, {"id": "pear", "cat": "fruit", "name": "Pear (naashpati)", "serving": "1 medium", "kcal": 100, "p": 0.6, "c": 27, "f": 0.2, "fib": 5.5}, {"id": "pomegranate", "cat": "fruit", "name": "Pomegranate (anaar)", "serving": "½ fruit", "kcal": 75, "p": 1.5, "c": 17, "f": 1, "fib": 3.5}, {"id": "watermelon", "cat": "fruit", "name": "Watermelon", "serving": "1 bowl (150 g)", "kcal": 45, "p": 1, "c": 11, "f": 0.2, "fib": 0.6}, {"id": "banana", "cat": "fruit", "name": "Banana", "serving": "1 medium", "kcal": 105, "p": 1.3, "c": 27, "f": 0.4, "fib": 3.1}, {"id": "chikoo", "cat": "fruit", "name": "Chikoo (sapota)", "serving": "1 medium", "kcal": 85, "p": 0.4, "c": 20, "f": 1, "fib": 5}, {"id": "grapes", "cat": "fruit", "name": "Grapes", "serving": "1 bowl (150 g)", "kcal": 100, "p": 1, "c": 27, "f": 0.2, "fib": 1.4}, {"id": "mango", "cat": "fruit", "name": "Mango", "serving": "1 cup (165 g)", "kcal": 100, "p": 1.4, "c": 25, "f": 0.6, "fib": 2.6}, {"id": "dates", "cat": "fruit", "name": "Dates (khajoor)", "serving": "1 piece", "kcal": 23, "p": 0.2, "c": 6, "f": 0, "fib": 0.6}, {"id": "juice", "cat": "fruit", "name": "Packaged fruit juice", "serving": "1 glass (200 ml)", "kcal": 100, "p": 0.5, "c": 24, "f": 0, "fib": 0.2}, {"id": "chai", "cat": "extra", "name": "Chai with milk, no sugar", "serving": "1 cup", "kcal": 45, "p": 2, "c": 4, "f": 2, "fib": 0}, {"id": "chaisugar", "cat": "extra", "name": "Chai with 1 tsp sugar", "serving": "1 cup", "kcal": 65, "p": 2, "c": 9, "f": 2, "fib": 0}, {"id": "milk", "cat": "extra", "name": "Toned milk", "serving": "1 glass (200 ml)", "kcal": 120, "p": 6.5, "c": 9.5, "f": 6, "fib": 0}, {"id": "chana", "cat": "extra", "name": "Roasted chana", "serving": "30 g (small handful)", "kcal": 110, "p": 6, "c": 17, "f": 2, "fib": 5}, {"id": "peanuts", "cat": "extra", "name": "Peanuts", "serving": "20 g (small handful)", "kcal": 115, "p": 5, "c": 3, "f": 10, "fib": 2}, {"id": "makhana", "cat": "extra", "name": "Roasted makhana (½ tsp ghee)", "serving": "1 cup (15 g)", "kcal": 75, "p": 1.5, "c": 11, "f": 2.5, "fib": 1}, {"id": "oil", "cat": "extra", "name": "Oil or ghee", "serving": "1 tsp (5 g)", "kcal": 45, "p": 0, "c": 0, "f": 5, "fib": 0}, {"id": "sugar", "cat": "extra", "name": "Sugar", "serving": "1 tsp (5 g)", "kcal": 20, "p": 0, "c": 5, "f": 0, "fib": 0}, {"id": "samosa", "cat": "extra", "name": "Samosa", "serving": "1", "kcal": 260, "p": 4, "c": 30, "f": 15, "fib": 2}, {"id": "namkeen", "cat": "extra", "name": "Namkeen / bhujia", "serving": "30 g", "kcal": 160, "p": 4, "c": 14, "f": 10, "fib": 1}, {"id": "biscuits", "cat": "extra", "name": "Biscuits (cream / sweet)", "serving": "3 pieces", "kcal": 150, "p": 2, "c": 21, "f": 7, "fib": 0.5}, {"id": "gulabjamun", "cat": "extra", "name": "Gulab jamun / mithai", "serving": "1 piece", "kcal": 150, "p": 2, "c": 25, "f": 6, "fib": 0.3}, {"id": "colddrink", "cat": "extra", "name": "Cold drink", "serving": "1 can (300 ml)", "kcal": 130, "p": 0, "c": 33, "f": 0, "fib": 0}];
+  var CATS = [["grain", "Grains & breakfast"], ["side", "Dal, sabzi & veg protein"], ["nonveg", "Chicken, fish & eggs"], ["fruit", "Fruits"], ["extra", "Drinks, snacks & extras"]];
+  var DAYS = {"A": [["chai", 1], ["idli", 3], ["sambar", 1], ["egg", 2], ["roti", 2], ["dal", 1], ["sabzi", 1], ["salad", 1], ["guava", 1], ["chickencurry", 1], ["sabzi", 1]], "B": [["chai", 1], ["alooparatha", 1], ["curd", 1], ["egg", 1], ["rice", 1], ["fishgrill", 1], ["sabzi", 1], ["salad", 1], ["guava", 1], ["chickenbreast", 1], ["sabzi", 1], ["salad", 1]], "C": [["chai", 1], ["bhurji", 1], ["roti", 1], ["rice", 1], ["rajma", 1], ["curd", 1], ["salad", 1], ["papaya", 1], ["fishgrill", 1.5], ["sabzi", 1], ["roti", 1]]};
+  var TARGETS = [["kcal", "Calories", 1300, " kcal", "1,250–1,350"], ["p", "Protein", 75, " g", "70–80 g"],
+                 ["c", "Carbs", 160, " g", "140–170 g"], ["f", "Fat", 40, " g", "35–45 g"], ["fib", "Fibre", 25, " g", "25–30 g"]];
+  var KEY = "fitness-plate-v1";
+  var byId = {};
+  FOODS.forEach(function (f) { byId[f.id] = f; });
+
+  function iso(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  var today = iso(new Date());
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function items() { return store[today] || []; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function r1(n) { return Math.round(n * 10) / 10; }
+
+  var pick = document.getElementById("foodPick");
+  CATS.forEach(function (c) {
+    var g = document.createElement("optgroup");
+    g.label = c[1];
+    FOODS.filter(function (f) { return f.cat === c[0]; }).forEach(function (f) {
+      var o = document.createElement("option");
+      o.value = f.id;
+      o.textContent = f.name + " — " + f.serving + " (" + f.kcal + " kcal)";
+      g.appendChild(o);
+    });
+    pick.appendChild(g);
+  });
+
+  function render() {
+    var list = items(), t = { kcal: 0, p: 0, c: 0, f: 0, fib: 0 };
+    var table = document.getElementById("plate");
+    var html = '<tr><th>Food</th><th class="n">Servings</th><th class="n">kcal</th><th class="n">Protein</th>' +
+               '<th class="n">Carbs</th><th class="n">Fat</th><th class="n">Fibre</th><th></th></tr>';
+    list.forEach(function (it, i) {
+      var f = byId[it.id];
+      if (!f) return;
+      ["kcal", "p", "c", "f", "fib"].forEach(function (k) { t[k] += f[k] * it.q; });
+      html += "<tr><td>" + f.name + "<small>" + f.serving + "</small></td><td class='n'>" + it.q +
+        "</td><td class='n'>" + Math.round(f.kcal * it.q) + "</td><td class='n'>" + r1(f.p * it.q) +
+        " g</td><td class='n'>" + r1(f.c * it.q) + " g</td><td class='n'>" + r1(f.f * it.q) +
+        " g</td><td class='n'>" + r1(f.fib * it.q) + " g</td><td><button class='x' data-i='" + i +
+        "' aria-label='Remove'>×</button></td></tr>";
+    });
+    if (!list.length) html += "<tr><td colspan='8'>Nothing added yet today. Add a food above, or load a sample day.</td></tr>";
+    else html += "<tr class='total'><td>Total</td><td></td><td class='n'>" + Math.round(t.kcal) + "</td><td class='n'>" +
+      r1(t.p) + " g</td><td class='n'>" + r1(t.c) + " g</td><td class='n'>" + r1(t.f) + " g</td><td class='n'>" +
+      r1(t.fib) + " g</td><td></td></tr>";
+    table.innerHTML = html;
+
+    var m = document.getElementById("meters");
+    m.innerHTML = "";
+    TARGETS.forEach(function (tg) {
+      var v = t[tg[0]], pct = Math.min(v / tg[2] * 100, 100);
+      var over = (tg[0] === "kcal" && v > 1350) || (tg[0] === "f" && v > 45);
+      var d = document.createElement("div");
+      d.className = "meter";
+      d.innerHTML = '<div class="row"><span></span><span></span></div><div class="bar"><i></i></div>';
+      d.querySelector(".row span").textContent = tg[1] + ": " + (tg[0] === "kcal" ? Math.round(v) : r1(v)) + tg[3];
+      d.querySelector(".row span:last-child").textContent = "target " + tg[4] + (over ? " · over" : "");
+      var bar = d.querySelector(".bar i");
+      bar.style.width = pct + "%";
+      if (over) bar.className = "over";
+      m.appendChild(d);
+    });
+  }
+
+  document.getElementById("addFood").addEventListener("click", function () {
+    var q = parseFloat(document.getElementById("foodQty").value);
+    if (!(q > 0)) return;
+    store[today] = items().concat([{ id: pick.value, q: q }]);
+    save(); render();
+  });
+  document.getElementById("plate").addEventListener("click", function (e) {
+    if (!e.target.dataset.i) return;
+    var list = items().slice();
+    list.splice(+e.target.dataset.i, 1);
+    store[today] = list;
+    save(); render();
+  });
+  document.querySelectorAll("[data-day]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (items().length && !confirm("Replace today's list with Day " + b.dataset.day + "?")) return;
+      store[today] = DAYS[b.dataset.day].map(function (x) { return { id: x[0], q: x[1] }; });
+      save(); render();
+    });
+  });
+  document.getElementById("clearPlate").addEventListener("click", function () {
+    if (!items().length || !confirm("Clear today's list?")) return;
+    store[today] = [];
+    save(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

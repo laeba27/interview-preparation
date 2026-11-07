@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe TPC — Adobe Experience Cloud</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>The Big Picture</h2>
+  <nav>
+    <a href="#s1">1 · Product Map</a>
+  </nav>
+
+  <h2>Adobe Analytics</h2>
+  <nav>
+    <a href="#s2">2 · Architecture &amp; IDs</a>
+    <a href="#s3">3 · Variables in Depth</a>
+    <a href="#s4">4 · Implementation Methods</a>
+    <a href="#s5">5 · Reading a Beacon</a>
+    <a href="#s6">6 · Admin Settings</a>
+    <a href="#s7">7 · Analysis Workspace</a>
+    <a href="#s8">8 · Data In &amp; Out</a>
+  </nav>
+
+  <h2>Other Products</h2>
+  <nav>
+    <a href="#s9">9 · Adobe Target</a>
+    <a href="#s10">10 · AEP, Web SDK, RTCDP, CJA, AJO</a>
+    <a href="#s11">11 · Audience Manager, Campaign, AEM</a>
+    <a href="#s12">12 · Mobile &amp; Media</a>
+  </nav>
+
+  <h2>Hands-On &amp; Revision</h2>
+  <nav>
+    <a href="#s13">13 · Debugging Toolkit</a>
+    <a href="#s14">14 · Interview Questions</a>
+    <a href="#s15">15 · One-Screen Revision</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">Adobe Experience Cloud</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe Experience Cloud</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">The deep-dive on the products you'll support as an Adobe <b>Technical Product Consultant</b>: Adobe Analytics in detail (architecture, variables, beacons, admin, Workspace, APIs), then Target, Experience Platform, Web SDK, Audience Manager, Campaign, mobile and video, and the debugging tools. Every section is in plain words, ends with quick self-check questions, and section 14 has interview questions with model answers. Back to the <a href="adobe-tpc.html">main prep page</a>.</p>
+
+<div class="lc-box trap"><span class="lc-label">A note on accuracy</span><p>Adobe renames products often and limits depend on each customer's contract. Where a number varies, this page says "up to" or "usually". In the interview, say the concept confidently and add "I'd confirm the exact limit in the documentation" for numbers.</p></div>
+
+<!-- ================= THE BIG PICTURE ================= -->
+<div class="part">Part 1 — The Big Picture</div>
+
+<section id="s1">
+<h3>1. Product Map &amp; How Products Connect</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Adobe sells three "clouds". <b>Creative Cloud</b> is for designers (Photoshop, Illustrator). <b>Document Cloud</b> is for PDFs (Acrobat). <b>Experience Cloud</b> is for businesses that want to understand and market to their customers. This job is about Experience Cloud.</p>
+<p>Experience Cloud products form one loop: <b>collect data → understand it → build audiences → show the right content or message → measure again</b>.</p>
+<p class="analogy">Think of a large shop. Tags is the staff who put counters at every door. Analytics is the manager reading the daily report. Target rearranges shelves to see what sells better. Experience Platform is the central customer register. Campaign and Journey Optimizer send letters and messages. The ECID is the loyalty card number that lets every department recognise the same shopper.</p></div>
+
+<h4>The products</h4>
+<div class="table-wrap"><table>
+<tr><th>Product</th><th>Job</th><th>Question it answers</th></tr>
+<tr><td><b>Adobe Analytics</b></td><td>Measures website and app behaviour; reports in Analysis Workspace</td><td>What happened, and why?</td></tr>
+<tr><td><b>Adobe Target</b></td><td>A/B testing and personalisation</td><td>Which version works best, and for whom?</td></tr>
+<tr><td><b>Tags</b> (in Adobe Experience Platform Data Collection)</td><td>Tag manager that deploys tracking code. Formerly <b>Adobe Launch</b>, before that <b>DTM</b></td><td>How does tracking code get on the site?</td></tr>
+<tr><td><b>Adobe Experience Platform (AEP)</b></td><td>Data foundation: standard schemas, identity, unified profiles</td><td>Who is this customer across every channel?</td></tr>
+<tr><td><b>Real-Time CDP (RTCDP)</b></td><td>Builds audiences from AEP profiles and sends them to other tools</td><td>Which customers should we target now?</td></tr>
+<tr><td><b>Customer Journey Analytics (CJA)</b></td><td>Workspace-style analysis on AEP data from all channels</td><td>What's the full journey: web, app, call centre, store?</td></tr>
+<tr><td><b>Adobe Journey Optimizer (AJO)</b></td><td>Real-time, event-triggered journeys and messages</td><td>What should we send the moment something happens?</td></tr>
+<tr><td><b>Audience Manager (AAM)</b></td><td>Older DMP for anonymous, cookie-based ad audiences</td><td>Which anonymous users should see this ad?</td></tr>
+<tr><td><b>Adobe Campaign</b></td><td>Planned email, SMS and direct-mail campaigns</td><td>Who gets this month's newsletter?</td></tr>
+<tr><td><b>Adobe Experience Manager (AEM)</b></td><td>Content management for websites and digital assets</td><td>Where are pages and images built and stored?</td></tr>
+<tr><td><b>Experience Cloud Identity Service (ECID)</b></td><td>A shared visitor ID used by all products</td><td>Is this the same visitor in Analytics and Target?</td></tr>
+</table></div>
+
+<h4>How they connect</h4>
+<pre><code>Website / app
+   │  Tags (or Web SDK / Mobile SDK) puts the code on the page
+   ▼
+Hit sent with the visitor's ECID
+   ├──► Adobe Analytics ── reports, segments ───────┐
+   ├──► Adobe Target ───── test / personalise ──────┤  shared ECID and audiences
+   └──► Experience Platform ── Real-Time Profile ───┘
+                 ├──► Real-Time CDP ── audiences ──► ad platforms, email tools
+                 ├──► Journey Optimizer ── triggered messages
+                 └──► Customer Journey Analytics ── cross-channel analysis</code></pre>
+
+<div class="lc-box key"><span class="lc-label">Two generations</span><p>Many customers still run the <b>classic stack</b>: AppMeasurement (Analytics), at.js (Target), VisitorAPI.js (ECID), each with its own calls. Newer customers use the <b>Web SDK</b>: one library sending one call to the Edge Network, which forwards data to each product. In support you'll see both, so learn to recognise each.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Is Photoshop part of Adobe Experience Cloud?</summary>
+<div class="answer"><p>No. Photoshop is Creative Cloud. Experience Cloud is the marketing and customer-experience suite: Analytics, Target, AEP and the rest.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>What are the earlier names of Adobe Tags?</summary>
+<div class="answer"><p>Dynamic Tag Management (DTM), then Adobe Launch. It's now Tags inside Adobe Experience Platform Data Collection.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why does a shared visitor ID (ECID) matter?</summary>
+<div class="answer"><p>It lets Analytics, Target and other products recognise the same visitor, which enables integrations like Analytics for Target (A4T) and sharing audiences between products.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Analytics vs Customer Journey Analytics?</summary>
+<div class="answer"><p>Adobe Analytics reports on data collected into report suites, mainly web and app. CJA uses the same Workspace interface but on Experience Platform data, so it can combine web, app, call-centre, CRM and store data into one journey.</p></div></details>
+</section>
+
+<!-- ================= ADOBE ANALYTICS ================= -->
+<div class="part">Part 2 — Adobe Analytics</div>
+
+<section id="s2">
+<h3>2. Analytics Architecture &amp; IDs</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A visitor's browser sends a <b>hit</b> to Adobe. Adobe passes it through a fixed series of processing steps, stores it in a <b>report suite</b>, and then reports can read it. Each hit carries a <b>visitor ID</b> so Adobe can join hits into visits and visitors.</p>
+<p class="analogy">Like a post office: letters (hits) arrive, go through sorting machines in a fixed order (processing), and are filed into the right customer's mailbox (report suite + visitor). Once a letter is filed, the sorting machines don't go back and re-sort old letters.</p></div>
+
+<h4>Report suites</h4>
+<ul>
+<li>A <b>report suite</b> is a separate data container with its own settings (variables, events, timezone, currency). Identified by a <b>report suite ID (RSID)</b>.</li>
+<li>Companies usually separate <b>production</b> and <b>development</b> report suites, and sometimes one per site or region.</li>
+<li><b>Multi-suite tagging</b>: one hit sent to several report suites (RSIDs comma-separated in the request). Each copy is billed and processed separately.</li>
+<li><b>Global report suite</b>: one report suite holding all sites, with <b>virtual report suites</b> to split it. This is Adobe's recommended pattern for most customers.</li>
+<li>A <b>virtual report suite (VRS)</b> is a saved segment applied to a report suite, so a team sees only their data. With <b>report time processing</b>, a VRS can even use a different visit timeout, applied at report time.</li>
+</ul>
+
+<h4>Processing order</h4>
+<pre><code>1. Collection        hit reaches Adobe's data collection servers
+2. VISTA rules       custom server-side rules set up by Adobe (some customers only)
+3. Processing rules  admin rules that set / copy / clean variables
+4. Marketing channel processing rules decide the channel for the hit
+5. Other processing  visit and visitor logic, persistence (eVars), bot rules, exclusions
+6. Storage           data is available in reports, usually within about an hour</code></pre>
+<div class="lc-box trap"><span class="lc-label">Not retroactive</span><p>Steps 2–5 change data <b>as it's processed</b>. Changing a processing rule, eVar setting, marketing channel rule or bot rule does <b>not</b> fix data already stored. Past data can be relabelled with <b>classifications</b>, filtered with <b>segments</b>, or re-analysed with <b>Attribution IQ</b>, but not reprocessed.</p></div>
+
+<h4>Visitor identification</h4>
+<p>Adobe picks a visitor ID from the hit in this order of preference:</p>
+<div class="table-wrap"><table>
+<tr><th>Order</th><th>ID</th><th>Where it comes from</th><th>Hit parameter</th></tr>
+<tr><td>1</td><td>Custom visitor ID</td><td>The customer sets <code>s.visitorID</code> themselves</td><td><code>vid</code></td></tr>
+<tr><td>2</td><td>Analytics legacy ID</td><td><code>s_vi</code> cookie (older implementations)</td><td><code>aid</code></td></tr>
+<tr><td>3</td><td><b>Experience Cloud ID (ECID)</b></td><td>Identity Service, stored in the first-party <code>AMCV_&lt;orgID&gt;@AdobeOrg</code> cookie</td><td><code>mid</code></td></tr>
+<tr><td>4</td><td>Fallback ID</td><td><code>s_fid</code> first-party cookie, used when others can't be set</td><td><code>fid</code></td></tr>
+<tr><td>5</td><td>IP address + user agent</td><td>Last resort when no cookie or ID is available</td><td>—</td></tr>
+</table></div>
+<p>Today almost every implementation should use the <b>ECID</b>. If the <code>mid</code> value changes on every page, the cookie isn't being saved, and unique visitors will be inflated.</p>
+
+<h4>Visits and visitors</h4>
+<ul>
+<li>A <b>visit</b> ends after <b>30 minutes of inactivity</b> by default. It also ends after 12 hours of continuous activity or 2,500 hits.</li>
+<li>A <b>unique visitor</b> is one visitor ID within the reporting period. New browser, new device, incognito, cleared cookies or blocked cookies = a new visitor.</li>
+<li><b>Safari ITP</b> limits cookies set by JavaScript to 7 days, which can inflate returning-visitor counts on Safari. First-party collection through a CNAME or server-set cookies reduces this.</li>
+<li><b>Cross-device</b>: Adobe Analytics counts devices, not people, unless the customer uses a cross-device feature or moves to CJA with person IDs.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What is a virtual report suite?</summary>
+<div class="answer"><p>A filtered view of a report suite, defined by a segment, that you can share with a team as if it were its own report suite. No data is sent twice.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A customer changes a processing rule and asks why last month's data didn't change. What do you say?</summary>
+<div class="answer"><p>Processing rules only apply to data collected after the rule is saved; they aren't retroactive. For past data, options are classifications (relabelling), segments (filtering), or exporting and fixing it outside Adobe.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which cookie holds the ECID, and which hit parameter shows it?</summary>
+<div class="answer"><p>The first-party cookie <code>AMCV_&lt;orgID&gt;@AdobeOrg</code>. In the Analytics hit it appears as <code>mid</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Unique visitors jumped only on Safari. Likely cause?</summary>
+<div class="answer"><p>Safari's ITP limiting JavaScript-set cookies (7 days), so returning visitors look new. Check whether the visitor ID changes between visits, and whether the customer uses first-party collection (CNAME) or server-set cookies.</p></div></details>
+</section>
+
+<section id="s3">
+<h3>3. Variables in Depth</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Variables are the fields of the hit. <b>Props</b> describe one hit. <b>eVars</b> remember a value and give it credit for later actions. <b>Events</b> count things. A few special variables (page name, products, campaign) have fixed jobs.</p>
+<p class="analogy">A prop is a label on one photo. An eVar is a name badge the visitor wears until it expires, so anything they do while wearing it is linked to that badge. An event is a tally counter clicked when something happens.</p></div>
+
+<h4>Props (traffic variables)</h4>
+<ul>
+<li>Hit-level only: the value applies to the hit where it's set and is not remembered. Up to 75 per report suite (varies by contract).</li>
+<li>Good for page-level detail: site section, page type, page template, author.</li>
+<li><b>List props</b>: a prop can be set with a delimiter to hold several values in one hit.</li>
+<li>Pathing can be enabled on props to see the order of values.</li>
+</ul>
+
+<h4>eVars (conversion variables)</h4>
+<ul>
+<li>Persist after being set until they <b>expire</b>, and get credit for success events in that time. Up to 250 per report suite (varies by contract).</li>
+<li><b>Expiration options</b>: page view, visit, a time period (day, week, month, quarter, year, or custom days), when a specific success event happens (e.g. purchase), or never.</li>
+<li><b>Allocation</b>: which value gets credit if it changes before the event: <b>Most Recent</b> (last value) or <b>Original Value</b> (first value). In Analysis Workspace, Attribution IQ can apply other models at report time.</li>
+<li><b>Type</b>: text string (most common) or counter.</li>
+</ul>
+<pre><code>// Visitor arrives from an email
+s.eVar1 = "email_diwali";      // campaign stored, persists (e.g. 30 days)
+s.t();
+// ... two pages later, no eVar1 set ...
+s.events = "purchase";         // purchase is credited to "email_diwali"
+s.t();</code></pre>
+
+<h4>Events (success events)</h4>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>What it does</th><th>Example</th></tr>
+<tr><td>Counter (default)</td><td>Adds 1 each time (or a given number)</td><td><code>s.events = "event1";</code> sign-up</td></tr>
+<tr><td>Numeric</td><td>Adds a number you pass</td><td><code>s.events = "event2=3";</code> 3 items added</td></tr>
+<tr><td>Currency</td><td>Adds a money value, converted to the report suite currency</td><td><code>s.events = "event3=499.00";</code> shipping charged</td></tr>
+</table></div>
+<p><b>Serialization</b> stops an event being counted twice. Options per event: always record, record once per visit, or use a <b>serialization ID</b>: <code>s.events = "event1:ORD123";</code> counts only once per unique ID.</p>
+<p><b>Standard commerce events</b>: <code>prodView</code>, <code>scOpen</code> (cart created), <code>scAdd</code>, <code>scRemove</code>, <code>scView</code>, <code>scCheckout</code>, <code>purchase</code>. Up to 1,000 custom events per report suite (varies by contract).</p>
+
+<h4>The products string</h4>
+<p>Format for each product: <code>Category;Product;Quantity;Price;Events;eVars</code>. Products are separated by commas. Category is optional (usually left empty, so the string starts with a semicolon).</p>
+<pre><code>// One product viewed
+s.events   = "prodView";
+s.products = ";SKU123";
+
+// Purchase of two products
+s.events     = "purchase";
+s.products   = ";SKU123;2;4998,;SKU456;1;999";
+//                 qty 2, total 4998 (not unit price)
+s.purchaseID = "ORD-88812";
+
+// Product-specific events and merchandising eVars
+s.events   = "purchase,event5";
+s.products = ";SKU123;1;2499;event5=150;eVar10=red";
+//                             shipping   colour chosen</code></pre>
+<div class="lc-box trap"><span class="lc-label">Products string traps</span><p>Price is the <b>total for that line</b> (quantity × unit price). Currency symbols or commas inside numbers break it (<code>2,499</code> is read as two products). Product-level events must also be listed in <code>s.events</code>.</p></div>
+
+<h4>Merchandising eVars</h4>
+<p>Normal eVars give credit to the whole visit. A <b>merchandising eVar</b> binds a value to a <b>specific product</b>, for example "which internal search term led to this product". Two ways to set them:</p>
+<ul>
+<li><b>Product syntax</b>: set inside the products string (<code>;SKU123;;;;eVar10=red</code>).</li>
+<li><b>Conversion syntax</b>: set as a normal eVar, then bound to the product when a <b>binding event</b> (like <code>prodView</code> or <code>scAdd</code>) fires.</li>
+</ul>
+
+<h4>Other special variables</h4>
+<div class="table-wrap"><table>
+<tr><th>Variable</th><th>Purpose</th></tr>
+<tr><td><code>s.pageName</code></td><td>Name of the page in reports. If empty, the URL is used, which makes reports messy</td></tr>
+<tr><td><code>s.channel</code></td><td>Site section (Site Sections report)</td></tr>
+<tr><td><code>s.campaign</code></td><td>Tracking code (an eVar-like variable); often filled from a URL parameter like <code>cid</code></td></tr>
+<tr><td><code>s.purchaseID</code></td><td>Unique order ID; stops the same purchase being counted twice</td></tr>
+<tr><td><code>s.transactionID</code></td><td>Links online hits to offline data uploaded later via Data Sources</td></tr>
+<tr><td><code>s.list1</code>–<code>s.list3</code></td><td><b>List variables</b>: eVar-like, hold several delimited values in one hit (e.g. all banners shown)</td></tr>
+<tr><td><code>s.pageType = "errorPage"</code></td><td>Marks a 404 page so it appears in the Pages Not Found report</td></tr>
+<tr><td><code>s.currencyCode</code></td><td>Currency of revenue in the hit, converted to the report suite currency</td></tr>
+</table></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which is persistent: prop or eVar?</summary>
+<div class="answer"><p>The eVar. A prop applies only to the hit it's set on.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Write the products string for 3 units of SKU9 at ₹200 each.</summary>
+<div class="answer"><p><code>;SKU9;3;600</code>. Price is the line total, 3 × 200 = 600, with no currency symbol.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How do you stop a sign-up event being counted twice if the confirmation page reloads?</summary>
+<div class="answer"><p>Use event serialization with a unique ID, e.g. <code>s.events = "event1:USER123";</code>, or set the event to record once per visit. For purchases, use <code>s.purchaseID</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>When would you use a merchandising eVar instead of a normal eVar?</summary>
+<div class="answer"><p>When the value should belong to one product, not the whole visit. Example: a visitor finds product A through search term "shoes" and product B through "bags". A normal eVar would credit both purchases to the last search term; a merchandising eVar credits each product to its own term.</p></div></details>
+</section>
+
+<section id="s4">
+<h3>4. Implementation Methods</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>There are several ways to send data into Adobe Analytics. Which one a customer uses changes where you look when debugging.</p>
+<p class="analogy">Like sending parcels: by hand at the counter (JavaScript on the page), through a courier hub that forwards to many places (Web SDK and Edge Network), from a phone app (Mobile SDK), or in bulk from a warehouse (server-side and bulk APIs).</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>How it works</th><th>Debug by looking for</th></tr>
+<tr><td><b>AppMeasurement + Tags</b> (Analytics extension)</td><td>Tags loads AppMeasurement.js; rules set variables and call <code>s.t()</code> / <code>s.tl()</code></td><td><code>b/ss</code> requests; Tags rules in the Debugger</td></tr>
+<tr><td>AppMeasurement hard-coded</td><td>Developers put the <code>s</code> code directly in pages (older sites)</td><td><code>b/ss</code> requests; code in page source</td></tr>
+<tr><td><b>Web SDK</b> (<code>alloy.js</code>)</td><td>One library sends XDM data to the <b>Edge Network</b>; a <b>datastream</b> forwards it to Analytics (and Target, AEP)</td><td><code>interact</code> / <code>collect</code> requests; datastream configuration</td></tr>
+<tr><td><b>Mobile SDK</b></td><td>Library inside iOS/Android apps; sends to the Edge Network (or directly to Analytics in older versions)</td><td>Assurance session; Charles proxy</td></tr>
+<tr><td><b>Data Insertion API</b></td><td>A server sends individual hits over HTTP (XML via POST, or GET)</td><td>Server logs; the API response</td></tr>
+<tr><td><b>Bulk Data Insertion API</b></td><td>Upload many hits at once as compressed CSV files</td><td>File validation results</td></tr>
+</table></div>
+
+<h4>AppMeasurement through Tags — the most common setup</h4>
+<pre><code>Tags property
+ ├─ Extension: Adobe Analytics (report suite IDs, tracking server)
+ ├─ Extension: Experience Cloud ID Service
+ ├─ Data elements: Page Name, Product ID, Campaign (query param "cid")
+ └─ Rule "All Pages – Page View"
+      Event:   Library Loaded / Page Bottom
+      Actions: Analytics – Set Variables (pageName, eVar1 …)
+               Analytics – Send Beacon (s.t())</code></pre>
+
+<h4>Web SDK — the newer setup</h4>
+<ul>
+<li>The page loads <code>alloy.js</code> (through the Web SDK extension in Tags or directly).</li>
+<li>Data is sent as <b>XDM</b> with <code>alloy("sendEvent", {...})</code>.</li>
+<li>A <b>datastream</b> (configured in Data Collection) decides where the data goes: which report suites, Target, which AEP sandbox and dataset.</li>
+<li>Analytics variables are filled either automatically from standard XDM fields, or through mapping (for example, the <code>data.__adobe.analytics</code> object or field mapping in the datastream/Analytics settings).</li>
+</ul>
+
+<h4>Server-side: Data Insertion API</h4>
+<ul>
+<li>Used where JavaScript can't run: servers, kiosks, IoT devices, back-end events.</li>
+<li>Each request must identify the report suite and the visitor (a visitor ID or IP address), and carry a page name or URL.</li>
+<li><b>Timestamps</b>: report suites are either timestamp-enabled, timestamp-optional, or not. A hit with a timestamp sent to a suite that doesn't accept timestamps (or without one when required) is rejected. This is a classic support issue.</li>
+<li><b>Bulk Data Insertion API (BDIA)</b> is better for large or historical batches.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What does a datastream do?</summary>
+<div class="answer"><p>It's server-side configuration for the Web SDK: it tells the Edge Network where to forward the data, such as which Analytics report suite, Target, and Experience Platform dataset.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How can you tell if a site uses the Web SDK or AppMeasurement?</summary>
+<div class="answer"><p>In the Network tab: AppMeasurement sends <code>b/ss</code> requests; the Web SDK sends <code>interact</code> or <code>collect</code> requests to the Edge Network. The Debugger also shows which libraries are present.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Data Insertion API hits are being rejected after a report suite change. What would you check first?</summary>
+<div class="answer"><p>The report suite's timestamp setting. If it was changed (for example, to not accept timestamps) while the server still sends them, or the reverse, hits are rejected. Then check required fields and the XML format.</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. Reading a Beacon</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Every AppMeasurement hit is a URL with short parameter names. Once you know about 15 of them, you can read any hit in the Network tab and say exactly what was sent. This is the single most useful skill for implementation support.</p>
+<p class="analogy">Like reading a train ticket: once you know where the date, seat and coach are printed, you can check any ticket in seconds.</p></div>
+
+<h4>The URL path</h4>
+<pre><code>https://metrics.shop.com/b/ss/shopprod,shopglobal/1/JS-2.x.x/s51234567
+        └ tracking server  │    └ report suite ID(s), comma-separated
+                           └ "b/ss" = Adobe Analytics collection</code></pre>
+
+<h4>Key parameters</h4>
+<div class="table-wrap"><table>
+<tr><th>Parameter</th><th>Meaning</th></tr>
+<tr><td><code>pageName</code></td><td>Page name</td></tr>
+<tr><td><code>g</code></td><td>Current page URL</td></tr>
+<tr><td><code>r</code></td><td>Referrer (previous page URL)</td></tr>
+<tr><td><code>ch</code></td><td>Channel (site section)</td></tr>
+<tr><td><code>v0</code></td><td>Campaign (tracking code)</td></tr>
+<tr><td><code>v1</code>, <code>v2</code>…</td><td>eVar1, eVar2…</td></tr>
+<tr><td><code>c1</code>, <code>c2</code>…</td><td>prop1, prop2…</td></tr>
+<tr><td><code>events</code></td><td>Success events (<code>purchase,event1</code>)</td></tr>
+<tr><td><code>products</code></td><td>Products string</td></tr>
+<tr><td><code>purchaseID</code></td><td>Order ID for deduplication</td></tr>
+<tr><td><code>cc</code></td><td>Currency code</td></tr>
+<tr><td><code>pe</code></td><td>Link type for <code>s.tl()</code>: <code>lnk_o</code> custom, <code>lnk_d</code> download, <code>lnk_e</code> exit. <b>Absent = page view</b></td></tr>
+<tr><td><code>pev2</code></td><td>Link name (with <code>pe</code>)</td></tr>
+<tr><td><code>mid</code></td><td>Experience Cloud ID (ECID)</td></tr>
+<tr><td><code>aid</code></td><td>Legacy Analytics visitor ID (<code>s_vi</code>)</td></tr>
+<tr><td><code>vid</code></td><td>Custom visitor ID (<code>s.visitorID</code>)</td></tr>
+<tr><td><code>fid</code></td><td>Fallback visitor ID</td></tr>
+<tr><td><code>t</code></td><td>Browser's local date and time when the hit was made</td></tr>
+<tr><td><code>ts</code></td><td>Timestamp sent by the customer (timestamp-enabled report suites)</td></tr>
+<tr><td><code>AQB</code> / <code>AQE</code></td><td>Start and end markers of the query string. If <code>AQE</code> is missing, the hit was cut off (too long)</td></tr>
+</table></div>
+
+<h4>A decoded sample hit</h4>
+<pre><code>/b/ss/shopprod/1/JS-2.x.x/s51234567?AQB=1
+  &amp;pageName=checkout:thank-you
+  &amp;g=https://shop.com/checkout/thanks
+  &amp;r=https://shop.com/checkout/payment
+  &amp;ch=checkout
+  &amp;events=purchase
+  &amp;products=;SKU123;2;4998
+  &amp;purchaseID=ORD-88812
+  &amp;cc=INR
+  &amp;v1=email_diwali
+  &amp;c1=checkout
+  &amp;mid=12345678901234567890123456789012345678
+  &amp;AQE=1</code></pre>
+<p><b>Reading it:</b> a <b>page view</b> (no <code>pe</code>) of "checkout:thank-you", in the checkout section, recording a <b>purchase</b> of 2 × SKU123 worth ₹4,998, order ORD-88812, with eVar1 = "email_diwali", sent to report suite <b>shopprod</b> for the visitor with that ECID. The hit is complete (<code>AQE=1</code> present).</p>
+
+<h4>Web SDK calls look different</h4>
+<p>The Web SDK sends a JSON body (POST) to <code>…/ee/…/v1/interact</code> or <code>…/v1/collect</code>. Inside you'll see <code>events[].xdm</code> (for example <code>web.webPageDetails.name</code>, <code>commerce.purchases</code>, <code>productListItems</code>) and identity information. The Debugger's Web SDK tab and the <b>Edge Trace</b> (in the Debugger) show how the Edge Network forwarded it.</p>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which parameter is eVar5? Which is prop5?</summary>
+<div class="answer"><p><code>v5</code> is eVar5; <code>c5</code> is prop5.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How do you tell a page view from a link-tracking hit?</summary>
+<div class="answer"><p>A link-tracking hit has <code>pe</code> (lnk_o, lnk_d or lnk_e) and usually <code>pev2</code> with the link name. A page view has no <code>pe</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A hit is missing <code>AQE</code> at the end. What does that suggest?</summary>
+<div class="answer"><p>The request was truncated, usually because it was too long (very long products strings or variables in a GET request). Data after the cut is lost. Fixes: shorten values, or make sure the library is allowed to send long hits as POST.</p></div></details>
+</section>
+
+<section id="s6">
+<h3>6. Admin Settings</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Admins control how each report suite treats incoming data: which variables exist, how long eVars last, which rules clean the data, which traffic counts as bots, and who can see what. Many "my data is wrong" cases are a setting, not the code.</p>
+<p class="analogy">The code is what the customer sends; admin settings are the rules of the sorting office. Same letter, different rules, different result.</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What to know for support</th></tr>
+<tr><td><b>Report Suite Manager</b></td><td>Admin → Report Suites</td><td>Create report suites, set timezone, currency, and edit variables for each suite</td></tr>
+<tr><td><b>eVar settings</b></td><td>Report Suite Manager → Conversion Variables</td><td>Enabled? Expiration, allocation, type. A disabled eVar collects nothing in reports even if it's in the hit</td></tr>
+<tr><td><b>Success event settings</b></td><td>Report Suite Manager → Success Events</td><td>Type (counter, numeric, currency), serialization, polarity</td></tr>
+<tr><td><b>Props</b></td><td>Report Suite Manager → Traffic Variables</td><td>Enabled? Pathing? List delimiter?</td></tr>
+<tr><td><b>Processing rules</b></td><td>Report Suite Manager → General → Processing Rules</td><td>Set, copy or clean variables during processing. Order matters. Not retroactive. Admins may need training/certification to edit them</td></tr>
+<tr><td><b>Marketing channel rules</b></td><td>Report Suite Manager → Marketing Channels</td><td>Rules are checked in order; the first match wins. Wrong order = wrong channel (e.g. paid search counted as natural search)</td></tr>
+<tr><td><b>Bot rules</b></td><td>Report Suite Manager → General → Bot Rules</td><td>Standard IAB bot list plus custom rules (user agent, IP). Bot hits are removed from reports. Not retroactive</td></tr>
+<tr><td><b>Internal URL filters</b></td><td>Report Suite Manager → General</td><td>Which domains are "yours". If missing, your own domains appear as referrers</td></tr>
+<tr><td><b>Exclude by IP</b></td><td>Report Suite Manager → General</td><td>Removes internal or test traffic</td></tr>
+<tr><td><b>Classifications</b></td><td>Components → Classification sets / Importer / Rule Builder</td><td>Lookup tables for variable values, uploaded as files or created by rules (regular expressions). Apply to past data</td></tr>
+<tr><td><b>Timezone &amp; currency</b></td><td>Report suite general settings</td><td>Reports and day boundaries follow the report suite timezone. Changing it later causes confusing data around the change</td></tr>
+</table></div>
+
+<h4>Permissions: Admin Console</h4>
+<ul>
+<li>Access is managed in the <b>Adobe Admin Console</b> through <b>product profiles</b>. A profile grants access to specific report suites, dimensions, metrics, and tools.</li>
+<li>A user sees only what their product profiles allow. Missing a report suite or dimension in Workspace is often a permissions issue, not missing data.</li>
+<li><b>API access</b> needs a project in the <b>Adobe Developer Console</b> with credentials linked to a product profile. New integrations use <b>OAuth Server-to-Server</b> credentials; older JWT (Service Account) credentials were deprecated.</li>
+<li><b>Why 403s happen</b>: the user or API credential is authenticated but lacks the product profile or permission for that report suite or component.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>The hit contains v7 but eVar7 shows nothing in reports. First setting to check?</summary>
+<div class="answer"><p>Whether eVar7 is enabled in the report suite's Conversion Variables. Then the processing rules (something could overwrite it) and expiration settings.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Paid search clicks are showing as natural search. Why?</summary>
+<div class="answer"><p>Marketing channel rules run in order and the first match wins. If the natural search rule is above the paid search rule, or the paid search rule's detection (like a tracking code or parameter) doesn't match, paid clicks fall into natural search. Fix the order or the rule; it applies only going forward.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A user can't see a report suite in Workspace. Likely cause?</summary>
+<div class="answer"><p>Their product profile in the Admin Console doesn't include that report suite. An admin needs to add the suite to their profile, or add them to the right profile.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>The customer's own website appears as a top referrer. What's wrong?</summary>
+<div class="answer"><p>Internal URL filters are missing that domain (common after a new subdomain or domain launch). Add it to the internal URL filters so it's treated as internal; this applies to new data only.</p></div></details>
+</section>
+
+<section id="s7">
+<h3>7. Analysis Workspace</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Workspace is where customers build reports by dragging and dropping. Many support questions are "how do I…" in Workspace, or "why does this number look strange?", which is often a segment or attribution setting.</p>
+<p class="analogy">Workspace is a kitchen: dimensions, metrics and segments are ingredients; panels and visualisations are the dishes. The same ingredients in a different order make a different dish.</p></div>
+
+<h4>Building blocks</h4>
+<div class="table-wrap"><table>
+<tr><th>Item</th><th>What it is</th></tr>
+<tr><td>Project</td><td>A saved Workspace file with one or more panels</td></tr>
+<tr><td>Panel</td><td>A section with its own date range and segments applied to everything inside</td></tr>
+<tr><td>Freeform table</td><td>The main table: drag dimensions into rows, metrics into columns, segments on top</td></tr>
+<tr><td>Components</td><td>Dimensions, metrics, segments, date ranges — the left-hand rail</td></tr>
+<tr><td>Calculated metric</td><td>Your own formula, e.g. Revenue ÷ Visits, or Orders ÷ Visits (conversion rate)</td></tr>
+<tr><td>Date range</td><td>Fixed or rolling ("last 7 full days"); comparisons like year over year</td></tr>
+</table></div>
+
+<h4>Segment containers — the most tested topic</h4>
+<div class="table-wrap"><table>
+<tr><th>Container</th><th>Includes</th><th>Example: "page = Cart"</th></tr>
+<tr><td><b>Hit</b></td><td>Only the hits that match</td><td>Only the Cart page views</td></tr>
+<tr><td><b>Visit</b></td><td>All hits in visits where a hit matched</td><td>Every page in visits that included the Cart</td></tr>
+<tr><td><b>Visitor</b></td><td>All hits from visitors who matched at any time in the range</td><td>Every page by anyone who ever saw the Cart, including other visits</td></tr>
+</table></div>
+<p><b>Sequential segments</b> use <b>THEN</b>: "visited Product page THEN Cart page THEN Purchase", optionally within a time limit. <b>Exclude</b> removes matches. Segments work on past data, because they are applied when the report runs.</p>
+<div class="lc-box trap"><span class="lc-label">Classic confusion</span><p>A customer builds "Visitors who purchased" with a <b>visitor</b> container and asks why it includes pages from before the purchase. That's correct behaviour: the visitor container keeps all of that visitor's hits. For only the purchase hit, use a <b>hit</b> container.</p></div>
+
+<h4>Visualisations</h4>
+<ul>
+<li><b>Fallout</b>: funnel showing drop-off between steps (Product → Cart → Checkout → Purchase).</li>
+<li><b>Flow</b>: the paths visitors took before or after a page.</li>
+<li><b>Cohort table</b>: retention — of visitors who did X in week 1, how many returned in weeks 2, 3, 4.</li>
+<li><b>Line, bar, area, donut, map, Venn</b>, and summary numbers.</li>
+<li><b>Attribution IQ</b>: compare models (last touch, first touch, linear, participation, U-shaped, J-shaped, inverse J, time decay, custom, algorithmic) on any metric and dimension, applied at report time.</li>
+<li><b>Anomaly detection</b>: flags values outside the expected range. <b>Contribution analysis</b>: suggests which dimension values explain an anomaly (availability depends on the customer's package).</li>
+</ul>
+
+<h4>Sharing</h4>
+<ul>
+<li>Share a project with users or groups (they need access to the underlying data).</li>
+<li><b>Curate</b> a project to limit which components recipients see.</li>
+<li><b>Schedule</b> a project as a PDF or CSV by email, and set <b>alerts</b> on metrics.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which container gives only the matching page views?</summary>
+<div class="answer"><p>The hit container.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which visualisation shows funnel drop-off?</summary>
+<div class="answer"><p>Fallout.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A customer says the same segment gives different numbers in two panels. Why?</summary>
+<div class="answer"><p>Panels have their own date ranges and panel-level segments. Check each panel's date range and any extra segments at panel or table level, plus different metrics (visits vs visitors).</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Why can Attribution IQ show results different from the eVar's allocation setting?</summary>
+<div class="answer"><p>eVar allocation is applied during processing and stored. Attribution IQ applies a chosen model at report time, so it can show first touch, linear and others over the same data, regardless of the eVar's stored allocation.</p></div></details>
+</section>
+
+<section id="s8">
+<h3>8. Data In &amp; Out</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Customers bring extra data <b>in</b> (offline orders, ad costs, readable names for codes) and take data <b>out</b> (Excel, raw files, APIs). The JD's "data insertion and reporting APIs" refer to exactly these tools.</p></div>
+
+<h4>Getting data in (besides tags)</h4>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>Use</th></tr>
+<tr><td><b>Data Sources</b></td><td>Upload summary or offline data (ad spend by campaign, call-centre orders), optionally joined to online hits by <code>transactionID</code></td></tr>
+<tr><td><b>Classification import</b></td><td>Upload a file mapping values to details (tracking code → channel, campaign name)</td></tr>
+<tr><td><b>Classification Rule Builder</b></td><td>Create classifications automatically from patterns (regular expressions)</td></tr>
+<tr><td><b>Data Insertion API</b> / <b>Bulk Data Insertion API</b></td><td>Send hits from servers (single) or as CSV batches (bulk)</td></tr>
+</table></div>
+
+<h4>Getting data out</h4>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>Output</th><th>Typical use</th></tr>
+<tr><td><b>Analysis Workspace</b></td><td>Interactive reports</td><td>Day-to-day analysis</td></tr>
+<tr><td><b>Report Builder</b></td><td>Excel add-in</td><td>Dashboards in spreadsheets, refreshed on schedule</td></tr>
+<tr><td><b>Data Warehouse</b></td><td>Large detailed report files by email, FTP/SFTP or cloud storage</td><td>Big exports with many breakdowns</td></tr>
+<tr><td><b>Data Feeds</b></td><td>Raw hit-level files, hourly or daily (a main <code>hit_data.tsv</code> plus lookup files)</td><td>Loading into the customer's own data warehouse for SQL</td></tr>
+<tr><td><b>Reporting API 2.0</b></td><td>JSON over REST</td><td>Automating reports from code</td></tr>
+</table></div>
+
+<h4>Data Feeds: pre and post columns</h4>
+<p>Data Feed files have columns like <code>evar1</code> and <code>post_evar1</code>. The plain column is the value <b>as sent</b> in the hit. The <code>post_</code> column is the value <b>after processing</b> (processing rules, persistence). For "what does the report use?", look at <code>post_</code> columns. Counting rows in a feed also needs care: some rows are excluded hits (bots, excluded IPs), marked by columns such as <code>exclude_hit</code>.</p>
+
+<h4>Reporting API 2.0 basics</h4>
+<pre><code>POST https://analytics.adobe.io/api/{globalCompanyId}/reports
+Headers:
+  Authorization: Bearer {access_token}       // from Developer Console credentials
+  x-api-key: {client_id}
+  x-proxy-global-company-id: {globalCompanyId}
+Body (JSON): report suite ID, date range, dimension, metrics</code></pre>
+<ul>
+<li>Credentials come from a project in the <b>Adobe Developer Console</b> (OAuth Server-to-Server for automated integrations).</li>
+<li>Common errors: <b>401</b> expired or wrong token, <b>403</b> credential's product profile lacks access, <b>429</b> rate limit, <b>400</b> malformed request body.</li>
+<li>The older 1.4 API (REST and SOAP versions) was retired.</li>
+</ul>
+
+<h4>Why the numbers differ between tools</h4>
+<ul>
+<li>Different <b>date range or timezone</b> (feeds are often in the report suite timezone; customer systems may use UTC).</li>
+<li>Segments or filters applied in one tool only.</li>
+<li>Raw feeds include excluded hits (bots, filtered IPs) unless removed.</li>
+<li>Different metric definitions: visits vs visitors; occurrences vs page views.</li>
+<li>Data latency: a report run before processing finished.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which tool gives raw, hit-level data?</summary>
+<div class="answer"><p>Data Feeds.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span><code>evar1</code> vs <code>post_evar1</code> in a Data Feed?</summary>
+<div class="answer"><p><code>evar1</code> is the value sent in the hit; <code>post_evar1</code> is the value after processing and persistence, which is what reports use.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A Reporting API integration returns 403. What's most likely?</summary>
+<div class="answer"><p>The credential is valid but its product profile doesn't have access to that report suite or component. Check the Developer Console project's product profile in the Admin Console.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Row count in the Data Feed is higher than page views in Workspace. Why?</summary>
+<div class="answer"><p>The feed has one row per hit, including link-tracking hits (not page views) and excluded hits (bots, filtered IPs). Remove excluded hits and count only page-view hits before comparing.</p></div></details>
+</section>
+
+<!-- ================= OTHER PRODUCTS ================= -->
+<div class="part">Part 3 — Other Products</div>
+
+<section id="s9">
+<h3>9. Adobe Target</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Target decides <b>what content each visitor sees</b>. The Target library on the page asks Adobe "what should this visitor see in this spot?", gets an answer, and changes the page, ideally before the visitor notices.</p>
+<p class="analogy">Like a shop changing the window display for each passer-by: half see the red display and half the blue (A/B test), or regular customers see the loyalty offer (personalisation).</p></div>
+
+<h4>Activity types</h4>
+<div class="table-wrap"><table>
+<tr><th>Activity</th><th>What it does</th></tr>
+<tr><td>A/B Test</td><td>Random split between experiences; find a winner</td></tr>
+<tr><td>Auto-Allocate</td><td>An A/B test that shifts more traffic to the winner as it learns</td></tr>
+<tr><td>Auto-Target</td><td>Machine learning chooses the best experience per visitor</td></tr>
+<tr><td>Experience Targeting (XT)</td><td>Rules choose the experience by audience (e.g. city, new vs returning)</td></tr>
+<tr><td>Multivariate Test (MVT)</td><td>Tests combinations of several page elements</td></tr>
+<tr><td>Automated Personalization (AP)</td><td>Machine learning mixes offers per visitor</td></tr>
+<tr><td>Recommendations</td><td>Product or content recommendations from behaviour</td></tr>
+</table></div>
+
+<h4>Key concepts</h4>
+<ul>
+<li><b>at.js</b>: Target's classic JavaScript library (version 2.x is current; it replaced mbox.js). Newer setups use the <b>Web SDK</b> instead.</li>
+<li><b>mbox / location</b>: a named spot where Target can deliver content. <code>target-global-mbox</code> is the default page-level request (at.js). With the Web SDK, the equivalent is <code>__view__</code> scope or named decision scopes.</li>
+<li><b>Visual Experience Composer (VEC)</b>: point-and-click page editor. <b>Form-Based Experience Composer</b>: for JSON offers, server-side, apps, or non-visual changes.</li>
+<li><b>Audience</b>: who qualifies. <b>Experience</b>: a version. <b>Offer</b>: content. <b>Goal metric</b>: success measure.</li>
+<li><b>Profile</b>: what Target remembers about a visitor. <b>Profile parameters</b> are passed with requests; <b>profile scripts</b> are small JavaScript snippets run by Target on its servers to compute values (e.g. visit count).</li>
+<li><b>Stickiness</b>: a visitor stays in the same experience across visits, so results stay clean.</li>
+<li><b>SPAs</b>: at.js 2.x uses <code>triggerView()</code> to apply changes on route changes.</li>
+</ul>
+
+<h4>Flicker and pre-hiding</h4>
+<ul>
+<li><b>Flicker</b>: original content shows briefly before Target changes it.</li>
+<li><b>Cause</b>: Target loaded late (asynchronously or low on the page).</li>
+<li><b>Fix</b>: load Target early in the <code>&lt;head&gt;</code> and use a <b>pre-hiding snippet</b> that hides the page (or just the affected elements) until Target responds, with a timeout of a few seconds so the page always shows.</li>
+</ul>
+
+<h4>A4T — Analytics for Target</h4>
+<ul>
+<li>Adobe Analytics becomes the reporting source for Target activities.</li>
+<li>The Target request and the Analytics hit on the same page share a <b>Supplemental Data ID (SDID)</b>; Adobe stitches them on the back end.</li>
+<li>Issues: Analytics hit not firing on that page, different SDIDs (libraries loaded in the wrong order or outdated), wrong report suite selected in the activity.</li>
+</ul>
+
+<h4>Testing and debugging</h4>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>Use</th></tr>
+<tr><td><b>QA links</b> (activity QA URLs)</td><td>Preview a specific experience before or after launch without affecting reporting</td></tr>
+<tr><td><code>?mboxDisable=1</code></td><td>Turn off Target on that page load, to see the original page</td></tr>
+<tr><td><code>?mboxDebug=1</code></td><td>Print Target debug information in the console (at.js)</td></tr>
+<tr><td>Debugger → Target tab</td><td>Which activities and experiences were delivered</td></tr>
+<tr><td>Network filter <code>delivery</code></td><td>at.js 2.x calls to Target's delivery API (Web SDK uses <code>interact</code>)</td></tr>
+</table></div>
+
+<h4>Common Target issues</h4>
+<ul>
+<li><b>"My activity isn't showing"</b>: activity not live (draft or ended), visitor not in the audience, URL doesn't match the activity's page rules, visitor already sticky to another experience, or a conflicting activity with higher priority.</li>
+<li><b>Flicker</b>: see above.</li>
+<li><b>A4T no data</b>: SDID mismatch or Analytics hit missing.</li>
+<li><b>Changes in VEC don't apply</b>: page markup changed so the selector no longer matches, or content is loaded later by JavaScript.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>A/B test vs Experience Targeting?</summary>
+<div class="answer"><p>A/B tests split visitors randomly to find a winner. Experience Targeting uses rules to show each audience its own experience; it's personalisation, not a test.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How do you see a page without Target's changes?</summary>
+<div class="answer"><p>Add <code>?mboxDisable=1</code> to the URL (at.js), or check the Debugger to see which activities fired.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What links the Target call and the Analytics hit for A4T?</summary>
+<div class="answer"><p>The Supplemental Data ID (SDID), which must be the same on both calls on that page.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Why might a QA link show the experience but real visitors don't see it?</summary>
+<div class="answer"><p>QA links force the experience regardless of audience. Real visitors must match the audience and page rules, and the activity must be live with no higher-priority conflicting activity. Also check visitors who were already sticky to another experience.</p></div></details>
+</section>
+
+<section id="s10">
+<h3>10. AEP, Web SDK, RTCDP, CJA, AJO</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Adobe Experience Platform (AEP)</b> is a big, organised store for customer data from every source: website, app, CRM, call centre, stores. It puts everything into one standard format (<b>XDM</b>), links all the IDs of one person (<b>identity graph</b>), and builds one live profile per customer. Other apps sit on top: Real-Time CDP (audiences), CJA (analysis), Journey Optimizer (messages).</p>
+<p class="analogy">AEP is a library with one cataloguing system. Every book (dataset) follows the same catalogue format (schema), every author's different pen names are linked (identity graph), and librarians (RTCDP, CJA, AJO) use the catalogue to answer different questions.</p></div>
+
+<h4>Data model</h4>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>XDM</b> (Experience Data Model)</td><td>Adobe's standard data format, so all sources look alike</td></tr>
+<tr><td><b>Schema</b></td><td>The structure of a dataset, built from a class and field groups</td></tr>
+<tr><td><b>Class</b></td><td><b>XDM Individual Profile</b> (who someone is: name, email, loyalty tier) or <b>XDM ExperienceEvent</b> (what happened, with a timestamp: page view, purchase). Other classes exist for lookups and B2B</td></tr>
+<tr><td><b>Field group</b></td><td>A reusable set of fields added to a schema (formerly called "mixins")</td></tr>
+<tr><td><b>Dataset</b></td><td>The stored data, following one schema. Datasets can be enabled for Profile</td></tr>
+<tr><td><b>Sources</b></td><td>Connectors that bring data in (cloud storage, CRM, databases, streaming)</td></tr>
+<tr><td><b>Data Prep</b></td><td>Mapping and transforming incoming fields into XDM</td></tr>
+<tr><td><b>Sandbox</b></td><td>Separate environments (production and development) inside one organisation</td></tr>
+</table></div>
+
+<h4>Identity and profiles</h4>
+<ul>
+<li><b>Identity namespaces</b>: types of ID, such as ECID, Email, Phone, CRM ID.</li>
+<li><b>Identity graph</b>: links IDs that belong to the same person (ECID on the website + email at login + CRM ID).</li>
+<li><b>Real-Time Customer Profile</b>: one merged profile per person, combining profile attributes and event history.</li>
+<li><b>Merge policies</b>: rules for combining data when sources disagree, e.g. most recent value wins (timestamp ordered) or a chosen dataset takes priority (dataset precedence).</li>
+</ul>
+
+<h4>Segmentation (audiences) and destinations</h4>
+<div class="table-wrap"><table>
+<tr><th>Evaluation</th><th>When it updates</th><th>Example</th></tr>
+<tr><td>Batch</td><td>On a schedule (typically daily)</td><td>"Customers who spent over ₹10,000 this year"</td></tr>
+<tr><td>Streaming</td><td>Near real time, as events arrive</td><td>"Abandoned cart in the last 30 minutes"</td></tr>
+<tr><td>Edge</td><td>On Adobe's Edge Network, instantly, for same-page or next-page personalisation</td><td>"Visitor viewing shoes right now"</td></tr>
+</table></div>
+<p><b>Destinations</b> receive audiences: ad platforms (Google, Meta), email tools, cloud storage files, Adobe Target. Streaming destinations update continuously; file-based destinations export on a schedule.</p>
+
+<h4>Query Service</h4>
+<p>Lets you run <b>SQL</b> on data stored in AEP's data lake, to explore data, check quality, or create derived datasets.</p>
+<pre><code>SELECT web.webPageDetails.name AS page, COUNT(*) AS views
+FROM website_events
+WHERE timestamp &gt;= now() - INTERVAL '1' DAY
+GROUP BY web.webPageDetails.name
+ORDER BY views DESC
+LIMIT 10;</code></pre>
+
+<h4>Web SDK and datastreams</h4>
+<ul>
+<li><b>Web SDK</b> (<code>alloy.js</code>): one library for collection, identity, personalisation; sends XDM to the <b>Edge Network</b>.</li>
+<li><b>Datastream</b>: server-side config that maps one Web SDK property to services: Analytics report suites, Target, AEP datasets, Audience Manager, and event forwarding.</li>
+<li><b>Event forwarding</b>: send data from the Edge Network to third-party tools server-side, instead of loading their tags on the page.</li>
+</ul>
+
+<h4>The apps on top</h4>
+<div class="table-wrap"><table>
+<tr><th>App</th><th>What to know</th></tr>
+<tr><td><b>Real-Time CDP</b></td><td>Audiences from unified profiles, activated to destinations. Editions for B2C and B2B</td></tr>
+<tr><td><b>Customer Journey Analytics</b></td><td>Workspace on AEP data. A <b>connection</b> picks datasets; a <b>data view</b> defines dimensions, metrics and session settings, and these settings apply retroactively at report time. Analyses people, not just devices, when a person ID is used</td></tr>
+<tr><td><b>Journey Optimizer</b></td><td>Real-time journeys triggered by events or audience entry; channels include email, push, SMS, in-app and web</td></tr>
+</table></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Two main XDM classes?</summary>
+<div class="answer"><p>XDM Individual Profile (attributes about a person) and XDM ExperienceEvent (time-stamped behaviour).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What does the identity graph do?</summary>
+<div class="answer"><p>It links different IDs of the same person, such as ECID, email and CRM ID, so their data merges into one Real-Time Customer Profile.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Batch vs streaming vs edge segmentation?</summary>
+<div class="answer"><p>Batch runs on a schedule (typically daily); streaming updates near real time as events arrive; edge evaluates instantly on the Edge Network for same-page personalisation.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Why are CJA session settings "retroactive" but Adobe Analytics ones aren't?</summary>
+<div class="answer"><p>CJA calculates sessions and components at report time from the stored events, using data view settings. Adobe Analytics calculates visits and persistence during processing and stores the result, so changes only affect new data (except virtual report suites with report time processing).</p></div></details>
+</section>
+
+<section id="s11">
+<h3>11. Audience Manager, Campaign, AEM</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Three older or separate products you should be able to describe in a sentence or two. You probably won't get deep questions on them, but knowing the vocabulary shows breadth.</p></div>
+
+<h4>Audience Manager (AAM)</h4>
+<ul>
+<li>A <b>Data Management Platform (DMP)</b>: builds anonymous, mostly cookie-based audiences for advertising.</li>
+<li><b>Traits</b>: a single qualifying fact. Types: rule-based (from collected data), onboarded (uploaded from offline/CRM), algorithmic (look-alike modelling).</li>
+<li><b>Segments</b>: traits combined with rules ("trait A AND trait B within 30 days").</li>
+<li><b>Destinations</b>: where segments are sent (ad servers, DSPs) by cookie, URL or server-to-server.</li>
+<li><b>Data sources</b>: labels for where data comes from (first-party, third-party).</li>
+<li>Calls go to <code>dpm.demdex.net</code>; the <code>demdex</code> cookie holds its user ID. The DIL library is deprecated.</li>
+<li>Adobe positions <b>Real-Time CDP</b> as the successor, and many customers are migrating.</li>
+</ul>
+
+<h4>Adobe Campaign</h4>
+<ul>
+<li>Plans and delivers cross-channel campaigns: email, SMS, push, direct mail.</li>
+<li><b>Campaign Classic</b>: highly customisable, on-premise or hybrid in older versions. <b>Campaign v8</b> is the cloud-managed evolution of Classic. <b>Campaign Standard</b> was the simpler cloud version.</li>
+<li>Core ideas: recipients (profiles), target lists, workflows (automation), deliveries (the sends), tracking of opens and clicks.</li>
+<li>For real-time, event-triggered messages, Adobe now leads with <b>Journey Optimizer</b>.</li>
+</ul>
+
+<h4>Adobe Experience Manager (AEM)</h4>
+<ul>
+<li>Content management system: <b>AEM Sites</b> (web pages), <b>AEM Assets</b> (images, videos, documents), <b>AEM Forms</b>.</li>
+<li>Pages are built from <b>templates</b> and <b>components</b>; authors edit, then publish to the live site. <b>Dispatcher</b> handles caching and security in front of publish servers.</li>
+<li>Available as <b>AEM as a Cloud Service</b> or managed/on-premise.</li>
+<li>Support link: AEM builds the pages where Tags runs, and AEM has a built-in integration to add the Tags embed code.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Trait vs segment in Audience Manager?</summary>
+<div class="answer"><p>A trait is one qualifying fact; a segment combines traits with rules and is sent to destinations.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which domain do Audience Manager calls use?</summary>
+<div class="answer"><p><code>demdex.net</code> (for example <code>dpm.demdex.net</code>).</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Campaign vs Journey Optimizer, in one line?</summary>
+<div class="answer"><p>Campaign is for planned, list-based campaigns (newsletters, scheduled sends); Journey Optimizer is for real-time journeys triggered by events or audience entry.</p></div></details>
+</section>
+
+<section id="s12">
+<h3>12. Mobile &amp; Media</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Apps can't run website tags, so they use an <b>SDK</b> built into the app. Video can't be measured with page views, so it sends regular <b>heartbeat</b> pings while playing. The JD mentions "mobile and video programming solutions"; this is that.</p>
+<p class="analogy">Heartbeats are like a nurse checking a patient's pulse every few seconds. If the pulse stops, you know when the person left.</p></div>
+
+<h4>Adobe Experience Platform Mobile SDK</h4>
+<ul>
+<li>Libraries for iOS and Android (also React Native and Flutter) made of <b>extensions</b>: Mobile Core, Lifecycle, Identity, Edge Network, Analytics, Target, Assurance.</li>
+<li>Configured from a <b>mobile property</b> in Tags, identified by an environment file ID / App ID.</li>
+<li><b>Lifecycle metrics</b> collected automatically: launches, first launches (installs), upgrades, crashes, days since first use, session length, OS and app version.</li>
+<li>Newer apps send data through the Edge Network (XDM, datastreams), like the Web SDK.</li>
+</ul>
+
+<h4>Assurance — mobile debugging</h4>
+<ul>
+<li><b>Adobe Experience Platform Assurance</b> (formerly <b>Project Griffon</b>) shows events from a test device live in a web interface.</li>
+<li>Start a session, connect the app with a deep link or QR code, and see every event, identity call and SDK log.</li>
+<li>Also works with web sessions through the Web SDK.</li>
+</ul>
+
+<h4>Streaming Media (video and audio)</h4>
+<ul>
+<li>Tracks a media <b>session</b> from start to end: play, pause, buffer, seek, complete.</li>
+<li><b>Heartbeats</b>: regular pings during playback (about every 10 seconds for main content, more frequently during ads), so Adobe knows time spent even if the user closes the tab.</li>
+<li><b>Chapters</b> and <b>ad breaks / ads</b> are tracked as separate parts, so you can report on each.</li>
+<li><b>Progress markers</b> (milestones such as 25%, 50%, 75%) and completion rate.</li>
+<li>Implemented through the Media SDK / Media extension, or the Media Edge APIs.</li>
+</ul>
+<pre><code>Media session
+ sessionStart ─ play ─ [heartbeats ...] ─ pause ─ play
+   ├─ adBreakStart ─ adStart ─ adComplete ─ adBreakComplete
+   ├─ chapterStart ─ chapterComplete
+   └─ sessionComplete (or sessionEnd if abandoned)</code></pre>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What was Assurance previously called?</summary>
+<div class="answer"><p>Project Griffon.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Name three lifecycle metrics.</summary>
+<div class="answer"><p>Launches, installs (first launches), upgrades, crashes, days since first use, session length — any three.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why does video tracking use heartbeats instead of one event at the end?</summary>
+<div class="answer"><p>Many viewers leave mid-video without a clean "end" event. Regular pings record time spent and drop-off point even when playback stops abruptly.</p></div></details>
+</section>
+
+<!-- ================= HANDS-ON & REVISION ================= -->
+<div class="part">Part 4 — Hands-On &amp; Revision</div>
+
+<section id="s13">
+<h3>13. Debugging Toolkit</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Almost every implementation case is solved by looking at <b>what the page actually sent</b> and comparing it with <b>what the customer expected</b>. These tools show you that.</p></div>
+
+<h4>Adobe Experience Platform Debugger</h4>
+<p>A free Chrome and Firefox extension. Main features:</p>
+<ul>
+<li><b>Summary</b>: which Adobe products and libraries are on the page, with versions, report suites and org ID.</li>
+<li><b>Analytics</b>: each hit decoded into readable variables (eVar1 instead of <code>v1</code>).</li>
+<li><b>Target</b>: requests, activities and experiences delivered.</li>
+<li><b>Experience Cloud ID</b> and <b>Audience Manager</b> calls.</li>
+<li><b>Experience Platform Web SDK</b>: events sent and, with <b>Edge Trace</b>, how the Edge Network processed them.</li>
+<li><b>Tags</b>: rules that fired; <b>replace the Tags library</b> with a development or staging build in your own browser; enable console logging.</li>
+<li><b>Logs</b> and an <b>Assurance</b> connection.</li>
+</ul>
+
+<h4>Network filters</h4>
+<div class="table-wrap"><table>
+<tr><th>Filter</th><th>Shows</th></tr>
+<tr><td><code>b/ss</code></td><td>Adobe Analytics (AppMeasurement)</td></tr>
+<tr><td><code>interact</code>, <code>collect</code></td><td>Web SDK calls to the Edge Network</td></tr>
+<tr><td><code>delivery</code></td><td>Target (at.js 2.x)</td></tr>
+<tr><td><code>demdex</code></td><td>ID service and Audience Manager</td></tr>
+<tr><td><code>adobedtm</code></td><td>The Tags library file (<code>assets.adobedtm.com</code>)</td></tr>
+</table></div>
+
+<h4>Tags console commands</h4>
+<pre><code>_satellite.setDebug(true)      // log rule activity to the console (reload after)
+_satellite.buildInfo           // build date, environment, Tags version
+_satellite.getVar('Page Name') // current value of a data element
+_satellite.setVar('x', 'y')    // set a temporary value
+_satellite.track('formSubmit') // fire a Direct Call rule
+_satellite.cookie.get('name')  // read a cookie via Tags</code></pre>
+
+<h4>Other tools</h4>
+<ul>
+<li><b>Assurance</b>: mobile app and Web SDK sessions, live.</li>
+<li><b>Charles Proxy / Fiddler</b>: capture traffic from mobile apps or anything outside the browser.</li>
+<li><b>HAR file</b>: the customer's recorded browser traffic, opened in your DevTools.</li>
+<li><b>Postman</b>: reproduce API calls.</li>
+</ul>
+
+<h4>Debug order — stop at the first "no"</h4>
+<ol>
+<li>Does the Tags library (or Web SDK) <b>load</b>? (404? blocked? console error?)</li>
+<li>Does the <b>rule fire</b>? (<code>_satellite.setDebug(true)</code>; event timing; conditions)</li>
+<li>Is the <b>request sent</b>, and is the status 200/204? (consent, ad blocker, page unload)</li>
+<li>Are the <b>right values</b> in it? (eVars, events, products, linkTrackVars)</li>
+<li>Is it going to the <b>right report suite</b> or datastream?</li>
+<li>Do <b>admin settings</b> change it? (eVar enabled, processing rules, bot rules, filters)</li>
+<li>Is it just <b>processing delay</b>, or a permissions view issue in Workspace?</li>
+</ol>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>How do you test an unpublished Tags change on the live site safely?</summary>
+<div class="answer"><p>Use the Debugger to replace the live Tags library with the development or staging build in your own browser only.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Which command tells you which environment's library is running?</summary>
+<div class="answer"><p><code>_satellite.buildInfo</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>How would you debug tracking in a mobile app?</summary>
+<div class="answer"><p>Start an Assurance session and connect the test device, or route the device through Charles Proxy to see the raw requests.</p></div></details>
+</section>
+
+<section id="s14">
+<h3>14. Interview Questions on Experience Cloud</h3>
+<p>Format for each: what they're checking, how to answer, and what to say. Be honest that you haven't used Adobe in production; lead with your GTM and GA4 work and your hands-on time with the Debugger.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>1. What is Adobe Experience Cloud? Name its main products.</summary>
+<div class="answer">
+<p><b>Checking:</b> Basic product awareness.</p>
+<p><b>How:</b> One-line definition, then 5–6 products with one line each.</p>
+<p><b>Say:</b> "It's Adobe's suite for digital marketing and customer experience. Adobe Analytics measures behaviour, Target tests and personalises content, Tags deploys tracking code, Experience Platform unifies customer data into profiles, Real-Time CDP builds audiences from them, Journey Optimizer and Campaign send messages, and Experience Manager manages content."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>2. Have you used Adobe Analytics?</summary>
+<div class="answer">
+<p><b>Checking:</b> Honesty and readiness.</p>
+<p><b>Say:</b> "Not in production yet. I've implemented event tracking with Google Tag Manager and GA4 and tested it in Preview mode. For Adobe, I've studied report suites, props, eVars and events, the products string, and processing rules, and I used the Adobe Experience Platform Debugger on adobe.com to read real Analytics and Web SDK calls. The concepts transfer directly."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>3. Prop vs eVar vs event, with an example.</summary>
+<div class="answer">
+<p><b>Say:</b> "A prop describes one hit, for example site section. An eVar persists until it expires and takes credit for later events, for example a campaign code that's credited with a purchase two days later. An event is a counter, like add to cart or purchase. In support, 'why doesn't my prop show revenue?' is answered by this difference."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>4. Walk me through how you'd read an Adobe Analytics hit.</summary>
+<div class="answer">
+<p><b>How:</b> Show you know the parameters.</p>
+<p><b>Say:</b> "In the Network tab I filter for <code>b/ss</code>. The report suite ID is in the path. Then I check <code>pageName</code>, <code>events</code>, <code>products</code>, eVars as <code>v1</code>, <code>v2</code> and props as <code>c1</code>, <code>c2</code>. If there's a <code>pe</code> parameter, it's a link-tracking call rather than a page view. <code>mid</code> is the ECID. And I make sure <code>AQE</code> is at the end, so the hit wasn't truncated. The Debugger shows the same thing decoded."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. Explain eVar expiration and allocation.</summary>
+<div class="answer">
+<p><b>Say:</b> "Expiration is how long an eVar keeps its value: a page view, a visit, a time period, until a specific event like purchase, or never. Allocation decides which value gets credit when it changes during that time: Most Recent or Original Value. In Workspace, Attribution IQ can apply other models at report time."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>6. What is the products string? Write one.</summary>
+<div class="answer">
+<p><b>Say:</b> "It's <code>category;product;quantity;price;events;eVars</code>, comma-separated for multiple products, used with commerce events. For two of SKU123 at 2,499 each: <code>;SKU123;2;4998</code>. Price is the line total. A common bug is unit price instead of total, or a comma inside a number."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>7. How does Adobe identify a visitor?</summary>
+<div class="answer">
+<p><b>Say:</b> "Mainly with the Experience Cloud ID from the Identity Service, stored in a first-party AMCV cookie and sent as <code>mid</code>. Adobe can also use a custom visitor ID, the legacy <code>s_vi</code> ID, a fallback ID, or finally IP plus user agent. If the cookie can't persist — blocked, deleted, or Safari ITP — the same person appears as a new visitor."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>8. Which Analytics changes are retroactive?</summary>
+<div class="answer">
+<p><b>Say:</b> "Processing rules, eVar settings, marketing channel rules and bot rules are not retroactive; they apply during processing. Classifications, segments, calculated metrics and Attribution IQ work on historical data because they apply at report time. Virtual report suites with report time processing are also applied at report time."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>9. Explain segment containers.</summary>
+<div class="answer">
+<p><b>Say:</b> "Hit includes only matching hits. Visit includes every hit in visits where the rule matched. Visitor includes every hit from visitors who matched at any time in the date range. So 'Visitors who purchased' includes their browsing before the purchase. Choosing the wrong container is a common reason numbers look too high."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>10. What's the difference between AppMeasurement and the Web SDK?</summary>
+<div class="answer">
+<p><b>Say:</b> "AppMeasurement is the classic Analytics library, sending <code>b/ss</code> requests with Analytics variables, with separate libraries for Target and the ID service. The Web SDK, <code>alloy.js</code>, is one library sending XDM data in one call to the Edge Network, and a datastream forwards it to Analytics, Target and Experience Platform. In debugging, you look for <code>interact</code> calls and check the datastream mapping."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>11. What is Target flicker, and how is it fixed?</summary>
+<div class="answer">
+<p><b>Say:</b> "The original content shows briefly before Target applies the change, because Target loaded late. Load Target early in the head and use a pre-hiding snippet that hides the page or the changed area until Target responds, with a timeout."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>12. What is A4T, and what breaks it?</summary>
+<div class="answer">
+<p><b>Say:</b> "Analytics for Target uses Adobe Analytics as the reporting source for Target activities. The Target call and the Analytics hit share a Supplemental Data ID, and Adobe joins them. It breaks if the Analytics hit doesn't fire on that page, the SDIDs differ because of library order or versions, or the wrong report suite is chosen in the activity."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>13. Data Warehouse vs Data Feeds vs Reporting API?</summary>
+<div class="answer">
+<p><b>Say:</b> "Data Warehouse delivers large, requested reports as files. Data Feeds deliver raw hit-level data hourly or daily, with pre and post columns, for the customer's own database. The Reporting API 2.0 runs reports from code over REST and JSON, authenticated through the Adobe Developer Console."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>14. What is Adobe Experience Platform, and how is it different from Adobe Analytics?</summary>
+<div class="answer">
+<p><b>Say:</b> "AEP is the data foundation. It brings data from every source into XDM schemas, links identities into an identity graph, and builds a Real-Time Customer Profile per person. Apps like Real-Time CDP, CJA and Journey Optimizer use it. Adobe Analytics is a reporting application focused on web and app behaviour in report suites. AEP is about unified customer data and activation across channels."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>15. A customer says the Reporting API returns 403. How do you handle it?</summary>
+<div class="answer">
+<p><b>Say:</b> "403 means the credential is authenticated but not allowed. I'd check that the Developer Console project's credential is attached to a product profile that includes the report suite and the components in the request, and that the right company ID header is sent. I'd reproduce the call in Postman, and if permissions look correct, escalate with the request, response and timestamp."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>16. How would you debug tracking in a mobile app?</summary>
+<div class="answer">
+<p><b>Say:</b> "I'd use Adobe Experience Platform Assurance: start a session, connect the test device with the deep link or QR code, and watch the events, identity calls and SDK logs live. I'd check lifecycle data, the configuration environment ID, and whether events reach the Edge Network. Charles Proxy is a fallback to see raw requests."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>17. Why might paid search show as natural search?</summary>
+<div class="answer">
+<p><b>Say:</b> "Marketing channel processing rules are checked in order and the first match wins. If natural search is above paid search, or the paid rule's detection doesn't match the landing URLs — for example a missing tracking code parameter — paid traffic is classified as natural. Fixing the rules applies only to new data; for past data, Attribution IQ or segments can help analysis."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>18. How do the Experience Cloud products work together on one page view?</summary>
+<div class="answer">
+<p><b>Say:</b> "Tags loads on the page. The Identity Service gets the visitor's ECID. Target requests content for the visitor and applies changes. Analytics sends the page view with the same ECID and a shared SDID, so A4T can join it with the Target data. With the Web SDK, one call to the Edge Network does all of this, and the datastream also sends the data to Experience Platform, where it updates the customer's profile and audiences."</p></div></details>
+</section>
+
+<section id="s15">
+<h3>15. One-Screen Revision</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Clouds</td><td>Experience Cloud (marketing) ≠ Creative Cloud (design) ≠ Document Cloud (PDF)</td></tr>
+<tr><td>Renames</td><td>DTM → Launch → Tags · Project Griffon → Assurance · JWT credentials → OAuth Server-to-Server · mixins → field groups</td></tr>
+<tr><td>Processing order</td><td>Collection → VISTA → processing rules → marketing channels → storage. Not retroactive</td></tr>
+<tr><td>Retroactive</td><td>Classifications, segments, calculated metrics, Attribution IQ, VRS report time processing</td></tr>
+<tr><td>Visitor ID order</td><td>vid → aid (s_vi) → mid (ECID, AMCV cookie) → fid → IP + user agent</td></tr>
+<tr><td>Visit</td><td>30 min inactivity · 12 hours · 2,500 hits</td></tr>
+<tr><td>Prop / eVar / event</td><td>Hit only / persists to expiry with allocation / counter, numeric or currency</td></tr>
+<tr><td>Products string</td><td><code>category;product;qty;total price;events;eVars</code>, comma between products</td></tr>
+<tr><td>Dedupe</td><td>purchaseID for orders; event serialization IDs for events</td></tr>
+<tr><td>Beacon</td><td>/b/ss/rsid · pageName · g · r · ch · v0 · vN · cN · events · products · pe/pev2 · mid · AQB/AQE</td></tr>
+<tr><td>Admin</td><td>eVar enabled? processing rules order · marketing channel first match · bot rules · internal URL filters · timezone</td></tr>
+<tr><td>Permissions</td><td>Admin Console product profiles; 403 = no access; API via Developer Console</td></tr>
+<tr><td>Containers</td><td>Hit · Visit · Visitor · sequential THEN</td></tr>
+<tr><td>Data out</td><td>Workspace · Report Builder · Data Warehouse · Data Feeds (post_ columns) · Reporting API 2.0</td></tr>
+<tr><td>Target</td><td>A/B · Auto-Allocate · Auto-Target · XT · MVT · AP · Recs · VEC · mbox · flicker → pre-hide · A4T via SDID · mboxDisable / mboxDebug</td></tr>
+<tr><td>AEP</td><td>XDM (Profile + ExperienceEvent) · field groups · datasets · identity graph · merge policies · batch/streaming/edge · destinations · Query Service · sandboxes</td></tr>
+<tr><td>Web SDK</td><td>alloy.js → Edge Network → datastream → Analytics / Target / AEP · filter <code>interact</code></td></tr>
+<tr><td>AAM</td><td>Traits → segments → destinations · demdex</td></tr>
+<tr><td>Mobile / Media</td><td>Mobile SDK, lifecycle metrics, Assurance · heartbeats, chapters, ads, milestones</td></tr>
+<tr><td>Debug order</td><td>Loads? → rule fires? → request 200? → right values? → right RSID? → settings? → delay/permissions?</td></tr>
+</table></div>
+</section>
+
+<div class="note">← <a href="adobe-tpc-digital-marketing.html">Digital Marketing</a> · <a href="adobe-tpc-support.html">Support Work</a> →</div>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

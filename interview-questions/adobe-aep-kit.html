@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe AEP — Interview Kit</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+<style>
+  .checks{display:grid;gap:6px;margin:10px 0;}
+  .checks label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);padding:8px 12px;cursor:pointer;font-size:14.5px;}
+  .checks input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none;}
+  .checks label.done{border-color:var(--accent);}
+  .checks label.done span{color:var(--muted);}
+  .bar{height:8px;border-radius:99px;background:var(--code-bg);overflow:hidden;margin:6px 0 2px;}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s;}
+</style>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>The Brief</h2>
+  <nav>
+    <a href="#s1">1 · The Role &amp; Tomorrow's Format</a>
+    <a href="#s2">2 · Today's Plan</a>
+    <a href="#s3">3 · Introduce Yourself</a>
+  </nav>
+
+  <h2>The 8 Kit Questions</h2>
+  <nav>
+    <a href="#s4">4 · Web Questions (Q1, Q2, Q3, Q5)</a>
+    <a href="#s5">5 · The 403 Question (Q4)</a>
+    <a href="#s6">6 · What Is AEP? (Q7)</a>
+    <a href="#s7">7 · STAR Stories (Q6)</a>
+    <a href="#s8">8 · Prioritising (Q8)</a>
+  </nav>
+
+  <h2>AEP Working Knowledge</h2>
+  <nav>
+    <a href="#s9">9 · AEP in One Picture</a>
+    <a href="#s10">10 · XDM, Schemas &amp; Datasets</a>
+    <a href="#s11">11 · Getting Data In</a>
+    <a href="#s12">12 · Identity &amp; Profile</a>
+    <a href="#s13">13 · Audiences, Destinations &amp; More</a>
+    <a href="#s14">14 · AEP APIs</a>
+    <a href="#s15">15 · 12 AEP Tickets</a>
+  </nav>
+
+  <h2>Communication</h2>
+  <nav>
+    <a href="#s16">16 · Explain It Simply</a>
+    <a href="#s17">17 · Do's, Don'ts &amp; Safe Phrases</a>
+    <a href="#s18">18 · Questions to Ask</a>
+  </nav>
+
+  <h2>Final Checks</h2>
+  <nav>
+    <a href="#s19">19 · Self-Checklist</a>
+    <a href="#s20">20 · Last-Hour Cheat Sheet</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">AEP Interview Kit</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe AEP — Interview Kit</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Everything from the HR preparation kit for <b>Technical Support Consultant — Adobe Experience Platform (AEP)</b>, face-to-face at Adobe Noida Sector 25A, made stronger. Each of the kit's 8 questions has a spoken answer and the follow-ups a Principal Consultant is likely to ask, plus the AEP depth the kit only lists. The hands-on coding drills (HTML, JavaScript, simple logic problems) are on the <a href="adobe-hands-on.html">Hands-On HTML &amp; JS</a> page. Back to the <a href="adobe-tpc.html">main prep page</a>.</p>
+
+<div class="lc-box key"><span class="lc-label">The three things that decide tomorrow</span><p><b>1.</b> Write and explain HTML/JavaScript yourself, out loud, with no notes. <b>2.</b> Show a calm, step-by-step debugging method (reproduce → isolate → evidence → fix or escalate). <b>3.</b> Speak clear, short English, and say "I don't know, but here's how I'd find out" instead of guessing.</p></div>
+
+<!-- ================= THE BRIEF ================= -->
+<div class="part">Part 1 — The Brief</div>
+
+<section id="s1">
+<h3>1. The Role &amp; Tomorrow's Format</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>You'll join Adobe's <b>DX (Digital Experience) Customer Engineering</b> team, supporting <b>Adobe Experience Platform</b>. Large brands raise tickets when something breaks: data not arriving, audiences not building, APIs returning errors, identities not linking. You reproduce the problem, find the root cause with DevTools, API responses and documentation, then fix it or escalate it to engineering with clear evidence.</p>
+<p class="analogy">It's not a helpdesk that resets passwords. It's closer to being a detective for a data pipeline: the customer says "the data is wrong", and you find exactly where it went wrong.</p></div>
+
+<h4>The format</h4>
+<ul>
+<li><b>Face-to-face</b> at Adobe Noida Sector 25A, with <b>Ishan Sinha</b> (Principal Technical Product Consultant).</li>
+<li><b>HTML and JavaScript are tested hands-on.</b> Expect to write or fix a snippet, predict output, or explain code line by line.</li>
+<li><b>Follow-up questions</b> go deeper after every answer. A memorised one-liner will get a "why?" or "what if?" next.</li>
+<li><b>No looking anything up.</b> Reading from notes or a phone is an instant reject.</li>
+<li><b>Excellent English is mandatory.</b> How you explain matters as much as what you know.</li>
+</ul>
+
+<h4>Skills matrix: what to study, and where</h4>
+<div class="table-wrap"><table>
+<tr><th>Skill</th><th>Priority</th><th>Study here</th></tr>
+<tr><td>HTML &amp; CSS (DOM, forms, selectors)</td><td><b>Must</b></td><td><a href="adobe-hands-on.html">Hands-On</a> · <a href="adobe-tpc-web-basics.html#s2">Web Basics 2–3</a></td></tr>
+<tr><td>JavaScript (variables, functions, events, DOM, fetch, JSON)</td><td><b>Must</b></td><td><a href="adobe-hands-on.html">Hands-On</a> · <a href="adobe-tpc-web-basics.html#s4">Web Basics 4–5</a></td></tr>
+<tr><td>REST API &amp; HTTP (methods, codes, headers, tokens)</td><td><b>Must</b></td><td><a href="#s5">Section 5</a>, <a href="#s14">14</a> · <a href="adobe-tpc-web-basics.html#s9">Web Basics 9, 11</a></td></tr>
+<tr><td>Browser DevTools (Console, Network, Elements)</td><td><b>Must</b></td><td><a href="adobe-hands-on.html">Hands-On</a> · <a href="adobe-tpc-web-basics.html#s8">Web Basics 8</a></td></tr>
+<tr><td>Communication</td><td><b>Must</b></td><td><a href="#s16">Sections 16–17</a> · <a href="adobe-tpc-support.html#s7">Support Work 7–9</a></td></tr>
+<tr><td>AEP (XDM, datasets, ingestion, identity, audiences, datastreams)</td><td>Good to have</td><td><a href="#s9">Sections 9–15</a></td></tr>
+<tr><td>RT-CDP, Journey Optimizer</td><td>Good to have</td><td><a href="#s13">Section 13</a> · <a href="adobe-tpc-experience-cloud.html#s10">Experience Cloud 10</a></td></tr>
+<tr><td>Analytics, Target, Tags</td><td>Good to have</td><td><a href="adobe-tpc-experience-cloud.html">Experience Cloud page</a></td></tr>
+<tr><td>Ticketing tools (Salesforce, Zendesk, Jira, ServiceNow)</td><td>Good to have</td><td><a href="adobe-tpc-support.html#s2">Support Work 2–5</a></td></tr>
+<tr><td>SQL (SELECT, WHERE, JOIN)</td><td>Nice to have</td><td><a href="adobe-tpc-web-basics.html#s14">Web Basics 14</a> · Query Service in <a href="#s13">13</a></td></tr>
+</table></div>
+
+<div class="lc-box trap"><span class="lc-label">About "DSA"</span><p>For a support consultant role, the coding test is about <b>web basics and simple logic</b>: reverse a string, count characters, remove duplicates, fix a broken event handler, read a fetch call. Trees, graphs and dynamic programming are very unlikely. The <a href="adobe-hands-on.html">Hands-On page</a> covers the likely problems.</p></div>
+</section>
+
+<section id="s2">
+<h3>2. Today's Plan</h3>
+<div class="table-wrap"><table>
+<tr><th>Block</th><th>Time</th><th>Do this</th></tr>
+<tr><td>1</td><td>2 hrs</td><td><a href="adobe-hands-on.html">Hands-On page</a>. <b>Type</b> every snippet yourself in a blank file or the browser Console, without looking. Speak while you type.</td></tr>
+<tr><td>2</td><td>1.5 hrs</td><td>This page, Parts 2 and 3 (the 8 questions and AEP).</td></tr>
+<tr><td>3</td><td>45 min</td><td>Say your introduction, 3 STAR stories and the 8 answers <b>out loud</b>. Record on your phone and replay once. Cut filler words.</td></tr>
+<tr><td>4</td><td>30 min</td><td>Open any big brand's website with DevTools. Network tab: filter <code>interact</code>, <code>b/ss</code>, <code>collect</code>. Console: <code>document.querySelectorAll("a").length</code>, <code>typeof alloy</code>, <code>_satellite</code>.</td></tr>
+<tr><td>5</td><td>30 min</td><td>Experience League: read the AEP overview and the Web SDK overview, as the kit suggests.</td></tr>
+<tr><td>6</td><td>20 min</td><td>Print 2 copies of your resume, keep your photo ID ready, check the route to Noida Sector 25A, plan to arrive 20–30 minutes early. Sleep on time.</td></tr>
+<tr><td>Morning</td><td>30 min</td><td><a href="#s20">Cheat sheet</a> + introduction out loud once. Then put the phone away.</td></tr>
+</table></div>
+</section>
+
+<section id="s3">
+<h3>3. Introduce Yourself</h3>
+<details class="qa"><summary><span class="lvl b">Must</span>Tell me about yourself. (60–75 seconds)</summary>
+<div class="answer">
+<p><b>Say this:</b> "Good morning, and thank you for having me. I'm Laeba Firdous. I completed my B.Tech in Computer Science in 2026, and since March I've been working as a web developer at RDX Digital Solutions, building websites for enterprise clients such as TCS, SBI and ICICI. Part of that work is adding analytics and tag manager tracking and verifying every event before launch. Before that, I interned as a backend developer at Xellerate AI, where I built REST APIs in Node.js, and at Smile Returns on a healthcare SaaS product.</p>
+<p>Across these roles, the part I enjoy most is debugging: finding why an API is slow or why a tracking event didn't fire, then explaining the fix clearly to the client. That's why this role appeals to me. AEP support is about understanding how data flows from a website through APIs into a platform, finding where it breaks, and communicating that well. I've been learning AEP concepts like XDM, identity and audiences, and I'm keen to go much deeper."</p>
+<p><b>Tip:</b> stop there. Let them pick what to ask about next.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>Why this role, coming from development?</summary>
+<div class="answer">
+<p><b>Say this:</b> "As a developer, the moments I liked best were the investigations, not just writing new features. This role is investigation every day, on a platform used by the biggest brands, and it uses everything I know: HTML, JavaScript, APIs, SQL and DevTools. It also builds communication and product depth, which I want for my long-term career."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>Why Adobe?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Adobe Experience Platform sits at the centre of how big brands use customer data, so supporting it means seeing real, complex implementations every day. Adobe also invests seriously in learning, through Experience League and certifications, and has a strong reputation for culture. I want to build a long career in a place like that."</p></div></details>
+</section>
+
+<!-- ================= THE 8 QUESTIONS ================= -->
+<div class="part">Part 2 — The 8 Kit Questions, Answered Better</div>
+
+<div class="lc-box key"><span class="lc-label">How to answer any technical question</span><p><b>Define</b> it in one line → <b>explain</b> how it works → give a small <b>example</b> → connect it to <b>support</b> ("this matters when a customer says…"). Then stop and let them follow up.</p></div>
+
+<section id="s4">
+<h3>4. Web Questions (Q1, Q2, Q3, Q5)</h3>
+
+<h4>Q1 — Explain the structure of an HTML document</h4>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Shoes | Shop&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;script src="https://assets.adobedtm.com/.../launch.min.js" async&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;nav&gt;...&lt;/nav&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;section&gt;&lt;h1&gt;Running Shoes&lt;/h1&gt;&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<details class="qa"><summary><span class="lvl b">Must</span>Spoken answer</summary>
+<div class="answer">
+<p><b>Say this:</b> "An HTML document starts with the doctype, which tells the browser to use standards mode. Inside the <code>html</code> element there are two parts. The <code>head</code> holds information about the page: the character set, the viewport for mobile, the title, links to CSS, and scripts, including the tag manager. The <code>body</code> holds what the user sees. Good pages use semantic elements like <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code> and <code>footer</code>, which help screen readers and search engines understand the page.</p>
+<p>In support, I'd look at structure to check where the data collection tag is placed. If the tag manager loads in the head, tracking starts early. If it's at the very bottom, or a click rule runs before the target element exists, events can be missed."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>Why does the position of a script tag matter? What are async and defer?</summary>
+<div class="answer"><p>A normal script blocks HTML parsing while it downloads and runs. <code>async</code> downloads in parallel and runs as soon as it arrives, in any order. <code>defer</code> downloads in parallel and runs after the HTML is parsed, in order. Tag managers usually load async in the head. If a script tries to find an element before it exists in the DOM, it gets <code>null</code>.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What is the DOM?</summary>
+<div class="answer"><p>The Document Object Model is the browser's live tree of the page, built from the HTML. JavaScript reads and changes the page through the DOM, for example <code>document.querySelector("#buy")</code>. The DOM can differ from the original HTML source because scripts change it after load, which is why I inspect the Elements panel, not just "View source".</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>id vs class? What are data attributes?</summary>
+<div class="answer"><p>An <code>id</code> should be unique on the page; a <code>class</code> can be shared by many elements. <code>data-*</code> attributes store custom information, like <code>data-sku="SHOE-7"</code>, readable with <code>element.dataset.sku</code>. For tracking, stable ids or data attributes are better than styling classes, which developers change often.</p></div></details>
+
+<h4>Q2 — What happens when you type a URL and press Enter?</h4>
+<details class="qa"><summary><span class="lvl b">Must</span>Spoken answer</summary>
+<div class="answer">
+<p><b>Say this:</b> "First the browser finds the server's IP address through <b>DNS</b>, checking its cache first. Then it opens a <b>TCP connection</b>, and for HTTPS a <b>TLS handshake</b> sets up encryption. The browser sends an <b>HTTP request</b>, like <code>GET /</code> with headers and cookies. The server processes it and sends a <b>response</b> with a status code, such as 200 OK, a 301 redirect, a 404 not found or a 500 server error, plus the HTML.</p>
+<p>The browser then parses the HTML into the DOM, downloads CSS, JavaScript and images, builds the layout and paints the page. While it loads, scripts run, including tracking libraries, which send their own requests to collection servers like Adobe's Edge Network.</p>
+<p>In support this helps me isolate the layer: a DNS or firewall problem means the request never leaves; a 4xx means the request is wrong; a 5xx means the server failed; and if everything is 200 but data is still missing, it's usually client-side code or configuration."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What's the difference between 301 and 302?</summary>
+<div class="answer"><p>301 is a permanent redirect (browsers and search engines remember it); 302 is temporary. In tracking, a redirect can drop the query string, so campaign codes like <code>?cid=</code> get lost.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>Where are cookies in this flow?</summary>
+<div class="answer"><p>The server sets a cookie with a <code>Set-Cookie</code> response header (or JavaScript sets one). After that, the browser sends it with every request to that domain in the <code>Cookie</code> header. Adobe's visitor ID (ECID) is stored in a first-party cookie, so cleared or blocked cookies mean new visitors.</p></div></details>
+
+<h4>Q3 — let, var and const</h4>
+<pre><code>// var is function-scoped: one shared i for the whole loop
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 0);   // 3 3 3
+}
+
+// let is block-scoped: a new i for each loop iteration
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() =&gt; console.log(j), 0);   // 0 1 2
+}
+
+// Hoisting
+console.log(a);   // undefined  (var is hoisted and set to undefined)
+var a = 5;
+console.log(b);   // ReferenceError (let is in the "temporal dead zone")
+let b = 5;
+
+// const: the variable can't be reassigned, but the object can change
+const user = { name: "Asha" };
+user.name = "Riya";   // fine
+user = {};            // TypeError: Assignment to constant variable.</code></pre>
+<details class="qa"><summary><span class="lvl b">Must</span>Spoken answer</summary>
+<div class="answer">
+<p><b>Say this:</b> "<code>var</code> is function-scoped and hoisted, so it exists from the top of the function with the value <code>undefined</code>, and it ignores block braces. <code>let</code> and <code>const</code> are block-scoped, so they live only inside the nearest <code>{ }</code>. They're also hoisted but can't be used before the declaration line, which gives a ReferenceError. <code>const</code> can't be reassigned, but if it holds an object or array, the contents can still change.</p>
+<p>The classic bug is <code>var</code> in a loop with a delayed callback: every callback sees the final value, because there's only one shared variable. <code>let</code> fixes it because each iteration gets its own copy. In tracking code, that kind of scope bug can send the wrong product or position with every click. My default is <code>const</code>, and <code>let</code> when the value must change."</p></div></details>
+<div class="lc-box trap"><span class="lc-label">Don't copy the kit's example word for word</span><p>The kit suggests saying "I've seen issues where a tracking variable declared with var…". Only say "I've seen" if it really happened to you. The interviewer will ask "tell me more about that case". Say "A classic bug I'd look for is…" instead. It shows the same knowledge, honestly.</p></div>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>Why does the var loop print 3, 3, 3 and not 2, 2, 2?</summary>
+<div class="answer"><p>The loop keeps running until <code>i &lt; 3</code> is false, which happens when <code>i</code> becomes 3. The timeouts run after the loop has finished, so they all read the single <code>i</code>, which is now 3.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What is a closure?</summary>
+<div class="answer"><p>A function that remembers the variables from where it was created, even after the outer function has finished. Example: <code>function counter(){ let n = 0; return () =&gt; ++n; }</code>. Each call to the returned function increases the same private <code>n</code>. The <code>let</code> loop fix works because each callback closes over its own copy of the loop variable.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>== vs ===?</summary>
+<div class="answer"><p><code>===</code> compares value and type with no conversion; <code>==</code> converts types first, so <code>"5" == 5</code> is true but <code>"5" === 5</code> is false. I always use <code>===</code> to avoid surprises, like a condition in a tag rule matching when it shouldn't.</p></div></details>
+
+<h4>Q5 — What is AJAX and how does it work?</h4>
+<pre><code>// Modern AJAX with fetch and async/await
+async function loadOrder(id) {
+  try {
+    const res = await fetch(`/api/orders/${id}`, {
+      headers: { "Accept": "application/json" }
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);   // fetch does NOT fail on 404/500
+    const order = await res.json();                        // parse the JSON body
+    document.querySelector("#status").textContent = order.status;
+  } catch (err) {
+    console.error("Could not load order:", err.message);
+  }
+}</code></pre>
+<details class="qa"><summary><span class="lvl b">Must</span>Spoken answer</summary>
+<div class="answer">
+<p><b>Say this:</b> "AJAX means Asynchronous JavaScript and XML, though today it's almost always JSON. It lets a page send and receive data from a server <b>without reloading</b>. The flow is: JavaScript creates a request, sends it in the background, the page stays usable, and when the response arrives a callback or <code>await</code> handles it and updates part of the DOM. Today we use <code>fetch</code>, or the older <code>XMLHttpRequest</code>.</p>
+<p>One important detail: <code>fetch</code> only rejects on network failure. A 404 or 500 still resolves, so you must check <code>response.ok</code>.</p>
+<p>In AEP, the Web SDK sends event data to Adobe's Edge Network with exactly these background requests. If a customer reports missing data, I open the Network tab, filter for <code>interact</code> or <code>collect</code>, and check whether the call fires, its status, the XDM payload, and any errors or warnings in the response."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What is JSON? How do you convert it?</summary>
+<div class="answer"><p>JSON is a text format for data: keys in double quotes, values as strings, numbers, booleans, null, arrays or objects. <code>JSON.parse(text)</code> turns text into an object; <code>JSON.stringify(obj)</code> turns an object into text, for example to send in a POST body. <code>JSON.parse</code> throws on invalid JSON, so wrap it in try/catch.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What is CORS?</summary>
+<div class="answer"><p>A browser security rule: a page on one origin can only read responses from another origin if that server allows it with headers like <code>Access-Control-Allow-Origin</code>. If not, the browser blocks the response and shows a CORS error in the Console. It's enforced by the browser, which is why the same call works from Postman or a server.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Follow-up</span>Promise, async/await and the event loop in one minute?</summary>
+<div class="answer"><p>A promise is a placeholder for a value that arrives later; it's pending, then fulfilled or rejected. <code>async/await</code> is a cleaner way to write promise code. JavaScript runs one thing at a time; slow work like network calls happens outside, and when it finishes, its callback waits in a queue until the main code is free. Promise callbacks run before timer callbacks. So <code>console.log(1); setTimeout(()=&gt;console.log(2)); Promise.resolve().then(()=&gt;console.log(3)); console.log(4);</code> prints 1, 4, 3, 2.</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. The 403 Question (Q4)</h3>
+<div class="plain"><span class="plain-label">The key idea</span>
+<p><b>401 Unauthorized</b> means "I don't know who you are": the token is missing, wrong or expired. <b>403 Forbidden</b> means "I know who you are, but you're not allowed to do this": a permissions problem.</p>
+<p class="analogy">401 is a guard who won't accept your ID card. 403 is a guard who accepts your card but says your pass doesn't cover this floor.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>How would you troubleshoot a REST API returning 403?</summary>
+<div class="answer">
+<p><b>Say this:</b> "403 means the request was authenticated but isn't allowed, so I focus on permissions, not the token itself. My steps:</p>
+<ol>
+<li><b>Read the response body.</b> Adobe APIs usually return an error code and message that point to the exact cause.</li>
+<li><b>Reproduce it</b> in Postman with the same headers, so I know it's not the customer's code.</li>
+<li><b>Check permissions.</b> For AEP, the API credential in Adobe Developer Console must be assigned to a <b>product profile</b> in the <b>Admin Console</b> that has the right permissions, like Manage Datasets or Manage Schemas.</li>
+<li><b>Check the sandbox.</b> The <code>x-sandbox-name</code> header must name a sandbox that product profile can access. A wrong or misspelt sandbox is very common.</li>
+<li><b>Check the headers match each other.</b> The <code>x-api-key</code> should be the credential's client ID, and <code>x-gw-ims-org-id</code> should be the same organisation the token was issued for.</li>
+<li><b>Compare</b> with a call that works for the same customer: does GET work but POST fail? That points to a missing write permission.</li>
+</ol>
+<p>If all of that is correct and it still fails, I'd escalate with the request ID, timestamp in UTC, endpoint, org ID and sandbox, and the exact response."</p></div></details>
+
+<div class="lc-box trap"><span class="lc-label">Correction to the kit</span><p>The kit lists "CORS restriction" as a 403 cause. CORS is usually <b>not</b> a 403. It's the browser blocking a response, and it appears as a CORS error in the Console, often with no clear status in your code. Mention CORS separately if asked about browser calls.</p></div>
+
+<h4>Status codes in AEP context</h4>
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Meaning</th><th>First thing to check</th></tr>
+<tr><td>200 / 201</td><td>OK / Created</td><td>Received, but for ingestion it doesn't mean the data passed validation or reached Profile. Check monitoring.</td></tr>
+<tr><td>202</td><td>Accepted, processing later</td><td>Check the job or batch status afterwards</td></tr>
+<tr><td>400</td><td>Bad request</td><td>Payload doesn't match the XDM schema, malformed JSON, wrong field name, bad timestamp format</td></tr>
+<tr><td>401</td><td>Not authenticated</td><td>Token missing, wrong or expired (Adobe access tokens expire, typically after 24 hours)</td></tr>
+<tr><td>403</td><td>Not allowed</td><td>Product profile permissions, sandbox access, API key or org mismatch</td></tr>
+<tr><td>404</td><td>Not found</td><td>Wrong endpoint, wrong ID, or the resource is in another sandbox</td></tr>
+<tr><td>406 / 415</td><td>Format not accepted</td><td>Wrong <code>Accept</code> or <code>Content-Type</code> header (the Schema Registry API needs a specific Accept header)</td></tr>
+<tr><td>409</td><td>Conflict</td><td>The resource already exists, e.g. same name</td></tr>
+<tr><td>429</td><td>Too many requests</td><td>Rate limit: slow down, retry with backoff</td></tr>
+<tr><td>500 / 502 / 503</td><td>Server-side error</td><td>Retry, check status.adobe.com, escalate with request IDs if it persists</td></tr>
+</table></div>
+
+<details class="qa"><summary><span class="lvl i">Follow-up</span>It worked yesterday and today it's 401. Why?</summary>
+<div class="answer"><p>Most likely the access token expired. Adobe access tokens are short-lived (typically 24 hours), so the customer's integration must request a new one automatically with its OAuth Server-to-Server credential instead of reusing an old token.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>GET works but POST returns 403. What does that tell you?</summary>
+<div class="answer"><p>Authentication is fine, and the credential can read but not write. The product profile probably has view permissions but not manage permissions for that object (schemas, datasets, sources). An admin needs to add the permission in the Admin Console.</p></div></details>
+</section>
+
+<section id="s6">
+<h3>6. What Is AEP? (Q7)</h3>
+<details class="qa"><summary><span class="lvl b">Must</span>What do you know about Adobe Experience Platform? (90 seconds)</summary>
+<div class="answer">
+<p><b>Say this:</b> "AEP is Adobe's enterprise customer data platform, at the centre of the Experience Cloud. It does three main things.</p>
+<p><b>First, it collects data from anywhere:</b> websites and apps through the Web and Mobile SDKs and the Edge Network, and CRM systems, cloud storage and databases through Sources, in batch or streaming.</p>
+<p><b>Second, it organises and unifies that data.</b> Everything is shaped into <b>XDM</b>, Adobe's standard data model, and stored in datasets. <b>Identity Service</b> links the different IDs of one person, like a website cookie ID, an email and a CRM ID, into an identity graph. <b>Real-Time Customer Profile</b> then merges all their data into one live profile.</p>
+<p><b>Third, it activates that data.</b> Marketers build <b>audiences</b>, for example 'abandoned a cart in the last 7 days', and send them to <b>destinations</b> like Google Ads, Meta or email tools, or use them in Adobe Target, Journey Optimizer and Customer Journey Analytics.</p>
+<p>The business value is that a brand can recognise the same customer across web, app, store and call centre, and give them a consistent, personalised experience."</p></div></details>
+
+<div class="lc-box trap"><span class="lc-label">Correction to the kit</span><p>The kit says Identity Service uses "deterministic and probabilistic" matching. Say <b>deterministic</b>: AEP links IDs that appear <b>together</b> on the same record or event, such as an ECID and a CRM ID sent in one login event. If asked about probabilistic matching, say you understand AEP's Identity Service is deterministic, and that you'd confirm the details in the documentation.</p></div>
+
+<details class="qa"><summary><span class="lvl i">Follow-up</span>How is AEP different from Adobe Analytics?</summary>
+<div class="answer"><p>Adobe Analytics is a reporting tool focused on web and app behaviour, organised by report suites and variables like eVars and props. AEP is a data platform: it takes data from any source in a standard schema, builds person-level profiles, and activates audiences. Customer Journey Analytics is the reporting tool that sits on AEP data.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What is the Edge Network?</summary>
+<div class="answer"><p>Adobe's globally distributed collection layer. The Web SDK sends one request to the Edge Network, and based on the <b>datastream</b> configuration it forwards the data to AEP, Analytics, Target and other services. One call replaces separate libraries for each product.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What is Real-Time CDP vs AEP?</summary>
+<div class="answer"><p>AEP is the underlying platform (data, schemas, identity, profile). Real-Time CDP is an application built on it for audience building and activation to destinations. Journey Optimizer and CJA are other applications on the same platform.</p></div></details>
+</section>
+
+<section id="s7">
+<h3>7. STAR Stories (Q6)</h3>
+<div class="plain"><span class="plain-label">The method</span>
+<p><b>S</b>ituation (1 line) → <b>T</b>ask (1 line) → <b>A</b>ction (most of the time: what <b>you</b> did, which tools, step by step) → <b>R</b>esult (number or outcome) → what you learned and how it applies to AEP support.</p></div>
+<div class="lc-box trap"><span class="lc-label">Only true details</span><p>Story 1 uses facts from your resume. Stories 2 and 3 are <b>templates</b>: keep the structure, and replace any detail that isn't exactly what happened. The interviewer will ask follow-ups, and bluffing is an instant reject.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Story 1</span>Slow APIs at Xellerate AI (complex technical issue)</summary>
+<div class="answer">
+<p><b>S:</b> "At Xellerate AI, I worked on a startup–investor matching platform with Node.js and Supabase. As the data grew, some API endpoints became noticeably slow."</p>
+<p><b>T:</b> "I was asked to find the cause and speed them up without changing how the frontend used them."</p>
+<p><b>A:</b> "I didn't guess. First I measured response times for each endpoint to find the slowest ones. Then I looked at the database queries behind them and found two problems: an <b>N+1 pattern</b>, where the code ran one query for a list and then one extra query for every item, and filters on columns with no suitable index. I rewrote the N+1 code into a single joined query, and added <b>composite indexes</b> on the columns we filtered by together. I tested before and after with the same data, so the comparison was fair."</p>
+<p><b>R:</b> "Response time dropped by about <b>35%</b>."</p>
+<p><b>Lesson:</b> "Measure first, change one thing at a time, and prove the fix with evidence. That's the same approach I'd use on an AEP ticket: reproduce, find exactly where the data flow breaks, and back the conclusion with request IDs and logs."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Story 2</span>Tracking events not firing before a launch at RDX (template)</summary>
+<div class="answer">
+<p><b>S:</b> "At RDX, I add analytics and tag manager tracking to client websites and verify events before launch. During testing for one client site, some events, such as a form submission, weren't appearing in the analytics reports."</p>
+<p><b>T:</b> "I had to find out why before the launch date."</p>
+<p><b>A:</b> "I reproduced it in an incognito window so cookies and extensions didn't interfere. I used the tag manager's preview mode and the browser's Network tab to see whether the tag fired and what request was sent. <i>[Replace with your real cause, e.g.: the trigger was tied to an element selector that had changed in the latest build, so the rule never matched.]</i> I fixed the trigger to use a stable attribute, re-tested every event on the site, not just the broken one, and added the check to our launch runbook."</p>
+<p><b>R:</b> "The site launched with all events verified, and the checklist helped on later projects."</p>
+<p><b>Lesson:</b> "Most tracking problems are found in the Network tab. Check whether the request fires, then whether the data in it is right."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Story 3</span>Role-based access at Xellerate AI (template)</summary>
+<div class="answer">
+<p><b>S:</b> "I implemented role-based access for more than 10 user roles using row-level security in the database."</p>
+<p><b>T:</b> "<i>[Replace with what really happened, e.g.: one role could not see records it should have, or saw an access error.]</i>"</p>
+<p><b>A:</b> "I created a test account for each role and checked the same actions with every one, which isolated the problem to a single role. I read that role's policy and found <i>[the real cause]</i>. I fixed the policy, re-ran the full role-by-action test matrix, and documented the rules for the team."</p>
+<p><b>R:</b> "Every role saw exactly the right data."</p>
+<p><b>Lesson:</b> "Permission issues need a systematic test with each role. That's very close to AEP 403 tickets, where the answer is usually in product profiles and sandbox permissions."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Follow-up</span>"What would you do differently?" / "What did you learn?"</summary>
+<div class="answer"><p><b>Say this:</b> "I'd add monitoring earlier, so we'd see slow queries or failed events before anyone reports them, and I'd write the findings up straight away so the next person can solve the same problem faster."</p></div></details>
+</section>
+
+<section id="s8">
+<h3>8. Prioritising (Q8)</h3>
+<details class="qa"><summary><span class="lvl b">Must</span>Several customers have urgent issues at once. How do you prioritise?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd look at four things.</p>
+<ol>
+<li><b>Business impact and severity.</b> A production outage, like all data ingestion stopping for a live site, is P1. A how-to question is P3 or P4.</li>
+<li><b>SLA timers.</b> Which ticket is closest to breaching its response or update time?</li>
+<li><b>Quick wins.</b> If one ticket takes five minutes, like a wrong sandbox header, I resolve it first and give my full focus to the complex one.</li>
+<li><b>Communication.</b> I send every waiting customer a short update with what I'm doing and when they'll hear next, so nobody feels forgotten.</li>
+</ol>
+<p>And I escalate early. I wouldn't sit alone on a P1 for hours; I'd bring in a senior or engineering with evidence while I keep working on it. In my experience, communication drives satisfaction as much as speed: a customer who gets regular updates trusts you, even if the fix takes the same time."</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>A customer insists their P3 is a P1. What do you do?</summary>
+<div class="answer"><p>Ask about the business impact: how many users, is revenue or a live campaign affected, is there a workaround? If the impact is real, raise the priority. If not, explain the reason calmly, commit to a clear update time, and keep that promise.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What's in a good escalation to engineering?</summary>
+<div class="answer"><p>A one-line summary, the customer's org ID and sandbox, the affected IDs (dataset, batch, datastream, audience), timestamps in UTC, request IDs, exact steps to reproduce, expected vs actual result, what I've already ruled out, screenshots or HAR files, and the business impact. Engineering shouldn't have to ask me a single basic question.</p></div></details>
+</section>
+
+<!-- ================= AEP KNOWLEDGE ================= -->
+<div class="part">Part 3 — AEP Working Knowledge</div>
+
+<section id="s9">
+<h3>9. AEP in One Picture</h3>
+<pre><code>  Website / App ──Web SDK / Mobile SDK──► Edge Network ──datastream──┐
+                                                                     ▼
+  CRM, files, databases ──Sources──► Data Prep (map to XDM) ──► Datasets (data lake)
+                                                                     │
+                                      Identity Service (links IDs) ◄─┤
+                                                                     ▼
+                                  Real-Time Customer Profile (one merged profile)
+                                                                     │
+                                Audiences (batch · streaming · edge evaluation)
+                                                                     │
+          Destinations (Google, Meta, email, S3) · Target · Journey Optimizer · CJA</code></pre>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Collect</b> the data → <b>shape</b> it into one standard format → <b>link</b> the IDs of the same person → <b>merge</b> into one profile → <b>group</b> people into audiences → <b>send</b> them where marketing happens.</p>
+<p class="analogy">A big library: books arrive from many publishers (sources), get catalogued in one system (XDM), each author's pen names are linked (identity), each author gets one shelf (profile), and librarians make reading lists (audiences) for different readers (destinations).</p></div>
+<p class="note">When a ticket comes in, place it on this picture first: "Is the problem in collection, ingestion, identity, profile, audience, or activation?" That one question cuts the investigation in half.</p>
+</section>
+
+<section id="s10">
+<h3>10. XDM, Schemas &amp; Datasets</h3>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>XDM</b></td><td>Experience Data Model: Adobe's standard format, so web, app and CRM data all look alike</td></tr>
+<tr><td><b>Schema</b></td><td>The blueprint of the data: a <b>class</b> plus <b>field groups</b></td></tr>
+<tr><td><b>Class</b></td><td><b>XDM Individual Profile</b> = who someone is (name, email, loyalty tier). <b>XDM ExperienceEvent</b> = what happened, with a timestamp (page view, purchase)</td></tr>
+<tr><td><b>Field group</b></td><td>A reusable set of fields, e.g. "Commerce Details" or "Web Details"</td></tr>
+<tr><td><b>Tenant namespace</b></td><td>Customer-specific fields live under the org's own namespace, e.g. <code>_acme.loyaltyPoints</code></td></tr>
+<tr><td><b>Identity field</b></td><td>A field marked as an identity with a namespace (Email, CRM ID). Profile needs a <b>primary identity</b></td></tr>
+<tr><td><b>Dataset</b></td><td>Where data is actually stored; each dataset follows one schema</td></tr>
+<tr><td><b>Profile-enabled</b></td><td>Both the schema and the dataset must be switched on for Profile, or the data stays only in the data lake</td></tr>
+</table></div>
+
+<h4>A sample XDM ExperienceEvent</h4>
+<pre><code>{
+  "_id": "evt-7f3a9c",
+  "timestamp": "2026-11-05T10:15:00Z",
+  "eventType": "commerce.purchases",
+  "identityMap": {
+    "ECID":  [{ "id": "48213977101234567890", "primary": true }],
+    "Email": [{ "id": "asha@example.com" }]
+  },
+  "commerce": {
+    "purchases": { "value": 1 },
+    "order": { "priceTotal": 2499, "currencyCode": "INR" }
+  },
+  "productListItems": [{ "SKU": "SHOE-7", "quantity": 1, "priceTotal": 2499 }],
+  "_acme": { "loyaltyTier": "gold" }
+}</code></pre>
+<ul>
+<li><code>_id</code> and <code>timestamp</code> (ISO 8601) are needed on every event.</li>
+<li><code>identityMap</code> carries the person's IDs. Sending ECID and Email together is what lets Identity Service link them.</li>
+<li>Field names are <b>case-sensitive</b>. <code>priceTotal</code> is not <code>pricetotal</code>.</li>
+</ul>
+
+<div class="lc-box trap"><span class="lc-label">Schemas only grow</span><p>Once a schema is in use (data ingested, or enabled for Profile), you can only make <b>additive</b> changes: add fields, never remove fields or change a field's type. A customer who asks "how do I change this field from string to number?" needs a new field or a new schema. This is a very common ticket.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Profile class vs ExperienceEvent class?</summary>
+<div class="answer"><p>Individual Profile holds attributes about a person that change slowly (name, tier). ExperienceEvent holds time-stamped actions (page view, purchase). Events always need a timestamp.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Data is in the dataset but not in the customer's profile. Why?</summary>
+<div class="answer"><p>Check that the schema and the dataset are both enabled for Profile, that the records carry a primary identity, that you're looking up the profile with the right namespace and value, and that you're in the right sandbox.</p></div></details>
+</section>
+
+<section id="s11">
+<h3>11. Getting Data In</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>Batch ingestion</th><th>Streaming ingestion</th></tr>
+<tr><td>How</td><td>Files (CSV, JSON, Parquet) via Sources (S3, Azure, SFTP, databases, CRM) or the Batch Ingestion API</td><td>Web SDK and Mobile SDK through the Edge Network, or the HTTP API source</td></tr>
+<tr><td>Speed</td><td>On a schedule (hourly, daily)</td><td>Seconds to minutes</td></tr>
+<tr><td>Example</td><td>Nightly CRM export of loyalty members</td><td>Live page views and purchases</td></tr>
+<tr><td>Where errors show</td><td>Batch status (success or failed) and downloadable error diagnostics in monitoring</td><td>The API response body, and failed-record counts in monitoring</td></tr>
+<tr><td>Analogy</td><td>Posting letters once a day</td><td>A phone call as it happens</td></tr>
+</table></div>
+<ul>
+<li><b>Data Prep</b> maps source fields to XDM fields, with simple functions (lowercase, concatenate, date conversion).</li>
+<li><b>Partial ingestion</b>: a batch can accept good rows and reject bad ones up to an error threshold. Rejected rows appear in error diagnostics.</li>
+<li><b>Streaming to the data lake</b> is written in micro-batches, so Query Service can lag a few minutes behind the Profile.</li>
+</ul>
+
+<h4>Web SDK and datastreams</h4>
+<pre><code>// Web SDK (alloy) sending a page view
+alloy("sendEvent", {
+  xdm: {
+    eventType: "web.webpagedetails.pageViews",
+    web: { webPageDetails: { name: "home", URL: window.location.href } }
+  }
+});</code></pre>
+<ul>
+<li>The request goes to the Edge Network; in the Network tab, look for <code>/v2/interact</code> or <code>/v2/collect</code> with a <code>configId</code> (the datastream ID).</li>
+<li>A <b>datastream</b> is the server-side switchboard. It decides which services receive the data: an AEP event dataset (and profile dataset), Analytics report suites, Target, and event forwarding.</li>
+<li>Datastreams have <b>environments</b> (development, staging, production). A site sending to the dev datastream sends data to the wrong place.</li>
+<li>Debug with the <b>Adobe Experience Platform Debugger</b> extension and <b>Assurance</b>, which shows each event and how the Edge Network processed it.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl i">Medium</span>The Edge call returns 200 but nothing reaches the AEP dataset. Where do you look?</summary>
+<div class="answer"><p>A 200 only means the Edge Network received the call. Check: the response body for warnings or errors; whether the datastream has the AEP service enabled with the correct event dataset; whether the XDM in the payload matches the dataset's schema (dataset monitoring shows failed records); and whether the correct datastream environment and sandbox are being used.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>When would a customer choose batch over streaming?</summary>
+<div class="answer"><p>For large historical or periodic data that doesn't need to be real time, like a nightly CRM export or past orders. Streaming is for live behaviour that drives immediate actions, like abandoned-cart audiences.</p></div></details>
+</section>
+
+<section id="s12">
+<h3>12. Identity &amp; Profile</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Asha browses on her phone (cookie ID A), later logs in on her laptop (cookie ID B, email, CRM ID). AEP sees the IDs arriving <b>together</b> at login and links them into one <b>identity graph</b>. Now her anonymous phone browsing and logged-in purchases belong to one <b>profile</b>.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Identity namespace</b></td><td>The type of ID: ECID, Email, Phone, CRM ID, or a custom one</td></tr>
+<tr><td><b>Identity graph</b></td><td>The linked IDs of one person, built from IDs seen together on the same record or event</td></tr>
+<tr><td><b>Primary identity</b></td><td>The main ID used to attach a record to a profile</td></tr>
+<tr><td><b>Real-Time Customer Profile</b></td><td>One merged view per person: attributes, events and audience membership</td></tr>
+<tr><td><b>Merge policy</b></td><td>The rule for combining data: <b>timestamp ordered</b> (latest value wins) or <b>dataset precedence</b> (a trusted dataset wins). It also decides whether the identity graph is used to stitch</td></tr>
+<tr><td><b>Profile viewer</b></td><td>In the UI: look up a person by namespace and value, and see their attributes, events and audiences. The best first debugging step</td></tr>
+</table></div>
+
+<h4>Why stitching fails (common tickets)</h4>
+<ul>
+<li>The login event doesn't send the anonymous ID (ECID) and the known ID (CRM ID) <b>in the same event</b>.</li>
+<li>Different namespaces are used for the same ID in different sources (Email in one, a custom "email_id" in another).</li>
+<li>Formatting differences: <code>Asha@Example.com</code> vs <code>asha@example.com</code>, or hashed in one source and plain in another.</li>
+<li>The field isn't marked as an identity in the schema.</li>
+<li>Shared devices (a family laptop) can link different people. Adobe has graph rules and limits to prevent one giant merged profile.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl i">Medium</span>Two sources have different phone numbers for the same person. Which wins?</summary>
+<div class="answer"><p>It depends on the merge policy. With timestamp ordered, the most recently updated value wins. With dataset precedence, the dataset ranked higher wins (e.g. the CRM over a web form).</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Anonymous browsing doesn't appear on the profile after login. How do you debug it?</summary>
+<div class="answer"><p>Open the login event in Assurance or the Network tab and confirm it contains both the ECID and the CRM ID in <code>identityMap</code> or identity fields. Then look up both IDs in the identity graph viewer to see whether they're linked. Check that the merge policy used allows identity stitching, and that both datasets are profile-enabled.</p></div></details>
+</section>
+
+<section id="s13">
+<h3>13. Audiences, Destinations &amp; More</h3>
+<h4>Audiences (formerly "segments")</h4>
+<div class="table-wrap"><table>
+<tr><th>Evaluation</th><th>When it updates</th><th>Example</th></tr>
+<tr><td>Batch</td><td>Once a day (about every 24 hours)</td><td>Spent over ₹10,000 this year</td></tr>
+<tr><td>Streaming</td><td>Within minutes as events arrive (simpler rules only)</td><td>Abandoned cart in the last 30 minutes</td></tr>
+<tr><td>Edge</td><td>Instantly on the Edge Network, for same-page or next-page personalisation</td><td>Viewing running shoes right now</td></tr>
+</table></div>
+<p>Built in the <b>Segment Builder</b> by dragging attributes, events and other audiences. Behind it is <b>PQL</b> (Profile Query Language). An audience always uses a <b>merge policy</b>.</p>
+
+<h4>Destinations &amp; activation</h4>
+<ul>
+<li><b>Streaming destinations</b>: Google Ads, Meta, other ad and personalisation platforms; updates go out continuously.</li>
+<li><b>File-based destinations</b>: Amazon S3, SFTP, Azure; files exported on a schedule.</li>
+<li><b>Activation steps</b>: connect and authenticate the destination → select audiences → map identities (ad platforms usually need <b>hashed</b> email or phone, SHA-256) → set the schedule.</li>
+<li>Ad platforms take their own time to process and match, often 24–48 hours, and match only the people they recognise.</li>
+</ul>
+
+<h4>Governance, consent &amp; privacy</h4>
+<ul>
+<li><b>Data usage labels</b> on fields and datasets (e.g. sensitive data, "no third-party export") with <b>policies</b> that can block activation to a destination. A blocked activation is often a governance policy working as designed.</li>
+<li><b>Consent</b> fields on profiles decide whether a person can be used for marketing.</li>
+<li><b>Privacy Service</b> handles GDPR and CCPA access and delete requests.</li>
+</ul>
+
+<h4>Query Service, sandboxes and the apps</h4>
+<ul>
+<li><b>Query Service</b>: SQL on data lake datasets; the table name is the dataset's table name, and nested fields use dots, like <code>web.webPageDetails.name</code>. Used to check "did my data arrive?", nulls and duplicates.</li>
+<li><b>Sandboxes</b>: separate environments inside one org, usually production and development. Schemas and data don't cross sandboxes. "I can't see my dataset" is often the wrong sandbox selected in the top bar.</li>
+<li><b>Real-Time CDP</b>: audience building and activation. <b>Journey Optimizer (AJO)</b>: real-time journeys and messages (email, push, SMS, in-app, web). <b>Customer Journey Analytics (CJA)</b>: reporting on AEP data across channels.</li>
+</ul>
+<pre><code>-- Did events arrive in the last 7 days?
+SELECT DATE(timestamp) AS day, COUNT(*) AS events
+FROM web_events
+WHERE timestamp &gt;= current_date - INTERVAL '7' DAY
+GROUP BY DATE(timestamp)
+ORDER BY day DESC;
+
+-- Page views with no page name (a data quality check)
+SELECT COUNT(*) AS missing_names
+FROM web_events
+WHERE eventType = 'web.webpagedetails.pageViews'
+  AND web.webPageDetails.name IS NULL;</code></pre>
+</section>
+
+<section id="s14">
+<h3>14. AEP APIs</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Nearly everything in the AEP UI can also be done through REST APIs at <code>platform.adobe.io</code>. Customers use them to automate schema creation, ingestion and monitoring, and many tickets are API errors.</p></div>
+<h4>How access works</h4>
+<ol>
+<li>Create a project in <b>Adobe Developer Console</b> and add the AEP API.</li>
+<li>Add an <b>OAuth Server-to-Server</b> credential (the older JWT credential is deprecated).</li>
+<li>Assign the credential to <b>product profiles</b>, which decide permissions and sandbox access (managed in the Admin Console).</li>
+<li>Generate an <b>access token</b>. It expires, typically after 24 hours.</li>
+<li>Send every call with the standard headers.</li>
+</ol>
+<pre><code>curl -X GET "https://platform.adobe.io/data/foundation/catalog/dataSets?limit=5" \
+  -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-api-key: {API_KEY}" \
+  -H "x-gw-ims-org-id: {ORG_ID}" \
+  -H "x-sandbox-name: {SANDBOX_NAME}"</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Header</th><th>What it is</th><th>If it's wrong</th></tr>
+<tr><td><code>Authorization: Bearer …</code></td><td>The access token</td><td>401: missing, malformed or expired</td></tr>
+<tr><td><code>x-api-key</code></td><td>The credential's client ID</td><td>Rejected; must match the token's credential</td></tr>
+<tr><td><code>x-gw-ims-org-id</code></td><td>The organisation ID (ends in <code>@AdobeOrg</code>)</td><td>Rejected or 403; must be the token's org</td></tr>
+<tr><td><code>x-sandbox-name</code></td><td>Which sandbox, e.g. <code>prod</code></td><td>404 (looking in the wrong place) or 403 (no access)</td></tr>
+<tr><td><code>Content-Type</code></td><td><code>application/json</code> for bodies</td><td>400 or 415</td></tr>
+</table></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl i">Medium</span>The same call works in Postman but fails in the customer's script. What do you compare?</summary>
+<div class="answer"><p>The exact URL, method, every header (especially the sandbox name and token age), and the body. Usually one header differs, the token has expired, or the body is being sent as a string with the wrong Content-Type.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A customer lists datasets and gets an empty list, but the UI shows datasets. Why?</summary>
+<div class="answer"><p>Most likely <code>x-sandbox-name</code> points to a different sandbox from the one they're viewing in the UI. Datasets only exist inside their own sandbox.</p></div></details>
+</section>
+
+<section id="s15">
+<h3>15. 12 AEP Tickets</h3>
+<p>For each ticket: <b>place it on the picture</b> (section 9), <b>reproduce</b>, <b>gather evidence</b>, then <b>fix or escalate</b>.</p>
+
+<details class="qa"><summary><span class="lvl b">Collect</span>1. "Our website data isn't showing up in AEP."</summary>
+<div class="answer"><ol><li>Network tab: does the <code>/v2/interact</code> or <code>/v2/collect</code> call fire? Status? Errors or warnings in the response?</li><li>Is the <code>configId</code> the right datastream and environment?</li><li>Datastream: is the AEP service on, with the right event dataset?</li><li>Dataset monitoring: are records failing XDM validation?</li><li>Right sandbox? Allow a few minutes for data lake lag before concluding.</li></ol></div></details>
+
+<details class="qa"><summary><span class="lvl b">Ingest</span>2. "Our nightly batch upload failed."</summary>
+<div class="answer"><p>Open the batch in monitoring and download the error diagnostics. Common causes: a column that doesn't map to the schema, wrong data type (text in a number field), bad date format, missing required field or identity, or the wrong file format. Fix the file or the mapping and re-ingest. Suggest partial ingestion if a few bad rows shouldn't block everything.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Ingest</span>3. "The streaming API returns 400."</summary>
+<div class="answer"><p>Read the response body: it names the failing field. Usually the payload doesn't match the schema (field name case, wrong type, missing <code>_id</code> or <code>timestamp</code>, non-ISO timestamp), the JSON is malformed, or the Content-Type is wrong. Validate one record against the schema and retry.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">API</span>4. "Platform API returns 403."</summary>
+<div class="answer"><p>See <a href="#s5">section 5</a>: response body → product profile permissions → sandbox access → api-key and org match the token → does GET work but not POST?</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">API</span>5. "Our integration stopped working this morning with 401."</summary>
+<div class="answer"><p>The access token has probably expired. Their code must generate a fresh token with the OAuth Server-to-Server credential instead of using a stored one. If they were still on the deprecated JWT credential, they need to migrate.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Profile</span>6. "I can't see a customer's data in their profile."</summary>
+<div class="answer"><p>Check schema and dataset are profile-enabled, records have a primary identity, the lookup uses the right namespace and exact value (case!), the right sandbox, and the merge policy being viewed. Then check whether ingestion actually succeeded for that record.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Identity</span>7. "Anonymous browsing and logged-in activity aren't merging."</summary>
+<div class="answer"><p>Confirm the login event sends ECID and the known ID together. Check namespaces are consistent across sources and values are formatted the same way (lowercase, trimmed, same hashing). Use the identity graph viewer to see what's actually linked.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Audience</span>8. "Our audience shows 0, or the wrong number."</summary>
+<div class="answer"><p>Is it a batch audience that hasn't evaluated yet (wait for the daily run)? Is the count an estimate? Check the rule logic: exact values and case, time windows, AND vs OR. Check the merge policy. Then take one person who should qualify, open their profile, and see which condition they fail.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Activate</span>9. "Our audience isn't reaching Google Ads / Meta."</summary>
+<div class="answer"><p>Check the destination dataflow status and authentication (expired account connection), that profiles have the identity being mapped (e.g. hashed email), and whether a governance or consent policy is blocking activation. Remind them ad platforms can take 24–48 hours and only match people they recognise.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Query</span>10. "Query Service shows fewer events than we sent."</summary>
+<div class="answer"><p>Streaming data reaches the data lake in micro-batches, so recent events may not be there yet. Check failed records in monitoring, the date filter and time zone (timestamps are UTC), and whether some events went to a different dataset.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Setup</span>11. "I can't find my schema or dataset."</summary>
+<div class="answer"><p>Wrong sandbox selected, or the user's product profile doesn't include that sandbox or permission. Ask for a screenshot showing the sandbox name in the top bar.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Setup</span>12. "I need to change a field type in my schema and it won't let me."</summary>
+<div class="answer"><p>After a schema is in use, only additive changes are allowed. Explain this clearly and offer options: add a new field with the right type and update the mapping, or create a new schema and dataset if it's a bigger redesign. Point them to the documentation on schema evolution.</p></div></details>
+</section>
+
+<!-- ================= COMMUNICATION ================= -->
+<div class="part">Part 4 — Communication</div>
+
+<section id="s16">
+<h3>16. Explain It Simply</h3>
+<p>Communication is a must-have, and you may be asked to explain something "as if to a non-technical customer". Practise each of these out loud in under 20 seconds.</p>
+<div class="table-wrap"><table>
+<tr><th>Concept</th><th>Say this</th></tr>
+<tr><td>AEP</td><td>"One central place where a company brings together everything it knows about each customer, from the website, app, stores and CRM, so it can treat them as one person."</td></tr>
+<tr><td>XDM</td><td>"A standard form that every data source fills in the same way, so the data can be combined."</td></tr>
+<tr><td>Identity stitching</td><td>"Recognising that the person on the phone app and the person who logged in on a laptop are the same customer."</td></tr>
+<tr><td>Batch vs streaming</td><td>"Batch is sending letters once a day; streaming is a phone call as it happens."</td></tr>
+<tr><td>Datastream</td><td>"A railway junction: data arrives once, and the datastream decides which Adobe products it goes to."</td></tr>
+<tr><td>Merge policy</td><td>"When two sources disagree, for example on a phone number, the rule that decides which one to trust."</td></tr>
+<tr><td>Audience</td><td>"A saved list of customers that matches some rules and keeps itself up to date."</td></tr>
+<tr><td>API</td><td>"A waiter between two systems: you place an order in a fixed format, and it brings back what you asked for."</td></tr>
+<tr><td>401 vs 403</td><td>"401: the system doesn't recognise your ID. 403: it recognises you, but your pass doesn't allow this action."</td></tr>
+</table></div>
+
+<details class="qa"><summary><span class="lvl i">Practice</span>Explain a 403 to a frustrated marketing manager, by email or phone.</summary>
+<div class="answer"><p><b>Say this:</b> "Thanks for the details, that helped me find the cause quickly. The error means your integration is connecting correctly, but its access doesn't include permission to create datasets in your production sandbox. Your Adobe administrator can add this permission in the Admin Console; it takes a few minutes. I've included the exact steps below. Once it's done, the same request should work, and I'll stay on the case until you confirm it does."</p></div></details>
+</section>
+
+<section id="s17">
+<h3>17. Do's, Don'ts &amp; Safe Phrases</h3>
+<div class="table-wrap"><table>
+<tr><th>Do</th><th>Don't</th></tr>
+<tr><td>Explain in your own words; independent thinking beats textbook wording</td><td>Look anything up or read notes: <b>instant reject</b></td></tr>
+<tr><td>Give practical examples from your work</td><td>Give one-word or surface answers; follow-ups will expose them</td></tr>
+<tr><td>Admit what you don't know and say how you'd find out</td><td>Bluff; a Principal Consultant will notice immediately</td></tr>
+<tr><td>Show you've studied AEP</td><td>Walk in without knowing Adobe's products</td></tr>
+<tr><td>Speak clearly, slowly and confidently; pause instead of "umm"</td><td>Use lots of filler words or ramble</td></tr>
+<tr><td>Think aloud during coding</td><td>Code in silence, then present a finished answer</td></tr>
+<tr><td>Ask smart questions at the end</td><td>Ask about salary, leave or timings in the first interview</td></tr>
+</table></div>
+
+<h4>Safe phrases</h4>
+<ul>
+<li><b>Buying time:</b> "That's a good question. Let me think about it for a moment."</li>
+<li><b>Clarifying:</b> "Just to make sure I understand: do you mean the API call from the browser, or from their server?"</li>
+<li><b>Don't know:</b> "I haven't worked with that directly. Here's how I'd approach it: I'd check the Experience League documentation, reproduce it in a test sandbox, and confirm with a senior colleague before telling the customer."</li>
+<li><b>Partly know:</b> "My understanding is… I'd verify that detail in the documentation before giving it to a customer."</li>
+<li><b>Stuck in code:</b> "Let me try a small example first… Here's where I'm stuck: I'm not sure whether this returns a string or a number, so I'd log it to check."</li>
+<li><b>Correcting yourself:</b> "Actually, let me correct that. A 403 is permissions, not authentication."</li>
+</ul>
+</section>
+
+<section id="s18">
+<h3>18. Questions to Ask</h3>
+<p>Pick 2 or 3. They show you're already thinking about doing the job well.</p>
+<ol>
+<li>"What kinds of AEP issues does the team handle most often: ingestion, identity, audiences or APIs?"</li>
+<li>"How does a new consultant ramp up? Is there a training plan, shadowing, or certifications you'd recommend?"</li>
+<li>"What does success look like for someone in this role after the first 90 days?"</li>
+<li>"How does the team work with engineering when an issue turns out to be a product bug?"</li>
+<li>"How big is the team, and how is work shared across regions?"</li>
+<li>"Which tools does the team use day to day for cases and knowledge sharing?"</li>
+</ol>
+<p class="note">Save salary, leave and shift timings for HR or the offer stage. If <b>they</b> ask whether you're comfortable with shifts or rotation, say yes clearly.</p>
+</section>
+
+<!-- ================= FINAL ================= -->
+<div class="part">Part 5 — Final Checks</div>
+
+<section id="s19">
+<h3>19. Self-Checklist</h3>
+<p>Tick only what you can do <b>out loud, without looking</b>. Ticks are saved in this browser.</p>
+<div class="bar"><i id="ckBar"></i></div>
+<p class="note" id="ckScore" style="margin-top:6px"></p>
+<div class="checks" id="checks"></div>
+</section>
+
+<section id="s20">
+<h3>20. Last-Hour Cheat Sheet</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Answer shape</td><td>Define → how it works → example → why it matters in support. Then stop.</td></tr>
+<tr><td>HTML</td><td>doctype · html · head (meta, title, CSS, tag manager async) · body with semantic tags · DOM is the live tree</td></tr>
+<tr><td>URL flow</td><td>DNS → TCP → TLS → HTTP request → response + status → parse → DOM → CSS/JS → paint → tracking calls</td></tr>
+<tr><td>var / let / const</td><td>var function-scoped + hoisted as undefined; let/const block-scoped + TDZ; const no reassign but objects mutate; var loop → 3 3 3</td></tr>
+<tr><td>AJAX</td><td>Background request, no reload; fetch + <code>res.ok</code> check + <code>res.json()</code> + try/catch</td></tr>
+<tr><td>401 vs 403</td><td>401 who are you (token) · 403 not allowed (product profile, sandbox, api-key/org)</td></tr>
+<tr><td>AEP headers</td><td>Authorization Bearer · x-api-key · x-gw-ims-org-id · x-sandbox-name · Content-Type</td></tr>
+<tr><td>AEP flow</td><td>Collect → XDM → datasets → identity graph → profile (merge policy) → audiences → destinations</td></tr>
+<tr><td>XDM</td><td>Individual Profile vs ExperienceEvent; schema = class + field groups; only additive changes; profile needs primary identity</td></tr>
+<tr><td>Ingestion</td><td>Batch (files, Sources, error diagnostics) vs streaming (Web SDK / HTTP API, seconds); 200 ≠ data landed</td></tr>
+<tr><td>Web SDK</td><td><code>alloy("sendEvent", {xdm})</code> → <code>/v2/interact</code> with configId → datastream routes to AEP, Analytics, Target</td></tr>
+<tr><td>Identity</td><td>Deterministic: IDs seen together get linked; namespaces; login must send ECID + CRM ID together</td></tr>
+<tr><td>Audiences</td><td>Batch (daily) · streaming (minutes) · edge (instant); use a merge policy; debug with one real profile</td></tr>
+<tr><td>Activation</td><td>Auth, identity mapping (hashed email), governance/consent, platform delay 24–48 h</td></tr>
+<tr><td>Prioritise</td><td>Impact → SLA → quick wins → update everyone → escalate early with evidence</td></tr>
+<tr><td>Escalation</td><td>Org ID, sandbox, IDs, UTC timestamps, request IDs, steps, expected vs actual, ruled out, impact</td></tr>
+<tr><td>STAR</td><td>Xellerate APIs: measured → N+1 + composite index → 35% faster → "measure, isolate, prove"</td></tr>
+<tr><td>If stuck</td><td>"I haven't worked with that directly; here's how I'd find out…"</td></tr>
+</table></div>
+<p class="note"><b>Next:</b> <a href="adobe-hands-on.html">← Hands-On HTML &amp; JS</a> · <a href="adobe-tpc-interview.html">Interview Questions →</a></p>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script>
+(function () {
+  var KEY = "adobe-aep-checklist-v1";
+  var ITEMS = [
+    "I can explain HTML document structure, semantic elements and the DOM without looking.",
+    "I can write a basic JavaScript function, explain let/var/const, and describe event handling.",
+    "I can explain what happens during an HTTP request and interpret common status codes.",
+    "I'm comfortable using DevTools: Console, Network and Elements.",
+    "I can describe what AEP is and name 4–5 key components.",
+    "I have 2–3 STAR stories ready, with only true details.",
+    "I've practised explaining a concept out loud, clearly and without filler words.",
+    "I've planned my route to Adobe Noida Sector 25A and will arrive 20–30 minutes early.",
+    "I have a printed copy of my resume and a valid photo ID.",
+    "I have 2–3 smart questions ready for the interviewer.",
+    "I can write fetch with a res.ok check, JSON parsing and try/catch from memory.",
+    "I can explain 401 vs 403 and the 5 AEP API headers.",
+    "I can draw the AEP data flow: collect → XDM → identity → profile → audiences → destinations.",
+    "I can solve reverse string, palindrome and character count in JavaScript without help.",
+    "I can explain identity stitching to a non-technical person in 20 seconds."
+  ];
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  var el = document.getElementById("checks");
+  function render() {
+    el.innerHTML = "";
+    ITEMS.forEach(function (text, i) {
+      var on = done.indexOf(i) > -1;
+      var lab = document.createElement("label");
+      lab.className = on ? "done" : "";
+      lab.innerHTML = '<input type="checkbox"' + (on ? " checked" : "") + "><span></span>";
+      lab.querySelector("span").textContent = (i + 1) + ". " + text;
+      lab.querySelector("input").addEventListener("change", function (e) {
+        if (e.target.checked) { if (done.indexOf(i) < 0) done.push(i); }
+        else done = done.filter(function (x) { return x !== i; });
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (err) {}
+        render();
+      });
+      el.appendChild(lab);
+    });
+    document.getElementById("ckBar").style.width = (done.length / ITEMS.length * 100) + "%";
+    document.getElementById("ckScore").textContent = done.length + " of " + ITEMS.length + " ready" +
+      (done.length === ITEMS.length ? " — you're prepared. Sleep well." : "");
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe TPC — Digital Marketing</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>Marketing Basics</h2>
+  <nav>
+    <a href="#s1">1 · How Digital Marketing Works</a>
+    <a href="#s2">2 · Customer Journey &amp; Funnel</a>
+    <a href="#s3">3 · Metrics &amp; Formulas</a>
+  </nav>
+
+  <h2>Measuring Campaigns</h2>
+  <nav>
+    <a href="#s4">4 · Campaign Tracking</a>
+    <a href="#s5">5 · Attribution Models</a>
+    <a href="#s6">6 · Testing &amp; CRO</a>
+    <a href="#s7">7 · Personalisation &amp; Audiences</a>
+  </nav>
+
+  <h2>Data &amp; Tools</h2>
+  <nav>
+    <a href="#s8">8 · Data Types &amp; Privacy</a>
+    <a href="#s9">9 · The Martech Stack</a>
+    <a href="#s10">10 · Tag Management Deep Dive</a>
+  </nav>
+
+  <h2>Interview</h2>
+  <nav>
+    <a href="#s11">11 · Interview Questions</a>
+    <a href="#s12">12 · One-Screen Revision</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">Digital Marketing</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe TPC — Digital Marketing</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">The marketing side of the Adobe <b>Technical Product Consultant</b> role, in plain words. Your customers are marketers: they talk about funnels, ROAS, attribution and consent. This page teaches those words, the formulas behind the numbers, how campaigns are tracked, and how tag managers work, with worked examples and questions after every section. Back to the <a href="adobe-tpc.html">main prep page</a>.</p>
+
+<!-- ================= MARKETING BASICS ================= -->
+<div class="part">Part 1 — Marketing Basics</div>
+
+<section id="s1">
+<h3>1. How Digital Marketing Works</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Digital marketing means bringing people to a website or app through online <b>channels</b> (Google search, Instagram, email, ads), then getting them to do something useful: buy, sign up, or come back.</p>
+<p>Every channel costs money or effort, so marketers need to know <b>which channel brings results</b>. That's where analytics tools like Adobe Analytics come in, and where you come in when the numbers look wrong.</p>
+<p class="analogy">Think of a shop with many doors: a door from the main road (search), a door from the mall (social media), a door for people with a coupon (email). Digital marketing is opening doors; analytics is counting who walks through each door and who buys.</p></div>
+
+<h4>The main channels</h4>
+<div class="table-wrap"><table>
+<tr><th>Channel</th><th>What it is</th><th>Paid or free?</th><th>Example</th></tr>
+<tr><td>SEO (Search Engine Optimisation)</td><td>Making pages rank higher in normal search results</td><td>Free clicks, costs effort</td><td>Your blog shows up on Google for "best running shoes"</td></tr>
+<tr><td>SEM / Paid search</td><td>Ads at the top of search results; you pay per click</td><td>Paid</td><td>Google Ads, Microsoft Ads</td></tr>
+<tr><td>Social media</td><td>Organic posts and paid ads on social platforms</td><td>Both</td><td>Instagram post, LinkedIn sponsored post</td></tr>
+<tr><td>Email</td><td>Newsletters, offers, cart reminders to subscribers</td><td>Cheap per message</td><td>"You left something in your cart"</td></tr>
+<tr><td>Display</td><td>Banner and image ads on other websites</td><td>Paid</td><td>A shoe banner on a news site</td></tr>
+<tr><td>Affiliate</td><td>Partners promote you and earn a commission per sale</td><td>Paid per result</td><td>A coupon site linking to your store</td></tr>
+<tr><td>Video</td><td>Video content and video ads</td><td>Both</td><td>YouTube pre-roll ad, product demo video</td></tr>
+<tr><td>Direct</td><td>People type your URL or use a bookmark</td><td>Free</td><td>Typing shop.com</td></tr>
+</table></div>
+
+<h4>Owned, paid and earned media</h4>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Meaning</th><th>Examples</th></tr>
+<tr><td>Owned</td><td>Channels you control</td><td>Your website, app, email list, social pages</td></tr>
+<tr><td>Paid</td><td>Attention you buy</td><td>Search ads, display ads, sponsored posts</td></tr>
+<tr><td>Earned</td><td>Attention others give you for free</td><td>Shares, reviews, press coverage, word of mouth</td></tr>
+</table></div>
+<div class="note"><b>Why this matters in support:</b> when a customer says "paid search traffic dropped", you need to know whether that's a tracking problem (codes missing, channel rules broken) or a real marketing change (they paused the ads). Always ask "did anything change in your campaigns?" before debugging code.</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What's the difference between SEO and SEM?</summary>
+<div class="answer"><p>SEO is earning a high position in normal search results by improving content and pages, so the clicks are free. SEM, or paid search, is buying ads at the top of the results and paying for each click.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Easy</span>Is an Instagram post on the company's own page owned, paid or earned media?</summary>
+<div class="answer"><p>Owned, because the company controls that page. If they paid to boost it, the boosted reach is paid. If customers share it, those shares are earned.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A customer says email traffic fell to almost zero overnight. What do you ask first?</summary>
+<div class="answer"><p>I'd ask whether they sent an email campaign in that period, because email traffic is spiky. Then I'd check whether the email links still carry the tracking code, and whether a redirect is stripping it. If links lose their code, visits get counted as direct instead of email.</p></div></details>
+</section>
+
+<section id="s2">
+<h3>2. Customer Journey &amp; Funnel</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>People don't buy the moment they hear about a product. They move through stages: first they <b>notice</b> it, then <b>compare</b>, then <b>buy</b>, then hopefully <b>come back</b>. That path is the <b>customer journey</b>.</p>
+<p>A <b>funnel</b> counts how many people reach each step of a goal, and where they drop off. It's wide at the top (many visitors) and narrow at the bottom (few buyers).</p>
+<p class="analogy">Like a school admission process: many students ask for the brochure, fewer visit the campus, fewer apply, and fewer still join. Each step loses some people, and the school wants to know which step loses the most.</p></div>
+
+<h4>The four stages</h4>
+<div class="table-wrap"><table>
+<tr><th>Stage</th><th>Customer is thinking</th><th>Channels</th><th>Typical metric</th></tr>
+<tr><td>Awareness</td><td>"I didn't know this existed"</td><td>Display, video, social</td><td>Impressions, reach, new visitors</td></tr>
+<tr><td>Consideration</td><td>"Is this right for me?"</td><td>Search, reviews, product pages</td><td>Product views, time on page, return visits</td></tr>
+<tr><td>Conversion</td><td>"I'll buy / sign up"</td><td>Paid search, email offers, retargeting</td><td>Orders, conversion rate, revenue</td></tr>
+<tr><td>Retention</td><td>"I'll come back"</td><td>Email, app notifications, loyalty</td><td>Repeat purchase rate, customer lifetime value</td></tr>
+</table></div>
+
+<h4>Funnel maths — a worked example</h4>
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>Visitors</th><th>Step conversion</th><th>Drop-off</th></tr>
+<tr><td>Viewed a product</td><td>10,000</td><td>—</td><td>—</td></tr>
+<tr><td>Added to cart</td><td>2,000</td><td>2,000 ÷ 10,000 = 20%</td><td>80%</td></tr>
+<tr><td>Started checkout</td><td>800</td><td>800 ÷ 2,000 = 40%</td><td>60%</td></tr>
+<tr><td>Purchased</td><td>400</td><td>400 ÷ 800 = 50%</td><td>50%</td></tr>
+</table></div>
+<p><b>Overall conversion</b> from product view to purchase = 400 ÷ 10,000 = <b>4%</b>. The biggest drop is product → cart (80% leave), so that's where a marketer would test changes first, for example clearer prices or delivery dates.</p>
+<p>In Adobe Analytics Workspace, this is the <b>Fallout</b> visualisation. A sudden drop at one step after a website release is often a <b>tracking</b> problem (the step's event stopped firing), not a real customer drop. Check the event in the Debugger before concluding.</p>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Name the four stages of the customer journey.</summary>
+<div class="answer"><p>Awareness, consideration, conversion and retention.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>5,000 people add to cart and 1,000 buy. What's the cart-to-purchase rate and drop-off?</summary>
+<div class="answer"><p>1,000 ÷ 5,000 = 20% convert, so 80% drop off between cart and purchase.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>The checkout step in a funnel dropped to zero the day after a release, but orders are normal. What's happening?</summary>
+<div class="answer"><p>If orders are normal, customers are still checking out, so it's almost certainly tracking. The checkout event probably stopped firing, maybe a rule's selector or data layer event changed in the release. I'd open checkout with the Debugger and confirm whether the scCheckout event is in the hit.</p></div></details>
+</section>
+
+<section id="s3">
+<h3>3. Metrics &amp; Formulas</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Marketers judge everything by a few numbers. Some measure the <b>website</b> (visits, bounce rate, conversion rate); others measure <b>advertising</b> (cost per click, return on ad spend). If you know the formulas, you can sanity-check a customer's numbers in seconds.</p>
+<p class="analogy">A shopkeeper counts footfall, how many leave without buying, the average bill, and whether the newspaper ad paid for itself. These are the same ideas with online names.</p></div>
+
+<h4>Website metrics</h4>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Formula / meaning</th></tr>
+<tr><td>Page views</td><td>Number of times pages were loaded</td></tr>
+<tr><td>Visits (sessions)</td><td>Groups of activity; in Adobe a visit ends after 30 minutes of inactivity</td></tr>
+<tr><td>Unique visitors</td><td>Distinct browsers or devices, recognised by cookie</td></tr>
+<tr><td>Bounce rate</td><td>Single-page visits ÷ entries (visits that started on that page) × 100</td></tr>
+<tr><td>Exit rate</td><td>Exits from a page ÷ page views of that page × 100</td></tr>
+<tr><td>Time spent</td><td>Time between hits. The last page of a visit has no next hit, so its time often can't be measured</td></tr>
+<tr><td>Conversion rate</td><td>Conversions ÷ visits × 100 (some teams use visitors)</td></tr>
+<tr><td>AOV (Average Order Value)</td><td>Revenue ÷ orders</td></tr>
+<tr><td>Revenue per visit</td><td>Revenue ÷ visits</td></tr>
+</table></div>
+
+<h4>Advertising and business metrics</h4>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Formula</th></tr>
+<tr><td>CTR (Click-Through Rate)</td><td>Clicks ÷ impressions × 100</td></tr>
+<tr><td>CPC (Cost Per Click)</td><td>Ad spend ÷ clicks</td></tr>
+<tr><td>CPM (Cost Per Mille)</td><td>Ad spend ÷ impressions × 1,000 (cost per thousand views)</td></tr>
+<tr><td>CPA (Cost Per Acquisition)</td><td>Ad spend ÷ conversions</td></tr>
+<tr><td>ROAS (Return On Ad Spend)</td><td>Revenue from ads ÷ ad spend</td></tr>
+<tr><td>ROI (Return On Investment)</td><td>(Return − cost) ÷ cost × 100. Proper ROI uses profit, not revenue</td></tr>
+<tr><td>CLV (Customer Lifetime Value)</td><td>Simple version: AOV × purchases per year × years as a customer</td></tr>
+</table></div>
+
+<h4>Worked example — one month for an online shop</h4>
+<pre><code>Website: 40,000 page views · 10,000 visits · 7,000 visitors
+         3,500 single-page visits (entries = 10,000)
+         250 orders · ₹5,00,000 revenue
+
+Bounce rate      = 3,500 ÷ 10,000      = 35%
+Conversion rate  = 250 ÷ 10,000        = 2.5%
+AOV              = 5,00,000 ÷ 250      = ₹2,000
+Revenue / visit  = 5,00,000 ÷ 10,000   = ₹50
+Pages / visit    = 40,000 ÷ 10,000     = 4
+
+Ads:     2,00,000 impressions · 4,000 clicks · ₹80,000 spend
+         100 orders from ads · ₹3,20,000 revenue from ads
+
+CTR   = 4,000 ÷ 2,00,000          = 2%
+CPC   = 80,000 ÷ 4,000            = ₹20
+CPM   = 80,000 ÷ 2,00,000 × 1,000 = ₹400
+CPA   = 80,000 ÷ 100              = ₹800
+ROAS  = 3,20,000 ÷ 80,000         = 4 (₹4 back for every ₹1 spent)
+ROI   = (3,20,000 − 80,000) ÷ 80,000 = 300%  (revenue-based; real ROI uses profit)
+
+CLV   = ₹2,000 × 3 orders a year × 2 years = ₹12,000</code></pre>
+<div class="lc-box trap"><span class="lc-label">Common traps</span><p><b>Visits vs visitors</b>: one visitor can have many visits, so conversion rate per visit is lower than per visitor. Always confirm which one the customer means. <b>Bounce rate</b> needs entries, not all page views. <b>ROAS vs ROI</b>: ROAS is revenue ÷ spend; ROI subtracts cost and should use profit.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>1,000 clicks on 50,000 impressions. What's the CTR?</summary>
+<div class="answer"><p>1,000 ÷ 50,000 × 100 = 2%.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>₹60,000 ad spend brought ₹2,40,000 revenue. What's the ROAS?</summary>
+<div class="answer"><p>2,40,000 ÷ 60,000 = 4, so ₹4 of revenue for every ₹1 spent.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why can bounce rate suddenly drop to almost zero?</summary>
+<div class="answer"><p>Usually a tracking issue: a second hit fires automatically on every page, like an extra page view or an auto-fired event, so no visit has only one hit. Real behaviour rarely changes that fast. I'd check the Network tab for a duplicate call on page load.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A customer's conversion rate in Adobe is half of what their old tool showed. Is Adobe wrong?</summary>
+<div class="answer"><p>Not necessarily. I'd first check both tools use the same definition: per visit or per visitor, same conversion event, same date range and timezone, and same bot filtering. Different session rules between tools also change the visit count. Only after aligning definitions would I look for a tracking gap.</p></div></details>
+</section>
+
+<!-- ================= MEASURING CAMPAIGNS ================= -->
+<div class="part">Part 2 — Measuring Campaigns</div>
+
+<section id="s4">
+<h3>4. Campaign Tracking</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>When a marketer sends an email or runs an ad, they add a <b>code to the link</b>. When someone clicks, the code lands on the website in the URL, the tracking script reads it, and analytics knows "this visit came from the Diwali email".</p>
+<p class="analogy">Like a coupon with a printed code: when the customer hands it in, the shop knows which newspaper ad it came from.</p></div>
+
+<h4>Tracking codes in the URL</h4>
+<pre><code>Adobe style:   https://shop.com/sale?cid=em_diwali_2026_banner1
+Google style:  https://shop.com/sale?utm_source=newsletter&amp;utm_medium=email
+                                    &amp;utm_campaign=diwali&amp;utm_content=banner1</code></pre>
+<div class="table-wrap"><table>
+<tr><th>UTM parameter</th><th>Means</th><th>Example</th></tr>
+<tr><td>utm_source</td><td>Who sent the traffic</td><td>google, newsletter, facebook</td></tr>
+<tr><td>utm_medium</td><td>Type of channel</td><td>cpc, email, social</td></tr>
+<tr><td>utm_campaign</td><td>Campaign name</td><td>diwali_sale</td></tr>
+<tr><td>utm_term</td><td>Paid keyword</td><td>running+shoes</td></tr>
+<tr><td>utm_content</td><td>Which ad or link version</td><td>banner1, text_link</td></tr>
+</table></div>
+
+<h4>How Adobe Analytics captures campaigns</h4>
+<ol>
+<li>A <b>data element</b> in Tags reads the query parameter (for example <code>cid</code>), or the older <code>getQueryParam</code> plugin does it in code.</li>
+<li>The value is set into the <b>campaign variable</b>: <code>s.campaign</code>. In the hit it appears as <code>v0=</code>.</li>
+<li>The campaign variable behaves like an eVar: it <b>persists</b> for a set time, so a purchase days later still credits the campaign.</li>
+<li><b>Classifications</b> turn the code into readable reports: <code>em_diwali_2026_banner1</code> → Channel: Email, Campaign: Diwali 2026, Creative: Banner 1. Classifications apply to past data too.</li>
+<li><b>Marketing channel processing rules</b> decide the channel for each visit (paid search, email, social, natural search, direct) using rules like "if the cid starts with em_, channel = Email".</li>
+</ol>
+<pre><code>// AppMeasurement style (older setups)
+s.campaign = s.Util.getQueryParam("cid");   // reads ?cid=... from the URL</code></pre>
+
+<h4>Where campaign tracking breaks</h4>
+<div class="table-wrap"><table>
+<tr><th>Problem</th><th>Why it happens</th><th>How to check</th></tr>
+<tr><td>Redirect strips the code</td><td>A redirect (http → https, short link, app link) drops the query string</td><td>Click the real link with "Preserve log" on in the Network tab and watch each redirect URL</td></tr>
+<tr><td>Wrong parameter name</td><td>Email uses <code>CID</code>, the data element reads <code>cid</code></td><td>Compare the URL with the data element setting; case matters</td></tr>
+<tr><td>Code not on all links</td><td>Some ads or emails were built without the code</td><td>Ask the marketer for the actual links used</td></tr>
+<tr><td>Channel rules order</td><td>A broad rule (e.g. "referrer exists") catches traffic before the email rule</td><td>Review marketing channel rule order in the admin settings</td></tr>
+<tr><td>Codes unreadable in reports</td><td>Classifications not uploaded for new codes</td><td>Check the classification for that code</td></tr>
+</table></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which Adobe variable stores the campaign tracking code, and how does it show in the hit?</summary>
+<div class="answer"><p><code>s.campaign</code>, which shows as <code>v0=</code> in the Analytics request.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why use classifications for campaign codes?</summary>
+<div class="answer"><p>Codes like em_diwali_b1 are hard to read. Classifications map each code to readable details like channel, campaign and creative, and they work on past data too, so reports become meaningful without changing the tracking.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Paid search visits are being counted as natural search. Where do you look?</summary>
+<div class="answer"><p>First, whether paid search links still carry their tracking code after any redirects. Then the marketing channel processing rules: paid search usually needs to be detected before natural search in the rule order, using the tracking code or a paid search detection setting. If the paid rule comes later or doesn't match the codes, visits fall into natural search.</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. Attribution Models</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A customer often touches several channels before buying: sees an email, later clicks a search ad, then sees a social post, then types the URL and buys. <b>Attribution</b> decides how much credit each channel gets for that sale.</p>
+<p class="analogy">A football goal: the striker scored, but the defender started the move and the midfielder passed. Do you credit only the striker, everyone equally, or the first and last players most? Each answer is a different attribution model.</p></div>
+
+<h4>Worked example — one ₹10,000 purchase</h4>
+<p>Journey: <b>Email → Paid Search → Social → Direct</b> (purchase on the Direct visit).</p>
+<div class="table-wrap"><table>
+<tr><th>Model</th><th>Rule</th><th>Email</th><th>Paid Search</th><th>Social</th><th>Direct</th></tr>
+<tr><td>First touch</td><td>All credit to the first channel</td><td>₹10,000</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Last touch</td><td>All credit to the last channel</td><td>0</td><td>0</td><td>0</td><td>₹10,000</td></tr>
+<tr><td>Linear</td><td>Equal share</td><td>₹2,500</td><td>₹2,500</td><td>₹2,500</td><td>₹2,500</td></tr>
+<tr><td>U-shaped</td><td>40% first, 40% last, 20% shared by the middle</td><td>₹4,000</td><td>₹1,000</td><td>₹1,000</td><td>₹4,000</td></tr>
+<tr><td>Time decay</td><td>More credit to recent touches (illustrative split)</td><td>₹1,000</td><td>₹2,000</td><td>₹3,000</td><td>₹4,000</td></tr>
+<tr><td>Participation</td><td>Full credit to every channel involved</td><td>₹10,000</td><td>₹10,000</td><td>₹10,000</td><td>₹10,000</td></tr>
+<tr><td>Algorithmic</td><td>A data-driven model learns each channel's real contribution</td><td colspan="4">Varies with the data</td></tr>
+</table></div>
+<div class="note"><b>Notes:</b> the time-decay split above is only an illustration; the real split depends on the half-life setting. <b>Participation totals add up to more than the sale</b> (₹40,000 here), so it shows which channels <i>take part</i>, not how to divide money. Adobe also has J-shaped and inverse-J models, and Attribution IQ in Workspace compares models side by side.</div>
+<div class="lc-box key"><span class="lc-label">The support angle</span><p>"Why does email show more revenue in one report than another?" is often not a bug: the two reports use <b>different attribution models or lookback windows</b>. Check the model and lookback before investigating tracking.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Which model gives all the credit to the channel that closed the sale?</summary>
+<div class="answer"><p>Last touch.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A journey has three channels and a ₹9,000 sale. What does linear attribution give each?</summary>
+<div class="answer"><p>₹3,000 each, because linear splits credit equally.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>Why might a marketer prefer U-shaped over last touch?</summary>
+<div class="answer"><p>Last touch ignores the channels that introduced the customer, so awareness channels like display or social look useless and might get cut. U-shaped rewards both the channel that started the journey and the one that closed it, while still giving some credit to the middle.</p></div></details>
+</section>
+
+<section id="s6">
+<h3>6. Testing &amp; CRO</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>CRO</b> (Conversion Rate Optimisation) means improving a website so more visitors do the thing you want, without buying more traffic. The safest way is to <b>test</b>: show the old and new versions to different visitors, and keep whichever performs better.</p>
+<p class="analogy">Two chai stalls side by side with different signboards. Whichever sells more cups over a few weeks tells you which sign works, and it's fair only if both get similar crowds.</p></div>
+
+<h4>Types of tests</h4>
+<div class="table-wrap"><table>
+<tr><th>Test</th><th>What changes</th><th>When to use</th></tr>
+<tr><td>A/B test</td><td>One version vs another (button colour, headline, layout)</td><td>Most common; clear answer, needs less traffic</td></tr>
+<tr><td>A/B/n test</td><td>Several versions of the same element</td><td>Comparing 3–4 headline ideas</td></tr>
+<tr><td>Multivariate test (MVT)</td><td>Several elements at once, every combination</td><td>High-traffic pages; finds the best mix and which element matters most</td></tr>
+<tr><td>Split URL test</td><td>Two completely different pages on different URLs</td><td>Full redesigns</td></tr>
+</table></div>
+
+<h4>Sample size and significance, in plain words</h4>
+<ul>
+<li><b>Sample size</b>: you need enough visitors in each version before deciding. With too few, the "winner" may just be luck. Smaller expected improvements need more visitors.</li>
+<li><b>Statistical significance</b>: how confident you are the difference isn't random. Teams commonly aim for about 95% confidence before declaring a winner.</li>
+<li><b>Run full weeks</b>: behaviour differs between weekdays and weekends, so stopping mid-week can mislead.</li>
+<li><b>Don't stop early</b> just because one version looks ahead on day two; early leads often disappear.</li>
+<li><b>Lift</b>: how much better the winner is. Version B at 3% vs A at 2.5% is a 20% relative lift (0.5 ÷ 2.5).</li>
+</ul>
+
+<h4>The CRO process</h4>
+<ol>
+<li><b>Research</b>: find where people drop (funnel, fallout report), heatmaps, user feedback.</li>
+<li><b>Hypothesis</b>: "Showing the delivery date on the product page will increase add-to-cart, because users drop when unsure about delivery."</li>
+<li><b>Test</b>: build version B in a testing tool (Adobe Target), split traffic, define the success metric.</li>
+<li><b>Analyse</b>: wait for enough sample and significance; check by device and audience.</li>
+<li><b>Roll out or learn</b>: launch the winner, or record why it lost and test the next idea.</li>
+</ol>
+
+<h4>Common CRO fixes</h4>
+<ul>
+<li>Clear call-to-action buttons; one main action per page.</li>
+<li>Faster pages (slow pages lose visitors), which ties to your 94% page-speed work.</li>
+<li>Show price, delivery time and return policy early.</li>
+<li>Shorter forms; guest checkout; fewer checkout steps.</li>
+<li>Trust signals: reviews, security badges, recognisable payment options.</li>
+<li>Mobile-friendly layouts, since much traffic is on phones.</li>
+</ul>
+<div class="note"><b>Your project link:</b> your A/B Test Report compared conversion rates of two page versions with SQL. In the interview, add: "Next, I'd check statistical significance and sample size before recommending a winner."</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What's the difference between an A/B test and a multivariate test?</summary>
+<div class="answer"><p>An A/B test compares whole versions, usually one change. A multivariate test changes several elements at once and tests every combination, so it needs much more traffic.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Version A converts at 4%, version B at 5%. What's the relative lift?</summary>
+<div class="answer"><p>(5 − 4) ÷ 4 = 25% relative lift for B. But I'd confirm the result is statistically significant and the sample is large enough before calling B the winner.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A test shows B winning after two days. The marketer wants to stop it. What do you advise?</summary>
+<div class="answer"><p>Wait. Two days usually isn't enough sample, and it doesn't cover weekday and weekend behaviour. Early leads often disappear. I'd suggest running at least full weeks until the planned sample size and confidence are reached.</p></div></details>
+</section>
+
+<section id="s7">
+<h3>7. Personalisation &amp; Audiences</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Personalisation</b> means showing different content to different people: a returning customer sees "Welcome back", a visitor from Mumbai sees a Mumbai offer. To do that, you first group people into <b>audiences</b> (also called segments) based on what you know about them.</p>
+<p class="analogy">A good shopkeeper greets regulars by name and shows them new arrivals in their size, while a first-time visitor gets the bestsellers. Personalisation does that for millions of website visitors.</p></div>
+
+<h4>Key words</h4>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Segment / audience</td><td>A group of people with something in common</td><td>"Mobile visitors from Delhi who added to cart but didn't buy"</td></tr>
+<tr><td>Rule-based personalisation</td><td>A person writes the rules</td><td>If returning visitor → show loyalty banner (Adobe Target: Experience Targeting)</td></tr>
+<tr><td>AI/ML personalisation</td><td>A model picks the best content per visitor</td><td>Adobe Target Auto-Target, Automated Personalization</td></tr>
+<tr><td>Recommendations</td><td>Suggesting items based on behaviour</td><td>"Customers who viewed this also viewed…"</td></tr>
+<tr><td>Decisioning</td><td>Choosing the next best offer or action for a person, using rules, rankings or models</td><td>Show a credit card offer only if eligible and not shown in the last week</td></tr>
+<tr><td>Retargeting</td><td>Showing ads to people who visited but didn't convert</td><td>Shoe ads after viewing shoes</td></tr>
+<tr><td>Real-time vs batch audiences</td><td>Updated instantly vs updated on a schedule</td><td>"Viewing a product right now" vs "bought twice last month"</td></tr>
+</table></div>
+
+<h4>Segment levels in Adobe Analytics</h4>
+<ul>
+<li><b>Hit</b>: only the matching page views or events.</li>
+<li><b>Visit</b>: whole visits in which the rule matched.</li>
+<li><b>Visitor</b>: all activity of people who ever matched.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Common confusion</span><p>A customer builds "Visitors who purchased" and is surprised it includes pages viewed before the purchase. That's correct: a <b>visitor</b> container includes all of that person's hits. For only the purchase page views, use a <b>hit</b> container.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What is a segment?</summary>
+<div class="answer"><p>A group of visitors or hits that share some condition, like "mobile users from Delhi", used to filter reports or target content.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Rule-based vs AI-based personalisation?</summary>
+<div class="answer"><p>In rule-based personalisation, a person decides who sees what, like "returning visitors see a loyalty offer". In AI-based personalisation, a model learns from data and picks the best experience for each visitor automatically.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>A personalised banner isn't showing for a customer's test user. What do you check?</summary>
+<div class="answer"><p>Whether the activity is live, whether the test user actually matches the audience rules (for example, really counts as a returning visitor in their browser), whether the page URL matches the activity, and whether the user is already bucketed into another experience. I'd confirm with the Debugger's Target tab which experience was delivered.</p></div></details>
+</section>
+
+<!-- ================= DATA & TOOLS ================= -->
+<div class="part">Part 3 — Data &amp; Tools</div>
+
+<section id="s8">
+<h3>8. Data Types &amp; Privacy</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Marketing runs on data about people, so laws now control how it's collected. Websites must <b>ask permission</b> (consent) before most tracking, and browsers block a lot of cross-site tracking. This directly affects how much data reaches Adobe, so it's a common reason behind "my numbers dropped".</p>
+<p class="analogy">It's like a society gate: earlier, anyone could note who came and went. Now the guard must ask each visitor "may I write down your name?" and only records those who say yes.</p></div>
+
+<h4>Types of data</h4>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Zero-party</td><td>Data a customer intentionally tells you</td><td>Preferences in a quiz, "I'm interested in running"</td></tr>
+<tr><td>First-party</td><td>Data you collect directly from your own customers and channels</td><td>Website behaviour, purchases, app usage, CRM records</td></tr>
+<tr><td>Second-party</td><td>Another company's first-party data shared with you by agreement</td><td>An airline sharing data with a hotel partner</td></tr>
+<tr><td>Third-party</td><td>Data collected by companies with no direct relationship to the person, sold or shared widely</td><td>Purchased audience lists, cross-site cookie data</td></tr>
+</table></div>
+
+<h4>Third-party cookies</h4>
+<ul>
+<li>Third-party cookies let ad companies follow people across many websites.</li>
+<li>Safari and Firefox block them by default. Google Chrome's plans have changed several times, so treat third-party cookies as unreliable everywhere.</li>
+<li>Result: the industry shifted to <b>first-party data</b>, first-party cookies (Adobe's ECID cookie is first-party), server-side collection, and customer data platforms.</li>
+</ul>
+
+<h4>Privacy laws to know by name</h4>
+<div class="table-wrap"><table>
+<tr><th>Law</th><th>Where</th><th>Key idea</th></tr>
+<tr><td>GDPR</td><td>European Union (in force since 2018)</td><td>Clear legal basis (often consent) for personal data; rights to access and delete; heavy fines</td></tr>
+<tr><td>CCPA (expanded by CPRA)</td><td>California, USA</td><td>Right to know, delete, and opt out of the sale or sharing of personal data</td></tr>
+<tr><td>DPDP Act 2023</td><td>India</td><td>Digital Personal Data Protection Act: notice and consent for processing personal data, rights for individuals; its rules are being phased in</td></tr>
+</table></div>
+
+<h4>Consent and analytics data</h4>
+<ul>
+<li>A <b>Consent Management Platform (CMP)</b>, such as OneTrust, shows the cookie banner and records each visitor's choice.</li>
+<li>The tag manager reads that choice and only fires analytics or marketing tags if allowed. Adobe Tags and the Web SDK support consent settings for this.</li>
+<li><b>Effect on data</b>: visitors who decline aren't tracked, so totals drop compared with the order system. A change to the banner or its settings can cause a <b>sudden drop</b> overnight.</li>
+<li>Customers may also ask for personal data to be deleted; Adobe provides a privacy service for access and delete requests.</li>
+</ul>
+<div class="lc-box key"><span class="lc-label">First question for any sudden data drop</span><p>"Did anything change on your cookie banner or consent settings?" Then test the site with consent accepted and declined, and watch whether Adobe calls fire in each case.</p></div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What's first-party data?</summary>
+<div class="answer"><p>Data a company collects directly from its own customers through its own channels, like website behaviour, purchases or account details.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>What does a consent management platform do?</summary>
+<div class="answer"><p>It shows the cookie banner, records what each visitor allows, and passes that choice to the tag manager, so analytics and marketing tags fire only when permitted.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>After a new cookie banner launched, visits in Adobe fell sharply but orders didn't. How do you explain and verify it?</summary>
+<div class="answer"><p>Likely many visitors decline or ignore the banner, so tracking doesn't fire for them, while orders still happen. I'd verify by testing the site with consent declined and accepted and checking the Adobe calls in each case, then confirm with the customer how the banner maps choices to tags. If tags fail even after accepting, that's a configuration bug to fix.</p></div></details>
+</section>
+
+<section id="s9">
+<h3>9. The Martech Stack</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>"Martech stack" means all the marketing software a company uses together: a tag manager, an analytics tool, a testing tool, a CRM, an email tool, a customer data platform. Adobe customers usually also run tools from Google, Salesforce and others, and you'll see them on the same pages you debug.</p>
+<p class="analogy">A restaurant kitchen: one person takes orders (tag manager), one keeps the books (analytics), one tests new dishes (testing), one remembers regular customers (CRM). They must pass information correctly between each other.</p></div>
+
+<h4>DMP vs CDP vs CRM</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>DMP</th><th>CDP</th><th>CRM</th></tr>
+<tr><td>Full name</td><td>Data Management Platform</td><td>Customer Data Platform</td><td>Customer Relationship Management</td></tr>
+<tr><td>Data about</td><td>Mostly anonymous visitors (cookies, device IDs)</td><td>Known and anonymous customers, joined into one profile</td><td>Known customers and their interactions with sales and service</td></tr>
+<tr><td>Main use</td><td>Building audiences for ad targeting</td><td>One customer view for personalisation and messaging across channels</td><td>Managing contacts, deals, service cases</td></tr>
+<tr><td>Data lifespan</td><td>Short (cookie-based)</td><td>Long-term</td><td>Long-term</td></tr>
+<tr><td>Adobe example</td><td>Audience Manager (older)</td><td>Real-Time CDP on Experience Platform</td><td>— (Adobe integrates with CRMs)</td></tr>
+<tr><td>Other examples</td><td>—</td><td>Tealium AudienceStream, Salesforce Data Cloud</td><td>Salesforce Sales/Service Cloud</td></tr>
+</table></div>
+
+<h4>Other vendors in the JD</h4>
+<div class="table-wrap"><table>
+<tr><th>Vendor</th><th>Main products</th><th>What they do</th></tr>
+<tr><td>Google</td><td>Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Ads</td><td>Analytics, tag management, advertising; the most common alternative to Adobe tools</td></tr>
+<tr><td>Tealium</td><td>Tealium iQ (tag manager), AudienceStream (CDP), EventStream</td><td>Vendor-neutral tag management and customer data; often used with Adobe Analytics</td></tr>
+<tr><td>Salesforce</td><td>Sales Cloud, Service Cloud, Marketing Cloud, Data Cloud</td><td>CRM, marketing automation and email, customer data</td></tr>
+<tr><td>Pega</td><td>Customer Decision Hub, CRM and workflow tools</td><td>Real-time decisioning ("next best action") and customer engagement, common in banks and telecoms</td></tr>
+</table></div>
+
+<h4>Where Adobe fits</h4>
+<pre><code>Collect      →  Adobe Tags / Web SDK  (or GTM, Tealium iQ)
+Analyse      →  Adobe Analytics, Customer Journey Analytics  (or GA4)
+Profile      →  Adobe Experience Platform + Real-Time CDP  (or Tealium AudienceStream)
+Personalise  →  Adobe Target  (or other testing tools)
+Message      →  Adobe Campaign, Journey Optimizer  (or Salesforce Marketing Cloud)
+Decide       →  Journey Optimizer decisioning  (or Pega)</code></pre>
+<div class="note"><b>Mixed stacks are normal:</b> a customer may use Tealium iQ to deploy Adobe Analytics, or send Adobe audiences to Salesforce. When debugging, first ask which tool deploys the Adobe code, because the fix goes there.</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>What does a CRM store?</summary>
+<div class="answer"><p>Known customers and their interactions with the company: contact details, sales deals, service cases, communication history.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>DMP vs CDP in one line?</summary>
+<div class="answer"><p>A DMP builds mostly anonymous, cookie-based audiences for ads; a CDP builds long-term, unified customer profiles from first-party data for personalisation across channels.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>A customer deploys Adobe Analytics through Tealium, not Adobe Tags. Does that change your debugging?</summary>
+<div class="answer"><p>The Adobe hit looks the same in the Network tab, so I'd still check the request and its values. But the rules and variable mapping live in Tealium iQ, so any fix would be made there, and I'd use Tealium's debugging tools or ask the customer's Tealium admin to check the tag configuration.</p></div></details>
+</section>
+
+<section id="s10">
+<h3>10. Tag Management Deep Dive</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A tag manager is one script on the site that loads and controls all other tracking tags. Marketers change tracking from a web interface, test it safely, and publish, without waiting for a website release. The <b>data layer</b> feeds it clean information about the page and user.</p>
+<p class="analogy">The data layer is the notice board on each page; the tag manager is the clerk who reads the board and fills in a form for each tool. If the board is wrong or empty, every form is wrong.</p></div>
+
+<h4>Why companies use a tag manager</h4>
+<ul>
+<li><b>Speed</b>: add or change tracking without a site release.</li>
+<li><b>Control</b>: one place for every tag, with versions, approvals and rollback.</li>
+<li><b>Testing</b>: development and staging environments before production.</li>
+<li><b>Performance</b>: load tags asynchronously and only where needed.</li>
+<li><b>Consent</b>: fire tags only when the visitor has allowed it.</li>
+</ul>
+
+<h4>Data layer patterns</h4>
+<pre><code>// 1. Object style (W3C CEDDL "digitalData") — set once per page
+window.digitalData = {
+  page:    { pageInfo: { pageName: "product:running-shoes" }, category: { primaryCategory: "shoes" } },
+  user:    { profile: { loggedIn: true } },
+  product: [{ productInfo: { productID: "SKU123", price: 2499 } }]
+};
+
+// 2. Adobe Client Data Layer — event-driven array
+window.adobeDataLayer = window.adobeDataLayer || [];
+adobeDataLayer.push({ event: "product-view", product: { id: "SKU123", price: 2499 } });
+
+// 3. Google Tag Manager dataLayer
+window.dataLayer = window.dataLayer || [];
+dataLayer.push({ event: "add_to_cart", ecommerce: { value: 2499, currency: "INR" } });</code></pre>
+<p>Event-driven layers (2 and 3) are better for single-page apps and clicks, because each push says <b>what happened</b> and <b>when</b>, so rules fire at the right moment.</p>
+
+<h4>Adobe Tags building blocks and publishing</h4>
+<div class="table-wrap"><table>
+<tr><th>Piece</th><th>Role</th></tr>
+<tr><td>Property</td><td>Container for one site or app</td></tr>
+<tr><td>Extensions</td><td>Add tools: Core, Adobe Analytics, Target, Web SDK, ECID, Adobe Client Data Layer, others</td></tr>
+<tr><td>Data elements</td><td>Named variables reading values (data layer path, cookie, query parameter, JavaScript)</td></tr>
+<tr><td>Rules</td><td>Event (when) + conditions/exceptions (if) + actions (do)</td></tr>
+<tr><td>Libraries</td><td>Bundles of changes to build and publish</td></tr>
+<tr><td>Environments</td><td>Development → Staging → Production, each with its own embed code</td></tr>
+</table></div>
+<pre><code>Build library in Development → test
+   → Submit → build for Staging → QA test
+      → Approve → Publish to Production</code></pre>
+
+<h4>Same ideas across tools</h4>
+<div class="table-wrap"><table>
+<tr><th>Idea</th><th>Adobe Tags</th><th>Google Tag Manager</th><th>Tealium iQ</th></tr>
+<tr><td>Container</td><td>Property</td><td>Container</td><td>Profile</td></tr>
+<tr><td>When to fire</td><td>Rule event + conditions</td><td>Trigger</td><td>Load rule</td></tr>
+<tr><td>What to fire</td><td>Rule action (via extension)</td><td>Tag</td><td>Tag</td></tr>
+<tr><td>Variable</td><td>Data element</td><td>Variable</td><td>Data layer variable</td></tr>
+<tr><td>Custom logic</td><td>Custom code action</td><td>Custom HTML tag</td><td>Extension</td></tr>
+<tr><td>Testing</td><td>Dev/Staging environments, Debugger</td><td>Preview mode</td><td>Dev/QA environments</td></tr>
+<tr><td>Library file</td><td>launch-*.min.js</td><td>gtm.js</td><td>utag.js</td></tr>
+</table></div>
+
+<h4>Governance — keeping a tag manager healthy</h4>
+<ul>
+<li>Clear naming for rules and data elements ("Product Page – Load – Analytics").</li>
+<li>Limited publish rights; always test in staging; record what changed and why.</li>
+<li>Remove unused tags; they slow pages and can leak data.</li>
+<li>A documented data layer specification agreed with developers.</li>
+<li>Regular audits after website releases.</li>
+</ul>
+
+<h4>Common pitfalls</h4>
+<div class="table-wrap"><table>
+<tr><th>Pitfall</th><th>Symptom</th></tr>
+<tr><td>Rule fires before the data layer is filled</td><td>Empty or "undefined" values in the hit</td></tr>
+<tr><td>Same tag in code and in the tag manager</td><td>Double page views</td></tr>
+<tr><td>Change never published to Production</td><td>Works in staging, not live</td></tr>
+<tr><td>Click rule CSS selector changed in a redesign</td><td>Click events stop</td></tr>
+<tr><td>Embed code loaded twice, or removed in a release</td><td>Duplicates, or all data stops</td></tr>
+<tr><td>Consent setting blocks the tag</td><td>Data only from visitors who accept</td></tr>
+</table></div>
+<div class="note"><b>Your project link:</b> in your Website Event Tracking project you set up tags, triggers and variables in GTM and tested in Preview mode. Say: "That maps directly to rules, events and data elements in Adobe Tags, with the Debugger replacing Preview mode."</div>
+
+<h4>Check yourself</h4>
+<details class="qa"><summary><span class="lvl b">Easy</span>Name the three Adobe Tags environments in order.</summary>
+<div class="answer"><p>Development, Staging, Production.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Medium</span>Why is an event-driven data layer better for single-page apps?</summary>
+<div class="answer"><p>Because the page doesn't reload in an SPA. Each data layer push announces that something happened, like a new view or an add-to-cart, with its data, so the tag manager can fire a rule at exactly that moment with the right values.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Hard</span>The product price arrives as "undefined" in the Analytics hit. What's the likely cause?</summary>
+<div class="answer"><p>The rule probably fires before the data layer holds the price, for example on Library Loaded while the site fills the data later, or the data element path is wrong after a data layer change. I'd check the data layer in the console at the moment the rule fires, then move the rule to a later event or a data layer push event, or fix the path.</p></div></details>
+</section>
+
+<!-- ================= INTERVIEW ================= -->
+<div class="part">Part 4 — Interview</div>
+
+<section id="s11">
+<h3>11. Interview Questions</h3>
+<p>Same format as the <a href="adobe-tpc-interview.html">main interview page</a>: what they're checking, how to answer, and what to say.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>1. What do you understand by digital marketing?</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Whether you can speak your customers' language.</p>
+<p><b>How to answer:</b> Define, list channels, connect to analytics.</p>
+<p><b>Say this:</b> "Digital marketing is reaching and converting customers through online channels: search, paid ads, social, email, display, affiliates and video. Each channel costs money or effort, so marketers measure which ones drive results. Tools like Adobe Analytics and Target exist to measure that and improve it, and my role would be making sure that measurement is accurate."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>2. Explain a conversion funnel with an example.</summary>
+<div class="answer">
+<p><b>How to answer:</b> Steps, numbers, where you'd act.</p>
+<p><b>Say this:</b> "A funnel counts how many people reach each step of a goal. For example, 10,000 product views, 2,000 add to cart, 800 start checkout and 400 buy, so overall 4% convert. The biggest drop is product to cart, so that's where I'd look first. In Adobe Workspace this is the Fallout visualisation."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>3. What is bounce rate, and what can make it look wrong?</summary>
+<div class="answer">
+<p><b>Say this:</b> "It's the share of visits that saw only one page: single-page visits divided by entries. It can look wrong because of tracking: if a second hit fires automatically on every page, bounce rate drops close to zero; if page-view tracking breaks on some pages, it can jump. A sudden big change usually means checking the Network tab before assuming real behaviour changed."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Must</span>4. What are UTM parameters or campaign tracking codes?</summary>
+<div class="answer">
+<p><b>Say this:</b> "They're codes added to marketing links, like <code>?cid=em_diwali</code> or <code>utm_source</code>, <code>utm_medium</code> and <code>utm_campaign</code>, so analytics knows which campaign brought each visit. In Adobe, the code is read from the URL, usually by a Tags data element, and stored in <code>s.campaign</code>, which shows as v0 in the hit. Classifications then make the codes readable in reports."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. Campaign data is missing for one email campaign. How do you troubleshoot?</summary>
+<div class="answer">
+<p><b>How to answer:</b> Follow the click from link to hit.</p>
+<p><b>Say this:</b> "I'd click the actual email link with the Network tab's Preserve log on, and check the code survives every redirect. Then I'd check the parameter name matches what the data element reads, including case. Then I'd confirm v0 appears in the Analytics hit. If it does, I'd look at classifications and marketing channel rules for that code."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>6. Explain attribution and two models.</summary>
+<div class="answer">
+<p><b>Say this:</b> "Attribution decides which channels get credit when a customer touched several before buying. Last touch gives everything to the final channel; linear splits it equally. For a ₹10,000 sale after email, search, social and direct, last touch gives direct all ₹10,000, while linear gives each ₹2,500. Different models in two reports are a common reason customers see different channel numbers."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>7. What is CRO, and how would you run an A/B test?</summary>
+<div class="answer">
+<p><b>Say this:</b> "CRO is improving the site so more visitors convert. For an A/B test, I'd start with a hypothesis from data, like a big drop at add-to-cart, build version B in a tool like Adobe Target, split traffic randomly, define the success metric, and run it until the sample is large enough and the result is significant, over full weeks. In my A/B test project, I calculated conversion rates for two versions with SQL; next I'd add the significance check before recommending a winner."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>8. ROAS vs ROI?</summary>
+<div class="answer">
+<p><b>Say this:</b> "ROAS is revenue from ads divided by ad spend: ₹3,20,000 from ₹80,000 is a ROAS of 4. ROI subtracts the cost and ideally uses profit: (return minus cost) divided by cost. ROAS tells you if ads bring revenue; ROI tells you if the business actually made money."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>9. What is a data layer, and why does it matter?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A JavaScript object on the page holding structured facts like page name, product and price. The tag manager reads it instead of scraping the HTML, so tracking doesn't break when the design changes. Event-driven versions, like the Adobe Client Data Layer or GTM's dataLayer, also tell the tag manager exactly when something happened."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>10. Tell me about your tag management experience.</summary>
+<div class="answer">
+<p><b>What they're checking:</b> Real hands-on work, honestly described.</p>
+<p><b>Say this:</b> "I built a small website and set up Google Tag Manager with tags for page views and button clicks sending events to GA4. I used triggers and variables, tested everything in Preview mode, and fixed clicks that didn't fire because the trigger selector didn't match. Adobe Tags uses the same model with rules, events and data elements, and the Debugger plays the role of Preview mode."</p>
+<p><b>Avoid:</b> Claiming Adobe Tags production experience if you don't have it.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>11. How do privacy laws and consent affect analytics data?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Laws like GDPR, CCPA and India's DPDP Act require notice and, in many cases, consent before tracking personal data. A consent platform like OneTrust records the choice, and the tag manager fires tags only when allowed. So visitors who decline aren't counted, which lowers totals, and a change to the banner can cause a sudden drop. I'd test the site with consent accepted and declined to confirm."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>12. DMP vs CDP vs CRM?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A DMP builds mostly anonymous, cookie-based audiences for advertising, like Audience Manager. A CDP joins known and anonymous data into long-term customer profiles for personalisation everywhere, like Adobe Real-Time CDP. A CRM, like Salesforce, manages known customers' contacts, deals and service history. With third-party cookies fading, CDPs are replacing DMPs."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>13. What do Tealium, Salesforce and Pega do, and how might they connect to Adobe?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Tealium offers a tag manager, iQ, and a CDP, AudienceStream; some companies deploy Adobe Analytics through Tealium. Salesforce is mainly CRM and marketing automation, so Adobe audiences or data may flow into it. Pega focuses on real-time decisioning, the next best action, common in banks. In support, the key question is which tool deploys or receives the Adobe data, because that's where the fix happens."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>14. A marketer says personalisation isn't working because conversion didn't improve. How do you respond?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd separate delivery from results. First, is the personalised content actually being delivered to the right audience? I'd check in the Debugger and the activity's reports. If delivery is correct, the question becomes a marketing one: was there a control group to compare against, was the sample large enough, and was the offer relevant? I'd help them read the results correctly rather than assume a technical fault."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>15. Paid search clicks in Google Ads are much higher than visits in Adobe. Is something broken?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Some gap is normal. A click counts when someone clicks the ad, but a visit counts only when the page loads and the tag fires. People leave before the page loads, ad blockers and consent declines stop tracking, and bots click ads. A very large gap suggests checking landing page speed, redirects dropping tracking codes, and whether the tag fires on the landing page."</p></div></details>
+</section>
+
+<section id="s12">
+<h3>12. One-Screen Revision</h3>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Channels</td><td>SEO (free), SEM (paid search), social, email, display, affiliate, video, direct. Owned / paid / earned</td></tr>
+<tr><td>Journey</td><td>Awareness → consideration → conversion → retention</td></tr>
+<tr><td>Funnel</td><td>Step rate = next step ÷ this step; overall = last ÷ first. Fallout in Workspace</td></tr>
+<tr><td>Bounce rate</td><td>Single-page visits ÷ entries</td></tr>
+<tr><td>Exit rate</td><td>Exits from page ÷ page views of that page</td></tr>
+<tr><td>Conversion rate</td><td>Conversions ÷ visits (confirm visits vs visitors)</td></tr>
+<tr><td>AOV / RPV</td><td>Revenue ÷ orders / revenue ÷ visits</td></tr>
+<tr><td>CTR / CPC / CPM / CPA</td><td>Clicks ÷ impressions / spend ÷ clicks / spend ÷ impressions × 1,000 / spend ÷ conversions</td></tr>
+<tr><td>ROAS / ROI</td><td>Ad revenue ÷ ad spend / (return − cost) ÷ cost, ideally on profit</td></tr>
+<tr><td>CLV</td><td>AOV × purchases per year × years (simple version)</td></tr>
+<tr><td>Campaign tracking</td><td><code>?cid=</code> or UTM → data element → <code>s.campaign</code> (v0) → classifications → marketing channels. Watch redirects</td></tr>
+<tr><td>Attribution</td><td>First, last, linear, U-shaped (40/20/40), time decay, participation (adds to more than 100%), algorithmic</td></tr>
+<tr><td>Testing</td><td>A/B, A/B/n, MVT, split URL. Enough sample, ~95% confidence, full weeks, don't stop early</td></tr>
+<tr><td>Lift</td><td>(B − A) ÷ A</td></tr>
+<tr><td>Segments</td><td>Hit, visit, visitor containers</td></tr>
+<tr><td>Data types</td><td>Zero-party (told), first-party (own), second-party (partner's), third-party (bought)</td></tr>
+<tr><td>Privacy</td><td>GDPR (EU), CCPA/CPRA (California), DPDP Act 2023 (India). CMP like OneTrust. Consent change → sudden drop</td></tr>
+<tr><td>DMP / CDP / CRM</td><td>Anonymous ad audiences / unified long-term profiles / known customer relationships</td></tr>
+<tr><td>Vendors</td><td>Google (GA4, GTM), Tealium (iQ, AudienceStream), Salesforce (CRM, Marketing Cloud), Pega (decisioning)</td></tr>
+<tr><td>Tag manager</td><td>Property, extensions, data elements, rules, libraries, Dev → Staging → Prod</td></tr>
+<tr><td>Data layers</td><td><code>digitalData</code> (object), <code>adobeDataLayer</code> and <code>dataLayer</code> (event pushes)</td></tr>
+<tr><td>Tag pitfalls</td><td>Rule before data ready, double deployment, not published, selector changed, consent block</td></tr>
+</table></div>
+
+<p><a href="adobe-tpc-web-basics.html">← Web Basics</a> · <a href="adobe-tpc-experience-cloud.html">Adobe Experience Cloud →</a></p>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>
