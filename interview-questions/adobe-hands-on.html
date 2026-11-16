@@ -60,7 +60,8 @@
 
   <h2>Practice</h2>
   <nav>
-    <a href="#s17">17 · Debug This (10 Snippets)</a>
+    <a href="#s17">17 · Debug This (20 Snippets)</a>
+    <a href="#s17b">17b · Read This Code (fetch)</a>
     <a href="#s18">18 · Logic Problems (the "DSA" Part)</a>
     <a href="#s19">19 · DevTools Live</a>
     <a href="#s20">20 · Interview Questions</a>
@@ -812,7 +813,7 @@ xhr.send();</code></pre>
 <div class="part">Part 6 — Debug This</div>
 
 <section id="s17">
-<h3>17. Debug This (10 Snippets)</h3>
+<h3>17. Debug This (20 Snippets)</h3>
 <p>For each one: say what you'd <b>see</b>, the <b>cause</b>, and the <b>fix</b>. That three-part answer is exactly what they want.</p>
 
 <details class="qa"><summary><span class="lvl b">Easy</span>1. "The status always shows 'OK'."</summary>
@@ -905,6 +906,223 @@ items.forEach(item =&gt; {
   list.innerHTML += `&lt;li&gt;${item.name} &lt;button&gt;Buy&lt;/button&gt;&lt;/li&gt;`;
 });</code></pre>
 <p><b>Cause:</b> each <code>innerHTML +=</code> re-parses and rebuilds the <b>whole</b> list, which is slow and throws away any event listeners on existing elements. If <code>item.name</code> comes from users, it's also an XSS risk. <b>Fix:</b> create elements with <code>createElement</code> and <code>textContent</code>, append through a <code>DocumentFragment</code>, and use event delegation for the buttons.</p></div></details>
+
+<h4>More "fix the broken event handler" snippets</h4>
+<p>These are the most likely live-coding bugs for a support consultant: the button "does nothing", fires at the wrong time, or reads the wrong value.</p>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>11. "The alert shows as soon as the page loads, and clicking does nothing."</summary>
+<div class="answer">
+<pre><code>function handleClick() { alert("Added to cart"); }
+document.getElementById("buy").addEventListener("click", handleClick());</code></pre>
+<p><b>Cause:</b> <code>handleClick()</code> with brackets <b>calls</b> the function right now and passes its return value (<code>undefined</code>) as the listener. <b>Fix:</b> pass the function itself: <code>addEventListener("click", handleClick)</code>. If you need arguments, wrap it: <code>addEventListener("click", () =&gt; handleClick(id))</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>12. "Nothing happens on click. No error in the console."</summary>
+<div class="answer">
+<pre><code>const btn = document.querySelector("#subscribe");
+btn.addEventListener("onclick", () =&gt; console.log("Subscribed"));</code></pre>
+<p><b>Cause:</b> the event name is <code>"click"</code>, not <code>"onclick"</code>. <code>addEventListener</code> accepts any name, so a wrong one fails silently. The <code>on</code> prefix is only for the property (<code>btn.onclick = …</code>) or the HTML attribute (<code>onclick="…"</code>). <b>Fix:</b> <code>addEventListener("click", …)</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>13. "TypeError: buttons.addEventListener is not a function."</summary>
+<div class="answer">
+<pre><code>const buttons = document.querySelectorAll(".add-to-cart");
+buttons.addEventListener("click", addToCart);</code></pre>
+<p><b>Cause:</b> <code>querySelectorAll</code> (and <code>getElementsByClassName</code>) returns a <b>list</b> of elements, and a list has no <code>addEventListener</code>. <b>Fix:</b> loop over it: <code>buttons.forEach(btn =&gt; btn.addEventListener("click", addToCart))</code>, or use event delegation on the parent. Note: <code>getElementsByClassName</code> returns an HTMLCollection, which has no <code>forEach</code>; wrap it with <code>Array.from()</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>14. "The search box always sends an empty value."</summary>
+<div class="answer">
+<pre><code>const query = document.getElementById("q").value;   // read once, at page load
+document.getElementById("go").addEventListener("click", () =&gt; {
+  search(query);                                    // always ""
+});</code></pre>
+<p><b>Cause:</b> the value is read once, when the page loads and the box is still empty. It isn't a live link to the input. <b>Fix:</b> read it <b>inside</b> the handler: <code>search(document.getElementById("q").value.trim())</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>15. "Quantity 2 + 1 shows 21."</summary>
+<div class="answer">
+<pre><code>const qty = document.getElementById("qty").value;   // "2"
+document.getElementById("total").textContent = qty + 1;   // "21"</code></pre>
+<p><b>Cause:</b> input values are always <b>strings</b>, and <code>+</code> with a string joins text. <b>Fix:</b> convert first: <code>Number(qty) + 1</code> or <code>parseInt(qty, 10) + 1</code>, and check for <code>NaN</code> if the box can be empty. In tracking, revenue sent as <code>"499"</code> instead of <code>499</code> causes the same kind of wrong totals.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>16. "The form still reloads the page when the user presses Enter."</summary>
+<div class="answer">
+<pre><code>document.getElementById("submitBtn").addEventListener("click", (e) =&gt; {
+  e.preventDefault();
+  sendForm();
+});</code></pre>
+<p><b>Cause:</b> pressing Enter in a field submits the <b>form</b>; it doesn't always go through your button's click handler the way you expect. The reliable place is the form's <code>submit</code> event, which fires for both clicking and Enter. <b>Fix:</b></p>
+<pre><code>document.getElementById("signup").addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  sendForm();
+});</code></pre>
+<p><b>Support angle:</b> a form-tracking rule tied to the button click misses users who press Enter. Track the form's submit event, or a data layer event after success.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>17. "Clicking the icon inside the button gives undefined."</summary>
+<div class="answer">
+<pre><code>&lt;button class="buy" data-sku="SH-42"&gt;&lt;span class="icon"&gt;🛒&lt;/span&gt; Buy&lt;/button&gt;
+
+document.querySelector(".buy").addEventListener("click", (e) =&gt; {
+  console.log(e.target.dataset.sku);   // undefined when the 🛒 is clicked
+});</code></pre>
+<p><b>Cause:</b> <code>e.target</code> is the exact element clicked: the <code>&lt;span&gt;</code>, which has no <code>data-sku</code>. <b>Fix:</b> use <code>e.currentTarget</code> (the element the listener is on), or <code>e.target.closest(".buy")</code> when using delegation.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>18. "removeEventListener doesn't remove anything."</summary>
+<div class="answer">
+<pre><code>btn.addEventListener("click", () =&gt; track("cta"));
+btn.removeEventListener("click", () =&gt; track("cta"));   // still fires</code></pre>
+<p><b>Cause:</b> two arrow functions that look the same are still two <b>different</b> functions. Removing needs the exact same reference. <b>Fix:</b> store it in a variable:</p>
+<pre><code>const onCta = () =&gt; track("cta");
+btn.addEventListener("click", onCta);
+btn.removeEventListener("click", onCta);
+// or, for a one-time handler:
+btn.addEventListener("click", onCta, { once: true });</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>19. "'All saved' prints before anything is saved."</summary>
+<div class="answer">
+<pre><code>async function saveAll(items) {
+  items.forEach(async (item) =&gt; {
+    await save(item);
+  });
+  console.log("All saved");
+}</code></pre>
+<p><b>Cause:</b> <code>forEach</code> doesn't wait for async callbacks; it starts them all and moves on immediately. <b>Fix:</b> <code>for...of</code> to save one by one, or <code>Promise.all</code> to save in parallel and wait:</p>
+<pre><code>for (const item of items) await save(item);          // one at a time
+await Promise.all(items.map(item =&gt; save(item)));    // all together</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>20. "The link-click tracking call sometimes never reaches the server."</summary>
+<div class="answer">
+<pre><code>document.querySelector("a.download").addEventListener("click", () =&gt; {
+  fetch("https://collect.example.com/track", {
+    method: "POST",
+    body: JSON.stringify({ event: "download" })
+  });
+});   // the link opens the next page immediately</code></pre>
+<p><b>Cause:</b> the browser starts loading the next page straight away and can cancel the request still in flight. In the Network tab it shows as <b>(canceled)</b>, or it disappears without <b>Preserve log</b>. <b>Fix:</b> use <code>navigator.sendBeacon(url, data)</code> or <code>fetch(url, { method: "POST", body, keepalive: true })</code>, which the browser finishes even after the page unloads. Adobe's libraries already handle this for exit and download links, which is a good point to mention.</p></div></details>
+</section>
+
+<section id="s17b">
+<h3>17b. Read This Code (fetch &amp; Friends)</h3>
+<p>Very common in this round: the interviewer shows code and asks <b>"walk me through what this does"</b> or <b>"what gets logged?"</b>. Read it line by line, out loud, in plain words. You don't have to write anything.</p>
+<div class="lc-box key"><span class="lc-label">How to read code aloud</span><p>1. Say what the whole thing is for ("this sends a form to an API"). 2. Go line by line: what each line does and what the variable holds. 3. Say what happens on success <b>and</b> on failure. 4. Point out one improvement (an <code>res.ok</code> check, a timeout, a loading state).</p></div>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>1. Walk me through this fetch call.</summary>
+<div class="answer">
+<pre><code>fetch("https://api.shop.com/products?category=shoes&amp;limit=5")
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data.items.length))
+  .catch(err =&gt; console.error("Failed:", err));</code></pre>
+<p><b>Say this:</b> "It sends a <b>GET</b> request, because no method is given, to the products API with two query parameters: category shoes and limit 5. <code>fetch</code> returns a promise. When the response arrives, <code>res.json()</code> reads the body and parses it as JSON, which is another promise. The next <code>then</code> gets the parsed object and logs how many items came back, probably 5. If the network fails, the <code>catch</code> logs the error."</p>
+<p><b>Improvement to mention:</b> "There's no <code>res.ok</code> check, so a 404 or 500 would still go into the <code>then</code>, and could crash on <code>data.items</code>."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>2. What does each part of this POST request do?</summary>
+<div class="answer">
+<pre><code>const res = await fetch("https://api.shop.com/orders", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer eyJhbGciOi..."
+  },
+  body: JSON.stringify({ sku: "SH-42", qty: 2 })
+});
+console.log(res.status);</code></pre>
+<ul>
+<li><code>method: "POST"</code>: create something, here an order.</li>
+<li><code>Content-Type: application/json</code>: tells the server the body is JSON.</li>
+<li><code>Authorization: Bearer …</code>: an access token that proves who is calling. A missing or expired token → <b>401</b>; a valid token without permission → <b>403</b>.</li>
+<li><code>body: JSON.stringify(...)</code>: turns the object into a JSON string, because the body must be text.</li>
+<li><code>res.status</code>: probably <b>201 Created</b> on success, 400 if the data is invalid.</li>
+</ul>
+<p><b>Follow-up:</b> "Where would you see this in DevTools?" Network tab → click the request → Headers (method, status, request headers), Payload (the body), Response (what the server returned).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>3. In what order do these lines print?</summary>
+<div class="answer">
+<pre><code>console.log("A");
+fetch("/api/user")
+  .then(res =&gt; res.json())
+  .then(user =&gt; console.log("B", user.name));
+console.log("C");</code></pre>
+<p><b>Answer:</b> <b>A, C, B</b>. "fetch starts the request and returns immediately; JavaScript doesn't wait. So C prints before the response arrives. B prints later, when the data comes back. If the request fails, B never prints, and since there's no <code>catch</code>, you'd see an 'Uncaught (in promise)' error in the console."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>4. What does this function return, and what does the caller see on a 404?</summary>
+<div class="answer">
+<pre><code>async function getUser(id) {
+  try {
+    const res = await fetch(`/api/users/${id}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error(err.message);
+    return null;
+  } finally {
+    hideSpinner();
+  }
+}</code></pre>
+<p><b>Say this:</b> "An async function always returns a <b>promise</b>, so the caller must <code>await getUser(7)</code>. On success it resolves to the user object. On a 404, <code>res.ok</code> is false, so it throws; the <code>catch</code> logs 'HTTP 404' and returns <code>null</code>. The <code>finally</code> runs in both cases, so the spinner is always hidden. The caller should check for <code>null</code> before using the result."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>5. What's the difference between these two versions?</summary>
+<div class="answer">
+<pre><code>// Version A
+const user = await fetch("/api/user").then(r =&gt; r.json());
+const orders = await fetch("/api/orders").then(r =&gt; r.json());
+
+// Version B
+const [user, orders] = await Promise.all([
+  fetch("/api/user").then(r =&gt; r.json()),
+  fetch("/api/orders").then(r =&gt; r.json())
+]);</code></pre>
+<p><b>Say this:</b> "A runs the requests <b>one after the other</b>: if each takes 300 ms, that's 600 ms total. B runs them <b>at the same time</b>: about 300 ms total. Use B when the requests don't depend on each other. One catch: with <code>Promise.all</code>, if either fails, the whole thing rejects. <code>Promise.allSettled</code> gives every result, including the failures."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>6. Read this older XMLHttpRequest code.</summary>
+<div class="answer">
+<pre><code>const xhr = new XMLHttpRequest();
+xhr.open("GET", "/api/cart");
+xhr.onload = function () {
+  if (xhr.status === 200) {
+    const cart = JSON.parse(xhr.responseText);
+    render(cart);
+  } else {
+    showError(xhr.status);
+  }
+};
+xhr.onerror = () =&gt; showError("network");
+xhr.send();</code></pre>
+<p><b>Say this:</b> "This is the older way of doing AJAX, still common on customer sites. It prepares a GET to <code>/api/cart</code>, sets <code>onload</code> to run when a response arrives, checks for status 200, parses the text as JSON (unlike <code>fetch</code>, there's no <code>.json()</code> helper) and renders it. Other statuses show an error, and <code>onerror</code> handles network failures. <code>send()</code> actually fires the request. Today I'd write the same thing with <code>fetch</code> and <code>async/await</code>."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>7. What will the page show?</summary>
+<div class="answer">
+<pre><code>&lt;ul id="list"&gt;&lt;/ul&gt;
+&lt;script&gt;
+  const products = [
+    { name: "Shoes", price: 2999, inStock: true },
+    { name: "Bag",   price: 1499, inStock: false },
+    { name: "Cap",   price: 499,  inStock: true }
+  ];
+  products
+    .filter(p =&gt; p.inStock)
+    .map(p =&gt; `${p.name} – ₹${p.price}`)
+    .forEach(text =&gt; {
+      const li = document.createElement("li");
+      li.textContent = text;
+      document.getElementById("list").appendChild(li);
+    });
+&lt;/script&gt;</code></pre>
+<p><b>Answer:</b> two list items: "Shoes – ₹2999" and "Cap – ₹499". "<code>filter</code> keeps only in-stock products, so the Bag is dropped; <code>map</code> turns each into a text string; <code>forEach</code> creates an <code>li</code> for each one and adds it to the list."</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Hard</span>8. A customer sends this tracking code. What does it do, and what could go wrong?</summary>
+<div class="answer">
+<pre><code>window.adobeDataLayer = window.adobeDataLayer || [];
+document.querySelector("#checkout").addEventListener("click", () =&gt; {
+  window.adobeDataLayer.push({
+    event: "checkoutStart",
+    cart: { total: document.querySelector(".total").textContent, items: 3 }
+  });
+});</code></pre>
+<p><b>Say this:</b> "The first line makes sure the data layer array exists without overwriting it if it's already there. When the checkout button is clicked, it pushes a <code>checkoutStart</code> event with the cart total and item count. A tag manager rule can listen for that event and send it to Adobe."</p>
+<p><b>What could go wrong:</b></p>
+<ul>
+<li>If <code>#checkout</code> doesn't exist yet when this runs, <code>querySelector</code> returns <code>null</code> → TypeError, and no tracking at all.</li>
+<li><code>total</code> is read from <code>textContent</code>, so it's a string like <code>"₹2,999"</code>, not the number 2999 → revenue reports break. Clean it to a number.</li>
+<li><code>items: 3</code> is hard-coded and will be wrong for most carts.</li>
+<li>If the button navigates away instantly, the hit may not finish sending (see Debug 20).</li>
+</ul></div></details>
 </section>
 
 <div class="part">Part 7 — Logic Problems</div>
@@ -912,7 +1130,7 @@ items.forEach(item =&gt; {
 <section id="s18">
 <h3>18. Logic Problems (the "DSA" Part)</h3>
 <div class="plain"><span class="plain-label">Relax about DSA</span>
-<p>For a technical support consultant, "DSA" means <b>simple string and array logic</b>: loops, conditions, an object used as a counter. If you can do the 17 below and explain them, you're fully covered. Write the simple version first; mention a faster one only if asked.</p></div>
+<p>For a technical support consultant, "DSA" means <b>simple string and array logic</b>: loops, conditions, an object used as a counter. If you can do the 39 below and explain them, you're fully covered. Write the simple version first; mention a faster one only if asked.</p></div>
 
 <h4>Big-O in plain words</h4>
 <div class="table-wrap"><table>
@@ -1177,6 +1395,327 @@ console.log(isValidEmail("riya@shop.com"));   // true
 console.log(isValidEmail("riya@shop"));       // false
 console.log(isValidEmail("riya shop@x.com")); // false</code></pre>
 <p><b>Read the pattern aloud:</b> "Some characters that aren't spaces or @, then @, then more of those, a dot, and more." <b>Say:</b> "A perfect email regex is very complex; in real projects I'd use this simple check plus a confirmation email."</p></div></details>
+
+<h4>More practice: strings</h4>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>18. Reverse the words in a sentence</summary>
+<div class="answer">
+<pre><code>function reverseWords(sentence) {
+  return sentence.trim().split(/\s+/).reverse().join(" ");
+}
+
+console.log(reverseWords("Adobe Experience Platform"));  // "Platform Experience Adobe"</code></pre>
+<p><b>Follow-up:</b> "Reverse each word but keep the order?" <code>sentence.split(" ").map(w =&gt; w.split("").reverse().join("")).join(" ")</code> → "ebodA ecneirepxE mroftalP".</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>19. Find the longest word</summary>
+<div class="answer">
+<pre><code>function longestWord(sentence) {
+  let longest = "";
+  for (const word of sentence.split(" ")) {
+    if (word.length &gt; longest.length) longest = word;
+  }
+  return longest;
+}
+
+console.log(longestWord("I love customer journey analytics"));  // "analytics"</code></pre>
+<p><b>Time:</b> O(n). <b>Edge case:</b> if two words tie, this keeps the first one; say so.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>20. Count how many times a character appears</summary>
+<div class="answer">
+<pre><code>function countChar(str, target) {
+  let count = 0;
+  for (const ch of str.toLowerCase()) {
+    if (ch === target.toLowerCase()) count++;
+  }
+  return count;
+}
+
+console.log(countChar("Mississippi", "s"));   // 4
+// Short version
+console.log("Mississippi".split("s").length - 1);  // 4</code></pre>
+<p><b>Explain the short version:</b> splitting on "s" cuts the string at every "s", so there's one more piece than there are s's.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>21. Truncate a long string with "…"</summary>
+<div class="answer">
+<pre><code>function truncate(str, max) {
+  return str.length &gt; max ? str.slice(0, max) + "…" : str;
+}
+
+console.log(truncate("Adobe Real-Time Customer Data Platform", 15));  // "Adobe Real-Time…"
+console.log(truncate("AEP", 15));                                     // "AEP"</code></pre>
+<p><b>Real use:</b> product names on cards, and analytics values that have a length limit.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>22. Compress a string ("aaabbc" → "a3b2c1")</summary>
+<div class="answer">
+<p><b>Approach:</b> walk the string, count repeats of the current character, and write "char + count" when the character changes.</p>
+<pre><code>function compress(str) {
+  let result = "";
+  let count = 1;
+  for (let i = 0; i &lt; str.length; i++) {
+    if (str[i] === str[i + 1]) {
+      count++;
+    } else {
+      result += str[i] + count;
+      count = 1;
+    }
+  }
+  return result;
+}
+
+console.log(compress("aaabbc"));  // "a3b2c1"
+console.log(compress(""));        // ""</code></pre>
+<p><b>Trick to explain:</b> at the last character, <code>str[i + 1]</code> is <code>undefined</code>, which never equals a letter, so the final group is written too.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>23. Does a string have all unique characters?</summary>
+<div class="answer">
+<pre><code>function allUnique(str) {
+  return new Set(str).size === str.length;
+}
+
+console.log(allUnique("adobe"));   // true
+console.log(allUnique("hello"));   // false</code></pre>
+<p><b>Why it works:</b> a <code>Set</code> keeps only one copy of each character. If the sizes match, nothing was repeated. <b>Time:</b> O(n).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>24. Convert camelCase to snake_case (and back)</summary>
+<div class="answer">
+<pre><code>function toSnake(str) {
+  return str.replace(/[A-Z]/g, letter =&gt; "_" + letter.toLowerCase());
+}
+function toCamel(str) {
+  return str.replace(/_([a-z])/g, (_, letter) =&gt; letter.toUpperCase());
+}
+
+console.log(toSnake("pageName"));     // "page_name"
+console.log(toCamel("page_name"));    // "pageName"</code></pre>
+<p><b>Support angle:</b> field names often differ between a website's data layer (<code>pageName</code>) and a schema or another system (<code>page_name</code>). Mapping between them is everyday work.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>25. Mask an email or card number (hide personal data)</summary>
+<div class="answer">
+<pre><code>function maskEmail(email) {
+  const [name, domain] = email.split("@");
+  return name[0] + "*".repeat(Math.max(name.length - 1, 1)) + "@" + domain;
+}
+function maskCard(card) {
+  const digits = card.replace(/\D/g, "");          // keep only digits
+  return "**** **** **** " + digits.slice(-4);
+}
+
+console.log(maskEmail("riya.sharma@shop.com"));   // "r**********@shop.com"
+console.log(maskCard("4111 1111 1111 1234"));     // "**** **** **** 1234"</code></pre>
+<p><b>Support angle:</b> never paste customer emails, phone numbers or card numbers into tickets, logs or analytics. Mention privacy (PII, GDPR) when you explain it; interviewers like that.</p></div></details>
+
+<h4>More practice: numbers</h4>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>26. Find the max and min without Math.max</summary>
+<div class="answer">
+<pre><code>function minMax(nums) {
+  let min = nums[0], max = nums[0];
+  for (const n of nums) {
+    if (n &gt; max) max = n;
+    if (n &lt; min) min = n;
+  }
+  return { min, max };
+}
+
+console.log(minMax([4, -2, 9, 0]));   // { min: -2, max: 9 }
+// Built-in way
+console.log(Math.max(...[4, -2, 9, 0]));   // 9</code></pre>
+<p><b>Why start with <code>nums[0]</code> and not 0?</b> If every number is negative, starting max at 0 would give a wrong answer.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>27. Count even and odd numbers</summary>
+<div class="answer">
+<pre><code>function evenOdd(nums) {
+  let even = 0, odd = 0;
+  for (const n of nums) {
+    if (n % 2 === 0) even++;
+    else odd++;
+  }
+  return { even, odd };
+}
+
+console.log(evenOdd([1, 2, 3, 4, 5]));   // { even: 2, odd: 3 }</code></pre>
+<p><b>Explain:</b> <code>%</code> gives the remainder. A number divided by 2 with remainder 0 is even.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>28. Sort numbers correctly (the classic trap)</summary>
+<div class="answer">
+<pre><code>const prices = [100, 25, 3, 1000];
+console.log(prices.sort());                  // [100, 1000, 25, 3]  ← wrong!
+console.log(prices.sort((a, b) =&gt; a - b));   // [3, 25, 100, 1000]  ascending
+console.log(prices.sort((a, b) =&gt; b - a));   // [1000, 100, 25, 3]  descending</code></pre>
+<p><b>Why:</b> without a compare function, <code>sort</code> compares items as <b>text</b>, so "1000" comes before "25" (like words in a dictionary). <b>Also mention:</b> <code>sort</code> changes the original array; use <code>[...prices].sort(...)</code> to keep it.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>29. Sum of digits and reverse a number</summary>
+<div class="answer">
+<pre><code>function sumDigits(n) {
+  return String(Math.abs(n)).split("").reduce((sum, d) =&gt; sum + Number(d), 0);
+}
+function reverseNumber(n) {
+  const reversed = Number(String(Math.abs(n)).split("").reverse().join(""));
+  return n &lt; 0 ? -reversed : reversed;
+}
+
+console.log(sumDigits(1234));      // 10
+console.log(reverseNumber(1230));  // 321
+console.log(reverseNumber(-45));   // -54</code></pre>
+<p><b>Explain:</b> the simplest approach turns the number into a string, works on the characters, and converts back. With maths only: <code>n % 10</code> gives the last digit, <code>Math.floor(n / 10)</code> removes it.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>30. Check if a number is prime</summary>
+<div class="answer">
+<pre><code>function isPrime(n) {
+  if (n &lt; 2) return false;
+  for (let i = 2; i * i &lt;= n; i++) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}
+
+console.log(isPrime(7));    // true
+console.log(isPrime(12));   // false
+console.log(isPrime(1));    // false</code></pre>
+<p><b>Why stop at the square root?</b> If n has a factor bigger than √n, it must also have one smaller than √n, which we'd already have found. <b>Time:</b> O(√n).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>31. Factorial and Fibonacci (with a loop)</summary>
+<div class="answer">
+<pre><code>function factorial(n) {
+  let result = 1;
+  for (let i = 2; i &lt;= n; i++) result *= i;
+  return result;
+}
+function fibonacci(count) {
+  const seq = [0, 1];
+  while (seq.length &lt; count) {
+    seq.push(seq[seq.length - 1] + seq[seq.length - 2]);
+  }
+  return seq.slice(0, count);
+}
+
+console.log(factorial(5));    // 120
+console.log(fibonacci(7));    // [0, 1, 1, 2, 3, 5, 8]</code></pre>
+<p><b>Follow-up:</b> "Recursive version?" <code>const fact = n =&gt; n &lt;= 1 ? 1 : n * fact(n - 1);</code> Say the loop is safer for big numbers (no stack overflow).</p></div></details>
+
+<h4>More practice: arrays and objects</h4>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>32. Find the duplicate values in an array</summary>
+<div class="answer">
+<pre><code>function findDuplicates(arr) {
+  const seen = new Set();
+  const dupes = new Set();
+  for (const item of arr) {
+    if (seen.has(item)) dupes.add(item);
+    else seen.add(item);
+  }
+  return [...dupes];
+}
+
+console.log(findDuplicates([1, 2, 3, 2, 4, 1, 2]));   // [2, 1]</code></pre>
+<p><b>Difference from problem 6:</b> there we <i>removed</i> duplicates; here we <i>report</i> which values repeat. Support use: finding duplicate order IDs or duplicate events in a data export.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>33. Merge two arrays without duplicates, and find common items</summary>
+<div class="answer">
+<pre><code>const a = [1, 2, 3, 4];
+const b = [3, 4, 5];
+
+const merged = [...new Set([...a, ...b])];          // [1, 2, 3, 4, 5]
+const setB = new Set(b);
+const common = a.filter(x =&gt; setB.has(x));         // [3, 4]
+const onlyInA = a.filter(x =&gt; !setB.has(x));       // [1, 2]</code></pre>
+<p><b>Why a Set for b?</b> <code>b.includes(x)</code> inside <code>filter</code> is a loop inside a loop, O(n²). <code>setB.has(x)</code> is O(1), so the whole thing is O(n).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Easy</span>34. Cart total from an array of objects</summary>
+<div class="answer">
+<pre><code>const cart = [
+  { name: "Shoes", price: 2999, qty: 1 },
+  { name: "Socks", price: 199,  qty: 3 }
+];
+
+const total = cart.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);
+console.log(total);   // 3596
+
+// Same thing with a plain loop (fine to write in an interview)
+let total2 = 0;
+for (const item of cart) total2 += item.price * item.qty;</code></pre>
+<p><b>Explain reduce:</b> it walks the array carrying a running value (<code>sum</code>), starting at <code>0</code>. Forgetting the <code>0</code> is a common bug.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>35. Group an array of objects by a field</summary>
+<div class="answer">
+<pre><code>const events = [
+  { type: "pageView", page: "home" },
+  { type: "click",    page: "home" },
+  { type: "pageView", page: "cart" }
+];
+
+function groupBy(arr, key) {
+  const groups = {};
+  for (const item of arr) {
+    const k = item[key];
+    if (!groups[k]) groups[k] = [];
+    groups[k].push(item);
+  }
+  return groups;
+}
+
+console.log(groupBy(events, "type"));
+// { pageView: [ {…home}, {…cart} ], click: [ {…home} ] }</code></pre>
+<p><b>Follow-up:</b> "Just counts?" Same loop, but <code>groups[k] = (groups[k] || 0) + 1</code> → <code>{ pageView: 2, click: 1 }</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>36. Split an array into chunks of size n</summary>
+<div class="answer">
+<pre><code>function chunk(arr, size) {
+  const result = [];
+  for (let i = 0; i &lt; arr.length; i += size) {
+    result.push(arr.slice(i, i + size));
+  }
+  return result;
+}
+
+console.log(chunk([1, 2, 3, 4, 5], 2));   // [[1, 2], [3, 4], [5]]</code></pre>
+<p><b>Real use:</b> an API accepts at most 100 records per call, so you send 1,000 records in 10 batches.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>37. Safely read a nested value by path ("page.info.name")</summary>
+<div class="answer">
+<pre><code>function getPath(obj, path, fallback = undefined) {
+  let current = obj;
+  for (const key of path.split(".")) {
+    if (current == null) return fallback;   // null or undefined → stop safely
+    current = current[key];
+  }
+  return current ?? fallback;
+}
+
+const digitalData = { page: { info: { name: "home" } } };
+console.log(getPath(digitalData, "page.info.name"));          // "home"
+console.log(getPath(digitalData, "user.profile.id", "guest"));  // "guest", no crash</code></pre>
+<p><b>Support angle:</b> this is exactly what a tag manager "data element" does when it reads a path from the data layer. With optional chaining: <code>digitalData?.user?.profile?.id ?? "guest"</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>38. Build a query string from an object</summary>
+<div class="answer">
+<pre><code>function toQuery(params) {
+  return Object.entries(params)
+    .map(([key, value]) =&gt; `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+    .join("&amp;");
+}
+
+console.log(toQuery({ q: "red shoes", page: 2 }));   // "q=red%20shoes&amp;page=2"
+// Built-in way
+console.log(new URLSearchParams({ q: "red shoes", page: 2 }).toString());   // "q=red+shoes&amp;page=2"</code></pre>
+<p><b>Why encode?</b> Spaces, <code>&amp;</code> and <code>=</code> inside values would otherwise break the URL. The opposite of problem 16.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>39. Most frequent word in a sentence</summary>
+<div class="answer">
+<pre><code>function topWord(text) {
+  const counts = {};
+  for (const word of text.toLowerCase().match(/[a-z']+/g) || []) {
+    counts[word] = (counts[word] || 0) + 1;
+  }
+  let best = null, bestCount = 0;
+  for (const [word, count] of Object.entries(counts)) {
+    if (count &gt; bestCount) { best = word; bestCount = count; }
+  }
+  return best;
+}
+
+console.log(topWord("The cart, the checkout and the order."));   // "the"</code></pre>
+<p><b>Pattern:</b> same "object as a counter" as problem 4, then one pass to find the biggest count. <b>Time:</b> O(n).</p></div></details>
 </section>
 
 <div class="part">Part 8 — DevTools</div>
@@ -1315,6 +1854,121 @@ showUsers();</code></pre>
 <details class="qa"><summary><span class="lvl b">Basic</span>15. You don't know the answer to a question. What do you do?</summary>
 <div class="answer">
 <p><b>Say this:</b> "I haven't worked with that directly, so I don't want to guess. Here's how I'd reason about it… and in a real case I'd confirm in the Experience League documentation or ask a senior colleague before telling the customer." Honest and structured beats a confident wrong answer every time.</p></div></details>
+
+<h4>More web basics questions</h4>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>16. What happens when you type a URL and press Enter? (short version)</summary>
+<div class="answer">
+<p><b>Say this:</b> "The browser looks up the domain's IP address through DNS, opens a connection to the server and sets up HTTPS encryption with TLS, then sends an HTTP GET request with headers like cookies. The server sends back a response with a status code and the HTML. The browser parses the HTML into the DOM, downloads the CSS, JavaScript and images it finds, and paints the page. Tracking scripts like the tag manager load during this step too, which is why a script error early on can stop all tracking."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>17. GET vs POST?</summary>
+<div class="answer">
+<p><b>Say this:</b> "GET reads data, and its parameters go in the URL, so they're visible, bookmarkable and can be cached; it shouldn't change anything on the server. POST sends data in the request body to create or change something, like submitting a form or an order. Never put passwords or personal data in a GET URL, because URLs end up in logs, browser history and analytics."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>18. Name the HTTP status codes you see most, and what each means.</summary>
+<div class="answer">
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Meaning</th><th>What I'd check</th></tr>
+<tr><td>200 / 201 / 204</td><td>OK / Created / OK with no body</td><td>Fine; check the response content is right</td></tr>
+<tr><td>301 / 302</td><td>Redirect (permanent / temporary)</td><td>Did the redirect drop query parameters like <code>cid</code>?</td></tr>
+<tr><td>304</td><td>Not Modified: use your cached copy</td><td>Fine; caching is working</td></tr>
+<tr><td>400</td><td>Bad request: invalid data</td><td>The payload format, missing fields</td></tr>
+<tr><td>401 / 403</td><td>Not authenticated / not allowed</td><td>The token; permissions</td></tr>
+<tr><td>404</td><td>Not found</td><td>The URL or ID</td></tr>
+<tr><td>429</td><td>Too many requests</td><td>Rate limits; slow down and retry</td></tr>
+<tr><td>500 / 502 / 503 / 504</td><td>Server error / bad gateway / unavailable / timeout</td><td>Server side: status page, logs; retry later</td></tr>
+</table></div></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>19. Cookies vs localStorage vs sessionStorage?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Cookies are small (about 4 KB), are sent to the server automatically with every request to that domain, and can have an expiry date and security flags like HttpOnly and Secure. localStorage holds more (about 5 MB), stays until it's cleared, and is only readable by JavaScript, never sent automatically. sessionStorage is like localStorage but cleared when the tab closes. Adobe uses cookies for visitor identity, for example the ECID in the <code>AMCV_</code> or <code>kndctr_</code> cookies, so I check them in the Application tab."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>20. First-party vs third-party cookies? Why does it matter for analytics?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A first-party cookie belongs to the site you're visiting, like <code>shop.com</code>. A third-party cookie belongs to another domain loaded on that page, like an ad network. Browsers like Safari and Firefox block third-party cookies, and Safari also limits how long some cookies set by JavaScript last. If visitor IDs live in third-party or short-lived cookies, the same person gets counted as a new visitor again and again. That's why Adobe recommends first-party data collection, for example a CNAME on the customer's own domain."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>21. What is JSON? How is it different from a JavaScript object?</summary>
+<div class="answer">
+<p><b>Say this:</b> "JSON is a text format for sending data. It looks like a JS object, but the rules are stricter: keys must be in double quotes, strings use double quotes, and no functions, comments or trailing commas are allowed. <code>JSON.stringify</code> turns an object into a JSON string to send, and <code>JSON.parse</code> turns a JSON string back into an object. Almost every API, including Adobe's, sends and receives JSON."</p>
+<pre><code>const obj  = { name: "Riya", age: 25 };          // JavaScript object
+const json = '{"name":"Riya","age":25}';         // JSON text</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>22. null vs undefined?</summary>
+<div class="answer">
+<p><b>Say this:</b> "<code>undefined</code> means a value was never set: a declared variable with no value, a missing object property, or a function with no return. <code>null</code> means someone deliberately set it to 'no value'. <code>typeof null</code> is <code>'object'</code>, which is an old JavaScript bug. <code>null == undefined</code> is true, but <code>null === undefined</code> is false. In tracking, an undefined value usually means the data layer path is wrong or the data wasn't ready yet."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>23. id vs class? Block vs inline elements?</summary>
+<div class="answer">
+<p><b>Say this:</b> "An id must be unique on the page and is selected with <code>#</code>; a class can be shared by many elements and is selected with a dot. Block elements like <code>div</code>, <code>p</code> and <code>h1</code> start on a new line and take the full width. Inline elements like <code>span</code>, <code>a</code> and <code>strong</code> sit within the text and only take the space they need. For tracking I prefer stable ids or <code>data-*</code> attributes, because classes often change when designers restyle the site."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>24. What is responsive design?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Making one page work well on any screen size. The basics are the viewport meta tag, flexible layouts with flexbox or grid, relative sizes, and media queries that change styles at certain widths."</p>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+@media (max-width: 600px) { .sidebar { display: none; } }</code></pre>
+<p><b>Support angle:</b> if the mobile layout hides or replaces a button, a click rule built for desktop may not fire on mobile.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>25. What is an API? What is REST?</summary>
+<div class="answer">
+<p><b>Say this:</b> "An API is a defined way for one program to ask another for data or actions. A REST API works over HTTP: URLs represent things (<code>/orders/42</code>), methods say the action (GET read, POST create, PUT/PATCH update, DELETE remove), it's stateless so each request carries its own token, and it usually returns JSON with a status code. Adobe Experience Platform has REST APIs for things like creating schemas and checking ingestion status."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>26. What are request headers? Name some important ones.</summary>
+<div class="answer">
+<p><b>Say this:</b> "Headers are extra information sent with a request or response, as key-value pairs. Common request headers: <code>Content-Type</code> (format of the body), <code>Authorization</code> (the token), <code>Cookie</code>, <code>User-Agent</code> (browser and device), <code>Referer</code> (the page the user came from), <code>Accept</code> (the format I want back). Response headers include <code>Set-Cookie</code>, <code>Cache-Control</code> and <code>Access-Control-Allow-Origin</code> for CORS. For Adobe APIs, there are also <code>x-api-key</code>, <code>x-gw-ims-org-id</code> and <code>x-sandbox-name</code>."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>27. Path parameter vs query parameter?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A path parameter is part of the URL path and usually identifies one specific thing: <code>/products/42</code>. A query parameter comes after <code>?</code> and filters, sorts or adds extra information: <code>/products?category=shoes&amp;sort=price</code>. Campaign tracking codes like <code>utm_source</code> or <code>cid</code> are query parameters."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>28. map vs forEach vs filter vs reduce?</summary>
+<div class="answer">
+<pre><code>const prices = [100, 250, 400];
+prices.forEach(p =&gt; console.log(p));          // just loops, returns undefined
+prices.map(p =&gt; p * 1.18);                    // new array: [118, 295, 472]
+prices.filter(p =&gt; p &gt; 200);                  // new array: [250, 400]
+prices.reduce((sum, p) =&gt; sum + p, 0);        // one value: 750
+prices.find(p =&gt; p &gt; 200);                    // first match: 250</code></pre>
+<p><b>Say this:</b> "<code>forEach</code> is for doing something with each item; <code>map</code> transforms each item into a new array of the same length; <code>filter</code> keeps the items that pass a test; <code>reduce</code> combines everything into one value. None of them change the original array."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>29. What do the spread operator and destructuring do?</summary>
+<div class="answer">
+<pre><code>const base = { page: "home", lang: "en" };
+const event = { ...base, action: "click" };      // copy + add: { page, lang, action }
+const all = [...[1, 2], ...[3, 4]];              // [1, 2, 3, 4]
+
+const { page, lang = "en" } = event;             // pull values out, with a default
+const [first, second] = ["a", "b", "c"];         // first = "a", second = "b"</code></pre>
+<p><b>Say this:</b> "Spread copies the items of an array or the properties of an object into a new one. It's a shallow copy, so nested objects are still shared. Destructuring pulls values out into variables in one line, with optional default values."</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>30. Synchronous vs asynchronous code?</summary>
+<div class="answer">
+<p><b>Say this:</b> "Synchronous code runs line by line, and each line waits for the one before. Asynchronous code starts something slow, like a network request or a timer, and lets the rest of the code keep running; the result is handled later through a callback, a promise or <code>await</code>. JavaScript has one main thread, so long synchronous work freezes the page, while async work keeps it responsive."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>31. What is a single-page application (SPA), and why is tracking harder on one?</summary>
+<div class="answer">
+<p><b>Say this:</b> "In an SPA, built with React, Angular or Vue, the browser loads the page once and JavaScript swaps the content when you navigate; the URL changes but there's no full page load. Tracking that fires 'on page load' runs only once, so later 'pages' aren't counted. The fix is to send a page-view event on each route change, for example with a data layer push like <code>adobeDataLayer.push({ event: 'pageView', … })</code> and a rule that listens for it. Also, elements appear later, so click rules should use delegation or data layer events."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>32. What is a data layer?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A data layer is a JavaScript object or array on the page that holds structured information for tracking: page name, user status, product details, cart value. For example <code>window.adobeDataLayer</code> or <code>digitalData</code>. Developers fill it in, and the tag manager reads from it, instead of scraping text from the HTML. That makes tracking reliable, because a design change doesn't break it. When data is missing in reports, I check the data layer in the Console first: <code>adobeDataLayer</code> or <code>digitalData</code>."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>33. The customer says "I deployed the fix, but I still see the old behaviour". What do you check?</summary>
+<div class="answer">
+<ol>
+<li>Hard refresh (Ctrl/Cmd + Shift + R), or an incognito window, to rule out browser cache.</li>
+<li>Network tab with <b>Disable cache</b> on: is the new file version loading? Compare the file's content or version number.</li>
+<li>Was the tag manager library actually <b>published</b> to production, not just saved or built to the development environment? Check <code>_satellite.buildInfo</code> in the Console for the build date.</li>
+<li>CDN cache: may need time or a purge.</li>
+<li>Is the page pointing to the production embed code, not staging?</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>34. What does <code>defer</code> do, and why does script placement matter for tracking?</summary>
+<div class="answer">
+<p><b>Say this:</b> "A normal script tag stops HTML parsing until it downloads and runs. <code>async</code> downloads in parallel and runs as soon as it's ready, in any order. <code>defer</code> downloads in parallel and runs after the HTML is parsed, in order. For tracking, the tag manager loader usually goes in the <code>head</code> so it's ready early. If the data layer is filled in <b>after</b> the tag manager's page-load rule runs, values come through empty, so the order of scripts matters."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Medium</span>35. How would you explain a technical problem to a non-technical customer?</summary>
+<div class="answer">
+<p><b>Say this:</b> "I'd start with the impact in their words, then the cause in one simple sentence, then what happens next. For example: 'Your checkout numbers have been lower since Tuesday because the button tracking stopped firing after the website redesign. The data from those days can't be recovered, but if your developer adds one line to the new button, which I've sent them, numbers will be correct from tomorrow. I'll check the data with you on Thursday.' No jargon, a clear next step and a date."</p></div></details>
 </section>
 
 <section id="s21">
@@ -1338,6 +1992,8 @@ showUsers();</code></pre>
 <tr><td>fetch</td><td>await fetch → check res.ok → await res.json(); try/catch; doesn't reject on 404/500</td></tr>
 <tr><td>JSON</td><td>stringify ↔ parse; double quotes; parse only strings</td></tr>
 <tr><td>CORS</td><td>Browser rule; fixed on the server; preflight OPTIONS</td></tr>
+<tr><td>Event handler bugs</td><td><code>handleClick</code> not <code>handleClick()</code>; "click" not "onclick"; loop over querySelectorAll; read input value inside the handler; <code>Number()</code> before adding; form <code>submit</code> + preventDefault; currentTarget vs target; sendBeacon/keepalive for exit links</td></tr>
+<tr><td>Reading fetch</td><td>Say method, URL + params, headers, body, then success path, failure path, one improvement; fetch is async → "A, C, B"</td></tr>
 <tr><td>Logic problems</td><td>Restate → plan → code → test → edge cases; use an object/Map/Set to go from O(n²) to O(n)</td></tr>
 <tr><td>DevTools</td><td>Console (<code>_satellite</code>, <code>alloy</code>, <code>adobeDataLayer</code>), Network (interact, b/ss, Preserve log), Elements (Event Listeners), Application (cookies)</td></tr>
 </table></div>

@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Web Works: Life Cycles</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+  <h2>Life Cycles</h2>
+  <nav>
+    <a href="#s1">1 · Type a URL, Press Enter</a>
+    <a href="#s2">2 · HTML Page Life Cycle</a>
+    <a href="#s3">3 · JavaScript Life Cycle</a>
+    <a href="#s4">4 · Node.js Life Cycle</a>
+    <a href="#s5">5 · React Life Cycle &amp; useEffect</a>
+    <a href="#s6">6 · How a Change Shows on Screen</a>
+    <a href="#s7">7 · API Request Life Cycle</a>
+  </nav>
+  <h2>Search</h2>
+  <nav>
+    <a href="#s8">8 · How Search Works</a>
+    <a href="#s9">9 · Elasticsearch</a>
+  </nav>
+  <h2>Scale</h2>
+  <nav>
+    <a href="#s10">10 · What "20,000 Users" Really Means</a>
+    <a href="#s11">11 · 10,000 Users Add to Cart</a>
+    <a href="#s12">12 · Cache, CDN, Load Balancer</a>
+    <a href="#s12b">12b · Scale Questions Everyone Gets</a>
+    <a href="#s12c">12c · Scaling Different Apps</a>
+  </nav>
+  <h2>Optimization</h2>
+  <nav>
+    <a href="#s13">13 · Optimize HTML &amp; CSS</a>
+    <a href="#s14">14 · Optimize the Frontend</a>
+    <a href="#s15">15 · Optimize JavaScript</a>
+    <a href="#s16">16 · Optimize the Backend</a>
+    <a href="#s17">17 · Optimize the Database</a>
+    <a href="#s18">18 · Optimization Tools</a>
+  </nav>
+  <h2>On the Job</h2>
+  <nav>
+    <a href="#s19">19 · Monitoring a Live Site</a>
+    <a href="#s20">20 · Common Production Issues</a>
+    <a href="#s21">21 · How to Debug, Step by Step</a>
+    <a href="#s22">22 · Raising a Good Ticket</a>
+    <a href="#s23">23 · Support vs Analyst vs PM</a>
+  </nav>
+  <h2>Revision</h2>
+  <nav>
+    <a href="#s24">24 · Rapid-Fire Interview Q&amp;A</a>
+    <a href="#rev">Quick Revision</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><span>Full Stack Development</span></li><li><span aria-current="page">Life Cycles &amp; How the Web Works</span></li></ol></nav>
+<header class="top">
+  <h1>Life Cycles &amp; How the Web Works</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="fullstack-roadmap.html">Roadmap</a>
+    <a class="ghost-link" href="fullstack-javascript-build.html">JS Build Guide</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">For a junior role (0–2 years). Each topic explains the idea simply, shows the flow step by step, and ends with the <b>interview questions</b> people really ask, with answers you can say out loud. The running example is an online shop that gets <b>10,000–20,000 users a day</b>.</p>
+<div class="qa-tools">
+  <button class="ghost" id="toggleAll">Expand all</button>
+  <span class="count" id="qaCount"></span>
+</div>
+
+<!-- ================= LIFE CYCLES ================= -->
+<div class="part">Part 1 — Life Cycles</div>
+
+<section id="s1">
+<h3>1. Type a URL, Press Enter: What Really Happens</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>This is the <b>most asked</b> web interview question. The browser must (1) find the server, (2) connect to it safely, (3) ask for the page, (4) get it back, and (5) draw it on screen.</p>
+<p class="analogy">Like ordering food by phone. Find the restaurant's number (DNS), call and confirm it's really them (TCP + TLS), place the order (HTTP request), the kitchen cooks (server), the delivery arrives (response), and you plate it nicely (rendering).</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 230" role="img" aria-label="Steps from typing a URL: DNS lookup finds the IP, TCP and TLS connect, HTTP request goes to the server through a CDN and load balancer, the server replies with HTML, and the browser renders it.">
+  <rect class="d-box-accent" x="10" y="20" width="110" height="56" rx="8"/>
+  <text class="d-accent-text" x="65" y="44" text-anchor="middle">1. Browser</text>
+  <text class="d-sub" x="65" y="62" text-anchor="middle">parse URL, cache?</text>
+  <rect class="d-box" x="140" y="20" width="110" height="56" rx="8"/>
+  <text class="d-label" x="195" y="44" text-anchor="middle">2. DNS</text>
+  <text class="d-sub" x="195" y="62" text-anchor="middle">name → IP</text>
+  <rect class="d-box" x="270" y="20" width="110" height="56" rx="8"/>
+  <text class="d-label" x="325" y="44" text-anchor="middle">3. TCP + TLS</text>
+  <text class="d-sub" x="325" y="62" text-anchor="middle">connect, encrypt</text>
+  <rect class="d-box" x="400" y="20" width="110" height="56" rx="8"/>
+  <text class="d-label" x="455" y="44" text-anchor="middle">4. HTTP request</text>
+  <text class="d-sub" x="455" y="62" text-anchor="middle">GET / + headers</text>
+  <rect class="d-box" x="530" y="20" width="100" height="56" rx="8"/>
+  <text class="d-label" x="580" y="44" text-anchor="middle">5. CDN / LB</text>
+  <text class="d-sub" x="580" y="62" text-anchor="middle">edge, balance</text>
+  <path class="d-line" d="M120 48 H134"/><path class="d-arrow" d="M140 48 l-7 -4 v8 z"/>
+  <path class="d-line" d="M250 48 H264"/><path class="d-arrow" d="M270 48 l-7 -4 v8 z"/>
+  <path class="d-line" d="M380 48 H394"/><path class="d-arrow" d="M400 48 l-7 -4 v8 z"/>
+  <path class="d-line" d="M510 48 H524"/><path class="d-arrow" d="M530 48 l-7 -4 v8 z"/>
+  <path class="d-line" d="M580 76 V110"/><path class="d-arrow" d="M580 116 l-4 -7 h8 z"/>
+  <rect class="d-fill-accent" x="490" y="118" width="140" height="56" rx="8"/>
+  <rect class="d-box-accent" x="490" y="118" width="140" height="56" rx="8"/>
+  <text class="d-accent-text" x="560" y="142" text-anchor="middle">6. Server</text>
+  <text class="d-sub" x="560" y="160" text-anchor="middle">code + DB → HTML</text>
+  <path class="d-line-accent" d="M490 146 H330"/><path class="d-arrow-accent" d="M324 146 l7 -4 v8 z"/>
+  <text class="d-sub" x="410" y="138" text-anchor="middle">7. response 200 + HTML</text>
+  <rect class="d-box-accent" x="80" y="118" width="244" height="56" rx="8"/>
+  <text class="d-accent-text" x="202" y="142" text-anchor="middle">8. Browser renders</text>
+  <text class="d-sub" x="202" y="160" text-anchor="middle">DOM + CSSOM → layout → paint</text>
+  <text class="d-label" x="320" y="210" text-anchor="middle">Find → Connect → Ask → Answer → Draw</text>
+</svg>
+<figcaption>The full journey of one page load. Each box is something an interviewer can ask you to go deeper on.</figcaption>
+</figure>
+<h4>Step by step</h4>
+<ol>
+<li><b>Browser reads what you typed.</b> Is it a URL or a search term? If it's a search term, it sends it to your default search engine. It also adds <code>https://</code> if needed.</li>
+<li><b>Check caches.</b> Does the browser already have this page cached and still fresh? If yes, it can skip the network.</li>
+<li><b>DNS lookup.</b> Turn <code>shop.com</code> into an IP address like <code>203.0.113.5</code>. Order of checking: browser cache → OS cache → router → ISP's resolver → root server → <code>.com</code> server → shop.com's own name server.</li>
+<li><b>TCP connection.</b> A "3-way handshake" (SYN → SYN-ACK → ACK) opens a reliable connection on port 443.</li>
+<li><b>TLS handshake.</b> Browser and server agree on encryption keys and the browser checks the server's <b>certificate</b> (is this really shop.com?). Now it's HTTPS: the padlock.</li>
+<li><b>HTTP request.</b> <code>GET / HTTP/2</code> with headers like <code>Host</code>, <code>Cookie</code>, <code>User-Agent</code>, <code>Accept</code>.</li>
+<li><b>On the way in:</b> a <b>CDN</b> may answer immediately from a nearby copy. If not, a <b>load balancer</b> picks one of many servers.</li>
+<li><b>Server work.</b> The app runs code, maybe reads the database or Redis cache, and builds a response.</li>
+<li><b>HTTP response.</b> Status code (<code>200 OK</code>), headers (<code>Content-Type</code>, <code>Cache-Control</code>, <code>Set-Cookie</code>) and the HTML body.</li>
+<li><b>Rendering.</b> The browser parses HTML, finds CSS/JS/images and downloads them, then builds and paints the page (see section 2).</li>
+</ol>
+<div class="note"><b>Remember:</b> DNS → TCP → TLS → HTTP request → server (+ DB) → HTTP response → render. Say those 7 words in order and you have the skeleton of the answer.</div>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What happens when you type google.com in the browser and press Enter?</summary>
+<div class="answer">
+<p>"First the browser checks if it's a URL or a search, and checks its cache. Then it does a <b>DNS lookup</b> to get Google's IP address. Then it opens a <b>TCP connection</b> to that IP on port 443, and does a <b>TLS handshake</b> so the connection is encrypted and it can verify the certificate.</p>
+<p>Then it sends an <b>HTTP GET request</b> with headers like cookies. The request might be served by a CDN close to me, or go through a load balancer to one of Google's servers. The server processes it and sends back a <b>response</b> with a status code like 200, headers, and the HTML.</p>
+<p>Finally the browser <b>renders</b>: it parses the HTML into the DOM, the CSS into the CSSOM, combines them into a render tree, calculates layout and paints the pixels. While parsing it finds more files like CSS, JS and images, and fetches those too."</p>
+<p class="tip"><b>Tip:</b> give this short version first, then say "I can go deeper into any step." Let the interviewer choose: usually DNS, HTTPS, or rendering.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is DNS and why do we need it?</summary>
+<div class="answer">
+<p>DNS (Domain Name System) is the internet's phone book. Computers talk using IP addresses, but humans remember names. DNS converts <code>shop.com</code> into an IP.</p>
+<p>Answers are <b>cached</b> at many levels for a time called <b>TTL</b>. That's why when you change your DNS record, some users still see the old server for a while.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is the difference between HTTP and HTTPS? What does TLS do?</summary>
+<div class="answer">
+<p>HTTPS is HTTP inside an encrypted <b>TLS</b> tunnel. TLS gives three things:</p>
+<ul>
+<li><b>Encryption</b>: nobody on the café Wi-Fi can read passwords.</li>
+<li><b>Integrity</b>: nobody can change the data on the way.</li>
+<li><b>Authentication</b>: the certificate, signed by a trusted Certificate Authority, proves the server really is shop.com.</li>
+</ul>
+<p>The handshake uses asymmetric keys (public/private) to safely agree on a shared symmetric key, then uses the fast symmetric key for the actual data.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What are HTTP status codes? Name the important ones.</summary>
+<div class="answer">
+<div class="table-wrap"><table>
+<tr><th>Range</th><th>Meaning</th><th>Common ones</th></tr>
+<tr><td>2xx</td><td>Success</td><td>200 OK, 201 Created, 204 No Content</td></tr>
+<tr><td>3xx</td><td>Go elsewhere / use cache</td><td>301 Moved Permanently, 302 Found (temporary), 304 Not Modified</td></tr>
+<tr><td>4xx</td><td>Client's mistake</td><td>400 Bad Request, 401 Unauthorized (not logged in), 403 Forbidden (logged in, not allowed), 404 Not Found, 409 Conflict, 429 Too Many Requests</td></tr>
+<tr><td>5xx</td><td>Server's mistake</td><td>500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout</td></tr>
+</table></div>
+<p class="tip"><b>Trap:</b> 401 vs 403. 401 = "who are you?" 403 = "I know who you are, and you can't do this."</p>
+</div>
+</details>
+</section>
+
+<section id="s2">
+<h3>2. HTML Page Life Cycle (How the Browser Draws a Page)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The browser receives HTML as plain text. It must turn it into pixels. This process is called the <b>Critical Rendering Path</b>.</p>
+<p class="analogy">Like building a house from a plan. HTML is the list of rooms (structure), CSS is the interior design (looks), layout is measuring where each wall goes, and paint is actually painting the walls.</p>
+</div>
+<div class="flow">HTML  ──parse──▶  DOM  ─┐
+                         ├──▶ Render Tree ──▶ Layout ──▶ Paint ──▶ Composite ──▶ 🖥 pixels
+CSS   ──parse──▶ CSSOM ──┘     (only visible     (size and    (colours,  (layers put
+                                 elements)         position)    text)      together)</div>
+<h4>The stages</h4>
+<ol>
+<li><b>Parse HTML → DOM.</b> The DOM (Document Object Model) is a tree of objects, one per tag. JavaScript uses it to change the page.</li>
+<li><b>Parse CSS → CSSOM.</b> The same idea for styles. CSS is <b>render-blocking</b>: the browser won't paint until CSS is ready (to avoid a flash of unstyled page).</li>
+<li><b>Render tree.</b> DOM + CSSOM combined, keeping only what's visible (<code>display:none</code> is left out).</li>
+<li><b>Layout (reflow).</b> Calculate the exact size and position of every box.</li>
+<li><b>Paint.</b> Fill in pixels: text, colours, borders, images.</li>
+<li><b>Composite.</b> Combine layers (e.g. a fixed header, an animated element) in the right order on the GPU.</li>
+</ol>
+<h4>What JavaScript does to this</h4>
+<p>A normal <code>&lt;script&gt;</code> tag <b>stops HTML parsing</b> until the script downloads and runs (because the script might change the DOM). That's why scripts used to go at the bottom of <code>&lt;body&gt;</code>.</p>
+<div class="table-wrap"><table>
+<tr><th>Tag</th><th>Downloads</th><th>Runs</th><th>Use for</th></tr>
+<tr><td><code>&lt;script&gt;</code></td><td>Blocks parsing</td><td>Immediately</td><td>Almost never now</td></tr>
+<tr><td><code>&lt;script async&gt;</code></td><td>In parallel</td><td>As soon as downloaded (any order)</td><td>Independent scripts: analytics, ads</td></tr>
+<tr><td><code>&lt;script defer&gt;</code></td><td>In parallel</td><td>After HTML is parsed, in order</td><td>Your app's own scripts</td></tr>
+<tr><td><code>&lt;script type="module"&gt;</code></td><td>In parallel</td><td>Deferred by default</td><td>Modern ES module code</td></tr>
+</table></div>
+<h4>Page life cycle events</h4>
+<div class="flow">loading ──▶ DOMContentLoaded ──▶ load ──▶ (user uses the page) ──▶ visibilitychange / pagehide ──▶ beforeunload ──▶ unload
+           HTML parsed,          images, CSS,                          tab hidden or            "Leave site?"
+           DOM ready             iframes all done                      closing                    prompt</div>
+<pre><code>document.addEventListener("DOMContentLoaded", () =&gt; console.log("DOM ready, can query elements"));
+window.addEventListener("load", () =&gt; console.log("Everything loaded, including images"));
+document.addEventListener("visibilitychange", () =&gt; {
+  if (document.visibilityState === "hidden") sendAnalytics();   // reliable place to save data
+});</code></pre>
+<h4>Reflow vs repaint</h4>
+<ul>
+<li><b>Reflow (layout)</b>: something's size or position changed (width, adding elements, font size). Expensive: may re-measure much of the page.</li>
+<li><b>Repaint</b>: only looks changed (colour, background, visibility). Cheaper.</li>
+<li><b>Composite only</b>: <code>transform</code> and <code>opacity</code>. Cheapest, done on the GPU. Use these for animations.</li>
+</ul>
+<div class="note"><b>Remember:</b> HTML → DOM, CSS → CSSOM, together → render tree → layout → paint → composite. CSS blocks rendering; plain scripts block parsing.</div>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is the DOM?</summary>
+<div class="answer">
+<p>"The DOM is the browser's in-memory tree representation of the HTML. Every tag becomes a node object. JavaScript reads and changes the page through the DOM, for example <code>document.querySelector</code>, <code>appendChild</code>, or changing <code>textContent</code>. When the DOM changes, the browser re-renders the affected part."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Difference between <code>async</code> and <code>defer</code>?</summary>
+<div class="answer">
+<p>Both download the script without blocking HTML parsing. <b>async</b> runs the script as soon as it's downloaded, so order isn't guaranteed and it can interrupt parsing. <b>defer</b> waits until the HTML is fully parsed and runs scripts in the order they appear. I use <code>defer</code> for my app code and <code>async</code> for independent third-party scripts like analytics.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>DOMContentLoaded vs load?</summary>
+<div class="answer">
+<p><b>DOMContentLoaded</b> fires when the HTML is parsed and the DOM is ready (deferred scripts have run), without waiting for images. <b>load</b> fires when everything, including images, stylesheets and iframes, has finished. DOMContentLoaded comes first.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is reflow and repaint, and how do you avoid unnecessary reflows?</summary>
+<div class="answer">
+<p>Reflow = recalculating layout (positions and sizes). Repaint = redrawing pixels without layout changes. Reflow is more expensive and usually causes a repaint too.</p>
+<p>To avoid them: animate <code>transform</code>/<code>opacity</code> instead of <code>top</code>/<code>width</code>; batch DOM changes (build in a <code>DocumentFragment</code> or change a class once instead of many styles); don't read layout values (<code>offsetHeight</code>) right after writing styles in a loop, because that forces the browser to re-layout every time ("layout thrashing").</p>
+<pre><code>// Bad: read-write-read-write → reflow on every loop
+items.forEach(el =&gt; { el.style.height = box.offsetHeight + "px"; });
+// Good: read once, then write
+const h = box.offsetHeight;
+items.forEach(el =&gt; { el.style.height = h + "px"; });</code></pre>
+</div>
+</details>
+</section>
+
+<section id="s3">
+<h3>3. JavaScript Life Cycle (How Your Code Runs)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>JavaScript is <b>single-threaded</b>: it does one thing at a time. Yet it handles clicks, timers and network calls "at the same time". The trick is the <b>event loop</b>.</p>
+<p class="analogy">A single chef (the JS thread) with a ticket rail. The chef cooks one dish at a time (call stack). Slow things like the oven timer and deliveries are handled by helpers (browser APIs). When they're done, they put a ticket on the rail (queue). The chef picks up the next ticket only when their hands are free.</p>
+</div>
+<h4>The life of a script</h4>
+<ol>
+<li><b>Download &amp; parse.</b> The engine (V8 in Chrome and Node) reads the code and checks syntax.</li>
+<li><b>Compile.</b> Modern engines compile JS to fast machine code just in time (JIT).</li>
+<li><b>Creation phase.</b> A <b>global execution context</b> is created. Memory is set up: <code>var</code> variables become <code>undefined</code>, functions are fully stored. This is <b>hoisting</b>. <code>let</code>/<code>const</code> exist but can't be used yet (the "temporal dead zone").</li>
+<li><b>Execution phase.</b> Code runs line by line. Each function call creates its own execution context and is pushed onto the <b>call stack</b>; it's popped off when it returns.</li>
+<li><b>Async work.</b> <code>setTimeout</code>, <code>fetch</code>, events are handed to the browser (Web APIs). Their callbacks wait in queues.</li>
+<li><b>Event loop.</b> When the call stack is empty: run <b>all microtasks</b> (Promise <code>.then</code>, <code>await</code> continuations), then render if needed, then take <b>one macrotask</b> (setTimeout, click event), repeat.</li>
+<li><b>Garbage collection.</b> Objects no longer reachable are freed automatically ("mark and sweep").</li>
+</ol>
+<div class="flow">┌─────────── Call Stack ───────────┐      Web APIs (browser)        Queues
+│ runs one function at a time      │ ───▶ timers, fetch, DOM events ──▶ Microtask queue (Promises)  ← emptied FIRST, fully
+└──────────────────────────────────┘                                    Macrotask queue (setTimeout, clicks) ← one at a time
+            ▲                                                                       │
+            └──────────── Event loop: stack empty? take next task ◀────────────────┘</div>
+<h4>The classic output question</h4>
+<pre><code>console.log("1");
+setTimeout(() =&gt; console.log("2"), 0);
+Promise.resolve().then(() =&gt; console.log("3"));
+console.log("4");
+// Output: 1, 4, 3, 2
+// 1 and 4: normal code on the stack.
+// 3: microtask (Promise) runs as soon as the stack is empty.
+// 2: macrotask (setTimeout) runs after all microtasks, even with 0 ms.</code></pre>
+<div class="note"><b>Remember:</b> sync code first → all microtasks (Promises) → one macrotask (setTimeout/events) → repeat. A long loop on the main thread freezes clicks and rendering, because the chef never gets a free hand.</div>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>JavaScript is single-threaded. How does it handle async operations?</summary>
+<div class="answer">
+<p>"The JS engine has one call stack, so it runs one thing at a time. Slow operations like network requests and timers are handed off to the browser's Web APIs, or to libuv in Node. When they finish, their callbacks go into a queue. The <b>event loop</b> keeps checking: when the call stack is empty, it first runs all microtasks like Promise callbacks, then takes the next macrotask like a timer or click handler. So JS never waits idly; it keeps doing other work while I/O happens in the background."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is hoisting?</summary>
+<div class="answer">
+<p>Before code runs, the engine sets up memory for declarations. <code>var</code> is hoisted and set to <code>undefined</code>; function declarations are hoisted fully, so you can call them before they're written; <code>let</code> and <code>const</code> are hoisted but stay in the <b>temporal dead zone</b>, so using them early throws a ReferenceError.</p>
+<pre><code>console.log(a); // undefined
+var a = 5;
+sayHi();        // works
+function sayHi() { console.log("hi"); }
+console.log(b); // ReferenceError
+let b = 5;</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is a closure? Where is it useful?</summary>
+<div class="answer">
+<p>A closure is a function that remembers the variables from where it was created, even after that outer function has finished.</p>
+<pre><code>function counter() {
+  let count = 0;
+  return () =&gt; ++count;   // remembers "count"
+}
+const next = counter();
+next(); next(); // 2</code></pre>
+<p>Used for private data, debounce/throttle functions, React hooks (each render's handlers "close over" that render's state), and event handlers. A common bug: a stale closure in <code>useEffect</code> that sees an old state value.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What causes memory leaks in JavaScript?</summary>
+<div class="answer">
+<ul>
+<li>Event listeners added but never removed (especially on <code>window</code>).</li>
+<li><code>setInterval</code> never cleared.</li>
+<li>Global variables or caches that keep growing.</li>
+<li>References to removed DOM nodes kept in variables.</li>
+<li>In React: subscriptions/timers in <code>useEffect</code> without a cleanup function.</li>
+</ul>
+<p>Find them with Chrome DevTools → Memory tab → take heap snapshots before and after an action and compare.</p>
+</div>
+</details>
+</section>
+
+<section id="s4">
+<h3>4. Node.js Life Cycle</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Node.js is JavaScript running on a server, using the same V8 engine as Chrome. Instead of the browser's Web APIs, it uses a C library called <b>libuv</b> for files, network and timers.</p>
+<p class="analogy">One waiter (the main thread) serving a whole restaurant. The waiter never stands in the kitchen waiting for food. They take an order, pass it to the kitchen (libuv / OS), and go serve the next table. When food is ready, they deliver it.</p>
+</div>
+<h4>From <code>node server.js</code> to shutdown</h4>
+<ol>
+<li><b>Start.</b> Node starts the process, sets up V8 and libuv.</li>
+<li><b>Load modules.</b> Runs your file top to bottom, <code>require</code>/<code>import</code> loads other files (each loaded once and cached).</li>
+<li><b>Register work.</b> <code>app.listen(3000)</code> opens a port; timers and listeners are registered.</li>
+<li><b>Event loop runs</b> as long as there is something to wait for (an open server, a timer).</li>
+<li><b>Exit</b> when nothing is left, or on a signal (<code>SIGTERM</code> from Docker/Kubernetes), or on a crash (uncaught exception).</li>
+</ol>
+<h4>Event loop phases (Node)</h4>
+<div class="flow">┌─▶ 1. timers           setTimeout / setInterval callbacks that are due
+│   2. pending          some system callbacks (e.g. TCP errors)
+│   3. poll             wait for and run I/O callbacks (incoming requests, file reads)  ← most time here
+│   4. check            setImmediate callbacks
+└── 5. close            'close' events (socket closed)
+  Between EVERY step: process.nextTick queue, then Promise microtasks</div>
+<h4>One HTTP request inside an Express app</h4>
+<div class="flow">request arrives ─▶ middleware 1 (logger) ─▶ middleware 2 (cors, json body parser) ─▶ auth middleware
+   ─▶ route handler / controller ─▶ service (business logic) ─▶ DB / Redis (await) ─▶ res.json()
+   ─▶ if anything throws: error-handling middleware ─▶ error response</div>
+<pre><code>app.use(express.json());                       // runs for every request
+app.use((req, res, next) =&gt; { req.start = Date.now(); next(); }); // must call next()
+app.get("/api/products/:id", auth, async (req, res, next) =&gt; {
+  try {
+    const p = await productService.get(req.params.id);   // the thread is free while waiting
+    res.json(p);
+  } catch (err) { next(err); }                          // jump to error middleware
+});
+app.use((err, req, res, next) =&gt; res.status(500).json({ error: "Something went wrong" }));
+
+process.on("SIGTERM", () =&gt; server.close(() =&gt; process.exit(0)));  // graceful shutdown</code></pre>
+<div class="note"><b>Remember:</b> Node is great for many I/O tasks at once (APIs, chat), but one heavy CPU task (image resizing, big JSON loops) blocks <i>every</i> user. Move heavy work to worker threads or a background queue.</div>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Node.js is single-threaded. How does it handle 1,000 requests at once?</summary>
+<div class="answer">
+<p>"My JavaScript runs on one thread, but Node uses non-blocking I/O. When a request needs the database, Node sends the query and doesn't wait; it moves on to the next request. libuv and the OS handle the waiting, and libuv also has a small thread pool for things like file system and crypto. When the DB answers, the callback is queued and the event loop runs it. Since most API time is waiting on I/O, one thread can serve thousands of requests. To use all CPU cores, we run several Node processes behind a load balancer, with PM2 cluster mode or multiple containers."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is middleware in Express?</summary>
+<div class="answer">
+<p>A function with <code>(req, res, next)</code> that runs between the request arriving and the response being sent. Each one can read/modify the request, end the response, or call <code>next()</code> to pass control on. Order matters: they run in the order they're registered. Examples: body parsing, logging, CORS, authentication, rate limiting, error handling (which has 4 arguments: <code>err, req, res, next</code>).</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>process.nextTick vs setImmediate vs setTimeout(0)?</summary>
+<div class="answer">
+<p><code>process.nextTick</code> runs right after the current operation, before any other queue (even before Promises). <code>setTimeout(fn, 0)</code> runs in the timers phase. <code>setImmediate</code> runs in the check phase, right after I/O. Inside an I/O callback, <code>setImmediate</code> always runs before <code>setTimeout(0)</code>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is graceful shutdown and why does it matter?</summary>
+<div class="answer">
+<p>When we deploy, the old server gets a <code>SIGTERM</code>. If it just dies, requests in progress fail (a user's payment might be half done). Graceful shutdown means: stop accepting new requests, finish the ones in progress, close DB connections, then exit. Kubernetes waits a grace period (30s default) before force-killing.</p>
+</div>
+</details>
+</section>
+
+<section id="s5">
+<h3>5. React Life Cycle &amp; How useEffect Works</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Every React component goes through 3 stages: it appears (<b>mount</b>), it changes (<b>update</b>), and it disappears (<b>unmount</b>). <code>useEffect</code> is how you run code at those moments.</p>
+<p class="analogy">A shop employee's day. Mount = arrive and switch on the lights. Update = handle each new customer. Unmount = switch off the lights and lock the door before leaving. The cleanup function is "lock the door": if you forget, things leak.</p>
+</div>
+<h4>What happens on every render</h4>
+<div class="flow">state/props change ─▶ RENDER phase ─────────────▶ COMMIT phase ─────────────▶ browser paints ─▶ useEffect runs
+                      call your component         React updates the real DOM     user sees it         (after paint)
+                      function, build new         only where different
+                      virtual DOM, diff with      useLayoutEffect runs here
+                      old one (reconciliation)    (before paint)</div>
+<h4>The 3 stages with hooks</h4>
+<div class="table-wrap"><table>
+<tr><th>Stage</th><th>When</th><th>Hook code</th><th>Old class method</th></tr>
+<tr><td><b>Mount</b></td><td>First time on screen</td><td><code>useEffect(() =&gt; {...}, [])</code></td><td>componentDidMount</td></tr>
+<tr><td><b>Update</b></td><td>State or props changed</td><td><code>useEffect(() =&gt; {...}, [userId])</code> runs when <code>userId</code> changes</td><td>componentDidUpdate</td></tr>
+<tr><td><b>Unmount</b></td><td>Removed from screen</td><td><code>return () =&gt; {...}</code> inside useEffect</td><td>componentWillUnmount</td></tr>
+</table></div>
+<h4>useEffect: the 3 dependency forms</h4>
+<pre><code>useEffect(() =&gt; { ... });            // no array: after EVERY render (rarely what you want)
+useEffect(() =&gt; { ... }, []);        // empty array: once, after the first render (mount)
+useEffect(() =&gt; { ... }, [id]);      // after first render AND whenever id changes</code></pre>
+<h4>A real example with cleanup</h4>
+<pre><code>function ProductPage({ productId }) {
+  const [product, setProduct] = useState(null);
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();          // so we can cancel
+    fetch(`/api/products/${productId}`, { signal: controller.signal })
+      .then(r =&gt; r.json())
+      .then(setProduct)
+      .catch(err =&gt; { if (err.name !== "AbortError") console.error(err); });
+
+    return () =&gt; controller.abort();   // CLEANUP: runs before the next effect and on unmount
+  }, [productId]);                      // re-run only when productId changes
+
+  if (!product) return &lt;p&gt;Loading…&lt;/p&gt;;
+  return &lt;h1&gt;{product.name}&lt;/h1&gt;;
+}</code></pre>
+<p>Order when <code>productId</code> changes from 1 to 2: render with 2 → DOM updated → paint → <b>cleanup of effect for 1</b> (abort old fetch) → <b>effect for 2</b> runs. Without the cleanup, a slow response for product 1 could arrive late and overwrite product 2 (a <b>race condition</b>).</p>
+<h4>Common useEffect mistakes</h4>
+<ul>
+<li><b>Infinite loop</b>: setting state inside an effect with no dependency array → render → effect → set state → render…</li>
+<li><b>Missing dependencies</b>: using a variable inside but not listing it → effect uses a stale (old) value.</li>
+<li><b>Objects/functions in deps</b>: a new object every render means the effect runs every render. Use <code>useMemo</code>/<code>useCallback</code> or depend on primitive values.</li>
+<li><b>Using an effect when you don't need one</b>: calculating derived values (e.g. <code>fullName</code> from first + last) should be done directly during render, not in an effect + state.</li>
+</ul>
+<div class="note"><b>Remember:</b> render (pure, calculate UI) → commit (update DOM) → paint → useEffect. Effects are for talking to the <i>outside world</i>: fetching, subscriptions, timers, DOM APIs. Always clean up what you start.</div>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Explain the React component life cycle.</summary>
+<div class="answer">
+<p>"A component <b>mounts</b> when it's first added to the screen, <b>updates</b> whenever its state or props change, and <b>unmounts</b> when it's removed. In function components we handle all three with <code>useEffect</code>: an empty dependency array runs once after mount, listing dependencies re-runs the effect when they change, and the function we return from the effect is the cleanup, which runs before the next effect and on unmount. Internally each update has a render phase, where React calls the component and diffs the virtual DOM, and a commit phase, where it applies changes to the real DOM. Effects run after the browser paints."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is the virtual DOM and why is it used?</summary>
+<div class="answer">
+<p>The virtual DOM is a lightweight JavaScript copy of the UI tree. When state changes, React builds a new virtual tree, compares it with the old one (<b>diffing / reconciliation</b>), and updates only the real DOM nodes that changed. Real DOM updates trigger layout and paint, so doing the minimum is faster and easier than manually managing DOM changes.</p>
+<p class="tip"><b>Why keys matter:</b> in lists, React uses <code>key</code> to match old and new items. Using the array index as key breaks things when items are reordered or deleted; use a stable id.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>useEffect vs useLayoutEffect?</summary>
+<div class="answer">
+<p>Both run after the DOM is updated. <code>useEffect</code> runs <b>after the browser paints</b>, so it doesn't block the screen; use it for almost everything. <code>useLayoutEffect</code> runs <b>before paint</b>, synchronously. Use it only when you must measure the DOM and adjust before the user sees a flicker, e.g. positioning a tooltip.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>Why does my useEffect run twice in development?</summary>
+<div class="answer">
+<p>In React 18+ <code>StrictMode</code> (development only), React mounts, unmounts and re-mounts every component once, to help you find effects that are missing a cleanup. It doesn't happen in production. The fix is not to remove StrictMode, but to write effects whose cleanup undoes their work (abort fetch, unsubscribe, clear timer).</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>When does a React component re-render?</summary>
+<div class="answer">
+<ol>
+<li>Its own state changes (<code>setState</code> with a new value).</li>
+<li>Its parent re-renders (even if props didn't change!), unless wrapped in <code>React.memo</code> and props are equal.</li>
+<li>A context it uses changes.</li>
+</ol>
+<p>Re-render ≠ DOM update. React re-runs the function, but only touches the DOM if the output differs.</p>
+</div>
+</details>
+</section>
+
+<section id="s6">
+<h3>6. How a Change Shows Up on the Screen</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>There are two kinds of "change": (a) a user clicks something and the page updates <b>right now</b>, and (b) a developer deploys new code and users see the <b>new version</b>. Both are interview topics.</p>
+</div>
+<h4>(a) User clicks "Add to cart"</h4>
+<div class="flow">click ─▶ event handler runs (JS) ─▶ setCart(...) ─▶ React re-renders component ─▶ diff virtual DOM
+      ─▶ commit: update cart badge "2" → "3" in real DOM ─▶ browser: style → layout → paint → composite ─▶ user sees "3"
+      ─▶ meanwhile: fetch POST /api/cart sends it to the server (async)</div>
+<p><b>Optimistic update:</b> update the UI immediately, send the request in the background, and roll back with a message if it fails. Feels instant to the user.</p>
+<h4>(b) A developer deploys new code</h4>
+<div class="flow">git push ─▶ CI runs tests ─▶ build (bundle, minify) ─▶ files named with a hash: app.3f9a1c.js
+   ─▶ upload to server / CDN ─▶ new index.html points to app.3f9a1c.js ─▶ users load index.html (not cached long)
+   ─▶ browser sees a NEW file name ─▶ downloads it ─▶ new version runs</div>
+<ul>
+<li><b>Cache busting:</b> because the file name changes when content changes, the browser can cache JS/CSS "forever" (1 year) yet still get new versions instantly.</li>
+<li><code>index.html</code> itself gets <code>Cache-Control: no-cache</code> so the browser always checks for a new one.</li>
+<li>"I deployed but users still see the old version" → usually caching: CDN not purged, <code>index.html</code> cached, or a service worker serving old files.</li>
+<li><b>Hot Module Replacement (HMR)</b> in development (Vite, webpack): when you save a file, the dev server pushes only the changed module to the browser over a WebSocket, so the page updates without a full reload and keeps state.</li>
+</ul>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>A user says "I don't see the new feature you deployed". What do you check?</summary>
+<div class="answer">
+<ol>
+<li>Ask them to hard refresh (Ctrl/Cmd + Shift + R) or try incognito. If it works there, it's caching.</li>
+<li>Check the deploy actually finished and the correct version is live (version endpoint or build hash in the page source).</li>
+<li>Check the CDN: was the cache purged / is <code>index.html</code> served with a long cache time by mistake?</li>
+<li>Check for a service worker serving old files.</li>
+<li>Check feature flags: maybe the feature is only on for some users.</li>
+</ol>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is an optimistic UI update?</summary>
+<div class="answer">
+<p>Updating the UI as if the server request already succeeded, then confirming or rolling back when the response arrives. Example: a "like" button turns red instantly; if the API fails, it turns back and shows "Couldn't like, try again". It makes the app feel fast. Use it for low-risk actions, not for payments.</p>
+</div>
+</details>
+</section>
+
+<section id="s7">
+<h3>7. API Request Life Cycle (How an API Works)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>An <b>API</b> (Application Programming Interface) is a menu of things a program can ask another program to do. A <b>REST API</b> over HTTP uses URLs for things and methods for actions.</p>
+<p class="analogy">A restaurant menu and a waiter. You (frontend) don't walk into the kitchen (database). You ask the waiter (API) for item #12 (<code>GET /products/12</code>). The waiter follows the kitchen's rules and brings back exactly that.</p>
+</div>
+<h4>The full journey of <code>POST /api/orders</code></h4>
+<div class="flow">Frontend fetch()  ─▶ DNS/TCP/TLS (reused if already connected)  ─▶ CDN / WAF (blocks attacks)
+ ─▶ Load balancer ─▶ API gateway (rate limit, auth check, routing)  ─▶ App server
+ ─▶ middleware: parse JSON, log, verify JWT/session ─▶ validate input (Zod/Joi)
+ ─▶ controller ─▶ service (business rules: stock? price? coupon?) ─▶ repository ─▶ DB transaction
+ ─▶ maybe: push "send email" job to a queue ─▶ response 201 Created + JSON ─▶ frontend updates UI</div>
+<h4>REST basics</h4>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Does</th><th>Example</th><th>Idempotent?</th></tr>
+<tr><td>GET</td><td>Read</td><td><code>GET /api/products?page=2</code></td><td>Yes</td></tr>
+<tr><td>POST</td><td>Create</td><td><code>POST /api/orders</code></td><td>No (twice = 2 orders)</td></tr>
+<tr><td>PUT</td><td>Replace whole thing</td><td><code>PUT /api/users/7</code></td><td>Yes</td></tr>
+<tr><td>PATCH</td><td>Update part</td><td><code>PATCH /api/users/7 {name}</code></td><td>Usually</td></tr>
+<tr><td>DELETE</td><td>Remove</td><td><code>DELETE /api/cart/items/3</code></td><td>Yes</td></tr>
+</table></div>
+<p><b>Idempotent</b> = doing it once or 5 times leaves the same result. Important for retries.</p>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is an API? What is REST?</summary>
+<div class="answer">
+<p>"An API is a contract that lets one piece of software talk to another: what you can ask for, what you send, and what you get back. REST is a style of building APIs over HTTP where URLs represent resources like <code>/products</code> or <code>/orders/12</code>, HTTP methods describe the action (GET read, POST create, PUT/PATCH update, DELETE remove), it's stateless so each request carries everything needed like the auth token, and it usually returns JSON with proper status codes."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>REST vs GraphQL?</summary>
+<div class="answer">
+<p>REST has many endpoints with fixed responses; sometimes you get too much data (over-fetching) or need several calls (under-fetching). GraphQL has one endpoint where the client asks exactly for the fields it wants in one query. REST is simpler and caches easily with HTTP; GraphQL is great when many different screens need different shapes of data.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is CORS?</summary>
+<div class="answer">
+<p>Browsers block a page from <code>shop.com</code> reading responses from a different origin like <code>api.other.com</code>, unless that server allows it with headers like <code>Access-Control-Allow-Origin: https://shop.com</code>. For non-simple requests (e.g. JSON POST with auth header), the browser first sends an <code>OPTIONS</code> <b>preflight</b> request to ask permission. CORS is enforced by the <b>browser only</b>; Postman and curl ignore it. Fix CORS errors on the server, not the frontend.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How does authentication work in an API? Session vs JWT?</summary>
+<div class="answer">
+<p><b>Session:</b> after login the server stores a session (in Redis/DB) and gives the browser a cookie with a random session ID. Each request sends the cookie; the server looks it up. Easy to log someone out (delete the session).</p>
+<p><b>JWT:</b> after login the server gives a signed token containing the user id and expiry. The client sends it in <code>Authorization: Bearer …</code>. The server just verifies the signature, no lookup. Scales easily, but hard to revoke before it expires, so use short expiry + refresh tokens.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is rate limiting and why do we need it?</summary>
+<div class="answer">
+<p>Limiting how many requests a user/IP can make in a time window, e.g. 100 per minute. Beyond that, the API returns <code>429 Too Many Requests</code>. It protects against abuse, brute-force login attempts, scraping and accidental loops in client code, and keeps the service fair for everyone. Usually implemented with a counter in Redis.</p>
+</div>
+</details>
+</section>
+
+<!-- ================= SEARCH ================= -->
+<div class="part">Part 2 — Search</div>
+
+<section id="s8">
+<h3>8. How Search Works (Google and Your Own Site)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Search engines don't scan the whole internet when you search. They did the hard work <b>before</b> you asked: they collected pages and built an <b>index</b>, like the index at the back of a book.</p>
+<p class="analogy">Looking for "photosynthesis" in a biology book. You don't read all 500 pages. You go to the index at the back: "photosynthesis: pages 45, 112, 300". That's an <b>inverted index</b>.</p>
+</div>
+<h4>How Google works (3 steps)</h4>
+<ol>
+<li><b>Crawl:</b> bots (Googlebot) visit pages and follow links, downloading content. <code>robots.txt</code> and <code>sitemap.xml</code> guide them.</li>
+<li><b>Index:</b> each page is analysed (words, title, links, language, freshness) and stored in a giant inverted index: word → list of pages.</li>
+<li><b>Rank &amp; serve:</b> when you search, Google finds pages matching your words in the index and ranks them using hundreds of signals: relevance, page quality, links from other sites, speed, mobile-friendliness, your location. Results come back in a fraction of a second.</li>
+</ol>
+<h4>Search on your own shop (the "search bar")</h4>
+<div class="flow">user types "red shoes" ─▶ debounce 300ms ─▶ GET /api/search?q=red+shoes ─▶ API
+   ─▶ search engine (Elasticsearch) finds matching products by relevance, typo-tolerant
+   ─▶ returns top 20 product IDs + scores ─▶ API adds price/stock ─▶ JSON ─▶ UI shows results</div>
+<p>Why not just SQL? <code>WHERE name LIKE '%red shoes%'</code> can't use a normal index (because of the leading <code>%</code>), so it scans every row. It can't handle typos ("shoos"), synonyms ("sneakers"), word order, or ranking by relevance. That's why we use a search engine.</p>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>How does Google return results so fast?</summary>
+<div class="answer">
+<p>"Google doesn't search the web when I type. It has already crawled pages and built an <b>inverted index</b>: for each word, a list of pages containing it. My query is just a lookup in that index, spread across thousands of machines in parallel, then ranking the matches by relevance and quality. Plus results for popular queries are heavily cached, and the request goes to the data centre nearest to me."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is SEO? How do you make a page SEO-friendly?</summary>
+<div class="answer">
+<p>SEO (Search Engine Optimization) = helping search engines find, understand and rank your pages. Basics: a clear <code>&lt;title&gt;</code> and meta description; one <code>&lt;h1&gt;</code> and proper headings; semantic HTML; <code>alt</code> text on images; readable URLs (<code>/shoes/red-running</code>); fast load and mobile-friendly; a sitemap; server-side rendering or static generation for content pages (so crawlers see real HTML, not an empty <code>&lt;div id="root"&gt;</code>).</p>
+</div>
+</details>
+</section>
+
+<section id="s9">
+<h3>9. Elasticsearch</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p><b>Elasticsearch (ES)</b> is a search engine database. You put documents (JSON) in, and it can search through millions of them by text in milliseconds, sorted by how relevant they are. It is also used for logs (the ELK stack).</p>
+<p class="analogy">Your main database is the shop's stock register: exact, the source of truth. Elasticsearch is the smart shop assistant who has memorised every product and instantly understands "something like red running sneakers, not too expensive".</p>
+</div>
+<h4>How it works inside</h4>
+<ul>
+<li><b>Inverted index:</b> "red" → [product 4, 9, 17], "shoes" → [4, 17, 22]. A search for "red shoes" intersects the lists → 4, 17.</li>
+<li><b>Analyzers:</b> before indexing, text is broken into words (tokenized), lowercased, stop words removed, and words reduced to roots ("running" → "run"). The same is done to the search query, so they match.</li>
+<li><b>Relevance scoring (BM25):</b> a word that's rare across all products but appears in this product's title scores higher. Results come sorted by score.</li>
+<li><b>Fuzzy matching:</b> "shoos" still finds "shoes". Also autocomplete, synonyms, filters (price, brand), facets ("Nike (120), Adidas (95)").</li>
+<li><b>Distributed:</b> an index is split into <b>shards</b> across nodes (for size and speed), each with <b>replicas</b> (for safety and more read capacity).</li>
+</ul>
+<h4>How it fits in your system</h4>
+<div class="flow">PostgreSQL / MySQL (source of truth)
+    │ product created/updated
+    ▼
+sync: app writes to both, or a queue / CDC tool (Debezium, Logstash) pushes changes
+    ▼
+Elasticsearch index "products"  ◀── search API queries here
+(eventually consistent: a new product may appear in search a second later)</div>
+<pre><code>// a search query in Elasticsearch (JSON over HTTP)
+GET /products/_search
+{
+  "query": {
+    "bool": {
+      "must":   { "match": { "name": { "query": "red shoos", "fuzziness": "AUTO" } } },
+      "filter": [ { "range": { "price": { "lte": 3000 } } }, { "term": { "inStock": true } } ]
+    }
+  }
+}</code></pre>
+<div class="note"><b>Remember:</b> Elasticsearch is for <b>searching</b>, not the main storage. Keep the real data in your database; ES is a fast, searchable copy. Also used with Logstash + Kibana (<b>ELK</b>) to search application logs.</div>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is Elasticsearch and when would you use it?</summary>
+<div class="answer">
+<p>"Elasticsearch is a distributed search and analytics engine built on Apache Lucene. It stores JSON documents and builds an inverted index, so full-text search across millions of records is fast and results are ranked by relevance. I'd use it for product search with typo tolerance, filters and autocomplete, and for log search with Kibana. I wouldn't use it as my main database; I'd keep the source of truth in Postgres or MySQL and sync data to Elasticsearch."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is an inverted index?</summary>
+<div class="answer">
+<p>A normal index goes document → words. An inverted index goes word → documents that contain it, often with positions and counts. Searching then means looking up a few words and combining their lists, instead of scanning every document. Same idea as a book's index.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do you keep Elasticsearch in sync with the database?</summary>
+<div class="answer">
+<ul>
+<li><b>Dual write:</b> the app writes to DB then ES. Simple, but if the ES write fails, they drift.</li>
+<li><b>Queue / events:</b> after the DB write, publish a "product.updated" event; a worker updates ES and retries on failure. More reliable.</li>
+<li><b>CDC (Change Data Capture):</b> a tool like Debezium reads the DB's change log and streams every change to ES. Most reliable, no app code changes.</li>
+<li>Plus a periodic full <b>re-index</b> job to fix any drift.</li>
+</ul>
+</div>
+</details>
+</section>
+
+<!-- ================= SCALE ================= -->
+<div class="part">Part 3 — Scale</div>
+
+<section id="s10">
+<h3>10. What "20,000 Users a Day" Really Means</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Before you say "we need Kubernetes and microservices", <b>do the maths</b>. Interviewers love it when a junior estimates numbers instead of guessing.</p>
+</div>
+<div class="flow">20,000 users/day × 20 requests per visit         = 400,000 requests/day
+400,000 ÷ 86,400 seconds in a day                 ≈ 5 requests/second (average)
+Traffic is not even: peak hour ≈ 5–10× average     ≈ 25–50 requests/second at peak
+A flash sale / campaign email can spike 20–100×    ≈ 100–500 requests/second for a few minutes</div>
+<ul>
+<li>A single decent Node/Java server with a database and caching can handle <b>hundreds of simple requests per second</b>. So normal days are easy.</li>
+<li>The <b>real risks</b> at this size are not raw traffic: they are slow DB queries, missing indexes, N+1 queries, no caching, big unoptimized images, a third-party API (payment, SMS) being slow, a bad deploy, and <b>sudden spikes</b> (sale, push notification).</li>
+<li>Typical setup: 2+ app servers behind a load balancer (so one can fail), a managed database with a replica, Redis for cache/sessions, a CDN for static files, monitoring and alerts.</li>
+</ul>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>Our site gets 20,000 users a day. How would you design for it?</summary>
+<div class="answer">
+<p>"First I'd estimate: 20k users with maybe 20 requests each is about 400k requests a day, around 5 per second on average and maybe 50 at peak. That's well within what a small setup handles, so I'd keep it simple: a CDN for static assets and images, two or three app servers behind a load balancer for redundancy, a managed Postgres with proper indexes and a read replica, Redis for caching hot data and sessions, and a queue for slow work like emails. Then I'd focus on monitoring, error tracking and alerts, and plan for spikes during sales with auto-scaling and load testing beforehand."</p>
+</div>
+</details>
+</section>
+
+<section id="s11">
+<h3>11. 10,000 Users Click "Add to Cart" on the Same Product</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>This is a <b>flash sale</b> problem. Two different things are involved: the <b>cart</b> (a wish list, nothing is reserved) and the <b>stock</b> (only 500 phones exist). The danger is <b>overselling</b>: selling 520 phones when you have 500.</p>
+<p class="analogy">500 concert tickets, 10,000 fans at the counter. If two clerks both look at the board, see "1 left" and both sell it, you've sold a seat twice. You need one rule: "subtract from the board in one action, and only if it's above zero".</p>
+</div>
+<h4>The problem in code (race condition)</h4>
+<pre><code>// ❌ WRONG: two requests can both read stock = 1 and both succeed
+const p = await db.query("SELECT stock FROM products WHERE id = $1", [id]);
+if (p.stock &gt; 0) {
+  await db.query("UPDATE products SET stock = stock - 1 WHERE id = $1", [id]);  // stock becomes -1
+}</code></pre>
+<h4>Fixes, from simple to big-scale</h4>
+<div class="table-wrap"><table>
+<tr><th>Solution</th><th>How</th><th>Good for</th></tr>
+<tr><td><b>1. Atomic conditional update</b></td><td><code>UPDATE products SET stock = stock - 1 WHERE id = $1 AND stock &gt; 0</code> → if 0 rows updated, it's sold out. The DB does check + subtract in one step.</td><td>Most cases. Simple and safe.</td></tr>
+<tr><td><b>2. Row lock</b></td><td><code>SELECT … FOR UPDATE</code> inside a transaction; other requests wait their turn for that row.</td><td>When you need several steps in one transaction.</td></tr>
+<tr><td><b>3. Optimistic locking</b></td><td>Row has a <code>version</code>. <code>UPDATE … WHERE id=$1 AND version=$2</code>; if 0 rows, someone else changed it → retry.</td><td>Low conflict, e.g. editing profiles.</td></tr>
+<tr><td><b>4. Redis counter</b></td><td>Load stock into Redis. <code>DECR stock:42</code> is atomic and very fast; if the result &lt; 0, <code>INCR</code> back and say sold out. Write the order to the DB afterwards.</td><td>Big flash sales (thousands/sec).</td></tr>
+<tr><td><b>5. Queue</b></td><td>Requests go into a queue (Kafka/RabbitMQ/SQS); workers process them in order. User sees "processing…".</td><td>Huge spikes; protects the DB.</td></tr>
+</table></div>
+<h4>The full flash-sale design</h4>
+<div class="flow">Before the sale: load test, scale up servers, cache product page on CDN, preload stock into Redis
+User clicks "Add to cart"  ─▶ rate limit per user (1 click/sec)  ─▶ cart saved in Redis (fast, per user, with TTL)
+User clicks "Checkout"     ─▶ RESERVE stock: Redis DECR (atomic)  ─▶ success: hold for 10 minutes
+                            ─▶ create order "PENDING" in DB  ─▶ payment
+   payment OK  ─▶ order "PAID", stock permanently reduced in DB
+   payment fails / 10 min timeout  ─▶ release: INCR stock back, order "CANCELLED"
+Idempotency key on checkout so a double-click doesn't create 2 orders</div>
+<ul>
+<li><b>Adding to cart usually does NOT reserve stock</b> (most shops). Stock is reserved at checkout. Otherwise bots could "hold" everything in carts.</li>
+<li>Show "Only 3 left!" from cache; it can be slightly out of date. The <b>final check</b> must be atomic.</li>
+<li>Protect the site: CDN for the product page, a waiting room/queue page if traffic is extreme, auto-scaling, and circuit breakers for the payment provider.</li>
+</ul>
+<div class="note"><b>Remember:</b> the key word is <b>atomic</b>. "Check and subtract" must be one operation (conditional UPDATE, row lock, or Redis DECR), never read-then-write in app code.</div>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>10,000 users are adding the same product to cart at the same time. How do you handle it?</summary>
+<div class="answer">
+<p>"I'd separate the cart from the stock. Adding to cart is per user, so I'd store carts in Redis, which handles thousands of writes per second easily, with rate limiting so bots can't spam. The real problem is stock at checkout, where overselling can happen through a race condition if two requests read the same stock value. So the decrement must be <b>atomic</b>: either a conditional SQL update, <code>UPDATE … SET stock = stock - 1 WHERE id = ? AND stock &gt; 0</code>, and treat 0 rows updated as sold out, or for a big flash sale, an atomic Redis <code>DECR</code> with the stock preloaded. I'd reserve stock for about 10 minutes during payment and release it if payment fails. I'd add an idempotency key so double clicks don't create two orders, cache the product page on a CDN, and if traffic is extreme, put checkout requests in a queue."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is a race condition?</summary>
+<div class="answer">
+<p>When the result depends on the timing of two operations running at the same time. Classic example: two requests read stock = 1, both think it's available, both subtract → stock = -1. Fix with atomic operations, locks, or transactions with the right isolation.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is a database transaction? What is ACID?</summary>
+<div class="answer">
+<p>A transaction groups several DB operations into one all-or-nothing unit. Placing an order: insert order, insert order items, reduce stock, charge wallet. If any step fails, everything is rolled back.</p>
+<ul>
+<li><b>A</b>tomicity: all or nothing.</li>
+<li><b>C</b>onsistency: rules (constraints) are never broken.</li>
+<li><b>I</b>solation: concurrent transactions don't see each other's half-done work.</li>
+<li><b>D</b>urability: once committed, it survives a crash.</li>
+</ul>
+</div>
+</details>
+</section>
+
+<section id="s12">
+<h3>12. Cache, CDN, Load Balancer (The Scaling Toolkit)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Three tools solve most scaling problems: <b>cache</b> (don't compute the same thing twice), <b>CDN</b> (serve files from near the user), and <b>load balancer</b> (spread users across many servers).</p>
+<p class="analogy">A busy tea stall. Cache = keeping a flask of ready tea instead of brewing each cup. CDN = opening small stalls in every neighbourhood. Load balancer = a person at the queue saying "you go to counter 2, you go to counter 3".</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>What it does</th><th>Examples</th><th>Watch out for</th></tr>
+<tr><td><b>Browser cache</b></td><td>Keeps files on the user's device</td><td><code>Cache-Control: max-age=31536000</code></td><td>Use hashed file names for updates</td></tr>
+<tr><td><b>CDN</b></td><td>Copies of images/JS/CSS (and even pages) on servers worldwide</td><td>Cloudflare, CloudFront, Akamai</td><td>Purge after deploys</td></tr>
+<tr><td><b>Redis cache</b></td><td>Keeps hot data in memory: product details, sessions, counters</td><td>Redis, Memcached</td><td>Stale data → set TTL, delete on update</td></tr>
+<tr><td><b>Load balancer</b></td><td>Spreads requests over servers, removes unhealthy ones (health checks)</td><td>Nginx, AWS ALB, HAProxy</td><td>Servers must be stateless</td></tr>
+<tr><td><b>Auto-scaling</b></td><td>Adds servers when CPU/traffic is high, removes them when quiet</td><td>AWS ASG, Kubernetes HPA</td><td>DB doesn't auto-scale as easily</td></tr>
+<tr><td><b>Queue</b></td><td>Slow work done later by workers (emails, invoices, image resize)</td><td>RabbitMQ, SQS, Kafka, BullMQ</td><td>Retries, dead-letter queue</td></tr>
+</table></div>
+<h4>Cache-aside pattern (most common)</h4>
+<pre><code>async function getProduct(id) {
+  const cached = await redis.get(`product:${id}`);
+  if (cached) return JSON.parse(cached);                   // cache HIT: ~1 ms
+  const product = await db.products.findById(id);         // cache MISS: ~20 ms
+  await redis.set(`product:${id}`, JSON.stringify(product), "EX", 300);  // keep 5 minutes
+  return product;
+}
+// when the product is updated: await redis.del(`product:${id}`);</code></pre>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is caching? What are the problems with it?</summary>
+<div class="answer">
+<p>Caching = storing the result of expensive work (DB query, API call, rendered page) in a fast place, so the next request is served quickly. Problems: <b>stale data</b> (cache shows old price), <b>cache invalidation</b> (knowing when to delete), <b>cache stampede</b> (cache expires and 1,000 requests hit the DB at once, fix with a lock or staggered TTLs), and memory limits (eviction policy like LRU).</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Horizontal vs vertical scaling?</summary>
+<div class="answer">
+<p><b>Vertical</b> = a bigger machine (more CPU/RAM). Easy but has a limit and is a single point of failure. <b>Horizontal</b> = more machines behind a load balancer. Almost unlimited and fault-tolerant, but servers must be <b>stateless</b> (sessions in Redis, files in S3, not on local disk).</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is a CDN?</summary>
+<div class="answer">
+<p>A Content Delivery Network is a set of servers around the world that keep copies of your static files (images, JS, CSS, videos). A user in Chennai gets the file from a nearby server instead of your origin in Mumbai or the US, so it's faster, and your origin server handles far less traffic. Also helps absorb DDoS attacks.</p>
+</div>
+</details>
+</section>
+
+<section id="s12b">
+<h3>12b. Scale Questions Everyone Gets Asked (Users &amp; Servers)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Almost every interviewer asks some version of "what if users grow?", "what if a server dies?", "how many servers do you need?". You don't need to know every tool. You need a <b>calm, step-by-step way</b> of thinking, plus a few numbers.</p>
+<p class="analogy">Think of a small restaurant becoming a big chain. First you hire more cooks (bigger server). Then you open more counters (more servers). Then you keep ready-made food (cache), take phone orders in a queue (message queue), and open branches in other cities (CDN, regions). You add each step only when you need it.</p>
+</div>
+<h4>Numbers worth remembering</h4>
+<div class="table-wrap"><table>
+<tr><th>Thing</th><th>Rough number</th><th>Why it helps</th></tr>
+<tr><td>Seconds in a day</td><td>86,400 ≈ <b>100,000</b></td><td>1 million requests/day ≈ <b>12 requests/second</b></td></tr>
+<tr><td>Peak vs average traffic</td><td>Peak ≈ <b>3–10×</b> average; sales/campaigns can be 50–100×</td><td>Always design for the peak, not the average</td></tr>
+<tr><td>One app server (Node/Java), simple API</td><td>~<b>500–2,000</b> requests/second</td><td>Tells you how many servers you need</td></tr>
+<tr><td>Redis</td><td>~<b>100,000</b> operations/second, ~1 ms</td><td>Why caching helps so much</td></tr>
+<tr><td>One SQL database (Postgres/MySQL)</td><td>a few <b>thousand</b> simple queries/second; 5–50 ms per query</td><td>The DB is usually the first thing to struggle</td></tr>
+<tr><td>Network: same data centre / cross-country / other continent</td><td>&lt;1 ms / 20–50 ms / 150+ ms</td><td>Why CDNs and nearby regions matter</td></tr>
+<tr><td>Read : write ratio of most apps</td><td>~<b>10 : 1 to 100 : 1</b></td><td>That's why caches and read replicas work so well</td></tr>
+<tr><td>99.9% uptime</td><td>~43 minutes of downtime a month</td><td>99.99% ≈ 4 minutes a month</td></tr>
+</table></div>
+<p class="tip"><b>These are rough numbers.</b> They change with hardware and how heavy each request is. In an interview, say "roughly" and show the maths; the method matters more than the exact figure.</p>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>How would you scale an app from 100 users to 1 million users?</summary>
+<div class="answer">
+<p>"I'd scale in steps, only adding complexity when the numbers need it:</p>
+<ol>
+<li><b>~100 users:</b> one server running the app and the database together. Simple and cheap.</li>
+<li><b>~1,000 users:</b> move the database to its own (managed) server, so app and DB don't fight for CPU and memory. Add backups.</li>
+<li><b>~10,000 users:</b> put a <b>CDN</b> in front for images, JS and CSS. Add <b>indexes</b> to slow queries. Add <b>Redis</b> to cache hot data and store sessions.</li>
+<li><b>~100,000 users:</b> make the app <b>stateless</b> and run 2+ servers behind a <b>load balancer</b> with auto-scaling. Add a <b>read replica</b> for the DB. Move slow work like emails to a <b>queue</b> with background workers.</li>
+<li><b>~1 million users:</b> more replicas and caching, Elasticsearch for search, multiple availability zones for safety, strong monitoring and alerts. Only if the DB still can't keep up: <b>sharding</b>, or splitting busy parts into separate services.</li>
+</ol>
+<p>At every step I'd measure first and fix the biggest bottleneck, which is usually the database."</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>How many servers do you need for 1 million daily users?</summary>
+<div class="answer">
+<p>Show the maths out loud (this is called a <b>back-of-the-envelope estimate</b>):</p>
+<div class="flow">1,000,000 users/day × 30 requests each     = 30,000,000 requests/day
+30,000,000 ÷ ~100,000 seconds              ≈ 300 requests/second (average)
+Peak ≈ 5× average                           ≈ 1,500 requests/second
+One server handles ~500 req/s (safe number) → 1,500 ÷ 500 = 3 servers
+Add room for one server failing + growth    → 4–6 servers behind a load balancer, with auto-scaling</div>
+<p>"Then I'd check the database: with a good cache hit rate, maybe only 20% of requests reach the DB, about 300 queries per second at peak, which one primary with a read replica can handle. Finally I'd confirm the numbers with a load test, because real request cost varies a lot."</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What happens if one of your servers goes down?</summary>
+<div class="answer">
+<p>"If we planned well, users barely notice. We run at least two servers behind a <b>load balancer</b>. The load balancer sends a <b>health check</b> to each server every few seconds, for example <code>GET /health</code>. When a server stops answering, it's removed from rotation and traffic goes to the healthy ones. Auto-scaling or Kubernetes then starts a replacement automatically.</p>
+<p>For this to work, servers must be <b>stateless</b>: sessions in Redis, files in S3, nothing important only on that one machine. Requests that were in progress on the dead server may fail, so the frontend should retry safe requests, and important actions like payments use idempotency keys so a retry doesn't double-charge."</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>The server's CPU is at 100% and the site is slow. What do you do?</summary>
+<div class="answer">
+<ol>
+<li><b>Mitigate first:</b> add more servers (scale out) or restart the stuck instance so users get relief.</li>
+<li><b>Check what changed:</b> a traffic spike (real users or bots?), or a recent deploy?</li>
+<li><b>If it's traffic:</b> is it legitimate? If it's bots or one abusive IP, block or rate-limit it. If it's real, keep auto-scaling and cache more.</li>
+<li><b>If it's the code:</b> use APM / a profiler to find the hot function: an infinite loop, a heavy regex, big JSON processing, image resizing in the request, or a sync operation blocking Node's event loop.</li>
+<li><b>Fix:</b> optimize that code, move heavy work to a background queue, cache results.</li>
+<li><b>Prevent:</b> CPU alerts at 70–80%, auto-scaling rules, load testing before big events.</li>
+</ol>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is a single point of failure (SPOF)? How do you avoid it?</summary>
+<div class="answer">
+<p>A part that, if it fails, takes the whole system down. Examples: only one app server, only one database with no replica, one load balancer, one region, or even one engineer who knows how to deploy.</p>
+<p>Avoid it with <b>redundancy</b>: 2+ app servers, a DB with a standby replica that takes over automatically (failover), managed load balancers (which are themselves redundant), servers spread across multiple availability zones, backups tested by actually restoring them, and documented runbooks.</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>How do you keep users logged in when there are many servers?</summary>
+<div class="answer">
+<p>"If sessions are stored in one server's memory, the user's next request might hit a different server that doesn't know them, and they get logged out. Three fixes:</p>
+<ul>
+<li><b>Shared session store</b>: keep sessions in Redis, so every server can read them. Most common.</li>
+<li><b>JWT</b>: the user info is inside a signed token the client sends each time, so the server doesn't need to store anything.</li>
+<li><b>Sticky sessions</b>: the load balancer always sends a user to the same server. It works, but it's the weakest option: if that server dies, the session is lost, and load becomes uneven.</li>
+</ul>
+<p>I'd prefer Redis sessions or JWT, so the app servers stay stateless."</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Where do you store user-uploaded files like profile photos?</summary>
+<div class="answer">
+<p>Not on the app server's disk: with many servers, the file would be on only one of them, and it's lost if that server is replaced. Store them in <b>object storage</b> (AWS S3, Google Cloud Storage, Azure Blob), save only the file URL/key in the database, and serve them through a <b>CDN</b>.</p>
+<p>Better still: the backend gives the browser a <b>pre-signed URL</b>, and the browser uploads directly to S3, so big files don't pass through your servers. A background job can then resize images into thumbnails.</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>The database has become the bottleneck. How do you scale it?</summary>
+<div class="answer">
+<p>"I'd go from cheapest to most complex:</p>
+<ol>
+<li><b>Optimize queries:</b> find slow ones, add indexes, fix N+1, stop using <code>SELECT *</code>, paginate.</li>
+<li><b>Cache:</b> put Redis in front of frequent reads, so many requests never reach the DB.</li>
+<li><b>Connection pooling:</b> so thousands of requests share a limited number of DB connections.</li>
+<li><b>Vertical scaling:</b> a bigger DB machine. Quick, but it has a limit.</li>
+<li><b>Read replicas:</b> copies of the DB that handle reads; all writes still go to the primary. Works well because most apps read far more than they write. Watch out for replica lag: data can be a second behind.</li>
+<li><b>Partitioning:</b> split a huge table, for example orders by month, so queries scan less.</li>
+<li><b>Sharding:</b> split data across several databases, for example by user ID. Last resort, because joins across shards and rebalancing are hard."</li>
+</ol>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>Replication vs sharding?</summary>
+<div class="answer">
+<p><b>Replication</b> = the <i>same</i> data copied to several machines. Helps with read load and with safety (if the primary dies, a replica takes over). It doesn't help with write load or a dataset too big for one machine.</p>
+<p><b>Sharding</b> = <i>different</i> data on different machines, e.g. users A–M on shard 1, N–Z on shard 2 (in practice, by a hash of the user ID). Helps with write load and huge data. Each shard usually also has replicas.</p>
+<p class="tip"><b>One line:</b> replication copies, sharding splits.</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>Traffic will jump 20× tomorrow because of a TV ad / sale. How do you prepare?</summary>
+<div class="answer">
+<ol>
+<li><b>Load test</b> today with k6/JMeter at the expected peak to find what breaks first.</li>
+<li><b>Pre-scale:</b> start extra servers in advance; auto-scaling can be too slow for a sudden spike. Raise DB capacity and connection limits.</li>
+<li><b>Cache aggressively:</b> put the landing and product pages on the CDN, cache product data in Redis, warm the cache before the event.</li>
+<li><b>Protect the core:</b> rate limiting, a queue for orders, and a <b>virtual waiting room</b> page if traffic exceeds capacity.</li>
+<li><b>Graceful degradation:</b> turn off non-essential features (recommendations, reviews) with feature flags to save capacity for browsing and checkout.</li>
+<li><b>Code freeze:</b> no risky deploys that day; have a rollback plan.</li>
+<li><b>War room:</b> dashboards open, on-call engineers ready, and the payment provider informed.</li>
+</ol>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do you send a message or notification to 1 million users?</summary>
+<div class="answer">
+<p>"Never in one loop inside an API request. That would take hours and time out. I'd have the API create a 'campaign' and push jobs to a <b>message queue</b> in batches, for example 1,000 users per job. Many <b>workers</b> pull jobs in parallel and call the push, email or SMS provider. I'd respect the provider's rate limits, retry failures with backoff, send permanently failing ones to a <b>dead-letter queue</b>, skip users who opted out, and track delivered/opened counts. Adding more workers sends faster."</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do you show live updates to many users? Polling vs WebSockets?</summary>
+<div class="answer">
+<ul>
+<li><b>Short polling:</b> the client asks every few seconds "anything new?". Simple, but wasteful: most answers are "no", and it multiplies traffic.</li>
+<li><b>Long polling:</b> the server holds the request open until there's news. Better, still clunky.</li>
+<li><b>Server-Sent Events (SSE):</b> one-way stream from server to client over HTTP. Great for scores, notifications, dashboards.</li>
+<li><b>WebSockets:</b> a persistent two-way connection. Best for chat, multiplayer, live collaboration.</li>
+</ul>
+<p>At scale, each WebSocket server holds thousands of open connections; servers share messages through <b>Redis Pub/Sub</b> or Kafka, so a message reaches users connected to any server.</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do you make sure the site survives a whole data centre going down?</summary>
+<div class="answer">
+<p>Run servers and database replicas across multiple <b>availability zones</b> (separate data centres in one region). If one zone fails, the load balancer and database failover move traffic to the others. For bigger companies: a second <b>region</b> on standby, with DNS failover. Keep regular backups in another region.</p>
+<p>Two words to know: <b>RTO</b> (Recovery Time Objective: how fast we must be back up) and <b>RPO</b> (Recovery Point Objective: how much data we can afford to lose, e.g. the last 5 minutes).</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do you protect your servers from bots or a DDoS attack?</summary>
+<div class="answer">
+<ul>
+<li>Put a <b>CDN/WAF</b> in front (Cloudflare, AWS Shield + WAF). It absorbs huge traffic floods at the edge and blocks known bad patterns.</li>
+<li><b>Rate limiting</b> per IP, user and API key (return 429).</li>
+<li><b>CAPTCHA</b> or bot detection on login, signup and checkout.</li>
+<li>Cache everything you can, so floods hit the CDN, not your servers.</li>
+<li>Alerts on unusual traffic patterns, and auto-scaling with a sensible maximum (so an attack doesn't run up a huge bill).</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is the CAP theorem? (simple version)</summary>
+<div class="answer">
+<p>In a distributed system, when the network between servers breaks (a <b>P</b>artition), you must choose between <b>C</b>onsistency (every user sees the latest data, or gets an error) and <b>A</b>vailability (every user gets an answer, which might be slightly old).</p>
+<ul>
+<li>Bank balance, seat booking, stock count → choose <b>consistency</b>.</li>
+<li>Likes count, product reviews, feed → choose <b>availability</b>: slightly old data is fine.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do you test that the system can handle 10,000 concurrent users?</summary>
+<div class="answer">
+<p>"With a <b>load test</b> in a production-like environment, never on production during business hours. Using k6, JMeter or Locust, I'd script a realistic user journey (home → search → product → add to cart → checkout) and ramp up virtual users: 100, 1,000, 5,000, 10,000. I'd watch response times (p95), error rate, CPU, memory, DB connections and queue lengths, and find the point where latency jumps or errors start. That's the bottleneck to fix. Then I'd repeat until we handle the target with headroom."</p>
+<p class="tip"><b>Words to know:</b> <i>load test</i> = expected traffic; <i>stress test</i> = push until it breaks; <i>spike test</i> = sudden jump; <i>soak test</i> = steady load for hours, to find memory leaks.</p>
+</div>
+</details>
+</section>
+
+<section id="s12c">
+<h3>12c. Scaling Different Apps (Mini System Designs)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>"How would you design Instagram / WhatsApp / BookMyShow?" For a junior, the interviewer doesn't expect a perfect answer. They want to see that you can spot the <b>one hard problem</b> in each app and suggest a sensible fix.</p>
+<p class="analogy">Every app is a different kind of shop. A cinema's hard problem is "two people must not get the same seat". A newspaper's is "millions read the same page". A post office's is "deliver every letter, even if the person is away". Find the shop type, and you know the main problem.</p>
+</div>
+<h4>The 6-step answer framework (use it for every app)</h4>
+<div class="flow">1. CLARIFY     Which features? (keep 2–3 core ones)  How many users? Read-heavy or write-heavy? Real-time?
+2. ESTIMATE    users/day → requests/second → storage per day (quick maths, section 12b)
+3. API + DATA  main endpoints (POST /messages, GET /feed) and main tables (users, posts, follows)
+4. SIMPLE DESIGN   client → load balancer → app servers → DB (+ cache) — draw this first
+5. HARD PART   name the app's real challenge and solve it (table below)
+6. TRADE-OFFS  what you'd improve with more time; consistency vs speed; cost</div>
+<h4>The hard problem of each app, at a glance</h4>
+<div class="table-wrap"><table>
+<tr><th>App</th><th>The hard problem</th><th>Key solution</th></tr>
+<tr><td>URL shortener (bit.ly)</td><td>Unique short codes; huge read traffic</td><td>ID → base62 code; Redis cache; 301/302 redirect</td></tr>
+<tr><td>Instagram / Twitter feed</td><td>Building the feed fast for millions</td><td>Precompute feeds (fan-out on write); special case for celebrities</td></tr>
+<tr><td>WhatsApp chat</td><td>Real-time delivery; offline users</td><td>WebSockets; store and forward; delivery receipts</td></tr>
+<tr><td>BookMyShow / IRCTC Tatkal</td><td>Two people must not book the same seat</td><td>Seat lock with timeout; atomic update; waiting queue</td></tr>
+<tr><td>Uber / Swiggy tracking</td><td>Millions of location updates; "nearby" search</td><td>Redis GEO / geohash; WebSockets for live position</td></tr>
+<tr><td>YouTube / Netflix</td><td>Huge video files; smooth playback everywhere</td><td>Transcode queue; adaptive bitrate; CDN</td></tr>
+<tr><td>Payments / UPI wallet</td><td>Never charge twice; never lose money</td><td>Idempotency keys; transactions; ledger; reconciliation</td></tr>
+<tr><td>Hotstar live cricket</td><td>Millions arrive at the same second</td><td>Pre-scale; CDN for video and scores; cache for 1–2 s</td></tr>
+<tr><td>Search autocomplete</td><td>Suggestions in &lt; 100 ms on every keystroke</td><td>Prefix index (trie / ES completion); cache top prefixes; debounce</td></tr>
+<tr><td>View / like counter</td><td>Thousands of +1s per second on one row</td><td>Redis INCR; flush to DB in batches</td></tr>
+<tr><td>Rate limiter</td><td>Count requests per user quickly across servers</td><td>Redis counter / token bucket</td></tr>
+<tr><td>Google Drive / file upload</td><td>Big files, flaky networks</td><td>Chunked, resumable upload to S3; metadata in DB</td></tr>
+</table></div>
+
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Design a URL shortener like bit.ly.</summary>
+<div class="answer">
+<p><b>Features:</b> create a short link; open the short link → redirect. Very <b>read-heavy</b> (one link is clicked thousands of times).</p>
+<div class="flow">POST /api/links { url }  → save row (id=125, url) → code = base62(125) = "21" → return sho.rt/21
+GET /21  → check Redis "21" → hit: redirect   miss: DB lookup → store in Redis → 302 redirect to the long URL</div>
+<ul>
+<li><b>Unique codes:</b> convert the auto-increment ID to <b>base62</b> (a–z, A–Z, 0–9). 7 characters give 62⁷ ≈ 3.5 trillion codes. No collisions, because the IDs are unique.</li>
+<li><b>Fast redirects:</b> cache popular codes in Redis; most clicks never touch the DB.</li>
+<li><b>301 vs 302:</b> 301 (permanent) lets browsers cache it, so less load but no click counting; 302 (temporary) passes every click through you, so you can do analytics.</li>
+<li><b>Click analytics:</b> push click events to a queue; don't slow down the redirect.</li>
+<li><b>Abuse:</b> rate-limit link creation, scan URLs for malware.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you design the news feed for Instagram or Twitter?</summary>
+<div class="answer">
+<p><b>Hard part:</b> when you open the app, show the latest posts from everyone you follow, in under a second.</p>
+<ul>
+<li><b>Fan-out on read (pull):</b> when you open the app, fetch recent posts from all 500 people you follow and merge them. Simple, but slow for every user, on every open.</li>
+<li><b>Fan-out on write (push):</b> when someone posts, a background worker adds the post ID to each follower's precomputed feed list (in Redis). Opening the app is then just reading one list: very fast.</li>
+<li><b>Celebrity problem:</b> a star with 50 million followers would mean 50 million writes per post. So use a <b>hybrid</b>: push for normal users; for celebrities, pull their posts at read time and merge them in.</li>
+<li>Images and videos go to S3 + CDN; feeds are paginated with cursors (infinite scroll); likes and counts are updated asynchronously.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you design a chat app like WhatsApp?</summary>
+<div class="answer">
+<div class="flow">Sender ─WebSocket─▶ Chat server A ─▶ save message in DB (status: sent ✓)
+                     │  is the receiver online? which server? (lookup in Redis: user → server)
+                     ├─ online  ─▶ Chat server B ─WebSocket─▶ Receiver ─▶ ack: delivered ✓✓ ─▶ read ✓✓ (blue)
+                     └─ offline ─▶ keep in "pending" + send a push notification (FCM/APNs); deliver when they reconnect</div>
+<ul>
+<li><b>WebSockets</b> keep a live connection to each online user. Each server holds many thousands of connections.</li>
+<li>A <b>Redis</b> map of user → connected server lets any server route a message; servers talk through a message broker (Kafka / Redis Pub/Sub).</li>
+<li>Messages are stored first, then delivered (<b>store and forward</b>), so nothing is lost if the receiver is offline.</li>
+<li><b>Order:</b> sequence numbers per chat. <b>Duplicates:</b> a client-generated message ID, so retries aren't shown twice.</li>
+<li><b>Group chat:</b> fan out to each member; for huge groups, do it in background workers.</li>
+<li><b>Media:</b> upload to S3, send only the link inside the message. <b>End-to-end encryption:</b> only the phones can read messages; the server just passes along encrypted data.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you design ticket booking like BookMyShow or IRCTC Tatkal?</summary>
+<div class="answer">
+<p><b>Hard part:</b> thousands of people want the same seat at the same second (Tatkal opens at 10:00 sharp). Two people must never get the same seat.</p>
+<div class="flow">10:00 rush ─▶ CDN + virtual waiting room (let N users in per second) ─▶ choose seat
+  ─▶ LOCK seat: UPDATE seats SET status='HELD', held_by=user, held_until=now()+10min
+                WHERE seat_id=? AND status='AVAILABLE'      ← atomic; 0 rows = already taken
+  ─▶ payment (10 minutes) ─▶ success: status='BOOKED'
+                           ─▶ fail / timeout: a job releases expired holds → 'AVAILABLE' again</div>
+<ul>
+<li>The seat lock must be <b>atomic</b>: a conditional update, a row lock, or Redis <code>SET seat:42 user NX EX 600</code> (set only if it doesn't exist, with a 10-minute expiry).</li>
+<li>A <b>waiting room / queue</b> protects the system from the 10:00 spike and is fairer than everyone hammering refresh.</li>
+<li>Show the seat map from cache (it can be a second old), but the <b>final lock</b> is always checked in the DB or Redis.</li>
+<li>CAPTCHA and rate limits against bots and agents; idempotency key on payment.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you design live location tracking for Uber, Ola or Swiggy?</summary>
+<div class="answer">
+<ul>
+<li>Each driver's app sends its location every ~4 seconds. 100,000 drivers ÷ 4 = <b>25,000 writes/second</b>: too many for a normal SQL table.</li>
+<li>Keep the <b>current location</b> in memory with <b>Redis GEO</b> (<code>GEOADD drivers lng lat driverId</code>). Finding nearby drivers is <code>GEOSEARCH … BYRADIUS 3 km</code>, which is very fast. Geohashing (dividing the map into grid cells) is the idea behind it.</li>
+<li>Store location <b>history</b> (for trips and analysis) by streaming it through Kafka into cheaper storage, not the main DB.</li>
+<li>The customer sees the driver move through a <b>WebSocket</b> or SSE stream.</li>
+<li>Matching: find nearby available drivers → offer the ride to one at a time with a timeout → lock the driver atomically so two rides can't take the same driver.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do YouTube and Netflix serve video to millions of users?</summary>
+<div class="answer">
+<div class="flow">Upload ─▶ raw file to S3 (chunked, resumable) ─▶ queue job ─▶ transcoding workers
+   make 240p, 480p, 720p, 1080p, 4K, cut into 2–10 second segments ─▶ store in S3 ─▶ spread to CDN
+Viewer ─▶ player downloads a playlist (HLS/DASH) ─▶ fetches segments from the nearest CDN server
+   ─▶ ADAPTIVE BITRATE: slow network → switch to 480p; fast network → 1080p, without stopping playback</div>
+<ul>
+<li>Video bytes are served almost entirely by the <b>CDN</b>; Netflix even places its own cache boxes inside internet providers' networks.</li>
+<li>Transcoding is slow and heavy, so it's done by a <b>queue + workers</b>, never inside the upload request.</li>
+<li>Metadata (titles, views, comments) lives in normal databases with caching; view counts are batched.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you design a payment flow (wallet / UPI) so money is never lost or charged twice?</summary>
+<div class="answer">
+<ul>
+<li><b>Idempotency key:</b> the client sends a unique ID for each payment attempt. If the same key comes again (retry, double click), return the first result instead of charging again.</li>
+<li><b>DB transactions:</b> debit A and credit B in one transaction: both happen or neither.</li>
+<li><b>Ledger:</b> never just overwrite a balance. Record every movement as a row (double-entry: one debit row, one credit row). The balance is the sum, so it's fully auditable.</li>
+<li><b>State machine:</b> CREATED → PENDING → SUCCESS / FAILED. Never skip states.</li>
+<li><b>Webhooks + reconciliation:</b> the payment gateway confirms by webhook. A scheduled job compares our records with the gateway's report and fixes "money deducted but order not placed" cases (complete the order or auto-refund).</li>
+<li><b>Strong consistency over speed:</b> here, correctness beats availability (CAP).</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>Millions of people open Hotstar at the same second for a cricket match. How does it survive?</summary>
+<div class="answer">
+<ul>
+<li><b>Pre-scale</b> hours before the match, based on predicted viewers; auto-scaling is too slow for a spike of millions within seconds.</li>
+<li><b>CDN</b> for the live video segments: origin servers serve the CDN, not millions of users directly.</li>
+<li><b>Scores and stats</b> are cached and refreshed every 1–2 seconds: millions of users read the same small JSON from the CDN or Redis, not the DB.</li>
+<li><b>Graceful degradation</b> under pressure: turn off non-essential features (comments, recommendations), lower default video quality, delay personalised content.</li>
+<li><b>Login storm:</b> keep users logged in with long-lived tokens so millions don't hit the auth service at the toss.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you design search autocomplete (like Google or Amazon suggestions)?</summary>
+<div class="answer">
+<ul>
+<li>The <b>frontend debounces</b> keystrokes (~150–300 ms) and cancels old requests.</li>
+<li>Use a <b>prefix index</b>: a trie (a tree of letters: s → sh → sho → shoe), or Elasticsearch's completion suggester. Each prefix stores its top 10 suggestions, ranked by popularity.</li>
+<li><b>Cache</b> the most common prefixes in Redis/CDN: "s", "sh", "iph" are typed by everyone.</li>
+<li>Popularity is updated <b>offline</b> (e.g. hourly) from search logs, not on every keystroke.</li>
+<li>Goal: suggestions in under 100 ms.</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>A viral video gets 50,000 views a second. How do you count views and likes?</summary>
+<div class="answer">
+<p>"Running <code>UPDATE videos SET views = views + 1</code> 50,000 times a second on one row creates heavy lock contention and the database falls over. Instead I'd increment a counter in <b>Redis</b> with <code>INCR</code>, which is atomic and very fast, and a background job flushes the total to the database every few seconds in one update. Or I'd send view events to Kafka and aggregate them in batches. The count shown to users can be a few seconds behind; that's acceptable for views (eventual consistency). For likes I'd also store who liked, in a separate table with a unique constraint on (user, video), so one person can't like twice."</p>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you design a rate limiter?</summary>
+<div class="answer">
+<p><b>Goal:</b> e.g. max 100 requests per minute per user, across all servers.</p>
+<ul>
+<li><b>Fixed window:</b> Redis key <code>rate:user42:10:05</code> → <code>INCR</code>, expires after 60 s; if the value is above 100 → return 429. Simple, but allows bursts at the window edges.</li>
+<li><b>Sliding window:</b> counts the last 60 seconds exactly; smoother.</li>
+<li><b>Token bucket:</b> each user has a bucket that refills at 100 tokens a minute; each request uses one token. Allows short bursts while keeping the average rate. Most common in API gateways.</li>
+<li>Put it at the API gateway or in middleware; return a <code>Retry-After</code> header; use different limits for login (strict) and browsing (relaxed).</li>
+</ul>
+</div>
+</details>
+
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you handle large file uploads (like Google Drive)?</summary>
+<div class="answer">
+<ul>
+<li>Split the file into <b>chunks</b> (e.g. 5–10 MB) and upload them separately, in parallel, directly to S3 using pre-signed URLs (S3 multipart upload).</li>
+<li><b>Resumable:</b> if the network drops, upload only the missing chunks, not the whole 2 GB again.</li>
+<li>Store <b>metadata</b> (name, owner, size, folder, permissions, version) in the database; file bytes stay in object storage.</li>
+<li><b>Deduplication:</b> hash each chunk; if the same chunk already exists, don't store it twice.</li>
+<li>Virus scanning and thumbnail/preview generation run as background jobs after upload.</li>
+</ul>
+</div>
+</details>
+
+<div class="note"><b>Remember:</b> you don't need to memorise 12 designs. Most answers reuse the same 8 building blocks: <b>load balancer, cache (Redis), CDN, queue + workers, read replicas, object storage (S3), WebSockets, and atomic operations / locks</b>. Learn when to use each one, and you can reason about any app.</div>
+</section>
+
+<!-- ================= OPTIMIZATION ================= -->
+<div class="part">Part 4 — Optimization</div>
+<p>Golden rule for every layer: <b>measure first, then fix the biggest problem, then measure again.</b> Never guess.</p>
+
+<section id="s13">
+<h3>13. Optimize HTML &amp; CSS</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The goal: get <b>useful content on screen as fast as possible</b>. Send less, send the important stuff first, and don't make the browser wait.</p>
+<p class="analogy">Packing for a trip. Carry only what you need (smaller files), keep the passport on top (critical content first), and send heavy bags by courier later (lazy loading).</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Technique</th><th>How</th><th>Why it helps</th></tr>
+<tr><td>Semantic, lean HTML</td><td>Use <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;button&gt;</code>; avoid 10 nested divs</td><td>Smaller DOM = faster layout; better SEO and accessibility</td></tr>
+<tr><td>CSS in <code>&lt;head&gt;</code>, JS with <code>defer</code></td><td><code>&lt;link rel="stylesheet"&gt;</code> early, <code>&lt;script defer&gt;</code></td><td>Styles ready early; scripts don't block parsing</td></tr>
+<tr><td>Critical CSS</td><td>Inline the small CSS needed for the first screen; load the rest later</td><td>First paint doesn't wait for a big CSS file</td></tr>
+<tr><td>Lazy load images</td><td><code>&lt;img loading="lazy"&gt;</code> for below-the-fold images</td><td>Don't download what the user hasn't scrolled to</td></tr>
+<tr><td>Image size &amp; format</td><td>WebP/AVIF, correct size with <code>srcset</code>, compress</td><td>Images are usually the biggest bytes on a page</td></tr>
+<tr><td>Set width/height</td><td><code>&lt;img width="400" height="300"&gt;</code> or <code>aspect-ratio</code></td><td>Prevents layout jumping (CLS)</td></tr>
+<tr><td>Preload / preconnect</td><td><code>&lt;link rel="preload" href="hero.webp" as="image"&gt;</code>, <code>&lt;link rel="preconnect" href="https://api.shop.com"&gt;</code></td><td>Start important downloads/connections early</td></tr>
+<tr><td>Fonts</td><td><code>font-display: swap</code>, only the weights you use, self-host or preload</td><td>Text visible immediately, no invisible text</td></tr>
+<tr><td>Minify + compress</td><td>Minify HTML/CSS; server sends Gzip or Brotli</td><td>60–80% smaller transfers</td></tr>
+<tr><td>Remove unused CSS</td><td>Tailwind purge, PurgeCSS; check DevTools Coverage tab</td><td>Smaller CSS file</td></tr>
+<tr><td>Cheap CSS animations</td><td>Animate <code>transform</code> and <code>opacity</code></td><td>GPU only, no reflow</td></tr>
+</table></div>
+<pre><code>&lt;head&gt;
+  &lt;link rel="preconnect" href="https://cdn.shop.com"&gt;
+  &lt;link rel="preload" href="/hero.webp" as="image"&gt;
+  &lt;link rel="stylesheet" href="/app.3f9a.css"&gt;
+  &lt;script src="/app.8c2d.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;img src="/hero.webp" width="1200" height="600" alt="Summer sale" fetchpriority="high"&gt;
+&lt;img src="/shoe-small.webp" srcset="/shoe-small.webp 400w, /shoe-big.webp 800w"
+     sizes="(max-width: 600px) 400px, 800px" loading="lazy" width="400" height="400" alt="Red running shoe"&gt;</code></pre>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>How would you optimize a slow-loading web page?</summary>
+<div class="answer">
+<p>"First I'd measure with Lighthouse and the DevTools Network and Performance tabs to see what's actually slow. Then the usual fixes: compress and resize images and use WebP with lazy loading; minify and compress JS/CSS with Brotli or Gzip; load scripts with <code>defer</code>; split the JavaScript bundle so each page loads only what it needs; serve static files from a CDN with long cache headers; preload the hero image and fonts; and on the backend, check slow API calls, add caching and fix slow queries. Then I'd measure again to confirm the improvement."</p>
+</div>
+</details>
+</section>
+
+<section id="s14">
+<h3>14. Optimize the Frontend (Core Web Vitals)</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Google measures user experience with 3 numbers called <b>Core Web Vitals</b>. They also affect search ranking. Learn these: interviewers ask about them.</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Measures</th><th>Good</th><th>Common causes</th><th>Fixes</th></tr>
+<tr><td><b>LCP</b> Largest Contentful Paint</td><td>How fast the main content (big image/heading) appears</td><td>≤ 2.5 s</td><td>Slow server, huge hero image, render-blocking CSS/JS</td><td>CDN, compress + preload hero image, SSR, cache</td></tr>
+<tr><td><b>INP</b> Interaction to Next Paint</td><td>How fast the page responds to clicks/typing</td><td>≤ 200 ms</td><td>Long JS tasks on the main thread, too much re-rendering</td><td>Split long tasks, debounce, web workers, memo</td></tr>
+<tr><td><b>CLS</b> Cumulative Layout Shift</td><td>How much the page jumps around while loading</td><td>≤ 0.1</td><td>Images without size, ads/banners injected late, web fonts swapping</td><td>Set width/height, reserve space, font-display</td></tr>
+</table></div>
+<p>Other useful metrics: <b>TTFB</b> (Time To First Byte: server speed) and <b>FCP</b> (First Contentful Paint: first anything on screen).</p>
+<h4>Frontend optimization checklist</h4>
+<ul>
+<li><b>Rendering strategy:</b> SSR/SSG (Next.js) for content and product pages = fast first paint + SEO. CSR (pure React) is fine for dashboards behind login.</li>
+<li><b>Code splitting:</b> load each route's code only when visited (<code>React.lazy</code>, dynamic <code>import()</code>).</li>
+<li><b>Reduce re-renders:</b> keep state close to where it's used, <code>React.memo</code>, <code>useMemo</code>, <code>useCallback</code> where profiling shows a problem.</li>
+<li><b>Virtualize long lists:</b> render only the 20 visible rows of 10,000 (react-window).</li>
+<li><b>Fewer network calls:</b> cache API data on the client (React Query/SWR), avoid fetching the same thing in 5 components, paginate.</li>
+<li><b>Third-party scripts</b> (chat widgets, trackers) are often the worst offenders: load them <code>async</code>, late, or remove.</li>
+<li><b>Prefetch</b> the likely next page (Next.js <code>&lt;Link&gt;</code> does it automatically).</li>
+</ul>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What are Core Web Vitals?</summary>
+<div class="answer">
+<p>"They're Google's three key user-experience metrics. <b>LCP</b>, Largest Contentful Paint, measures loading: how fast the main content shows, good is under 2.5 seconds. <b>INP</b>, Interaction to Next Paint, measures responsiveness: how quickly the page reacts to clicks, good is under 200 milliseconds; it replaced FID in 2024. <b>CLS</b>, Cumulative Layout Shift, measures visual stability: how much things jump around, good is under 0.1. They're measured from real users and affect SEO ranking."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>CSR vs SSR vs SSG?</summary>
+<div class="answer">
+<ul>
+<li><b>CSR</b> (Client-Side Rendering): server sends an almost empty HTML + JS; the browser builds the page. Slower first load, weak SEO, but rich interactivity. Good for dashboards.</li>
+<li><b>SSR</b> (Server-Side Rendering): server builds full HTML per request, then JS "hydrates" it to make it interactive. Fast first paint, good SEO, more server work. Good for product pages with changing data.</li>
+<li><b>SSG</b> (Static Site Generation): HTML built once at build time and served from a CDN. Fastest. Good for blogs, docs, marketing pages. ISR (Incremental Static Regeneration) rebuilds pages in the background every few minutes.</li>
+</ul>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>Your React app feels slow when typing in a search box. How do you fix it?</summary>
+<div class="answer">
+<ol>
+<li><b>Debounce</b> the API call: wait 300 ms after the user stops typing instead of calling on every key.</li>
+<li>Use the React Profiler to see which components re-render on each keystroke. Often a whole page re-renders because the input state lives too high up. Move the state down.</li>
+<li>Wrap expensive child lists in <code>React.memo</code>; virtualize long result lists.</li>
+<li>Use <code>useDeferredValue</code> / <code>startTransition</code> so typing stays smooth while results update with lower priority.</li>
+<li>Cancel outdated requests (AbortController) so old results don't overwrite new ones.</li>
+</ol>
+</div>
+</details>
+</section>
+
+<section id="s15">
+<h3>15. Optimize JavaScript</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>JavaScript is the most expensive thing on a page byte for byte: it must be downloaded, parsed, compiled <i>and</i> run, all on the main thread. Less JS and less work per frame = faster page.</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Technique</th><th>What it means</th></tr>
+<tr><td><b>Smaller bundles</b></td><td>Tree shaking (remove unused exports), import only what you need (<code>import debounce from "lodash/debounce"</code>, not all of lodash), replace heavy libraries (moment.js → date-fns/dayjs).</td></tr>
+<tr><td><b>Code splitting</b></td><td><code>const Admin = React.lazy(() =&gt; import("./Admin"))</code>: loaded only when needed.</td></tr>
+<tr><td><b>Debounce</b></td><td>Run once after the user stops (search input, window resize).</td></tr>
+<tr><td><b>Throttle</b></td><td>Run at most once every X ms (scroll, mousemove).</td></tr>
+<tr><td><b>Avoid long tasks</b></td><td>Any task &gt; 50 ms blocks clicks. Break up big loops, or move heavy work to a <b>Web Worker</b>.</td></tr>
+<tr><td><b>Event delegation</b></td><td>One listener on the parent list instead of 1,000 listeners on each item.</td></tr>
+<tr><td><b>Efficient DOM updates</b></td><td>Batch changes, avoid layout thrashing, use <code>requestAnimationFrame</code> for visual updates.</td></tr>
+<tr><td><b>Memoization</b></td><td>Cache results of expensive pure functions.</td></tr>
+<tr><td><b>Right data structures</b></td><td><code>Set</code>/<code>Map</code> for lookups (O(1)) instead of <code>array.includes</code> inside loops (O(n²)).</td></tr>
+<tr><td><b>Clean up</b></td><td>Remove listeners, clear intervals, abort fetches to avoid memory leaks.</td></tr>
+</table></div>
+<pre><code>// Debounce: call fn only after the user stops for `ms`
+function debounce(fn, ms) {
+  let t;
+  return (...args) =&gt; { clearTimeout(t); t = setTimeout(() =&gt; fn(...args), ms); };
+}
+searchInput.addEventListener("input", debounce(e =&gt; search(e.target.value), 300));
+
+// Throttle: at most once every `ms`
+function throttle(fn, ms) {
+  let last = 0;
+  return (...args) =&gt; { const now = Date.now(); if (now - last &gt;= ms) { last = now; fn(...args); } };
+}
+window.addEventListener("scroll", throttle(updateProgressBar, 100));
+
+// Event delegation: one listener for the whole list
+document.querySelector("#cart").addEventListener("click", e =&gt; {
+  const btn = e.target.closest("[data-remove]");
+  if (btn) removeItem(btn.dataset.remove);
+});</code></pre>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Debounce vs throttle?</summary>
+<div class="answer">
+<p>Both limit how often a function runs. <b>Debounce</b> waits until the events stop for X ms, then runs once: good for search-as-you-type and form validation. <b>Throttle</b> runs at most once every X ms while events keep coming: good for scroll and resize handlers. Example: typing "shoes" with debounce = 1 API call; scrolling for 2 s with a 100 ms throttle = ~20 calls instead of hundreds.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is tree shaking and code splitting?</summary>
+<div class="answer">
+<p><b>Tree shaking</b>: the bundler (webpack, Vite/Rollup) removes code that you export but never import, so it doesn't ship. Works with ES modules (<code>import/export</code>). <b>Code splitting</b>: breaking one big bundle into chunks loaded on demand, per route or per heavy component, so the first page loads less JS.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is a Web Worker?</summary>
+<div class="answer">
+<p>A way to run JavaScript on a separate background thread, so heavy computation (parsing a big file, image processing, complex calculations) doesn't freeze the UI. It can't touch the DOM; it talks to the main thread with <code>postMessage</code>.</p>
+</div>
+</details>
+</section>
+
+<section id="s16">
+<h3>16. Optimize the Backend</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A slow API is almost always slow because of <b>waiting</b>: on the database, on another API, or on something done in sequence that could be parallel or done later.</p>
+<p class="analogy">A bank counter. Speed it up by: not re-checking the same document every time (cache), doing two checks at once instead of one after another (parallel), handing paperwork to the back office (queue), and opening more counters (scale).</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Technique</th><th>Example</th></tr>
+<tr><td><b>Cache</b> hot data</td><td>Product details, category lists, config in Redis with a TTL.</td></tr>
+<tr><td><b>Fix DB queries</b></td><td>Indexes, avoid N+1, select only needed columns (section 17).</td></tr>
+<tr><td><b>Run independent calls in parallel</b></td><td><code>await Promise.all([getUser(), getOrders(), getOffers()])</code> instead of 3 awaits in a row.</td></tr>
+<tr><td><b>Move slow work to a queue</b></td><td>Respond "order placed" immediately; send email, generate invoice PDF, update search index in background workers.</td></tr>
+<tr><td><b>Pagination</b></td><td>Never return 50,000 rows. <code>?limit=20&amp;cursor=…</code>.</td></tr>
+<tr><td><b>Compression</b></td><td>Gzip/Brotli JSON responses.</td></tr>
+<tr><td><b>Connection pooling</b></td><td>Reuse DB connections instead of opening a new one per request.</td></tr>
+<tr><td><b>Timeouts + retries + circuit breaker</b></td><td>If the SMS provider is slow, fail fast after 2 s instead of tying up all servers.</td></tr>
+<tr><td><b>Don't block the event loop</b> (Node)</td><td>No sync file reads or heavy loops in request handlers.</td></tr>
+<tr><td><b>Scale out</b></td><td>Stateless servers + load balancer + auto-scaling.</td></tr>
+<tr><td><b>Rate limiting</b></td><td>Protect expensive endpoints from abuse.</td></tr>
+</table></div>
+<pre><code>// ❌ Sequential: 200 + 150 + 100 = 450 ms
+const user = await getUser(id);
+const orders = await getOrders(id);
+const offers = await getOffers();
+
+// ✅ Parallel: max(200, 150, 100) = 200 ms
+const [user, orders, offers] = await Promise.all([getUser(id), getOrders(id), getOffers()]);</code></pre>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>An API that used to take 200 ms now takes 3 seconds. How do you investigate?</summary>
+<div class="answer">
+<ol>
+<li><b>Check what changed:</b> a recent deploy? More data? A traffic spike?</li>
+<li><b>Look at monitoring / APM</b> (Datadog, New Relic): which part of the request takes the time: DB, an external API, or the code itself?</li>
+<li><b>If DB:</b> check slow query logs, run <code>EXPLAIN ANALYZE</code>, look for missing indexes or N+1 queries.</li>
+<li><b>If external API:</b> check its status page, add timeouts and caching.</li>
+<li><b>If CPU/memory:</b> check server metrics, look for a memory leak or blocking code.</li>
+<li>Fix, deploy, and confirm in the metrics that p95 latency is back to normal.</li>
+</ol>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is a message queue and when do you use one?</summary>
+<div class="answer">
+<p>A queue holds tasks so a separate worker can process them later. The API puts a job ("send order confirmation email for order 123") in the queue and responds to the user immediately. Benefits: faster responses, smooths out spikes (workers process at their own pace), and retries if something fails. Tools: RabbitMQ, AWS SQS, Kafka, BullMQ (Redis). Use it for emails, notifications, reports, image/video processing, syncing to other systems.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is a circuit breaker?</summary>
+<div class="answer">
+<p>A pattern to stop calling a service that keeps failing. After N failures, the breaker "opens" and calls fail immediately (or use a fallback) for a while, instead of every request waiting 30 seconds for a timeout. After a pause it lets a test request through; if that works, it "closes" again. It stops one broken dependency from taking down your whole app.</p>
+</div>
+</details>
+</section>
+
+<section id="s17">
+<h3>17. Optimize the Database</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>The database is the most common bottleneck. Most slow queries are fixed by an <b>index</b> or by <b>asking for less</b>.</p>
+<p class="analogy">An index is like the alphabet tabs on a phone diary. Without them, you flip through every page to find "Priya". With them, you jump straight to "P".</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Technique</th><th>How</th></tr>
+<tr><td><b>Add indexes</b></td><td>On columns used in <code>WHERE</code>, <code>JOIN</code>, <code>ORDER BY</code>. Composite index for multi-column filters: <code>(user_id, created_at)</code>.</td></tr>
+<tr><td><b>Use EXPLAIN</b></td><td><code>EXPLAIN ANALYZE SELECT …</code> shows if it's doing a full table scan ("Seq Scan") or using an index.</td></tr>
+<tr><td><b>Avoid SELECT *</b></td><td>Fetch only the columns you need.</td></tr>
+<tr><td><b>Fix N+1 queries</b></td><td>1 query for 20 orders + 20 queries for each order's items = 21. Use a JOIN or <code>WHERE order_id IN (…)</code> = 2.</td></tr>
+<tr><td><b>Paginate</b></td><td><code>LIMIT 20</code>; for deep pages use keyset/cursor pagination (<code>WHERE id &gt; last_id</code>) instead of big <code>OFFSET</code>.</td></tr>
+<tr><td><b>Connection pool</b></td><td>e.g. 10–20 connections shared by the app; too many connections can crash the DB.</td></tr>
+<tr><td><b>Read replicas</b></td><td>Send reads (product listing) to copies; writes go to the primary.</td></tr>
+<tr><td><b>Cache</b></td><td>Redis in front of frequent, rarely-changing reads.</td></tr>
+<tr><td><b>Denormalize carefully</b></td><td>Store a computed <code>order_total</code> instead of summing items every time.</td></tr>
+<tr><td><b>Archive / partition</b></td><td>Move old orders to an archive table or partition by month.</td></tr>
+</table></div>
+<pre><code>-- Slow: no index on user_id → scans all 5 million orders
+EXPLAIN ANALYZE SELECT id, total FROM orders WHERE user_id = 42 ORDER BY created_at DESC LIMIT 20;
+--  Seq Scan on orders  (actual time=0.02..890.4 ms)
+
+CREATE INDEX idx_orders_user_created ON orders (user_id, created_at DESC);
+--  Index Scan using idx_orders_user_created  (actual time=0.03..0.21 ms)</code></pre>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is an index? Why not index every column?</summary>
+<div class="answer">
+<p>"An index is a separate sorted data structure, usually a B-tree, that lets the database find rows quickly without scanning the whole table, like the index of a book. But every index takes disk space and must be updated on every insert, update and delete, so too many indexes slow down writes. I add indexes for columns that are frequently used in WHERE, JOIN and ORDER BY, and check with EXPLAIN that they're actually used."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is the N+1 query problem?</summary>
+<div class="answer">
+<p>Fetching a list with 1 query, then running 1 extra query per item in a loop. 100 products → 101 queries. It's common with ORMs when you access a relation inside a loop. Fix: eager loading (<code>include</code> in Prisma/Sequelize, <code>populate</code> in Mongoose, <code>JOIN</code> in SQL) or one batched <code>IN (...)</code> query.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How would you find and fix slow queries in production?</summary>
+<div class="answer">
+<ol>
+<li>Enable the <b>slow query log</b> (e.g. queries &gt; 500 ms), or use <code>pg_stat_statements</code> / APM to list the slowest and most frequent queries.</li>
+<li>Run <code>EXPLAIN ANALYZE</code> on the top ones.</li>
+<li>Look for full table scans, missing indexes, sorting large sets, N+1 patterns.</li>
+<li>Add an index, rewrite the query, add pagination, or cache the result.</li>
+<li>Verify the improvement and keep watching DB CPU and connection count.</li>
+</ol>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>SQL vs NoSQL: when do you use which?</summary>
+<div class="answer">
+<p><b>SQL</b> (PostgreSQL, MySQL): structured data with relationships and transactions: orders, payments, users. Strong consistency. <b>NoSQL</b> (MongoDB, DynamoDB, Redis, Cassandra): flexible or huge-scale data: product catalogs with varying attributes, sessions, logs, real-time feeds. Most companies use both: SQL as the main store, Redis for cache, Elasticsearch for search.</p>
+</div>
+</details>
+</section>
+
+<section id="s18">
+<h3>18. Optimization &amp; Monitoring Tools</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>When the interviewer asks "which tools would you use?", name the tool <b>and</b> what you'd look at in it.</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Layer</th><th>Tool</th><th>What you use it for</th></tr>
+<tr><td rowspan="5"><b>Frontend</b></td><td>Chrome DevTools → <b>Network</b></td><td>Slow or failing requests, file sizes, status codes, waterfall, "Disable cache" to test</td></tr>
+<tr><td>DevTools → <b>Performance</b></td><td>Record a page load or interaction; find long tasks, layout shifts, slow scripts</td></tr>
+<tr><td>DevTools → <b>Lighthouse</b> / PageSpeed Insights</td><td>Score + list of fixes for performance, SEO, accessibility; PSI shows real-user Core Web Vitals</td></tr>
+<tr><td>DevTools → <b>Coverage</b>, <b>Memory</b></td><td>Unused JS/CSS; heap snapshots for memory leaks</td></tr>
+<tr><td>React DevTools Profiler, webpack-bundle-analyzer, WebPageTest</td><td>Which components re-render; what's inside the bundle; detailed load tests from different locations</td></tr>
+<tr><td rowspan="3"><b>Backend</b></td><td>APM: <b>Datadog</b>, <b>New Relic</b>, Dynatrace, AppDynamics</td><td>Slowest endpoints, time breakdown (DB vs code vs external), traces per request</td></tr>
+<tr><td><b>Postman</b>, curl</td><td>Call the API directly, compare response times, reproduce bugs</td></tr>
+<tr><td>Load testing: <b>k6</b>, JMeter, Locust, Artillery</td><td>Simulate 1,000 users before a sale; find the breaking point</td></tr>
+<tr><td rowspan="2"><b>Database</b></td><td><code>EXPLAIN ANALYZE</code>, slow query log, pg_stat_statements</td><td>Find and fix slow queries</td></tr>
+<tr><td>Cloud DB dashboards (AWS RDS Performance Insights)</td><td>CPU, connections, top queries</td></tr>
+<tr><td rowspan="4"><b>Monitoring</b></td><td><b>Sentry</b></td><td>Frontend + backend errors with stack trace, user, browser, release</td></tr>
+<tr><td><b>Grafana + Prometheus</b>, CloudWatch</td><td>Dashboards and alerts: requests/sec, error rate, latency, CPU</td></tr>
+<tr><td><b>ELK</b> (Elasticsearch, Logstash, Kibana), Splunk, Loki</td><td>Search logs by request ID, user ID, error message</td></tr>
+<tr><td>UptimeRobot, Pingdom, status page</td><td>Is the site up? Alert if not</td></tr>
+<tr><td rowspan="2"><b>Product / analytics</b></td><td>Google Analytics 4, Mixpanel, Amplitude</td><td>Funnels, conversion, drop-offs, user behaviour</td></tr>
+<tr><td>Hotjar, Microsoft Clarity</td><td>Session recordings and heatmaps: see where users get stuck</td></tr>
+</table></div>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What tools have you used to debug or optimize performance?</summary>
+<div class="answer">
+<p>"On the frontend, mostly Chrome DevTools: the Network tab to see slow or failing requests and file sizes, the Performance tab for long tasks, and Lighthouse for an overall audit with suggestions. React DevTools Profiler to find unnecessary re-renders. For the API, Postman to test endpoints directly. In production we use Sentry for errors, and logs and dashboards (Kibana/Grafana) to check error rates and latency. For the database I'd use EXPLAIN ANALYZE on slow queries."</p>
+<p class="tip"><b>Tip:</b> only name tools you've actually opened. Spend 30 minutes on each of DevTools Network/Performance, Lighthouse and Postman before the interview, and you can honestly say you've used them.</p>
+</div>
+</details>
+</section>
+
+<!-- ================= ON THE JOB ================= -->
+<div class="part">Part 5 — On the Job (Big Company, Live Website)</div>
+
+<section id="s19">
+<h3>19. Monitoring a Live Site</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>In a company, you don't wait for users to complain. You <b>watch</b> the system with dashboards and <b>alerts</b>, so the team knows about a problem before most customers notice.</p>
+<p class="analogy">A hospital patient monitor: heart rate, oxygen, blood pressure on a screen, and an alarm if any number goes out of the safe range. Your website has the same kind of vital signs.</p>
+</div>
+<h4>The 3 pillars of observability</h4>
+<div class="table-wrap"><table>
+<tr><th>Pillar</th><th>What</th><th>Answers</th><th>Tool</th></tr>
+<tr><td><b>Logs</b></td><td>Text records of events: "Payment failed for order 123: card declined"</td><td>What exactly happened?</td><td>Kibana, Splunk, CloudWatch Logs</td></tr>
+<tr><td><b>Metrics</b></td><td>Numbers over time: requests/sec, error %, latency, CPU</td><td>Is something wrong? How bad?</td><td>Grafana, Datadog, CloudWatch</td></tr>
+<tr><td><b>Traces</b></td><td>The path of one request through all services, with timing</td><td>Where is it slow?</td><td>Datadog APM, Jaeger, New Relic</td></tr>
+</table></div>
+<h4>The "golden signals" to watch</h4>
+<ul>
+<li><b>Traffic</b>: requests per second. A sudden drop can mean the site is down for users.</li>
+<li><b>Errors</b>: % of 5xx responses, JS errors in Sentry, failed payments.</li>
+<li><b>Latency</b>: response time, watch <b>p95/p99</b> (the slowest 5%/1% of users), not just the average.</li>
+<li><b>Saturation</b>: CPU, memory, DB connections, disk, queue length: how "full" the system is.</li>
+<li><b>Business metrics</b>: orders per minute, signups, checkout conversion. Often the first sign of a hidden bug.</li>
+</ul>
+<h4>Words you'll hear</h4>
+<ul>
+<li><b>SLA</b> (Service Level Agreement): promise to customers, e.g. 99.9% uptime (~43 minutes of downtime allowed per month).</li>
+<li><b>SLO</b>: internal target, e.g. "95% of requests under 300 ms".</li>
+<li><b>On-call</b>: the engineer responsible for responding to alerts this week (PagerDuty/Opsgenie).</li>
+<li><b>Incident</b>: something broken affecting users. <b>Postmortem / RCA</b>: the write-up afterwards.</li>
+<li><b>Request ID / correlation ID</b>: a unique ID added to every request and log line, so you can follow one user's request through all the logs.</li>
+</ul>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What is the difference between logs, metrics and traces?</summary>
+<div class="answer">
+<p>"Metrics are numbers over time, like error rate or response time; they tell me <i>that</i> something is wrong and trigger alerts. Logs are detailed event records; they tell me <i>what</i> happened, like the exact error message for a user. Traces follow a single request across services with timings; they tell me <i>where</i> the time or failure is. Usually I start from a metric alert, find a trace for a slow or failed request, then read the logs for that request ID."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>Why look at p95/p99 latency instead of the average?</summary>
+<div class="answer">
+<p>Averages hide pain. If 95 requests take 100 ms and 5 take 10 seconds, the average is ~600 ms, which looks "okay", but 5% of users have a terrible experience, and they're often your heaviest users (big carts, many orders). p95 = 95% of requests are faster than this value.</p>
+</div>
+</details>
+</section>
+
+<section id="s20">
+<h3>20. Common Production Issues &amp; How to Solve Them</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>These are the problems that really happen on sites with 10,000–20,000 users a day. Learn the pattern: <b>symptom → likely cause → where to look → fix</b>.</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Symptom</th><th>Likely causes</th><th>Where to look first</th><th>Typical fix</th></tr>
+<tr><td><b>Whole site down / blank page</b></td><td>Bad deploy, JS crash, server crashed, DNS/SSL certificate expired, cloud outage</td><td>Uptime monitor, recent deploys, browser console, server health, cert expiry date</td><td><b>Roll back</b> the deploy first, investigate later; renew cert</td></tr>
+<tr><td><b>500 Internal Server Error</b></td><td>Unhandled exception, bad data, missing env variable after deploy</td><td>Sentry / server logs with the request ID</td><td>Fix the bug, add validation and error handling</td></tr>
+<tr><td><b>502 Bad Gateway</b></td><td>App server crashed or not running behind the load balancer/Nginx</td><td>Server/container status, restarts, memory (OOM kills)</td><td>Restart, fix crash, add more memory or fix leak</td></tr>
+<tr><td><b>504 Gateway Timeout</b></td><td>Request took too long: slow DB query, slow third-party API</td><td>APM traces, slow query log</td><td>Index/optimize query, timeouts, move work to queue</td></tr>
+<tr><td><b>Site slow at peak hours</b></td><td>DB overloaded, no cache, not enough servers, connection pool exhausted</td><td>Dashboards: CPU, DB connections, latency vs traffic</td><td>Cache, indexes, scale out, read replicas</td></tr>
+<tr><td><b>Slow only for some users</b></td><td>Region far from servers, slow mobile network, big account data, old device</td><td>Real-user monitoring by country/device, p99 latency</td><td>CDN, smaller pages, pagination</td></tr>
+<tr><td><b>Login failing</b></td><td>Auth service down, expired secret/key, cookie settings (SameSite, domain), clock skew on JWT</td><td>Auth service logs, Network tab (Set-Cookie)</td><td>Fix config, rotate keys correctly</td></tr>
+<tr><td><b>Payment deducted but order not placed</b></td><td>Timeout between payment gateway and our server, webhook failed</td><td>Payment gateway dashboard, webhook logs</td><td>Reconcile via webhook + retry job, idempotency keys, refund flow</td></tr>
+<tr><td><b>Users see old data</b></td><td>Cache not invalidated, CDN cache, replica lag</td><td>Compare DB value vs API vs page</td><td>Invalidate cache on update, shorter TTL</td></tr>
+<tr><td><b>Works for me, not for user</b></td><td>Browser/version, extension, cached old JS, different user role/data, feature flag</td><td>Ask for browser, screenshot, console, HAR file; log in as test user with same role</td><td>Fix compatibility or data issue</td></tr>
+<tr><td><b>CORS error in console</b></td><td>API not allowing the frontend's origin; wrong URL after domain change</td><td>Network tab: preflight OPTIONS response headers</td><td>Add origin to server CORS config</td></tr>
+<tr><td><b>Memory keeps growing, server restarts every few hours</b></td><td>Memory leak: growing cache, listeners not removed</td><td>Memory graph over time, heap snapshot</td><td>Fix leak, bounded caches</td></tr>
+<tr><td><b>Emails/SMS not received</b></td><td>Queue stuck, provider down, worker crashed, spam folder</td><td>Queue length, worker logs, provider dashboard</td><td>Restart workers, retry failed jobs, dead-letter queue</td></tr>
+<tr><td><b>Sudden drop in orders (no errors!)</b></td><td>Broken button on one browser, payment option failing silently, tracking broken</td><td>Funnel analytics, session recordings, Sentry frontend errors</td><td>Find the broken step, fix, add an alert on order rate</td></tr>
+</table></div>
+<div class="note"><b>Remember:</b> in an incident, the first goal is to <b>stop the bleeding</b> (roll back, restart, scale up, disable the feature flag), and only <i>then</i> find the root cause.</div>
+</section>
+
+<section id="s21">
+<h3>21. How to Debug, Step by Step</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Interviewers want to hear a <b>calm, structured process</b>, not a lucky guess. Use the same steps for every issue.</p>
+<p class="analogy">A doctor doesn't operate on the first symptom. They ask questions, check vitals, run tests, narrow down the cause, treat it, and follow up.</p>
+</div>
+<div class="flow">1. UNDERSTAND   What exactly is broken? Since when? For whom? (all users / one browser / one region)
+2. IMPACT       How many users? Money involved? → decides priority (P1…P4)
+3. REPRODUCE    Can I make it happen myself? Same steps, same account type, same browser
+4. RECENT CHANGES  Was there a deploy, config change, data migration, third-party change?
+5. GATHER DATA  Browser console + Network tab, logs (by request ID / user ID / time), dashboards, Sentry
+6. NARROW DOWN  Frontend or backend? Which service? Which query? (divide and conquer)
+7. MITIGATE     Roll back / restart / feature flag off / scale up — stop the user pain
+8. FIX          Root cause fix + a test so it never comes back
+9. VERIFY       Confirm in production metrics; tell the reporter/users
+10. LEARN       Postmortem: what happened, why, how we'll prevent it (blameless)</div>
+<h4>Frontend or backend? A 30-second check</h4>
+<ul>
+<li>Open DevTools → <b>Network</b>. Find the API call. Status 4xx/5xx or wrong data in the response → <b>backend/API</b> issue.</li>
+<li>Response is correct but the screen is wrong, or there's a red error in the <b>Console</b> → <b>frontend</b> issue.</li>
+<li>No API call happened at all → frontend (the button handler didn't run).</li>
+<li>Call stays "pending" for a long time → backend slowness or timeout.</li>
+</ul>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>A user reports "the checkout page is not working". What do you do?</summary>
+<div class="answer">
+<p>"First I'd clarify: what exactly happens? An error message, a blank page, the button not responding, or payment failing? Which browser and device, since when, and is it one user or many? I'd check our monitoring for an increase in errors or a drop in orders, and check if there was a recent deploy.</p>
+<p>Then I'd try to reproduce it with the same steps. In DevTools I'd check the Console for JavaScript errors and the Network tab to see if the checkout API call fails and with which status code. If it's a backend error, I'd search the logs for that request or user ID around that time, and check Sentry.</p>
+<p>If many users are affected and it started after a deploy, the fastest fix is a rollback. Then find the root cause, fix it with a test, confirm in production, update the user, and write up what happened."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>It works on your machine but not in production. Why?</summary>
+<div class="answer">
+<ul>
+<li>Different <b>environment variables</b> / config (API URL, keys, feature flags).</li>
+<li>Different <b>data</b>: production has real, messy, large data; nulls, special characters, old records.</li>
+<li>Different <b>versions</b>: Node, libraries, DB.</li>
+<li><b>Build</b> differences: minification, environment-specific code, missing files.</li>
+<li><b>Network</b>: CORS, HTTPS, firewall, CDN caching.</li>
+<li><b>Scale</b>: race conditions only appear with many concurrent users.</li>
+</ul>
+<p>Docker helps by making environments identical.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is a rollback and when would you do one?</summary>
+<div class="answer">
+<p>Going back to the previous working version of the app. If a deploy causes errors or a major bug affecting many users, rolling back is usually the fastest way to restore service, faster than debugging a fix under pressure. Then fix properly and redeploy. Feature flags are even faster: turn off just the broken feature without a deploy. Database migrations need care, because data changes can't always be reversed easily.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>What is a root cause analysis (RCA) / postmortem?</summary>
+<div class="answer">
+<p>A document written after an incident: timeline (when it started, was detected, fixed), impact (users, money), root cause (use "5 Whys" to go deeper than the first answer), what went well, what went badly, and action items with owners (add alert, add test, fix process). It's <b>blameless</b>: focus on fixing systems, not blaming a person.</p>
+<p class="tip"><b>5 Whys example:</b> Checkout failed → API threw 500 → DB timed out → a query scanned the whole orders table → an index was dropped in a migration → migrations aren't reviewed for index changes. Action: add migration review + slow query alert.</p>
+</div>
+</details>
+</section>
+
+<section id="s22">
+<h3>22. Raising a Good Ticket</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>A ticket (in <b>Jira</b>, ServiceNow, Freshdesk, Zendesk) is how work and problems are tracked. A good ticket lets the developer start fixing <b>without asking you 10 questions</b>.</p>
+</div>
+<h4>Bug ticket template</h4>
+<div class="flow">Title:        [Checkout] "Place order" button does nothing on Safari iOS 17
+Priority:     P2 – High          Severity: Major          Component: Checkout / Frontend
+Environment:  Production, shop.com, iPhone 13, Safari 17.4, app version 2.14.0
+Reported by:  12 customer tickets since 10:30 IST, 16 Nov
+
+Steps to reproduce:
+  1. Log in as any customer   2. Add any product to cart   3. Go to /checkout   4. Tap "Place order"
+Expected:     Order is placed, confirmation page opens
+Actual:       Nothing happens. Console: "TypeError: x.at is not a function"
+Impact:       ~8% of orders (iOS Safari users) failing; est. ₹2 lakh/hour lost
+Evidence:     screenshot, screen recording, HAR file, Sentry link, request ID abc-123
+Notes:        Started after release 2.14.0 (10:15 IST). Works on Chrome/Android.
+Workaround:   Customers can use Chrome</div>
+<h4>Priority levels (typical)</h4>
+<div class="table-wrap"><table>
+<tr><th>Level</th><th>Meaning</th><th>Example</th><th>Response</th></tr>
+<tr><td><b>P1 / Sev1 – Critical</b></td><td>Site down, data loss, payments broken for everyone, security breach</td><td>Nobody can check out</td><td>Immediately, 24×7, all hands, incident call</td></tr>
+<tr><td><b>P2 – High</b></td><td>Major feature broken for many users, no good workaround</td><td>Checkout fails on iOS Safari</td><td>Same day</td></tr>
+<tr><td><b>P3 – Medium</b></td><td>Feature partly broken, workaround exists</td><td>Coupon field doesn't accept lowercase</td><td>Within the sprint</td></tr>
+<tr><td><b>P4 – Low</b></td><td>Cosmetic, minor</td><td>Typo, button slightly misaligned</td><td>Backlog</td></tr>
+</table></div>
+<p><b>Severity</b> = how bad the technical impact is. <b>Priority</b> = how soon we fix it (business decision). A typo on the homepage logo: low severity, but maybe high priority.</p>
+<h4>Ticket life cycle in Jira</h4>
+<div class="flow">Open / To Do ─▶ Triaged (priority set, assigned) ─▶ In Progress ─▶ In Review (code review)
+   ─▶ QA / Testing ─▶ Ready for Release ─▶ Done / Closed       (or: Reopened if it comes back)</div>
+<h4>Support levels (who handles what)</h4>
+<ul>
+<li><b>L1</b>: first contact (customer support). Collects info, solves known issues with FAQs and scripts (reset password, clear cache), escalates the rest.</li>
+<li><b>L2</b>: technical support. Reproduces, checks logs/dashboards, runs DB queries (read-only), fixes config/data issues, writes a clear ticket for developers.</li>
+<li><b>L3</b>: developers/engineers. Fix code bugs, deploy fixes.</li>
+</ul>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>What makes a good bug report?</summary>
+<div class="answer">
+<p>"A clear title saying what's broken and where; the environment, like browser, device, app version and which user type; numbered steps to reproduce; expected versus actual result; evidence, like screenshots, console errors, the request ID or a HAR file; the impact, meaning how many users and whether money is affected; and a suggested priority. If there's a workaround, I mention it. The goal is that a developer can reproduce it without coming back to me with questions."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Severity vs priority?</summary>
+<div class="answer">
+<p>Severity is the technical impact of the bug (how badly it breaks the system). Priority is how urgently the business wants it fixed. Usually they match, but not always: the CEO's name misspelled on the About page is low severity, high priority; a crash in a rarely-used admin report is high severity, lower priority.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>How do you handle an escalation from an angry customer?</summary>
+<div class="answer">
+<ol>
+<li>Acknowledge quickly and empathise: "I understand your payment was deducted and the order isn't showing. I'm looking into it now."</li>
+<li>Collect the facts: order ID, transaction ID, time, screenshots.</li>
+<li>Check the systems (payment gateway, order logs) and give a realistic timeline, not a false promise.</li>
+<li>Raise or link the ticket with the right priority; if many customers are affected, alert the team as a possible incident.</li>
+<li>Update the customer regularly, and close the loop once fixed (refund or order confirmed).</li>
+</ol>
+</div>
+</details>
+</section>
+
+<section id="s23">
+<h3>23. Same Problem, Three Roles: Support vs Analyst vs PM</h3>
+<div class="plain">
+<span class="plain-label">In plain words</span>
+<p>Scenario: <b>"Checkout conversion dropped from 3% to 2% since yesterday."</b> (20,000 visitors → 600 orders became 400.) Each role handles it differently. Knowing all three makes you stand out.</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th></th><th>Technical Support</th><th>Product Analyst</th><th>Product Manager</th></tr>
+<tr><td><b>Main question</b></td><td>Is something broken? For whom?</td><td>Where exactly in the funnel do users drop, and which segment?</td><td>What's the business impact, what do we do, who needs to know?</td></tr>
+<tr><td><b>First actions</b></td><td>Check monitoring, error rates, recent deploys; reproduce on different browsers; check customer tickets</td><td>Funnel analysis: product page → cart → checkout → payment → success; split by device, browser, country, payment method, new vs returning</td><td>Get the size of the loss (₹ per hour), set priority, form a small team (eng + analyst + support)</td></tr>
+<tr><td><b>Tools</b></td><td>Sentry, Kibana logs, Grafana, DevTools, Postman, ticketing tool</td><td>SQL, GA4/Mixpanel/Amplitude, Excel/Power BI/Tableau, session recordings</td><td>Jira, dashboards, Slack/status page, roadmap</td></tr>
+<tr><td><b>Finds out</b></td><td>"Payment step returns 500 for UPI on Android app v5.2"</td><td>"Drop is only at payment step, only UPI, only Android app v5.2: −45% there"</td><td>"~200 orders/day lost ≈ ₹X; P1; release of v5.2 is the cause"</td></tr>
+<tr><td><b>Then</b></td><td>Raises P1 ticket with evidence, informs on-call, updates customers</td><td>Shares the analysis and a dashboard; after the fix, confirms conversion recovered</td><td>Decides: roll back / hotfix / disable UPI temporarily; communicates to stakeholders; asks for a postmortem and a "conversion drop" alert</td></tr>
+</table></div>
+<h4>Funnel example (analyst view)</h4>
+<div class="flow">                 Yesterday     Today     Change
+Product page      20,000       20,000
+Add to cart        3,000        3,000      same     ✓
+Checkout start     1,500        1,500      same     ✓
+Payment page       1,000        1,000      same     ✓
+Order success        600          400      −33%     ✗  ← problem is at payment</div>
+<pre><code>-- Analyst: success rate by payment method and platform, last 2 days
+SELECT DATE(created_at) AS day, payment_method, platform,
+       COUNT(*) AS attempts,
+       SUM(CASE WHEN status = 'SUCCESS' THEN 1 ELSE 0 END) AS success,
+       ROUND(100.0 * SUM(CASE WHEN status = 'SUCCESS' THEN 1 ELSE 0 END) / COUNT(*), 1) AS success_pct
+FROM payments
+WHERE created_at &gt;= CURRENT_DATE - INTERVAL '1 day'
+GROUP BY day, payment_method, platform
+ORDER BY payment_method, platform, day;</code></pre>
+<h4>How a PM prioritizes</h4>
+<ul>
+<li><b>Impact × urgency</b>: money lost, users affected, legal/security risk.</li>
+<li><b>RICE</b> for planned work: Reach × Impact × Confidence ÷ Effort.</li>
+<li><b>MoSCoW</b>: Must / Should / Could / Won't have.</li>
+<li>Communicates clearly: what happened, who's affected, what we're doing, next update time.</li>
+</ul>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>As a product analyst, orders dropped 20% this week. How do you investigate?</summary>
+<div class="answer">
+<p>"First I'd check the data is right: is tracking working, is it a real drop or a reporting bug? Then compare with the same week last year and last month to rule out seasonality or a holiday. Then I'd break the funnel down step by step, visits, product views, add to cart, checkout, payment, success, to find which step dropped. Then I'd segment that step by device, browser, app version, country, traffic source, payment method, and new versus returning users. Usually the drop is concentrated in one segment. Then I'd line it up with events: a release, a price change, a marketing campaign ending, a competitor sale, or a payment provider issue. I'd share the finding with the PM and engineering with numbers and a clear recommendation."</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>As a PM, how do you handle a production incident?</summary>
+<div class="answer">
+<ol>
+<li>Understand impact fast (users, revenue, which feature) and agree on the severity with engineering.</li>
+<li>Make sure there's one incident owner and one communication channel; avoid 10 people asking engineers for updates.</li>
+<li>Support the fastest mitigation (rollback, feature flag off) over a perfect fix.</li>
+<li>Communicate regularly to stakeholders and customer support (and a status page if customers are affected), with the next update time.</li>
+<li>After: run a blameless postmortem, prioritize the action items in the roadmap, and add monitoring so it's caught earlier next time.</li>
+</ol>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>Which metrics would you track for an e-commerce site?</summary>
+<div class="answer">
+<ul>
+<li><b>Business:</b> conversion rate, orders/day, average order value (AOV), revenue, cart abandonment rate, repeat purchase rate.</li>
+<li><b>Product:</b> DAU/MAU, funnel step conversion, search-to-purchase rate, feature adoption.</li>
+<li><b>Technical:</b> uptime, error rate, p95 latency, page load (LCP), payment success rate.</li>
+<li><b>Support:</b> ticket volume, first response time, resolution time, CSAT.</li>
+</ul>
+</div>
+</details>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Part 6 — Revision</div>
+
+<section id="s24">
+<h3>24. Rapid-Fire Interview Q&amp;A</h3>
+<p>Short answers to the questions that come up in almost every junior full stack / web interview.</p>
+<div class="table-wrap"><table>
+<tr><th>Question</th><th>Short answer</th></tr>
+<tr><td>Cookie vs localStorage vs sessionStorage?</td><td>Cookie: small, sent to the server with every request, can be HttpOnly (safe from JS). localStorage: ~5 MB, stays until cleared, JS only. sessionStorage: same but cleared when the tab closes.</td></tr>
+<tr><td>Where to store a JWT?</td><td>Safest: HttpOnly, Secure, SameSite cookie (JS can't read it, so XSS can't steal it). localStorage is easier but exposed to XSS.</td></tr>
+<tr><td>What is XSS?</td><td>Attacker injects a script into your page (e.g. via a comment). Fix: escape output (React does by default), avoid <code>dangerouslySetInnerHTML</code>, Content Security Policy.</td></tr>
+<tr><td>What is CSRF?</td><td>Another site makes the user's browser send a request to your site with their cookies. Fix: SameSite cookies, CSRF tokens.</td></tr>
+<tr><td>What is SQL injection?</td><td>User input changes your SQL query. Fix: parameterized queries / ORM, never string concatenation.</td></tr>
+<tr><td>HTTP/1.1 vs HTTP/2?</td><td>HTTP/2 sends many requests over one connection at the same time (multiplexing) and compresses headers. HTTP/3 uses QUIC over UDP: faster on bad networks.</td></tr>
+<tr><td>What is a WebSocket?</td><td>A persistent two-way connection for real-time features (chat, live prices, notifications) instead of the client polling repeatedly.</td></tr>
+<tr><td>What is a reverse proxy?</td><td>A server in front of your app servers (Nginx) that handles SSL, compression, caching, load balancing and forwards requests.</td></tr>
+<tr><td>What is an API gateway?</td><td>One entry point for many backend services: routing, auth, rate limiting, logging.</td></tr>
+<tr><td>Monolith vs microservices?</td><td>Monolith: one app, simple to build and deploy, right choice for most small teams. Microservices: many small services, scale and deploy independently, but much more complex. Start monolith.</td></tr>
+<tr><td>What is Docker?</td><td>Packages the app + its dependencies into a container that runs the same everywhere. Kubernetes runs and scales many containers.</td></tr>
+<tr><td>What is CI/CD?</td><td>CI: every push automatically builds and runs tests. CD: every passing build is automatically deployed (or ready to deploy).</td></tr>
+<tr><td>What is a load balancer health check?</td><td>The LB pings each server (e.g. <code>/health</code>) and stops sending traffic to ones that don't answer.</td></tr>
+<tr><td>What is idempotency?</td><td>Repeating a request has the same effect as doing it once. Use an Idempotency-Key for payments so retries don't double charge.</td></tr>
+<tr><td>What is eventual consistency?</td><td>Copies of data (replica, cache, search index) may be slightly behind but will catch up. Fine for search results, not for bank balances.</td></tr>
+<tr><td>Promise vs async/await?</td><td>Same thing. async/await is cleaner syntax on top of Promises. Use try/catch for errors; <code>Promise.all</code> to run in parallel.</td></tr>
+<tr><td><code>==</code> vs <code>===</code>?</td><td><code>==</code> converts types before comparing (<code>"5" == 5</code> is true); <code>===</code> checks value and type. Always use <code>===</code>.</td></tr>
+<tr><td>let vs const vs var?</td><td>var: function-scoped, hoisted as undefined. let: block-scoped, can reassign. const: block-scoped, can't reassign (but object contents can change).</td></tr>
+<tr><td>Props vs state?</td><td>Props: data passed in from the parent (read-only). State: data the component owns and can change, which triggers a re-render.</td></tr>
+<tr><td>Controlled vs uncontrolled input?</td><td>Controlled: React state holds the value (<code>value</code> + <code>onChange</code>). Uncontrolled: the DOM holds it, read with a ref.</td></tr>
+<tr><td>What is lazy loading?</td><td>Loading something only when it's needed: images when scrolled into view, route code when visited.</td></tr>
+<tr><td>What is a 304 response?</td><td>"Not Modified": the browser's cached copy is still valid (ETag matched), so no body is sent.</td></tr>
+<tr><td>What is TTFB?</td><td>Time To First Byte: time from request until the first byte of the response arrives. High TTFB = slow server or network.</td></tr>
+<tr><td>What is a HAR file?</td><td>An export of the browser's Network tab (all requests, timings, headers). Support teams ask users for it to debug issues.</td></tr>
+<tr><td>What is a feature flag?</td><td>A switch to turn a feature on/off (or for 10% of users) without deploying. Great for safe releases and instant "rollback".</td></tr>
+<tr><td>Blue-green / canary deploy?</td><td>Blue-green: run the new version alongside the old, switch traffic at once, switch back if bad. Canary: send 5% of traffic to the new version first, watch metrics, then increase.</td></tr>
+</table></div>
+</section>
+
+<section id="rev">
+<h3>Quick Revision</h3>
+<ul>
+<li><b>URL → page:</b> DNS → TCP → TLS → HTTP request → CDN/LB → server + DB → response → render.</li>
+<li><b>Rendering:</b> HTML → DOM, CSS → CSSOM → render tree → layout → paint → composite. CSS blocks render; plain scripts block parsing → use <code>defer</code>.</li>
+<li><b>JS:</b> single thread; sync code → all microtasks (Promises) → one macrotask (setTimeout, events) → repeat.</li>
+<li><b>Node:</b> one thread + non-blocking I/O via libuv; middleware chain; never block with CPU-heavy work.</li>
+<li><b>React:</b> mount → update → unmount; render → commit → paint → useEffect; cleanup on change and unmount.</li>
+<li><b>Search:</b> inverted index; Elasticsearch for fast, relevant, typo-tolerant search, synced from the main DB.</li>
+<li><b>20k users/day</b> ≈ 5 req/s average, ~50 at peak: keep it simple, watch spikes.</li>
+<li><b>Scale in steps:</b> 1 server → separate DB → CDN + cache + indexes → stateless servers + load balancer + replicas + queue → sharding last. Replication copies, sharding splits.</li>
+<li><b>Any app design:</b> clarify → estimate → API + data → simple design → solve the hard part → trade-offs.</li>
+<li><b>Flash sale:</b> carts in Redis; stock decrement must be <b>atomic</b> (conditional UPDATE / Redis DECR); reserve at checkout with timeout; idempotency key.</li>
+<li><b>Optimize:</b> measure first. Frontend: images, defer, split code, CDN. Backend: cache, parallel, queue, timeouts. DB: indexes, EXPLAIN, no N+1, paginate.</li>
+<li><b>Core Web Vitals:</b> LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.</li>
+<li><b>Incident:</b> understand → impact → reproduce → recent changes → data → narrow → <b>mitigate (rollback)</b> → fix → verify → postmortem.</li>
+<li><b>Ticket:</b> title, environment, steps, expected vs actual, evidence, impact, priority.</li>
+</ul>
+<div class="note"><b>Remember:</b> for any "how would you…" question, answer in this order: <b>clarify → measure → simplest fix first → scale if needed → verify</b>. Interviewers hire juniors who think clearly, not ones who memorised every tool.</div>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

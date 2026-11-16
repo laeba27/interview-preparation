@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases &amp; SQL Cheat Sheet</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<div class="layout">
+
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>Foundations</h2>
+  <nav>
+    <a href="#c1">1 · Core Terms</a>
+    <a href="#c2">2 · SQL vs NoSQL</a>
+    <a href="#c3">3 · Keys</a>
+    <a href="#c4">4 · ER Model &amp; ER → Tables</a>
+    <a href="#c5">5 · Constraints &amp; Data Types</a>
+  </nav>
+
+  <h2>SQL</h2>
+  <nav>
+    <a href="#c6">6 · DDL / DML / DQL / DCL / TCL</a>
+    <a href="#c7">7 · Clauses, Operators &amp; Order</a>
+    <a href="#c8">8 · Joins &amp; Set Operations</a>
+    <a href="#c9">9 · Aggregates &amp; Grouping</a>
+    <a href="#c10">10 · Subqueries, CTEs &amp; Views</a>
+    <a href="#c11">11 · Window Functions</a>
+    <a href="#c12">12 · NULL Rules</a>
+    <a href="#c13">13 · Procedures, Functions &amp; Triggers</a>
+  </nav>
+
+  <h2>Design Theory</h2>
+  <nav>
+    <a href="#c14">14 · Functional Dependencies</a>
+    <a href="#c15">15 · Normal Forms</a>
+    <a href="#c16">16 · Relational Algebra &amp; Calculus</a>
+  </nav>
+
+  <h2>Transactions</h2>
+  <nav>
+    <a href="#c17">17 · ACID &amp; Transaction States</a>
+    <a href="#c18">18 · Isolation &amp; Anomalies</a>
+    <a href="#c19">19 · Schedules &amp; Serializability</a>
+    <a href="#c20">20 · Locks, 2PL, Timestamps &amp; Deadlock</a>
+    <a href="#c21">21 · Recovery</a>
+  </nav>
+
+  <h2>Storage &amp; Performance</h2>
+  <nav>
+    <a href="#c22">22 · Indexes</a>
+    <a href="#c23">23 · B/B+ Trees &amp; Hashing</a>
+    <a href="#c24">24 · Query Performance</a>
+  </nav>
+
+  <h2>Scale &amp; Operations</h2>
+  <nav>
+    <a href="#c25">25 · Replication, Sharding &amp; CAP</a>
+    <a href="#c26">26 · Caching</a>
+    <a href="#c27">27 · NoSQL Databases</a>
+    <a href="#c28">28 · Security, Backups &amp; Migrations</a>
+    <a href="#c29">29 · Warehousing, OLAP &amp; Mining</a>
+  </nav>
+
+  <h2>Last Minute</h2>
+  <nav>
+    <a href="#c30">30 · Traps &amp; One-Liners</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#technical">Technical</a></li><li><a href="../notes/databases.html">Databases</a></li><li><span aria-current="page">Cheat Sheet</span></li></ol></nav>
+<header class="top">
+  <h1>Databases &amp; SQL — Cheat Sheet</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="../notes/databases.html">Full Notes</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Every topic from the <a href="../notes/databases.html">Databases notes</a> as short definitions, comparison tables and rules, for a last-hour revision before an exam or interview. No long explanations: if a line doesn't make sense, open the full notes.</p>
+
+<div class="lc-box key"><span class="lc-label">One-hour plan</span><p><b>0–20 min:</b> sections 1–13 (terms, keys, SQL). <b>20–35 min:</b> 14–16 (FDs, normal forms, algebra). <b>35–50 min:</b> 17–23 (transactions, concurrency, indexes). <b>50–60 min:</b> skim 24–29, then read 30 (traps) twice.</p></div>
+
+<!-- ================= FOUNDATIONS ================= -->
+<div class="part">Foundations</div>
+
+<section id="c1">
+<h3>1. Core Terms</h3>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Database</td><td>An organised collection of related data</td></tr>
+<tr><td>DBMS</td><td>Software to store, query and manage a database (MySQL, PostgreSQL, Oracle, MongoDB)</td></tr>
+<tr><td>RDBMS</td><td>A DBMS that stores data in related tables (relations)</td></tr>
+<tr><td>Relation / Tuple / Attribute</td><td>Formal names for table / row / column</td></tr>
+<tr><td>Domain</td><td>The set of allowed values for an attribute</td></tr>
+<tr><td>Degree / Cardinality</td><td>Number of <b>columns</b> / number of <b>rows</b></td></tr>
+<tr><td>Schema vs Instance</td><td>Schema = the structure (rarely changes). Instance = the data at one moment (changes all the time)</td></tr>
+<tr><td>Metadata / Data dictionary</td><td>Data about data: table names, columns, types, constraints</td></tr>
+<tr><td>Query</td><td>A request to read or change data</td></tr>
+<tr><td>DBA</td><td>Database administrator: manages security, backups, performance</td></tr>
+</table></div>
+
+<h4>Three-schema architecture &amp; data independence</h4>
+<div class="table-wrap"><table>
+<tr><th>Level</th><th>Describes</th><th>Who sees it</th></tr>
+<tr><td>External (view)</td><td>What one user or app sees</td><td>End users</td></tr>
+<tr><td>Conceptual (logical)</td><td>All tables, columns, relationships, constraints</td><td>Designers, DBA</td></tr>
+<tr><td>Internal (physical)</td><td>How data is stored on disk: files, indexes, blocks</td><td>DBMS</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Logical data independence</th><th>Physical data independence</th></tr>
+<tr><td>Change the conceptual schema (add a column) without changing external views/apps</td><td>Change storage (new index, new file layout) without changing the conceptual schema</td></tr>
+<tr><td>Harder to achieve</td><td>Easier to achieve</td></tr>
+</table></div>
+
+<h4>File system vs DBMS</h4>
+<div class="table-wrap"><table>
+<tr><th>File system</th><th>DBMS</th></tr>
+<tr><td>Duplicate data, inconsistency</td><td>Less redundancy, consistency through constraints</td></tr>
+<tr><td>No query language</td><td>SQL</td></tr>
+<tr><td>Poor concurrency and recovery</td><td>Transactions, locking, crash recovery</td></tr>
+<tr><td>Weak security</td><td>Users, roles, permissions</td></tr>
+</table></div>
+</section>
+
+<section id="c2">
+<h3>2. SQL vs NoSQL</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>SQL (relational)</th><th>NoSQL (non-relational)</th></tr>
+<tr><td>Data model</td><td>Tables with rows and columns</td><td>Documents, key-value, wide-column, graph</td></tr>
+<tr><td>Schema</td><td>Fixed, defined first</td><td>Flexible, can vary per record</td></tr>
+<tr><td>Relationships</td><td>JOINs and foreign keys</td><td>Embedding or app-side references (few joins)</td></tr>
+<tr><td>Scaling</td><td>Mainly vertical (bigger server); horizontal is harder</td><td>Built for horizontal (more servers)</td></tr>
+<tr><td>Consistency</td><td>ACID, strong</td><td>Often BASE / eventual (many now offer ACID too)</td></tr>
+<tr><td>Best for</td><td>Payments, orders, anything with clear relations and strict correctness</td><td>Huge scale, fast-changing structure, caching, feeds, graphs</td></tr>
+<tr><td>Examples</td><td>PostgreSQL, MySQL, Oracle, SQL Server</td><td>MongoDB, Redis, Cassandra, DynamoDB, Neo4j</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>ACID</th><th>BASE</th></tr>
+<tr><td>Atomic, Consistent, Isolated, Durable</td><td><b>B</b>asically <b>A</b>vailable, <b>S</b>oft state, <b>E</b>ventually consistent</td></tr>
+<tr><td>Correctness first</td><td>Availability and scale first</td></tr>
+</table></div>
+<p><b>How to choose:</b> clear relationships and money → SQL. Unknown or changing shape, massive write volume, or simple key lookups → NoSQL. Many systems use both (SQL for orders + Redis for cache).</p>
+</section>
+
+<section id="c3">
+<h3>3. Keys</h3>
+<div class="table-wrap"><table>
+<tr><th>Key</th><th>Meaning</th><th>Example (Student)</th></tr>
+<tr><td>Super key</td><td>Any set of columns that uniquely identifies a row (may have extra columns)</td><td>{roll}, {roll, name}, {email, age}</td></tr>
+<tr><td>Candidate key</td><td>A <b>minimal</b> super key: remove any column and it stops being unique</td><td>{roll}, {email}</td></tr>
+<tr><td>Primary key</td><td>The candidate key chosen as the main ID. Unique + NOT NULL, one per table</td><td>roll</td></tr>
+<tr><td>Alternate key</td><td>Candidate keys not chosen as primary</td><td>email</td></tr>
+<tr><td>Composite key</td><td>A key made of 2+ columns</td><td>{student_id, course_id} in Enrollment</td></tr>
+<tr><td>Foreign key</td><td>Column that refers to a primary/unique key in another table; enforces referential integrity</td><td>Enrollment.student_id → Student.roll</td></tr>
+<tr><td>Unique key</td><td>Values must be unique, but NULL is allowed (usually)</td><td>phone</td></tr>
+<tr><td>Natural vs Surrogate</td><td>Natural = real-world value (PAN, email). Surrogate = made-up ID (auto-increment, UUID)</td><td>id SERIAL</td></tr>
+<tr><td>Prime attribute</td><td>A column that is part of <b>any</b> candidate key</td><td>roll, email</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Primary key</th><th>Unique key</th></tr>
+<tr><td>No NULLs</td><td>NULLs allowed (one or many, depending on the DBMS)</td></tr>
+<tr><td>Only one per table</td><td>Many per table</td></tr>
+<tr><td>Often the clustered index</td><td>Non-clustered index</td></tr>
+</table></div>
+<h4>Counting keys (exam formulas)</h4>
+<ul>
+<li>Relation with <b>n</b> attributes and one candidate key of <b>k</b> attributes → super keys = <b>2<sup>n−k</sup></b>.</li>
+<li>Two candidate keys A and B: <b>|SK(A)| + |SK(B)| − |SK(A ∪ B)|</b>. Single-attribute keys A, B with n attributes: 2<sup>n−1</sup> + 2<sup>n−1</sup> − 2<sup>n−2</sup>.</li>
+<li>Maximum possible super keys with n attributes = 2<sup>n</sup> − 1.</li>
+<li>Finding candidate keys: attributes that never appear on the right of any FD <b>must</b> be in every key; start with them, take the closure, add attributes until the closure is all of R.</li>
+</ul>
+</section>
+
+<section id="c4">
+<h3>4. ER Model &amp; ER → Tables</h3>
+<div class="table-wrap"><table>
+<tr><th>ER term</th><th>Meaning</th><th>Symbol</th></tr>
+<tr><td>Entity / Entity set</td><td>A thing (one student) / all things of that type</td><td>Rectangle</td></tr>
+<tr><td>Weak entity</td><td>Can't be identified alone; depends on an owner entity (Dependent of Employee)</td><td>Double rectangle</td></tr>
+<tr><td>Attribute</td><td>A property</td><td>Ellipse</td></tr>
+<tr><td>Key attribute</td><td>Identifies the entity</td><td>Underlined</td></tr>
+<tr><td>Partial key</td><td>Identifies a weak entity within its owner</td><td>Dashed underline</td></tr>
+<tr><td>Composite attribute</td><td>Made of parts (name → first, last)</td><td>Ellipse with sub-ellipses</td></tr>
+<tr><td>Multivalued attribute</td><td>Many values (phones)</td><td>Double ellipse</td></tr>
+<tr><td>Derived attribute</td><td>Computed from another (age from DOB)</td><td>Dashed ellipse</td></tr>
+<tr><td>Relationship</td><td>Association between entities</td><td>Diamond (double diamond = identifying)</td></tr>
+<tr><td>Total participation</td><td>Every entity must take part</td><td>Double line</td></tr>
+<tr><td>Partial participation</td><td>Some may not take part</td><td>Single line</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>ER construct</th><th>Becomes</th></tr>
+<tr><td>Strong entity</td><td>A table; key attribute → primary key</td></tr>
+<tr><td>Weak entity</td><td>A table with the owner's PK + partial key as its primary key</td></tr>
+<tr><td>Composite attribute</td><td>Separate columns for each part</td></tr>
+<tr><td>Multivalued attribute</td><td>A separate table (entity PK + value)</td></tr>
+<tr><td>Derived attribute</td><td>Not stored (computed when needed)</td></tr>
+<tr><td>1 : 1 relationship</td><td>Foreign key on either side (prefer the total-participation side); can merge into one table</td></tr>
+<tr><td>1 : N relationship</td><td>Foreign key on the <b>N</b> (many) side</td></tr>
+<tr><td>M : N relationship</td><td>A separate junction table with both PKs as a composite PK</td></tr>
+</table></div>
+<p><b>Minimum tables:</b> 1:N and 1:1 → 2 tables (FK absorbed). M:N → 3 tables. Each multivalued attribute adds 1 table.</p>
+<p><b>Generalisation</b> = combine similar entities into a parent (Car, Bike → Vehicle), bottom-up. <b>Specialisation</b> = split a parent into children, top-down. <b>Aggregation</b> = treat a relationship as an entity.</p>
+</section>
+
+<section id="c5">
+<h3>5. Constraints &amp; Data Types</h3>
+<div class="table-wrap"><table>
+<tr><th>Constraint</th><th>Ensures</th></tr>
+<tr><td><code>NOT NULL</code></td><td>Value must be present</td></tr>
+<tr><td><code>UNIQUE</code></td><td>No duplicates in the column</td></tr>
+<tr><td><code>PRIMARY KEY</code></td><td>UNIQUE + NOT NULL</td></tr>
+<tr><td><code>FOREIGN KEY</code></td><td>Value exists in the referenced table (referential integrity)</td></tr>
+<tr><td><code>CHECK</code></td><td>A condition holds: <code>CHECK (age &gt;= 18)</code></td></tr>
+<tr><td><code>DEFAULT</code></td><td>Value used when none is given</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Integrity type</th><th>Rule</th></tr>
+<tr><td>Entity integrity</td><td>Primary key can't be NULL</td></tr>
+<tr><td>Referential integrity</td><td>A foreign key must match an existing key or be NULL</td></tr>
+<tr><td>Domain integrity</td><td>Values come from the allowed domain/type</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>ON DELETE option</th><th>When the parent row is deleted</th></tr>
+<tr><td><code>CASCADE</code></td><td>Child rows are deleted too</td></tr>
+<tr><td><code>SET NULL</code></td><td>Child FK becomes NULL</td></tr>
+<tr><td><code>RESTRICT</code> / <code>NO ACTION</code></td><td>Delete is blocked while children exist (default)</td></tr>
+<tr><td><code>SET DEFAULT</code></td><td>Child FK becomes its default</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>CHAR(n) vs VARCHAR(n)</td><td>CHAR is fixed length (padded with spaces); VARCHAR stores only what you use.</td></tr>
+<tr><td>DECIMAL vs FLOAT</td><td>DECIMAL is exact (use for money); FLOAT is approximate (0.1 + 0.2 ≠ 0.3).</td></tr>
+<tr><td>INT vs BIGINT</td><td>INT ≈ ±2.1 billion; BIGINT ≈ ±9.2 × 10<sup>18</sup> (use for IDs that grow large).</td></tr>
+<tr><td>DATE vs TIMESTAMP</td><td>DATE = day only; TIMESTAMP = date + time (store in UTC).</td></tr>
+<tr><td>TEXT vs VARCHAR</td><td>TEXT has no practical length limit; VARCHAR(n) enforces a maximum.</td></tr>
+</table></div>
+</section>
+
+<!-- ================= SQL ================= -->
+<div class="part">SQL</div>
+
+<section id="c6">
+<h3>6. SQL Command Categories — DDL, DML, DQL, DCL, TCL</h3>
+<div class="table-wrap"><table>
+<tr><th>Category</th><th>Full form</th><th>Purpose</th><th>Commands</th><th>Rollback?</th></tr>
+<tr><td><b>DDL</b></td><td>Data Definition Language</td><td><b>Creation</b>: builds or changes structure (tables, columns, indexes)</td><td>CREATE, ALTER, DROP, TRUNCATE, RENAME, COMMENT</td><td>Usually no (auto-commits in MySQL and Oracle)</td></tr>
+<tr><td><b>DML</b></td><td>Data Manipulation Language</td><td><b>Manipulation</b>: changes the rows</td><td>INSERT, UPDATE, DELETE, MERGE</td><td>Yes, until COMMIT</td></tr>
+<tr><td><b>DQL</b></td><td>Data Query Language</td><td><b>Query</b>: reads data only</td><td>SELECT</td><td>Nothing to undo</td></tr>
+<tr><td><b>DCL</b></td><td>Data Control Language</td><td><b>Control</b>: who may do what</td><td>GRANT, REVOKE</td><td>Usually auto-commits</td></tr>
+<tr><td><b>TCL</b></td><td>Transaction Control Language</td><td><b>Transaction</b>: save or undo a group of DML changes</td><td>COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION</td><td>It is the save/undo</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Trap</th><th>Answer</th></tr>
+<tr><td>TRUNCATE is…</td><td><b>DDL</b>, even though it removes rows</td></tr>
+<tr><td>SELECT is…</td><td>DQL; older books say DML (pick DML if DQL isn't an option)</td></tr>
+<tr><td>MERGE / upsert is…</td><td>DML</td></tr>
+<tr><td>RENAME, COMMENT are…</td><td>DDL</td></tr>
+<tr><td>Running DDL after uncommitted DML</td><td>Implicit COMMIT in MySQL and Oracle: the DML gets saved too</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th></th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr>
+<tr><td>Removes</td><td>Chosen rows (WHERE)</td><td>All rows</td><td>The whole table (structure + data)</td></tr>
+<tr><td>Type</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+<tr><td>Rollback</td><td>Yes</td><td>Usually no (yes in PostgreSQL inside a transaction)</td><td>Usually no</td></tr>
+<tr><td>Triggers fire</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Speed</td><td>Slow (row by row, logged)</td><td>Fast</td><td>Fast</td></tr>
+<tr><td>Auto-increment</td><td>Keeps counting</td><td>Resets</td><td>Gone</td></tr>
+</table></div>
+<pre><code>CREATE TABLE emp (id INT PRIMARY KEY, name VARCHAR(50) NOT NULL, dept_id INT REFERENCES dept(id));
+ALTER TABLE emp ADD salary DECIMAL(10,2);
+INSERT INTO emp (id, name, dept_id) VALUES (1, 'Asha', 10);
+UPDATE emp SET salary = 50000 WHERE id = 1;     -- forget WHERE = every row changes
+DELETE FROM emp WHERE id = 1;
+SELECT name FROM emp WHERE salary &gt; 40000;      -- DQL
+GRANT SELECT ON emp TO analyst;   REVOKE SELECT ON emp FROM analyst;   -- DCL
+BEGIN; SAVEPOINT s1; UPDATE emp SET salary = 0; ROLLBACK TO s1; COMMIT;  -- TCL: the UPDATE is undone</code></pre>
+</section>
+
+<section id="c7">
+<h3>7. Clauses, Operators &amp; Order</h3>
+<div class="table-wrap"><table>
+<tr><th>Written order</th><th>Logical execution order</th></tr>
+<tr><td>1. SELECT</td><td>1. FROM (+ JOIN)</td></tr>
+<tr><td>2. FROM / JOIN</td><td>2. WHERE</td></tr>
+<tr><td>3. WHERE</td><td>3. GROUP BY</td></tr>
+<tr><td>4. GROUP BY</td><td>4. HAVING</td></tr>
+<tr><td>5. HAVING</td><td>5. SELECT (aliases created here)</td></tr>
+<tr><td>6. ORDER BY</td><td>6. DISTINCT</td></tr>
+<tr><td>7. LIMIT / OFFSET</td><td>7. ORDER BY → 8. LIMIT</td></tr>
+</table></div>
+<p>That's why a SELECT alias <b>can</b> be used in ORDER BY but <b>not</b> in WHERE.</p>
+<div class="table-wrap"><table>
+<tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>LIKE 'A%'</code></td><td><code>%</code> = any number of characters</td><td>Starts with A</td></tr>
+<tr><td><code>LIKE '_a%'</code></td><td><code>_</code> = exactly one character</td><td>Second letter is a</td></tr>
+<tr><td><code>IN (..)</code></td><td>Matches any value in a list</td><td><code>city IN ('Delhi','Pune')</code></td></tr>
+<tr><td><code>BETWEEN a AND b</code></td><td>Range, <b>inclusive</b> of both ends</td><td><code>age BETWEEN 18 AND 25</code></td></tr>
+<tr><td><code>IS NULL</code> / <code>IS NOT NULL</code></td><td>The only correct NULL test</td><td><code>WHERE phone IS NULL</code></td></tr>
+<tr><td><code>AND</code> before <code>OR</code></td><td>AND binds tighter: use brackets</td><td><code>a OR b AND c</code> = <code>a OR (b AND c)</code></td></tr>
+<tr><td><code>CASE WHEN</code></td><td>If/else inside a query</td><td><code>CASE WHEN amt &gt; 1000 THEN 'high' ELSE 'low' END</code></td></tr>
+<tr><td><code>ORDER BY x DESC</code></td><td>Sort; default is ASC</td><td></td></tr>
+<tr><td><code>LIMIT n OFFSET m</code></td><td>Skip m rows, take n (SQL Server: TOP; Oracle: FETCH FIRST)</td><td></td></tr>
+</table></div>
+</section>
+
+<section id="c8">
+<h3>8. Joins &amp; Set Operations</h3>
+<p>Example: <b>A</b> has ids {1, 2, 3}, <b>B</b> has ids {2, 3, 4}, joined on id.</p>
+<div class="table-wrap"><table>
+<tr><th>Join</th><th>Returns</th><th>Ids in result</th></tr>
+<tr><td><code>INNER JOIN</code></td><td>Only matching rows</td><td>2, 3</td></tr>
+<tr><td><code>LEFT JOIN</code></td><td>All of A + matches (NULL where B is missing)</td><td>1, 2, 3</td></tr>
+<tr><td><code>RIGHT JOIN</code></td><td>All of B + matches</td><td>2, 3, 4</td></tr>
+<tr><td><code>FULL OUTER JOIN</code></td><td>Everything from both</td><td>1, 2, 3, 4</td></tr>
+<tr><td><code>CROSS JOIN</code></td><td>Every A row with every B row (Cartesian product)</td><td>3 × 3 = 9 rows</td></tr>
+<tr><td>Self join</td><td>A table joined to itself with aliases</td><td>Employee → their manager</td></tr>
+<tr><td>Natural join</td><td>Joins automatically on all same-named columns, shows them once</td><td>Risky: hidden join columns</td></tr>
+<tr><td>Anti-join</td><td><code>LEFT JOIN … WHERE B.id IS NULL</code>: rows in A with no match</td><td>1</td></tr>
+<tr><td>Semi-join</td><td><code>WHERE EXISTS (…)</code>: rows in A that have a match, no duplicates</td><td>2, 3</td></tr>
+</table></div>
+<ul>
+<li>Rows of a CROSS JOIN = m × n; columns = a + b.</li>
+<li>INNER JOIN rows can be <b>more</b> than either table if keys repeat (one-to-many multiplies rows).</li>
+<li>Equi-join = join with <code>=</code>; theta join = any comparison (<code>&lt;</code>, <code>&gt;</code>).</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Set operation</th><th>Returns</th></tr>
+<tr><td><code>UNION</code></td><td>Rows in either query, <b>duplicates removed</b> (slower)</td></tr>
+<tr><td><code>UNION ALL</code></td><td>Rows in either query, duplicates kept (faster)</td></tr>
+<tr><td><code>INTERSECT</code></td><td>Rows in both</td></tr>
+<tr><td><code>EXCEPT</code> / <code>MINUS</code></td><td>Rows in the first but not the second</td></tr>
+</table></div>
+<p>Set operations need the same number of columns with compatible types ("union-compatible"). JOIN adds <b>columns</b>; UNION adds <b>rows</b>.</p>
+</section>
+
+<section id="c9">
+<h3>9. Aggregates &amp; Grouping</h3>
+<div class="table-wrap"><table>
+<tr><th>Function</th><th>Returns</th><th>NULLs</th></tr>
+<tr><td><code>COUNT(*)</code></td><td>Number of rows</td><td>Counted</td></tr>
+<tr><td><code>COUNT(col)</code></td><td>Number of non-NULL values</td><td>Skipped</td></tr>
+<tr><td><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></td><td>Total, average, smallest, largest</td><td>Skipped</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>WHERE vs HAVING</td><td>WHERE filters rows before grouping; HAVING filters groups after grouping.</td></tr>
+<tr><td>COUNT(*) vs COUNT(col)</td><td>COUNT(*) counts all rows; COUNT(col) skips NULLs in that column.</td></tr>
+<tr><td>COUNT(col) vs COUNT(DISTINCT col)</td><td>The first counts every non-NULL value; the second counts each value once.</td></tr>
+<tr><td>AVG(col) vs SUM(col)/COUNT(*)</td><td>AVG divides by non-NULL rows only, so it can be larger when NULLs exist.</td></tr>
+<tr><td>GROUP BY vs DISTINCT</td><td>Both give unique values; only GROUP BY lets you compute per value.</td></tr>
+<tr><td>GROUP BY vs window function</td><td>GROUP BY collapses rows to one per group; a window function keeps every row and adds the group value beside it.</td></tr>
+<tr><td>Aggregate on empty table</td><td>COUNT returns 0; SUM/AVG/MIN/MAX return NULL.</td></tr>
+</table></div>
+<p><b>Rule:</b> every non-aggregated column in SELECT must appear in GROUP BY. Aggregates can't be used in WHERE (use HAVING). GROUP BY puts all NULLs into one group.</p>
+<pre><code>SELECT dept_id, COUNT(*) AS staff, AVG(salary) AS avg_sal
+FROM emp
+WHERE active = true          -- rows
+GROUP BY dept_id
+HAVING COUNT(*) &gt; 5          -- groups
+ORDER BY avg_sal DESC;</code></pre>
+</section>
+
+<section id="c10">
+<h3>10. Subqueries, CTEs &amp; Views</h3>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Scalar subquery</td><td>Returns one value</td><td><code>WHERE salary &gt; (SELECT AVG(salary) FROM emp)</code></td></tr>
+<tr><td>Multi-row subquery</td><td>Returns a list: use IN, ANY, ALL</td><td><code>WHERE dept_id IN (SELECT id FROM dept WHERE city='Pune')</code></td></tr>
+<tr><td>Non-correlated</td><td>Runs once, independent of the outer query</td><td>The two above</td></tr>
+<tr><td>Correlated</td><td>Refers to the outer row, runs once per outer row (slower)</td><td><code>WHERE salary &gt; (SELECT AVG(salary) FROM emp e2 WHERE e2.dept_id = e.dept_id)</code></td></tr>
+<tr><td>Derived table</td><td>Subquery in FROM, needs an alias</td><td><code>FROM (SELECT …) t</code></td></tr>
+<tr><td>CTE</td><td><code>WITH name AS (…)</code>: a named temporary result for one query; more readable, can be reused</td><td><code>WITH big AS (SELECT …) SELECT * FROM big</code></td></tr>
+<tr><td>Recursive CTE</td><td>A CTE that refers to itself: hierarchies, org charts</td><td><code>WITH RECURSIVE …</code></td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>IN vs EXISTS</td><td>IN compares against a list of values; EXISTS only checks if any row exists (stops at the first), often faster for big subqueries.</td></tr>
+<tr><td>NOT IN vs NOT EXISTS</td><td>If the subquery returns any NULL, NOT IN returns <b>no rows</b>; NOT EXISTS is NULL-safe.</td></tr>
+<tr><td>ANY vs ALL</td><td><code>&gt; ANY</code> = greater than the smallest; <code>&gt; ALL</code> = greater than the largest.</td></tr>
+<tr><td>Subquery vs JOIN</td><td>Same result often; JOIN is usually faster and can return columns from both tables.</td></tr>
+<tr><td>CTE vs subquery</td><td>Same power; a CTE is named, readable and reusable within the query.</td></tr>
+<tr><td>View vs table</td><td>A view is a saved query (no data stored); a table stores data.</td></tr>
+<tr><td>View vs materialized view</td><td>A view runs its query every time; a materialized view stores the result and must be refreshed.</td></tr>
+<tr><td>CTE vs temp table</td><td>CTE lives for one statement; a temp table lives for the session and can be indexed.</td></tr>
+</table></div>
+<p>A view is <b>updatable</b> only if it's simple: one table, no GROUP BY, DISTINCT, aggregates or UNION.</p>
+</section>
+
+<section id="c11">
+<h3>11. Window Functions</h3>
+<p><code>FUNCTION() OVER (PARTITION BY group ORDER BY col)</code>: computes across related rows <b>without collapsing them</b>.</p>
+<div class="table-wrap"><table>
+<tr><th>Score</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th></tr>
+<tr><td>95</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>90</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>90</td><td>3</td><td>2</td><td>2</td></tr>
+<tr><td>80</td><td>4</td><td><b>4</b></td><td><b>3</b></td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Function</th><th>Gives</th></tr>
+<tr><td><code>ROW_NUMBER()</code></td><td>1, 2, 3… always unique, even for ties</td></tr>
+<tr><td><code>RANK()</code></td><td>Ties share a rank, then gaps (1, 2, 2, 4)</td></tr>
+<tr><td><code>DENSE_RANK()</code></td><td>Ties share a rank, no gaps (1, 2, 2, 3)</td></tr>
+<tr><td><code>NTILE(n)</code></td><td>Splits rows into n equal buckets (quartiles)</td></tr>
+<tr><td><code>LAG(col)</code> / <code>LEAD(col)</code></td><td>Value from the previous / next row (day-over-day change)</td></tr>
+<tr><td><code>SUM(col) OVER (ORDER BY …)</code></td><td>Running total</td></tr>
+<tr><td><code>AVG(col) OVER (PARTITION BY …)</code></td><td>Group average shown on every row</td></tr>
+<tr><td><code>FIRST_VALUE</code> / <code>LAST_VALUE</code></td><td>First/last value in the window</td></tr>
+</table></div>
+<pre><code>-- Top 3 earners per department
+SELECT * FROM (
+  SELECT name, dept_id, salary,
+         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
+  FROM emp
+) t WHERE rnk &lt;= 3;
+
+-- Second highest salary (classic)
+SELECT MAX(salary) FROM emp WHERE salary &lt; (SELECT MAX(salary) FROM emp);</code></pre>
+<p>Window functions can't be used in WHERE directly (they run after it): wrap them in a subquery or CTE.</p>
+</section>
+
+<section id="c12">
+<h3>12. NULL Rules</h3>
+<p><b>NULL</b> = unknown / missing. It is not 0 and not an empty string.</p>
+<div class="table-wrap"><table>
+<tr><th>Expression</th><th>Result</th></tr>
+<tr><td><code>NULL = NULL</code></td><td>UNKNOWN (not true) → use <code>IS NULL</code></td></tr>
+<tr><td><code>5 + NULL</code>, <code>'a' || NULL</code></td><td>NULL</td></tr>
+<tr><td><code>WHERE col = NULL</code></td><td>Matches nothing, ever</td></tr>
+<tr><td><code>WHERE x NOT IN (1, NULL)</code></td><td>Matches nothing</td></tr>
+<tr><td><code>COUNT(col)</code>, <code>SUM</code>, <code>AVG</code></td><td>Ignore NULLs</td></tr>
+<tr><td><code>GROUP BY col</code></td><td>All NULLs form one group</td></tr>
+<tr><td><code>DISTINCT</code></td><td>Treats NULLs as equal (one NULL kept)</td></tr>
+<tr><td><code>ORDER BY</code></td><td>NULLs first or last depending on DBMS (PostgreSQL: last in ASC)</td></tr>
+<tr><td><code>COALESCE(a, b, c)</code></td><td>First non-NULL value</td></tr>
+<tr><td><code>NULLIF(a, b)</code></td><td>NULL if a = b, else a (avoid divide-by-zero: <code>x / NULLIF(y, 0)</code>)</td></tr>
+</table></div>
+<h4>Three-valued logic (T, F, U = unknown)</h4>
+<div class="table-wrap"><table>
+<tr><th>AND</th><th>T</th><th>F</th><th>U</th><th></th><th>OR</th><th>T</th><th>F</th><th>U</th></tr>
+<tr><td><b>T</b></td><td>T</td><td>F</td><td>U</td><td></td><td><b>T</b></td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td><b>F</b></td><td>F</td><td>F</td><td>F</td><td></td><td><b>F</b></td><td>T</td><td>F</td><td>U</td></tr>
+<tr><td><b>U</b></td><td>U</td><td>F</td><td>U</td><td></td><td><b>U</b></td><td>T</td><td>U</td><td>U</td></tr>
+</table></div>
+<p><code>NOT U = U</code>. WHERE keeps a row only when the condition is <b>TRUE</b> (UNKNOWN rows are dropped).</p>
+</section>
+
+<section id="c13">
+<h3>13. Procedures, Functions &amp; Triggers</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>Stored procedure</th><th>Function</th><th>Trigger</th></tr>
+<tr><td>Runs when</td><td>Called with CALL / EXEC</td><td>Used inside a query</td><td>Automatically on INSERT/UPDATE/DELETE</td></tr>
+<tr><td>Returns</td><td>Zero or more values (OUT params, result sets)</td><td>Exactly one value or table</td><td>Nothing</td></tr>
+<tr><td>Can change data</td><td>Yes; can manage transactions</td><td>Usually no (should be side-effect free)</td><td>Yes</td></tr>
+<tr><td>Use in SELECT</td><td>No</td><td>Yes</td><td>No</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>BEFORE / AFTER trigger</td><td>Runs before the change (to validate or modify) / after it (to log or cascade)</td></tr>
+<tr><td>Row-level vs statement-level trigger</td><td>Fires once per affected row / once per statement</td></tr>
+<tr><td>Cursor</td><td>Processes a query result one row at a time (slow; prefer set-based SQL)</td></tr>
+<tr><td>Embedded SQL</td><td>SQL inside a host language like C or Java</td></tr>
+<tr><td>Dynamic SQL</td><td>SQL built as a string at runtime (danger: SQL injection)</td></tr>
+</table></div>
+</section>
+
+<!-- ================= DESIGN THEORY ================= -->
+<div class="part">Design Theory</div>
+
+<section id="c14">
+<h3>14. Functional Dependencies</h3>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>FD <code>X → Y</code></td><td>Each X value has exactly one Y value (roll → name)</td></tr>
+<tr><td>Trivial FD</td><td>Y ⊆ X (e.g. AB → A); always true</td></tr>
+<tr><td>Full FD</td><td>Y depends on all of X, not on a part of it</td></tr>
+<tr><td>Partial dependency</td><td>A non-prime attribute depends on <b>part</b> of a candidate key (breaks 2NF)</td></tr>
+<tr><td>Transitive dependency</td><td>X → Y and Y → Z, so Z depends on X through Y, where Y isn't a key (breaks 3NF)</td></tr>
+<tr><td>Multivalued dependency <code>X →→ Y</code></td><td>X determines a <b>set</b> of Y values independent of other columns (breaks 4NF)</td></tr>
+<tr><td>Closure X<sup>+</sup></td><td>All attributes X can determine. If X<sup>+</sup> = all of R, X is a super key</td></tr>
+<tr><td>Canonical / minimal cover</td><td>Smallest equivalent set of FDs</td></tr>
+</table></div>
+<h4>Armstrong's axioms</h4>
+<div class="table-wrap"><table>
+<tr><th>Rule</th><th>Statement</th></tr>
+<tr><td>Reflexivity</td><td>If Y ⊆ X then X → Y</td></tr>
+<tr><td>Augmentation</td><td>If X → Y then XZ → YZ</td></tr>
+<tr><td>Transitivity</td><td>If X → Y and Y → Z then X → Z</td></tr>
+<tr><td>Union (derived)</td><td>X → Y and X → Z ⇒ X → YZ</td></tr>
+<tr><td>Decomposition (derived)</td><td>X → YZ ⇒ X → Y and X → Z</td></tr>
+<tr><td>Pseudo-transitivity (derived)</td><td>X → Y and WY → Z ⇒ WX → Z</td></tr>
+</table></div>
+<p>Armstrong's axioms are <b>sound</b> (only derive true FDs) and <b>complete</b> (derive all of them).</p>
+<h4>Steps you'll use in exams</h4>
+<ul>
+<li><b>Closure:</b> start with X; for each FD whose left side is inside your set, add its right side; repeat until nothing changes.</li>
+<li><b>Minimal cover:</b> (1) split right sides to single attributes, (2) remove extra attributes from left sides, (3) remove redundant FDs.</li>
+<li><b>Equivalence of FD sets F and G:</b> every FD of F follows from G, and every FD of G follows from F (check with closures).</li>
+</ul>
+<p>Example: R(A, B, C, D), F = {A → B, B → C, C → D}. A<sup>+</sup> = ABCD, so A is the candidate key. B → C and C → D are transitive, so R is in 2NF but not 3NF.</p>
+</section>
+
+<section id="c15">
+<h3>15. Normal Forms</h3>
+<p><b>Why normalise:</b> remove redundancy and the three <b>anomalies</b>: <b>insert</b> (can't add data without other data), <b>update</b> (must change the same fact in many rows), <b>delete</b> (deleting a row loses another fact).</p>
+<div class="table-wrap"><table>
+<tr><th>Form</th><th>Rule</th><th>Fixes</th></tr>
+<tr><td><b>1NF</b></td><td>Every cell is atomic (one value); no repeating groups</td><td><code>phones = "98.., 99.."</code> → one row per phone</td></tr>
+<tr><td><b>2NF</b></td><td>1NF + no <b>partial</b> dependency (non-prime attrs depend on the whole key)</td><td>Only possible with a composite key. A single-column key table in 1NF is already in 2NF</td></tr>
+<tr><td><b>3NF</b></td><td>2NF + no <b>transitive</b> dependency. Formally: for every X → A, X is a super key <b>or</b> A is prime</td><td>emp → dept → dept_name: move dept_name to a dept table</td></tr>
+<tr><td><b>BCNF</b></td><td>For every non-trivial X → A, X is a <b>super key</b></td><td>Stricter 3NF: removes the "A is prime" exception</td></tr>
+<tr><td><b>4NF</b></td><td>BCNF + no non-trivial multivalued dependency</td><td>Student's hobbies and languages stored in one table</td></tr>
+<tr><td><b>5NF</b></td><td>No join dependency that isn't implied by keys</td><td>Rare in practice</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>3NF vs BCNF</td><td>3NF allows X → A when A is prime; BCNF requires every determinant to be a super key.</td></tr>
+<tr><td>3NF decomposition vs BCNF decomposition</td><td>3NF is always lossless <b>and</b> dependency-preserving; BCNF is always lossless but may lose dependencies.</td></tr>
+<tr><td>Lossless vs lossy join</td><td>Lossless = joining the parts gives back exactly the original; lossy = extra (spurious) rows appear.</td></tr>
+<tr><td>Normalisation vs denormalisation</td><td>Normalise to remove redundancy (OLTP); denormalise to speed up reads by adding redundancy (reporting).</td></tr>
+</table></div>
+<ul>
+<li><b>Lossless test (binary split):</b> R → R1, R2 is lossless if <b>R1 ∩ R2 → R1</b> or <b>R1 ∩ R2 → R2</b> (the common columns are a key of one side).</li>
+<li><b>Dependency preserving:</b> (F1 ∪ F2)<sup>+</sup> = F<sup>+</sup>; every original FD can be checked inside one part.</li>
+<li>Every relation with only <b>2 attributes</b> is in BCNF.</li>
+<li>If all candidate keys are single attributes, a 1NF relation is automatically in 2NF.</li>
+<li><b>Finding the highest normal form:</b> find all candidate keys → mark prime attributes → check each FD against BCNF, then 3NF, then 2NF.</li>
+</ul>
+</section>
+
+<section id="c16">
+<h3>16. Relational Algebra &amp; Calculus</h3>
+<div class="table-wrap"><table>
+<tr><th>Operation</th><th>Symbol</th><th>Does</th><th>SQL equivalent</th></tr>
+<tr><td>Selection</td><td>σ<sub>cond</sub>(R)</td><td>Picks <b>rows</b></td><td>WHERE</td></tr>
+<tr><td>Projection</td><td>π<sub>cols</sub>(R)</td><td>Picks <b>columns</b>, removes duplicates</td><td>SELECT DISTINCT cols</td></tr>
+<tr><td>Union</td><td>R ∪ S</td><td>Rows in either (union-compatible)</td><td>UNION</td></tr>
+<tr><td>Set difference</td><td>R − S</td><td>Rows in R not in S</td><td>EXCEPT</td></tr>
+<tr><td>Intersection</td><td>R ∩ S</td><td>Rows in both; = R − (R − S)</td><td>INTERSECT</td></tr>
+<tr><td>Cartesian product</td><td>R × S</td><td>Every pair: rows m × n, columns a + b</td><td>CROSS JOIN</td></tr>
+<tr><td>Rename</td><td>ρ</td><td>Renames relation or columns</td><td>AS</td></tr>
+<tr><td>Theta / equi join</td><td>R ⋈<sub>cond</sub> S</td><td>σ<sub>cond</sub>(R × S)</td><td>JOIN … ON</td></tr>
+<tr><td>Natural join</td><td>R ⋈ S</td><td>Join on same-named columns, shown once</td><td>NATURAL JOIN</td></tr>
+<tr><td>Left/right/full outer join</td><td>⟕ ⟖ ⟗</td><td>Keep unmatched rows with NULLs</td><td>LEFT/RIGHT/FULL JOIN</td></tr>
+<tr><td>Division</td><td>R ÷ S</td><td>"For <b>all</b>": students who took <b>every</b> course</td><td>NOT EXISTS … NOT EXISTS</td></tr>
+</table></div>
+<ul>
+<li><b>Basic (fundamental) operators:</b> σ, π, ∪, −, ×, ρ. All others (∩, ⋈, ÷) can be built from them.</li>
+<li>Relational algebra is <b>procedural</b> (says how). Relational calculus is <b>non-procedural / declarative</b> (says what).</li>
+<li><b>Tuple relational calculus (TRC):</b> variables stand for rows: { t | t ∈ Student ∧ t.age &gt; 20 }.</li>
+<li><b>Domain relational calculus (DRC):</b> variables stand for column values: { &lt;n, a&gt; | ∃r (&lt;r, n, a&gt; ∈ Student ∧ a &gt; 20) }.</li>
+<li><b>Safe</b> expressions give finite results. Safe TRC, safe DRC and relational algebra have the same power ("relationally complete"). SQL is relationally complete and more (aggregates, sorting).</li>
+<li>Algebra uses <b>sets</b> (no duplicates); SQL uses <b>bags</b> (keeps duplicates unless DISTINCT).</li>
+</ul>
+</section>
+
+<!-- ================= TRANSACTIONS ================= -->
+<div class="part">Transactions &amp; Concurrency</div>
+
+<section id="c17">
+<h3>17. ACID &amp; Transaction States</h3>
+<p><b>Transaction</b> = a group of operations that must succeed or fail as one unit (transfer ₹500 = debit A + credit B).</p>
+<div class="table-wrap"><table>
+<tr><th>Property</th><th>Meaning</th><th>Ensured by</th></tr>
+<tr><td><b>A</b>tomicity</td><td>All or nothing</td><td>Undo logs, rollback (recovery manager)</td></tr>
+<tr><td><b>C</b>onsistency</td><td>Moves the DB from one valid state to another (constraints hold)</td><td>Constraints + correct application logic</td></tr>
+<tr><td><b>I</b>solation</td><td>Concurrent transactions don't see each other's half-done work</td><td>Locks, MVCC (concurrency control)</td></tr>
+<tr><td><b>D</b>urability</td><td>Once committed, survives crashes</td><td>Write-ahead log, disk writes (recovery manager)</td></tr>
+</table></div>
+<pre><code>Active ──► Partially committed ──► Committed ──► Terminated
+   │                │
+   └──► Failed ◄────┘ ──► Aborted (rolled back) ──► restart or kill</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Command</th><th>Does</th></tr>
+<tr><td><code>BEGIN</code> / <code>START TRANSACTION</code></td><td>Start a transaction</td></tr>
+<tr><td><code>COMMIT</code></td><td>Make changes permanent</td></tr>
+<tr><td><code>ROLLBACK</code></td><td>Undo all changes since BEGIN</td></tr>
+<tr><td><code>SAVEPOINT s</code> / <code>ROLLBACK TO s</code></td><td>Undo back to a marker only</td></tr>
+<tr><td>Autocommit</td><td>Each statement is its own transaction (default in most clients)</td></tr>
+</table></div>
+</section>
+
+<section id="c18">
+<h3>18. Isolation &amp; Anomalies</h3>
+<div class="table-wrap"><table>
+<tr><th>Anomaly</th><th>What goes wrong</th></tr>
+<tr><td>Dirty read</td><td>Reading another transaction's <b>uncommitted</b> change (which may roll back)</td></tr>
+<tr><td>Non-repeatable read</td><td>Reading the same row twice gives different values (someone updated it in between)</td></tr>
+<tr><td>Phantom read</td><td>Re-running a query returns new/missing <b>rows</b> (someone inserted/deleted)</td></tr>
+<tr><td>Lost update</td><td>Two transactions read, then both write; one update overwrites the other</td></tr>
+<tr><td>Write skew</td><td>Two transactions read overlapping data and make writes that together break a rule (two doctors both go off-call)</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Isolation level</th><th>Dirty read</th><th>Non-repeatable</th><th>Phantom</th></tr>
+<tr><td>Read Uncommitted</td><td>Possible</td><td>Possible</td><td>Possible</td></tr>
+<tr><td>Read Committed</td><td>Prevented</td><td>Possible</td><td>Possible</td></tr>
+<tr><td>Repeatable Read</td><td>Prevented</td><td>Prevented</td><td>Possible*</td></tr>
+<tr><td>Serializable</td><td>Prevented</td><td>Prevented</td><td>Prevented</td></tr>
+</table></div>
+<p>*PostgreSQL's and MySQL InnoDB's Repeatable Read also block most phantoms. Defaults: <b>PostgreSQL / Oracle / SQL Server = Read Committed</b>, <b>MySQL InnoDB = Repeatable Read</b>. Higher level = safer but slower.</p>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>Pessimistic vs optimistic locking</td><td>Pessimistic locks first (<code>SELECT … FOR UPDATE</code>); optimistic checks a version number at write time and retries on conflict.</td></tr>
+<tr><td>Locking vs MVCC</td><td>Locking makes readers wait for writers; MVCC keeps old row versions so readers see a snapshot and don't block.</td></tr>
+<tr><td>Non-repeatable vs phantom</td><td>Non-repeatable = a row's <b>value</b> changed; phantom = the <b>set of rows</b> changed.</td></tr>
+</table></div>
+</section>
+
+<section id="c19">
+<h3>19. Schedules &amp; Serializability</h3>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Schedule</td><td>The order in which operations of several transactions run</td></tr>
+<tr><td>Serial schedule</td><td>One transaction finishes before the next starts. Always correct. n transactions → <b>n!</b> serial schedules</td></tr>
+<tr><td>Serializable</td><td>Concurrent, but same result as <b>some</b> serial schedule</td></tr>
+<tr><td>Conflicting operations</td><td>Same data item, different transactions, <b>at least one is a write</b> (R-W, W-R, W-W)</td></tr>
+<tr><td>Conflict serializable</td><td>Can be turned into a serial schedule by swapping non-conflicting operations</td></tr>
+<tr><td>View serializable</td><td>Same initial reads, same reads-from, same final writes as a serial schedule</td></tr>
+</table></div>
+<ul>
+<li><b>Precedence graph test:</b> node per transaction; edge Ti → Tj if an operation of Ti conflicts with a <b>later</b> one of Tj. <b>No cycle ⇒ conflict serializable</b>; a topological order gives the equivalent serial order.</li>
+<li>Every conflict-serializable schedule is view serializable, not vice versa. A view-serializable schedule that isn't conflict serializable always has a <b>blind write</b> (write without reading first).</li>
+<li>Testing view serializability is NP-complete; conflict serializability is easy (graph cycle check).</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Recoverability</th><th>Rule</th><th>Prevents</th></tr>
+<tr><td>Recoverable</td><td>If Tj reads from Ti, Ti commits <b>before</b> Tj commits</td><td>Committing on data that later rolls back</td></tr>
+<tr><td>Cascadeless (ACA)</td><td>Read only <b>committed</b> data</td><td>Cascading rollbacks</td></tr>
+<tr><td>Strict</td><td>No read <b>or write</b> of an item until the last writer commits/aborts</td><td>Makes undo simple</td></tr>
+</table></div>
+<p>Strict ⊂ Cascadeless ⊂ Recoverable. Serializability and recoverability are independent properties.</p>
+</section>
+
+<section id="c20">
+<h3>20. Locks, 2PL, Timestamps &amp; Deadlock</h3>
+<div class="table-wrap"><table>
+<tr><th>Held \ Requested</th><th>Shared (S, read)</th><th>Exclusive (X, write)</th></tr>
+<tr><td>Shared (S)</td><td>✓ compatible</td><td>✗ wait</td></tr>
+<tr><td>Exclusive (X)</td><td>✗ wait</td><td>✗ wait</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Protocol</th><th>Rule</th><th>Guarantees</th><th>Deadlock-free?</th></tr>
+<tr><td>Basic 2PL</td><td><b>Growing</b> phase (only acquire locks) then <b>shrinking</b> phase (only release)</td><td>Conflict serializable</td><td>No; cascading rollback possible</td></tr>
+<tr><td>Strict 2PL</td><td>Hold all <b>X</b> locks until commit/abort</td><td>+ strict, cascadeless</td><td>No</td></tr>
+<tr><td>Rigorous 2PL</td><td>Hold <b>all</b> locks until commit/abort</td><td>+ serial order = commit order</td><td>No</td></tr>
+<tr><td>Conservative 2PL</td><td>Lock everything needed <b>before</b> starting</td><td>Conflict serializable</td><td><b>Yes</b></td></tr>
+<tr><td>Timestamp ordering</td><td>Older timestamp goes first; a late conflicting operation is rolled back</td><td>Conflict serializable</td><td><b>Yes</b> (no waiting) but may starve</td></tr>
+<tr><td>Thomas write rule</td><td>Timestamp ordering that <b>ignores</b> an outdated write instead of aborting</td><td>View serializable</td><td>Yes</td></tr>
+<tr><td>Validation (optimistic)</td><td>Read → validate → write; abort if validation fails</td><td>Serializable</td><td>Yes</td></tr>
+</table></div>
+<h4>Deadlock</h4>
+<p>Four conditions, <b>all</b> needed: <b>mutual exclusion</b>, <b>hold and wait</b>, <b>no preemption</b>, <b>circular wait</b>. Break any one to prevent it.</p>
+<div class="table-wrap"><table>
+<tr><th>Scheme</th><th>Older (T<sub>old</sub>) wants a lock held by younger</th><th>Younger wants a lock held by older</th></tr>
+<tr><td><b>Wait-Die</b> (non-preemptive)</td><td>Older <b>waits</b></td><td>Younger <b>dies</b> (rolled back, restarts with same timestamp)</td></tr>
+<tr><td><b>Wound-Wait</b> (preemptive)</td><td>Older <b>wounds</b> younger (younger rolled back)</td><td>Younger <b>waits</b></td></tr>
+</table></div>
+<ul>
+<li><b>Detection:</b> wait-for graph; a <b>cycle</b> = deadlock → pick a victim and roll it back.</li>
+<li><b>Timeout:</b> abort a transaction that waits too long (simple, may abort needlessly).</li>
+<li><b>Starvation:</b> a transaction keeps getting picked as victim; fix by keeping its original timestamp so it ages.</li>
+<li><b>Lock granularity:</b> database → table → page → row. Fine (row) = more concurrency, more overhead. Intention locks (IS, IX, SIX) support multiple-granularity locking.</li>
+</ul>
+</section>
+
+<section id="c21">
+<h3>21. Recovery</h3>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Failure types</td><td>Transaction failure (logic error, deadlock), system crash (power, OS; memory lost), disk failure (media lost)</td></tr>
+<tr><td>Log</td><td>Sequential record of every change: &lt;T, item, old value, new value&gt;, plus &lt;T start&gt;, &lt;T commit&gt;, &lt;T abort&gt;</td></tr>
+<tr><td>Write-Ahead Logging (WAL)</td><td>The log record must reach disk <b>before</b> the data page it describes</td></tr>
+<tr><td>UNDO</td><td>Restore old values of transactions that did <b>not</b> commit</td></tr>
+<tr><td>REDO</td><td>Re-apply new values of transactions that <b>did</b> commit</td></tr>
+<tr><td>Checkpoint</td><td>Point where all changes are flushed to disk, so recovery only scans the log after it</td></tr>
+<tr><td>Shadow paging</td><td>Keep the old page table; write changes to new pages; commit by switching the pointer. No log needed, but fragments data</td></tr>
+<tr><td>ARIES</td><td>Real-world algorithm: Analysis → Redo → Undo, using WAL</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Update approach</th><th>Data written to disk</th><th>Needs</th></tr>
+<tr><td>Deferred update</td><td>Only after commit</td><td>REDO only (no UNDO)</td></tr>
+<tr><td>Immediate update</td><td>Before commit is allowed</td><td>UNDO and REDO</td></tr>
+</table></div>
+<p><b>After a crash:</b> transactions with &lt;start&gt; and &lt;commit&gt; in the log → <b>REDO</b>. Transactions with &lt;start&gt; but no &lt;commit&gt; → <b>UNDO</b>. Only look after the last checkpoint (plus transactions still active at it).</p>
+</section>
+
+<!-- ================= STORAGE ================= -->
+<div class="part">Storage &amp; Performance</div>
+
+<section id="c22">
+<h3>22. Indexes</h3>
+<p><b>Index</b> = a separate sorted structure that lets the DB find rows without scanning the whole table, like the index at the back of a book. Speeds up reads; slows down writes and uses space.</p>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>Clustered vs non-clustered</td><td>Clustered = table rows stored in index order (only <b>one</b> per table); non-clustered = separate structure pointing to rows (many allowed).</td></tr>
+<tr><td>Dense vs sparse</td><td>Dense has an entry for <b>every</b> search-key value; sparse only for some (one per block); sparse needs sorted data.</td></tr>
+<tr><td>Primary vs secondary index</td><td>Primary is on the ordering key of a sorted file (sparse); secondary is on any other column (dense).</td></tr>
+<tr><td>Clustering index</td><td>On the ordering field of a sorted file when that field is <b>not</b> unique (one entry per distinct value).</td></tr>
+<tr><td>Single-level vs multi-level</td><td>Multi-level indexes the index itself (a tree), so lookups need fewer block reads.</td></tr>
+<tr><td>B-tree index vs hash index</td><td>B-tree handles equality, ranges, sorting, prefixes; hash handles only exact equality, but in O(1).</td></tr>
+<tr><td>Composite index (a, b)</td><td>Used for queries on <code>a</code> or <code>a AND b</code>, not on <code>b</code> alone (leftmost-prefix rule).</td></tr>
+<tr><td>Covering index</td><td>Contains every column the query needs, so the table itself is never read.</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Index helps</th><th>Index doesn't help / hurts</th></tr>
+<tr><td>Columns in WHERE, JOIN ON, ORDER BY, GROUP BY</td><td>Small tables (full scan is cheap)</td></tr>
+<tr><td>High-selectivity columns (email, id)</td><td>Low-selectivity columns (gender, boolean)</td></tr>
+<tr><td>Foreign keys</td><td>Write-heavy tables (every insert updates every index)</td></tr>
+<tr><td></td><td>Functions on the column (<code>WHERE LOWER(email)=…</code>) unless it's an expression index; <code>LIKE '%abc'</code> (leading wildcard)</td></tr>
+</table></div>
+<p><b>Block accesses (exam):</b> unsorted file, b blocks → linear search b (average b/2 for a key). Sorted file → binary search ⌈log<sub>2</sub> b⌉. With a k-level index → k + 1.</p>
+</section>
+
+<section id="c23">
+<h3>23. B/B+ Trees &amp; Hashing</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>B-tree</th><th>B+ tree</th></tr>
+<tr><td>Data pointers stored in</td><td>Internal and leaf nodes</td><td><b>Leaf nodes only</b></td></tr>
+<tr><td>Leaves linked</td><td>No</td><td><b>Yes</b> (fast range scans)</td></tr>
+<tr><td>Keys repeated</td><td>No</td><td>Internal keys repeat in leaves</td></tr>
+<tr><td>Fan-out</td><td>Lower</td><td>Higher (internal nodes hold only keys) → shorter tree</td></tr>
+<tr><td>Search ends at</td><td>Any level</td><td>Always a leaf (uniform cost)</td></tr>
+<tr><td>Used by</td><td>Rarely directly</td><td>Almost every RDBMS index</td></tr>
+</table></div>
+<h4>Formulas (order p = max pointers per node)</h4>
+<ul>
+<li><b>B+ internal node:</b> p × P + (p − 1) × K ≤ B &nbsp; (P = block pointer size, K = key size, B = block size).</li>
+<li><b>B+ leaf node:</b> p<sub>leaf</sub> × (K + P<sub>r</sub>) + P ≤ B &nbsp; (P<sub>r</sub> = record pointer; the extra P links to the next leaf).</li>
+<li><b>B-tree node:</b> p × P + (p − 1) × (K + P<sub>r</sub>) ≤ B.</li>
+<li>Every node except the root is at least <b>half full</b>: min children ⌈p/2⌉; the root has at least 2 children (if not a leaf).</li>
+<li>Height for n keys ≈ log<sub>⌈p/2⌉</sub> n (max) and log<sub>p</sub> n (min). Insert splits nodes upward; delete merges/borrows.</li>
+</ul>
+<h4>Hashing</h4>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Static hashing</td><td>Fixed number of buckets; overflows chain when buckets fill</td></tr>
+<tr><td>Extendible hashing</td><td>A directory that doubles; uses the first/last <b>global depth</b> bits; a bucket splits by its <b>local depth</b></td></tr>
+<tr><td>Linear hashing</td><td>Buckets split one at a time in order, no directory</td></tr>
+<tr><td>Collision handling</td><td><b>Chaining</b> (linked list per bucket) vs <b>open addressing</b> (probe the next slot: linear, quadratic, double hashing)</td></tr>
+</table></div>
+</section>
+
+<section id="c24">
+<h3>24. Query Performance</h3>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><code>EXPLAIN</code> / <code>EXPLAIN ANALYZE</code></td><td>Shows the plan the optimiser chose (and real timings with ANALYZE)</td></tr>
+<tr><td>Seq scan vs index scan</td><td>Reads the whole table vs jumps through the index</td></tr>
+<tr><td>Query optimiser</td><td>Picks the cheapest plan using table statistics (cost-based)</td></tr>
+<tr><td>Nested loop / hash / merge join</td><td>Small × indexed / big unsorted equality / both sides sorted</td></tr>
+<tr><td>N+1 problem</td><td>1 query for a list + 1 query per item; fix with a JOIN or batched <code>IN (…)</code></td></tr>
+<tr><td>OFFSET vs keyset pagination</td><td>OFFSET 100000 still reads 100000 rows; keyset (<code>WHERE id &gt; last_id LIMIT 20</code>) stays fast</td></tr>
+<tr><td>Connection pooling</td><td>Reuse a fixed set of open connections instead of opening one per request</td></tr>
+<tr><td>Partitioning</td><td>Split one big table into parts (by date/range) inside one database, so queries skip parts</td></tr>
+</table></div>
+<p><b>Quick wins:</b> select only needed columns (not <code>SELECT *</code>), index WHERE/JOIN columns, avoid functions on indexed columns, use <code>EXISTS</code> over <code>COUNT(*) &gt; 0</code>, batch inserts, keep transactions short.</p>
+</section>
+
+<!-- ================= SCALE ================= -->
+<div class="part">Scale &amp; Operations</div>
+
+<section id="c25">
+<h3>25. Replication, Sharding &amp; CAP</h3>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>Replication vs sharding</td><td>Replication copies the <b>same</b> data to many servers (reads, availability); sharding splits <b>different</b> data across servers (write scale, size).</td></tr>
+<tr><td>Partitioning vs sharding</td><td>Partitioning splits a table inside one server; sharding splits it across servers.</td></tr>
+<tr><td>Horizontal vs vertical partitioning</td><td>Horizontal splits <b>rows</b> (users A–M, N–Z); vertical splits <b>columns</b> (hot vs rarely used).</td></tr>
+<tr><td>Vertical vs horizontal scaling</td><td>Vertical = bigger machine (has a ceiling); horizontal = more machines (needs distribution).</td></tr>
+<tr><td>Synchronous vs asynchronous replication</td><td>Sync waits for the replica (no data loss, slower); async doesn't wait (fast, replica lag, possible loss).</td></tr>
+<tr><td>Leader-follower vs multi-leader</td><td>One node takes writes, others copy / several take writes and must resolve conflicts.</td></tr>
+<tr><td>Strong vs eventual consistency</td><td>Every read sees the latest write / replicas agree after a short delay.</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>CAP</th><th>Meaning</th></tr>
+<tr><td><b>C</b>onsistency</td><td>Every read gets the latest write</td></tr>
+<tr><td><b>A</b>vailability</td><td>Every request gets a response</td></tr>
+<tr><td><b>P</b>artition tolerance</td><td>Keeps working when the network splits</td></tr>
+</table></div>
+<p>Network partitions happen, so a distributed DB chooses <b>CP</b> (refuse some requests to stay consistent: e.g. HBase, MongoDB default) or <b>AP</b> (stay up, may return stale data: e.g. Cassandra, DynamoDB). <b>PACELC</b>: if Partition → A or C; Else → Latency or Consistency.</p>
+<p><b>Shard key:</b> pick one with high cardinality and even spread (user_id), not one that creates hotspots (country, today's date). Consistent hashing reduces data movement when adding shards.</p>
+</section>
+
+<section id="c26">
+<h3>26. Caching</h3>
+<div class="table-wrap"><table>
+<tr><th>Pattern</th><th>How it works</th><th>Trade-off</th></tr>
+<tr><td>Cache-aside (lazy)</td><td>App checks cache → miss → reads DB → writes cache</td><td>Most common; first read is slow; may be stale</td></tr>
+<tr><td>Read-through</td><td>The cache itself loads from DB on a miss</td><td>Simpler app code</td></tr>
+<tr><td>Write-through</td><td>Write to cache and DB together</td><td>Always fresh; slower writes</td></tr>
+<tr><td>Write-back (write-behind)</td><td>Write to cache, DB updated later</td><td>Fast writes; data loss risk</td></tr>
+</table></div>
+<ul>
+<li><b>TTL</b>: expiry time per key. <b>Eviction</b> when full: LRU (least recently used), LFU, FIFO.</li>
+<li><b>Invalidation</b>: delete/update the cache key when the DB changes, the hardest part of caching.</li>
+<li><b>Cache stampede</b>: many requests miss at once and hit the DB; fix with locking or early refresh.</li>
+</ul>
+</section>
+
+<section id="c27">
+<h3>27. NoSQL Databases</h3>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Stores</th><th>Best for</th><th>Examples</th></tr>
+<tr><td>Document</td><td>JSON-like documents</td><td>Catalogues, profiles, content with varying fields</td><td>MongoDB, Couchbase, Firestore</td></tr>
+<tr><td>Key-value</td><td>key → value</td><td>Cache, sessions, counters, rate limiting</td><td>Redis, DynamoDB, Memcached</td></tr>
+<tr><td>Wide-column</td><td>Rows with flexible column families, partitioned by key</td><td>Huge write volumes, time series, IoT</td><td>Cassandra, HBase, Bigtable</td></tr>
+<tr><td>Graph</td><td>Nodes and edges</td><td>Social networks, recommendations, fraud rings</td><td>Neo4j, Amazon Neptune</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>Embed vs reference (MongoDB)</td><td>Embed data read together and bounded in size (address in user); reference data that is shared or grows without limit (orders of a user).</td></tr>
+<tr><td>Redis vs Memcached</td><td>Redis has data structures, persistence and replication; Memcached is a simple in-memory string cache.</td></tr>
+<tr><td>Partition key vs clustering key (Cassandra)</td><td>Partition key decides which node stores the row; clustering key sorts rows within the partition.</td></tr>
+</table></div>
+<p>MongoDB words: collection = table, document = row, field = column, <code>_id</code> = primary key, <code>$lookup</code> = join, aggregation pipeline = GROUP BY-style processing. Redis types: string, hash, list, set, sorted set (leaderboards), stream.</p>
+</section>
+
+<section id="c28">
+<h3>28. Security, Backups &amp; Migrations</h3>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>SQL injection</td><td>User input changes the query: <code>' OR '1'='1</code>. Fix: <b>parameterised queries / prepared statements</b>, never string concatenation</td></tr>
+<tr><td>Least privilege</td><td>Each user/app gets only the permissions it needs (GRANT/REVOKE, roles)</td></tr>
+<tr><td>Encryption at rest / in transit</td><td>Data encrypted on disk / over the network (TLS)</td></tr>
+<tr><td>Hashing passwords</td><td>Store bcrypt/argon2 hashes with salt, never plain text or reversible encryption</td></tr>
+<tr><td>Audit log</td><td>Record of who did what and when</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Backup type</th><th>Copies</th><th>Restore needs</th></tr>
+<tr><td>Full</td><td>Everything</td><td>Just the full backup</td></tr>
+<tr><td>Incremental</td><td>Changes since the <b>last backup of any kind</b></td><td>Full + every incremental since</td></tr>
+<tr><td>Differential</td><td>Changes since the <b>last full</b> backup</td><td>Full + latest differential</td></tr>
+</table></div>
+<p><b>RPO</b> (Recovery Point Objective) = how much data you can afford to lose (time). <b>RTO</b> (Recovery Time Objective) = how long you can be down. <b>Point-in-time recovery</b> = full backup + replay logs to a chosen moment.</p>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Migration</td><td>A versioned script that changes the schema (up = apply, down = undo), kept in source control</td></tr>
+<tr><td>ORM</td><td>Maps tables to classes (Prisma, Sequelize, Hibernate, SQLAlchemy). Faster to write; can hide slow queries and N+1</td></tr>
+<tr><td>Zero-downtime change</td><td>Expand → migrate data → switch code → contract (add new column first, drop old one last)</td></tr>
+</table></div>
+</section>
+
+<section id="c29">
+<h3>29. Warehousing, OLAP &amp; Mining</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>OLTP</th><th>OLAP</th></tr>
+<tr><td>Purpose</td><td>Run the business (orders, payments)</td><td>Analyse the business (reports, trends)</td></tr>
+<tr><td>Queries</td><td>Many short reads/writes</td><td>Few large read-heavy aggregations</td></tr>
+<tr><td>Data</td><td>Current, detailed</td><td>Historical, summarised</td></tr>
+<tr><td>Design</td><td>Normalised</td><td>Denormalised (star/snowflake)</td></tr>
+<tr><td>Storage</td><td>Row-oriented</td><td>Often column-oriented</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Confused pair</th><th>The one-line difference</th></tr>
+<tr><td>Fact vs dimension table</td><td>Fact = measurable events with numbers (sales amount); dimension = descriptive context (date, product, store).</td></tr>
+<tr><td>Star vs snowflake schema</td><td>Star: fact table + flat dimensions (fewer joins); snowflake: dimensions normalised into sub-tables (less redundancy, more joins).</td></tr>
+<tr><td>Data warehouse vs data mart vs data lake</td><td>Warehouse = whole company, structured; mart = one department's subset; lake = raw data of any format.</td></tr>
+<tr><td>ETL vs ELT</td><td>ETL transforms before loading; ELT loads raw data first and transforms inside the warehouse.</td></tr>
+<tr><td>MOLAP vs ROLAP vs HOLAP</td><td>Multidimensional cube storage / relational tables / a mix of both.</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>OLAP operation</th><th>Does</th></tr>
+<tr><td>Roll-up</td><td>Summarise to a higher level (city → country)</td></tr>
+<tr><td>Drill-down</td><td>Go to more detail (year → month)</td></tr>
+<tr><td>Slice</td><td>Fix <b>one</b> dimension (only 2026)</td></tr>
+<tr><td>Dice</td><td>Fix <b>two or more</b> dimensions (2026 AND Delhi AND Electronics)</td></tr>
+<tr><td>Pivot</td><td>Rotate the view (swap rows and columns)</td></tr>
+</table></div>
+<p><b>Data mining:</b> classification (predict a label), clustering (group similar items, no labels), association rules (bread → butter). <b>Support</b> = how often items appear together; <b>confidence</b> = P(butter | bread). Apriori finds frequent itemsets.</p>
+</section>
+
+<!-- ================= LAST MINUTE ================= -->
+<div class="part">Last Minute</div>
+
+<section id="c30">
+<h3>30. Traps &amp; One-Liners</h3>
+<div class="table-wrap"><table>
+<tr><th>Trap</th><th>Truth</th></tr>
+<tr><td><code>WHERE col = NULL</code></td><td>Never matches. Use <code>IS NULL</code>.</td></tr>
+<tr><td><code>NOT IN</code> with a NULL in the list</td><td>Returns no rows. Use <code>NOT EXISTS</code>.</td></tr>
+<tr><td>Alias in WHERE</td><td>Not allowed (WHERE runs before SELECT); fine in ORDER BY.</td></tr>
+<tr><td>Aggregate in WHERE</td><td>Not allowed; use HAVING.</td></tr>
+<tr><td><code>COUNT(col)</code> = number of rows?</td><td>No, it skips NULLs. <code>COUNT(*)</code> counts rows.</td></tr>
+<tr><td>BETWEEN</td><td>Inclusive of both ends.</td></tr>
+<tr><td>UNION</td><td>Removes duplicates; UNION ALL keeps them.</td></tr>
+<tr><td>LEFT JOIN + <code>WHERE right.col = x</code></td><td>Behaves like INNER JOIN; put the filter in ON.</td></tr>
+<tr><td>Projection in relational algebra</td><td>Removes duplicates (sets); SQL SELECT doesn't.</td></tr>
+<tr><td>Primary key and NULL</td><td>Never NULL. Unique key can be NULL.</td></tr>
+<tr><td>TRUNCATE vs DELETE</td><td>TRUNCATE is DDL, no WHERE, no triggers, resets identity.</td></tr>
+<tr><td>Clustered indexes per table</td><td>Only one.</td></tr>
+<tr><td>2NF only matters when…</td><td>…the key is composite.</td></tr>
+<tr><td>BCNF always dependency-preserving?</td><td>No. 3NF always is; BCNF may not be.</td></tr>
+<tr><td>2PL deadlock-free?</td><td>No (only conservative 2PL is).</td></tr>
+<tr><td>Conflict vs view serializable</td><td>Conflict ⊂ view. Cycle in precedence graph ⇒ not conflict serializable.</td></tr>
+<tr><td>Wait-die vs wound-wait</td><td>Wait-die: old waits, young dies. Wound-wait: old wounds, young waits.</td></tr>
+<tr><td>Deferred update needs</td><td>REDO only.</td></tr>
+<tr><td>Cartesian product size</td><td>Rows m × n, columns a + b.</td></tr>
+<tr><td>Super keys with key of k attrs out of n</td><td>2<sup>n−k</sup>.</td></tr>
+</table></div>
+<h4>Ten definitions to say in one breath</h4>
+<ol>
+<li><b>Normalisation</b>: organising tables to remove redundancy and anomalies.</li>
+<li><b>Index</b>: a sorted lookup structure that speeds reads at the cost of writes.</li>
+<li><b>Transaction</b>: a unit of work that fully succeeds or fully fails.</li>
+<li><b>Foreign key</b>: a column referencing another table's key to keep relations valid.</li>
+<li><b>View</b>: a saved query that behaves like a virtual table.</li>
+<li><b>Deadlock</b>: two or more transactions waiting on each other forever.</li>
+<li><b>Serializability</b>: concurrent execution with the same result as some serial order.</li>
+<li><b>Join</b>: combining rows of tables on a related column.</li>
+<li><b>Sharding</b>: splitting data across servers by a key.</li>
+<li><b>CAP</b>: under a network partition, choose consistency or availability.</li>
+</ol>
+<p class="note">Need more detail on any line? It's all explained in the <a href="../notes/databases.html">full Databases notes</a> (sections 1–28 and C1–C15).</p>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

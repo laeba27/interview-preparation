@@ -33,7 +33,8 @@
   <nav>
     <a href="#s4">4 · Tables, Rows, Columns</a>
     <a href="#s5">5 · Keys &amp; Relationships</a>
-    <a href="#s6">6 · Normalization</a>
+    <a href="#s6">6 · Normalization (In Depth)</a>
+    <a href="#s6b">6b · Normalization at Scale</a>
     <a href="#s7">7 · SQL Basics</a>
     <a href="#s8">8 · Joins</a>
     <a href="#s9">9 · Grouping &amp; Aggregates</a>
@@ -108,7 +109,7 @@
     <button class="ghost" id="theme">Dark mode</button>
   </div>
 </header>
-<p class="sub">Relational and non-relational, side by side. Plain language, real depth. Preparing for a govt or PSU exam? Jump to <a href="#c1">Competitive Exams</a> for solved numericals and MCQ practice. Print this page for a PDF.</p>
+<p class="sub">Relational and non-relational, side by side. Plain language, real depth. Preparing for a govt or PSU exam? Jump to <a href="#c1">Competitive Exams</a> for solved numericals and MCQ practice. Print this page for a PDF. Exam in an hour? Use the <a href="../cheat-sheets/databases.html">one-page Cheat Sheet</a>.</p>
 
 <!-- ================= FOUNDATIONS ================= -->
 <div class="part">Part 1 — Foundations</div>
@@ -301,11 +302,12 @@ Elastic   → full-text search              (searching descriptions properly)</c
 </section>
 
 <section id="s6">
-<h3>6. Normalization</h3>
+<h3>6. Normalization — In Depth</h3>
 <div class="plain"><span class="plain-label">In plain words</span>
 <p><b>Normalization</b> means storing each fact in exactly <b>one place</b>.</p>
 <p>If a customer's address appears on 500 orders and they move house, you'd have 500 rows to update — and you'll miss some. Store it once, point at it from everywhere.</p>
-<p class="analogy">Saving a friend's number in your contacts once, instead of writing it on every note you send them.</p></div>
+<p class="analogy">Saving a friend's number in your contacts once, instead of writing it on every note you send them. When the number changes, you fix one entry and every note is still correct.</p></div>
+
 <pre><code>-- ✗ Not normalized: the same facts repeated on every row
 orders: id | customer_name | customer_email | customer_city | product | price
         1  | Ada           | a@b.com        | London        | Laptop  | 999
@@ -317,21 +319,428 @@ customers: id | name | email   | city
 orders:    id | customer_id | product | price
            1  | 1           | Laptop  | 999
            2  | 1           | Mouse   | 25</code></pre>
-<h4>The forms, in plain terms</h4>
-<ul>
-<li><b>1NF</b> — no lists crammed into one cell. <code>"red,blue,green"</code> in a column should be three rows.</li>
-<li><b>2NF</b> — every column depends on the <i>whole</i> key, not part of it.</li>
-<li><b>3NF</b> — no column depends on another non-key column. Storing <code>city</code> and <code>country</code> where country is determined by city breaks this.</li>
-</ul>
-<p>In practice: <b>aim for 3NF and stop</b>. The higher forms rarely change a real design.</p>
-<h4>When to deliberately break it</h4>
-<p><b>Denormalization</b> means copying data on purpose, to avoid a join. It's a trade: faster reads, but now you must keep the copies in sync.</p>
-<pre><code>-- Store a running count instead of counting rows every time
-posts: id | title | comment_count
 
--- Fast to read. But every new comment must update it,
--- and if that update fails the number is silently wrong.</code></pre>
-<div class="note"><b>Normalize first, denormalize when you measure a problem.</b> Duplicated data that drifts out of sync is a much worse bug than a slow query — a slow query is visible, wrong data is not.</div>
+<h4>Why it matters: the three anomalies</h4>
+<p>Duplicated data causes three kinds of bug. Interviewers expect you to name them. Use this one messy table for all three:</p>
+<pre><code>enrolments: student_id | student_name | course_id | course_name | teacher
+            1          | Ada          | DB101     | Databases   | Rao
+            2          | Ben          | DB101     | Databases   | Rao
+            1          | Ada          | OS201     | OS          | Iyer</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Anomaly</th><th>What goes wrong here</th></tr>
+<tr><td><b>Update</b></td><td>Rao is replaced by Mehta. You must update every DB101 row. Miss one and the course has two teachers.</td></tr>
+<tr><td><b>Insert</b></td><td>A new course "Networks" has no students yet. You can't add it, because a row needs a student.</td></tr>
+<tr><td><b>Delete</b></td><td>Ada drops OS201, the only OS row. Deleting it also erases the fact that Iyer teaches OS.</td></tr>
+</table></div>
+<p>The fix is always the same. Split the table so each <i>kind</i> of fact gets its own: <code>students</code>, <code>courses</code>, <code>enrolments(student_id, course_id)</code>.</p>
+
+<h4>The one idea behind every normal form: functional dependency</h4>
+<p><code>A → B</code> ("A determines B") means: if you know A, there is only one possible B.</p>
+<ul>
+<li><code>student_id → student_name</code>. One id, one name.</li>
+<li><code>pincode → city</code>. One pincode, one city.</li>
+<li><code>(order_id, product_id) → quantity</code>. You need <i>both</i> to know the quantity.</li>
+</ul>
+<p>Every normal form is a rule about <b>what is allowed to sit on the left of an arrow</b>. The goal: each fact should depend on <b>the key, the whole key, and nothing but the key</b>.</p>
+<div class="note">A dependency is a fact about the <b>real world</b>, not about the sample rows. Ten rows where every name is unique don't prove <code>name → id</code>. Two people can share a name.</div>
+
+<h4>Step by step: one messy table → 3NF</h4>
+<p>Start with what a beginner might build for an online shop:</p>
+<pre><code>order_lines (key: order_id + product_id)
+order_id | order_date | customer_id | customer_pincode | customer_city | product_id | product_name | qty | phones
+101      | 2026-11-01 | 7           | 560001           | Bengaluru     | P1         | Laptop       | 1   | 98450,98860
+101      | 2026-11-01 | 7           | 560001           | Bengaluru     | P2         | Mouse        | 2   | 98450,98860</code></pre>
+
+<h5 class="step brute"><span class="n">1</span>First Normal Form (1NF) — one value per cell</h5>
+<p><code>phones</code> holds a list. You can't index it or search it cleanly, and you can't stop duplicates inside it. Give lists their own table:</p>
+<pre><code>customer_phones: customer_id | phone
+                 7           | 98450
+                 7           | 98860</code></pre>
+<div class="lc-box lc-spot"><span class="lc-label">Real-world nuance</span><p>Postgres arrays and JSON columns technically break 1NF. They are fine when you <b>always read the list whole</b> and never search inside it, such as <code>tags</code> on a blog post. Once you write <code>WHERE 'x' = ANY(tags)</code> on a hot path, or need a foreign key on the items, move them to a table.</p></div>
+
+<h5 class="step brute"><span class="n">2</span>Second Normal Form (2NF) — depend on the <i>whole</i> key</h5>
+<p>The key is <code>(order_id, product_id)</code>. But <code>product_name</code> depends only on <code>product_id</code>, and <code>order_date</code> only on <code>order_id</code>. These are <b>partial dependencies</b>: they hang off half the key.</p>
+<pre><code>orders:      order_id | order_date | customer_id | customer_pincode | customer_city
+products:    product_id | product_name
+order_items: order_id | product_id | qty          ← only qty needs the full key</code></pre>
+<p>Shortcut: if a table's key is a single column, it is automatically in 2NF. 2NF only matters for composite keys.</p>
+
+<h5 class="step brute"><span class="n">3</span>Third Normal Form (3NF) — nothing but the key</h5>
+<p>In <code>orders</code>, <code>customer_pincode</code> and <code>customer_city</code> depend on <code>customer_id</code>, not on the order. And <code>city</code> depends on <code>pincode</code>. Those are <b>transitive dependencies</b>: <code>order_id → customer_id → pincode → city</code>.</p>
+<pre><code>orders:    order_id | order_date | customer_id
+customers: customer_id | name | pincode
+pincodes:  pincode | city | state</code></pre>
+<div class="lc-box lc-idea"><span class="lc-label">Practical call</span><p>Would you really build a <code>pincodes</code> table? Often yes, because you get validation and autofill for free. But storing <code>city</code> on the customer's address is also defensible: a postal lookup can be wrong, and the user typed what they typed. Normalization is a <b>tool</b>, not a law. Say this out loud in interviews.</p></div>
+
+<h5 class="step optimal"><span class="n">4</span>BCNF — every determinant must be a key</h5>
+<p>3NF has one loophole. BCNF closes it. The classic case:</p>
+<pre><code>teaching: student | course | teacher
+-- Rules: each teacher teaches exactly one course   (teacher → course)
+--        a student has one teacher per course      (student, course → teacher)
+-- Key: (student, course).  But teacher → course, and teacher is not a key.</code></pre>
+<p>This is in 3NF (course is part of a key), but not BCNF. Problem: "Rao teaches DB" is repeated for every student Rao has. Fix:</p>
+<pre><code>teacher_course:  teacher | course          (teacher is the key)
+student_teacher: student | teacher</code></pre>
+<p>Trade-off: the rule "a student has one teacher per course" can no longer be enforced by a single <code>UNIQUE</code> constraint. It spans two tables now. This is why textbooks say <b>BCNF may lose dependency preservation</b>, and why many real schemas stop at 3NF.</p>
+
+<h5 class="step optimal"><span class="n">5</span>4NF and 5NF — independent lists</h5>
+<pre><code>-- ✗ An employee's skills and languages are independent facts
+emp_skill_lang: emp | skill  | language
+                1   | Java   | English
+                1   | Java   | Hindi
+                1   | Python | English
+                1   | Python | Hindi      ← 2 skills × 2 languages = 4 rows
+
+-- ✓ 4NF: one table per independent list
+emp_skills:    emp | skill
+emp_languages: emp | language</code></pre>
+<p>Add a third skill and the bad table needs two new rows. That is a <b>multivalued dependency</b>. 5NF is the rare case where a table can only be rebuilt by joining three or more smaller ones. You'll almost never design for it, but you should know the name.</p>
+
+<h4>Cheat sheet</h4>
+<div class="table-wrap"><table>
+<tr><th>Form</th><th>Rule in one line</th><th>Smell that breaks it</th></tr>
+<tr><td>1NF</td><td>One atomic value per cell, no repeating groups</td><td><code>"a,b,c"</code>, columns like <code>phone1, phone2, phone3</code></td></tr>
+<tr><td>2NF</td><td>No column depends on part of a composite key</td><td>Product name inside <code>order_items</code></td></tr>
+<tr><td>3NF</td><td>No column depends on another non-key column</td><td><code>pincode</code> and <code>city</code> side by side</td></tr>
+<tr><td>BCNF</td><td>Every determinant is a candidate key</td><td>Teacher → course inside an enrolment table</td></tr>
+<tr><td>4NF</td><td>No independent multi-valued facts in one table</td><td>Rows that look like a cross product</td></tr>
+</table></div>
+
+<h4>Is that duplication, or a different fact?</h4>
+<p>Many "duplicates" in real systems are actually separate facts. Before calling something denormalized, ask: <b>if the source changes, should this value change too?</b></p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Should it follow the source?</th><th>Verdict</th></tr>
+<tr><td><code>order_items.unit_price</code></td><td>No. The customer paid ₹999 even if the price is ₹1,199 today.</td><td>Separate fact (a snapshot). Correct design.</td></tr>
+<tr><td><code>orders.shipping_address</code></td><td>No. The parcel went to the old house.</td><td>Snapshot. Correct design.</td></tr>
+<tr><td><code>invoices.tax_rate</code></td><td>No. Legally fixed at issue time.</td><td>Snapshot. Required by law.</td></tr>
+<tr><td><code>comments.author_name</code></td><td>Yes. A renamed user should show the new name.</td><td>True duplication. Needs a sync plan.</td></tr>
+<tr><td><code>posts.comment_count</code></td><td>Yes. It must equal the real count.</td><td>Derived value. Needs a sync plan.</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Common mistake</span><p>Normalizing a snapshot. If <code>order_items</code> only stores <code>product_id</code> and reads the live price through a join, then raising a price silently changes every past invoice. That is a real and expensive bug.</p></div>
+
+<h4>When to deliberately break it</h4>
+<p><b>Denormalization</b> means copying data on purpose, to avoid a join or a costly calculation. It's a trade: faster reads, but now you must keep the copies in sync.</p>
+<div class="table-wrap"><table>
+<tr><th>Technique</th><th>Example</th><th>How it stays in sync</th><th>Risk</th></tr>
+<tr><td>Counter column</td><td><code>posts.like_count</code></td><td>Same transaction as the insert, or a trigger</td><td>Hot-row locking on popular rows</td></tr>
+<tr><td>Copied column</td><td><code>comments.author_name</code></td><td>Background job when the source changes</td><td>Stale until the job runs</td></tr>
+<tr><td>Summary (rollup) table</td><td><code>daily_sales(date, category, revenue)</code></td><td>Scheduled job, or updated on each sale</td><td>Late or double-counted rows</td></tr>
+<tr><td>Materialized view</td><td>Dashboard query saved as a table</td><td><code>REFRESH MATERIALIZED VIEW CONCURRENTLY</code></td><td>Stale between refreshes</td></tr>
+<tr><td>JSON read model</td><td><code>order_summaries.doc</code> with items embedded</td><td>Events or CDC</td><td>Schema drift between copy and source</td></tr>
+<tr><td>Cache</td><td>Redis <code>user:7</code> → profile JSON</td><td>Delete on write, or a TTL</td><td>Serving stale or missing data</td></tr>
+<tr><td>Search index</td><td>Elasticsearch product docs</td><td>CDC stream from the DB</td><td>Index lagging behind the DB</td></tr>
+</table></div>
+
+<h4>Keeping copies in sync — four levels</h4>
+<p><b>Level 1. Same transaction.</b> Strongest, simplest. Use it when both writes are in the same database.</p>
+<pre><code>BEGIN;
+INSERT INTO likes (user_id, post_id) VALUES (7, 42);
+UPDATE posts SET like_count = like_count + 1 WHERE id = 42;
+COMMIT;   -- both happen, or neither</code></pre>
+<p><b>Level 2. Trigger.</b> The database keeps the copy in sync, so no code path can forget. The downside: hidden logic, and it runs inside every write.</p>
+<pre><code>CREATE FUNCTION bump_like_count() RETURNS trigger AS $$
+BEGIN
+  UPDATE posts SET like_count = like_count + 1 WHERE id = NEW.post_id;
+  RETURN NEW;
+END $$ LANGUAGE plpgsql;
+
+CREATE TRIGGER likes_ai AFTER INSERT ON likes
+FOR EACH ROW EXECUTE FUNCTION bump_like_count();</code></pre>
+<p><b>Level 3. Async via outbox or CDC.</b> Use it when the copy lives in another system, such as Redis, Elasticsearch, or another service. Writing to the DB and then calling Redis is a <b>dual write</b>. If the app crashes between the two, they disagree forever. Instead, write an "event" row in the <i>same</i> transaction, and let a relay deliver it:</p>
+<pre><code>BEGIN;
+UPDATE users SET name = 'Ada L.' WHERE id = 7;
+INSERT INTO outbox (topic, payload) VALUES ('user.renamed', '{"id":7,"name":"Ada L."}');
+COMMIT;
+-- A relay (or CDC tool like Debezium reading the WAL) publishes outbox rows
+-- to Kafka; consumers update cache, search index, read models.</code></pre>
+<p><b>Level 4. Reconciliation.</b> A nightly job recomputes the truth and fixes drift. Every serious system with copies has one, because levels 1–3 all have edge cases.</p>
+<pre><code>UPDATE posts p SET like_count = c.n
+FROM (SELECT post_id, COUNT(*) n FROM likes GROUP BY post_id) c
+WHERE p.id = c.post_id AND p.like_count &lt;&gt; c.n;</code></pre>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 250" role="img" aria-label="The app writes once to the normalized primary database, which stores the data and an outbox row in one transaction. A CDC relay reads it and feeds a Redis cache, a search index and a read model. Every copy can be rebuilt from the primary.">
+  <rect class="d-box" x="16" y="92" width="110" height="44" rx="6"/>
+  <text class="d-mono" x="71" y="119" text-anchor="middle">App write</text>
+  <path class="d-line-accent" d="M126 114 H160"/><path class="d-arrow-accent" d="M166 114 l-9 -4.5 v9 z"/>
+
+  <rect class="d-fill-accent" x="166" y="74" width="184" height="80" rx="6"/>
+  <rect class="d-box-accent"  x="166" y="74" width="184" height="80" rx="6"/>
+  <text class="d-mono" x="258" y="100" text-anchor="middle">Primary DB</text>
+  <text class="d-sub" x="258" y="120" text-anchor="middle">normalized · source of truth</text>
+  <text class="d-sub" x="258" y="140" text-anchor="middle">data + outbox row, 1 txn</text>
+  <path class="d-line" d="M350 114 H380"/><path class="d-arrow" d="M386 114 l-9 -4.5 v9 z"/>
+
+  <rect class="d-box" x="386" y="92" width="120" height="44" rx="6"/>
+  <text class="d-mono" x="446" y="119" text-anchor="middle">CDC / relay</text>
+  <text class="d-sub" x="446" y="158" text-anchor="middle">async: lags ms–seconds</text>
+
+  <path class="d-line" d="M506 114 H522 V40 H540"/><path class="d-arrow" d="M546 40 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M522 114 H540"/><path class="d-arrow" d="M546 114 l-9 -4.5 v9 z"/>
+  <path class="d-line" d="M522 114 V188 H540"/><path class="d-arrow" d="M546 188 l-9 -4.5 v9 z"/>
+
+  <rect class="d-box" x="546" y="20" width="104" height="40" rx="6"/>
+  <text class="d-mono" x="598" y="44" text-anchor="middle">Redis cache</text>
+  <rect class="d-box" x="546" y="94" width="104" height="40" rx="6"/>
+  <text class="d-mono" x="598" y="118" text-anchor="middle">Search index</text>
+  <rect class="d-box" x="546" y="168" width="104" height="40" rx="6"/>
+  <text class="d-mono" x="598" y="192" text-anchor="middle">Read model</text>
+
+  <text class="d-sub" x="330" y="236" text-anchor="middle">Write to one place. Feed every copy from it. Any copy can be thrown away and rebuilt.</text>
+</svg>
+<figcaption>The production pattern: normalized tables are the truth; denormalized copies are disposable projections of it.</figcaption>
+</figure>
+
+<h4>OLTP vs OLAP: two opposite goals</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>OLTP (the app's database)</th><th>OLAP (the analytics warehouse)</th></tr>
+<tr><td>Workload</td><td>Many small reads and writes</td><td>Few huge read-only scans</td></tr>
+<tr><td>Shape</td><td>Normalized (3NF)</td><td>Deliberately denormalized: star schema</td></tr>
+<tr><td>Example</td><td>Postgres, MySQL</td><td>BigQuery, Snowflake, Redshift, ClickHouse</td></tr>
+<tr><td>Why</td><td>Writes must be correct and cheap</td><td>Reads must avoid joins across billions of rows</td></tr>
+</table></div>
+<p>A <b>star schema</b> has one big <b>fact table</b> (one row per sale) surrounded by <b>dimension tables</b> (date, product, store). Dimensions are often flattened on purpose: <code>dim_product</code> holds category, brand and department in one row. You copy data from OLTP into OLAP with an <b>ETL/ELT</b> pipeline. You never run reports on the live app database.</p>
+
+<h4>What about NoSQL?</h4>
+<p>Document and key-value stores flip the starting point. You model for <b>access patterns</b>, not for facts. In MongoDB or DynamoDB you list the queries first ("get an order with its items", "get a user's last 20 orders"), then shape documents so each query is one read. Duplication is expected. But the questions stay the same: <b>which copy is the truth, and how do the others catch up?</b> See <a href="#s14">Embed vs Reference</a>.</p>
+
+<div class="note"><b>Normalize first, denormalize when you measure a problem.</b> Duplicated data that drifts out of sync is a much worse bug than a slow query — a slow query is visible, wrong data is not. And whenever you copy, name the source of truth and the sync mechanism.</div>
+</section>
+
+<section id="s6b">
+<h3>6b. Normalization at Scale — Interview Scenarios</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>System design interviews rarely ask "what is 3NF?". They describe a load ("10,000 users log in at once") and watch how you reason.</p>
+<p>The winning pattern every time: <b>do the maths → find the bottleneck → fix the narrowest thing → say what you traded away.</b></p>
+<p class="analogy">A doctor doesn't prescribe surgery for a cough. Measure first, then treat the one thing that's actually wrong.</p></div>
+
+<h4>The answer template</h4>
+<ol>
+<li><b>Clarify and estimate.</b> How many users, in what time window? Reads or writes? Turn it into requests per second.</li>
+<li><b>Walk the request path.</b> What queries run? Which table, which index, how many joins, how many writes?</li>
+<li><b>Find the first thing that breaks.</b> CPU, connections, a hot row, a missing index, disk I/O?</li>
+<li><b>Fix the smallest layer first.</b> Index → query shape → pooling → cache → replica → denormalize → partition/shard.</li>
+<li><b>Name the trade-off.</b> Staleness, complexity, cost, consistency.</li>
+</ol>
+<div class="note"><b>Numbers to keep in your head:</b> an indexed Postgres lookup takes ~0.1–1 ms. A single Postgres server handles roughly 10k–50k simple indexed reads/sec. Default <code>max_connections</code> is 100. Redis does ~100k+ ops/sec per node. bcrypt at cost 10–12 takes ~50–250 ms of CPU per hash. A day has ~86,400 seconds, so 1M requests/day ≈ 12/sec on average.</div>
+
+<!-- ============ Scenario 1 ============ -->
+<h4>Scenario 1 — 10,000 users log in at the same time</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>It's 9:00 AM. An exam portal (or a sale, or a payroll app) gets 10,000 logins in the first minute. The site falls over. Design the login so it survives.</p></div>
+<p><b>Estimate.</b> 10,000 in 60 s ≈ 170 logins/sec on average. But real traffic bunches up, so plan for ~10× the average at peak: <b>1,500–2,000/sec for a few seconds</b>.</p>
+<p><b>The naive, "over-normalized" login path:</b></p>
+<pre><code>SELECT u.*, p.*, r.name, perm.code, s.plan
+FROM users u
+JOIN profiles p          ON p.user_id = u.id
+JOIN user_roles ur       ON ur.user_id = u.id
+JOIN roles r             ON r.id = ur.role_id
+JOIN role_permissions rp ON rp.role_id = r.id
+JOIN permissions perm    ON perm.id = rp.permission_id
+JOIN subscriptions s     ON s.user_id = u.id
+WHERE LOWER(u.email) = 'ada@x.com';      -- no matching index
+
+UPDATE users SET last_login_at = now(), login_count = login_count + 1 WHERE id = 7;
+INSERT INTO sessions (...) VALUES (...);</code></pre>
+<h5 class="step brute"><span class="n">!</span>What breaks, in order</h5>
+<div class="table-wrap"><table>
+<tr><th>Bottleneck</th><th>Why</th></tr>
+<tr><td>Full table scan</td><td><code>LOWER(email)</code> can't use a plain index on <code>email</code>. 5M users × 2,000/sec = the DB reads 10 billion rows/sec. Dead instantly.</td></tr>
+<tr><td>Connection exhaustion</td><td>50 app servers × 20 connections = 1,000 connections against a limit of 100. Requests queue, then time out, then users retry, which makes it worse (a <b>retry storm</b>).</td></tr>
+<tr><td>Password hashing CPU</td><td>2,000/sec × ~100 ms of bcrypt = <b>200 CPU cores</b> busy. This is usually the real limit, and it's on the app servers, not the DB.</td></tr>
+<tr><td>Write amplification</td><td>Every login does 2 writes (<code>UPDATE users</code> + session insert), and each write also updates every index on those tables.</td></tr>
+<tr><td>Fat row on the hot path</td><td><code>SELECT *</code> drags bio, avatar URL, preferences JSON and more into memory for a password check.</td></tr>
+</table></div>
+<h5 class="step optimal"><span class="n">✓</span>The fix, layer by layer</h5>
+<p><b>1. Make the lookup one index hit on a narrow table.</b> Split auth data from profile data (a <b>vertical partition</b>, which is also cleaner normalization: credentials and profile are different facts, with different access patterns and security needs).</p>
+<pre><code>CREATE TABLE user_credentials (
+  user_id       BIGINT PRIMARY KEY REFERENCES users(id),
+  email         TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  status        TEXT NOT NULL,        -- active / locked
+  token_version INT  NOT NULL DEFAULT 0
+);
+CREATE UNIQUE INDEX ux_cred_email ON user_credentials (LOWER(email));
+
+-- Login reads ~100 bytes, 0 joins, ~0.2 ms
+SELECT user_id, password_hash, status, token_version
+FROM user_credentials WHERE LOWER(email) = LOWER($1);</code></pre>
+<p><b>2. Pool connections.</b> Put PgBouncer (transaction mode) in front of Postgres. Thousands of app connections share ~50–100 real ones. A login query takes under 1 ms, so 50 connections can serve 50,000 queries/sec in theory.</p>
+<p><b>3. Scale the CPU work horizontally.</b> Password hashing is stateless, so add app servers (or autoscale before 9:00 if the spike is predictable). Never lower the bcrypt cost to "go faster". That weakens security for every user.</p>
+<p><b>4. Don't hit the DB on every request after login.</b> Issue a short-lived <b>JWT</b> (15 min) with <code>user_id</code>, <code>roles</code> and <code>token_version</code> inside, plus a refresh token. Or store sessions in <b>Redis</b> with a TTL. Roles and permissions are read once at login and cached. This is denormalization into a token or cache, with the DB as the truth.</p>
+<p><b>5. Take the bookkeeping writes off the critical path.</b> <code>last_login_at</code> is nice-to-have. Push it to a queue, or keep it in Redis and flush in batches:</p>
+<pre><code>-- Every 30 seconds, one batched write instead of thousands of single ones
+UPDATE users u SET last_login_at = v.ts
+FROM (VALUES (7, '2026-11-11 09:00:03'), (9, '2026-11-11 09:00:04'), ...) v(id, ts)
+WHERE u.id = v.id;</code></pre>
+<p><b>6. Protect the system.</b> Rate limit per IP and per account (this also stops credential stuffing). Add a waiting room or queue page for huge known spikes. Use exponential backoff with jitter on the client, so retries don't arrive all together.</p>
+<div class="lc-box trap"><span class="lc-label">Read replica trap</span><p>"Read logins from a replica" sounds smart. But replicas lag. A user who just reset their password may be rejected (or the old password accepted) for a few seconds. Auth checks should read from the primary. The primary can easily handle them once they are one indexed lookup each.</p></div>
+<div class="lc-box key"><span class="lc-label">One-line summary for the interviewer</span><p>"Login should be one indexed lookup on a narrow credentials table, through a connection pool. Hashing scales on stateless app servers. Session data lives in a token or Redis. Non-essential writes are batched off the hot path. With that, one Postgres primary handles 10k logins a minute with headroom."</p></div>
+
+<!-- ============ Scenario 2 ============ -->
+<h4>Scenario 2 — A celebrity post gets 1 million likes in an hour</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>Every view shows "1.2M likes". Every like must be counted once. How do you store and show the count?</p></div>
+<p><b>Normalized:</b> <code>likes(user_id, post_id)</code> with <code>PRIMARY KEY (post_id, user_id)</code>, and count on read. Correct, but <code>COUNT(*)</code> over 1M rows on every page view is slow.</p>
+<p><b>First denormalization:</b> a <code>posts.like_count</code> column updated in the same transaction. Now reads are instant. But ~280 likes/sec all run <code>UPDATE posts ... WHERE id = 42</code>. Every one needs the <b>same row lock</b>, so they run one at a time. This is a <b>hot row</b>, and it becomes the bottleneck.</p>
+<h5 class="step optimal"><span class="n">✓</span>Solutions</h5>
+<ul>
+<li><b>Sharded counter.</b> Split the counter into N slots and sum on read. Writes spread across N rows instead of one.
+<pre><code>post_like_counts: post_id | slot (0–15) | n
+UPDATE post_like_counts SET n = n + 1
+WHERE post_id = 42 AND slot = floor(random() * 16);
+SELECT SUM(n) FROM post_like_counts WHERE post_id = 42;</code></pre></li>
+<li><b>Redis counter + periodic flush.</b> <code>INCR post:42:likes</code> on each like (very fast, single-threaded, no locks). Every few seconds, copy the value to Postgres. The <code>likes</code> table is still the truth for "did I like this?".</li>
+<li><b>Accept approximation.</b> "1.2M" doesn't need to be exact to the unit. Showing a number a few seconds old is fine. Say so: it's a product decision, not just a technical one.</li>
+</ul>
+<p>The uniqueness rule ("one like per user per post") stays in the normalized table's primary key. That part must never be approximate.</p>
+
+<!-- ============ Scenario 3 ============ -->
+<h4>Scenario 3 — A user renames themselves; their name is on 5 million comments</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>Someone earlier copied <code>author_name</code> and <code>author_avatar</code> into every comment "for speed". A popular user renames. What now?</p></div>
+<p>Updating 5M rows in one statement locks them, bloats the table, and floods replicas with replication lag. Rule of thumb: <b>don't denormalize data that is both mutable and high fan-out</b>.</p>
+<h5 class="step optimal"><span class="n">✓</span>Better designs</h5>
+<ul>
+<li><b>Keep the reference</b> (<code>comments.author_id</code>). Fetch the authors for a page of comments with <b>one batched query</b> (<code>WHERE id = ANY($1)</code>), and cache user cards in Redis. Rename = one row update + one cache delete.</li>
+<li><b>If you must keep the copy</b>, update it in the background in small batches (e.g. 5,000 rows, then pause), and accept that old comments show the old name for a while.</li>
+</ul>
+<pre><code>-- Batched backfill: repeat until 0 rows updated
+UPDATE comments SET author_name = 'Ada L.'
+WHERE id IN (SELECT id FROM comments
+             WHERE author_id = 7 AND author_name &lt;&gt; 'Ada L.'
+             LIMIT 5000);</code></pre>
+<div class="lc-box trap"><span class="lc-label">The N+1 trap</span><p>"Normalized is slow" is often really the N+1 problem: 1 query for 50 comments, then 50 queries for 50 authors. The fix is a join or one batched <code>IN</code> query, not denormalization.</p></div>
+
+<!-- ============ Scenario 4 ============ -->
+<h4>Scenario 4 — Flash sale: 10,000 users try to buy the last 100 phones</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>Stock must never go below zero. Overselling costs money and trust.</p></div>
+<p><b>Bug 1, duplicated stock.</b> Stock is stored in the products table <i>and</i> in a cached product JSON <i>and</i> in the search index. The page says "in stock" from a stale copy. <b>Stock is a fact that must have exactly one writable home.</b></p>
+<p><b>Bug 2, read-then-write race.</b></p>
+<pre><code>-- ✗ Two users both read stock = 1, both decrement, stock = -1
+SELECT stock FROM inventory WHERE sku = 'P1';    -- app checks stock &gt; 0
+UPDATE inventory SET stock = stock - 1 WHERE sku = 'P1';
+
+-- ✓ Atomic conditional update: the check and the write are one statement
+UPDATE inventory SET stock = stock - 1
+WHERE sku = 'P1' AND stock &gt; 0
+RETURNING stock;            -- 0 rows returned → sold out</code></pre>
+<p><b>Bug 3, the hot row again.</b> 10,000 buyers queue on one row's lock. Fixes, from simple to heavy:</p>
+<ul>
+<li><b>Gate in Redis first.</b> <code>DECR stock:P1</code> is atomic. Anyone getting a value &lt; 0 is told "sold out" without touching Postgres. Only ~100 winners go on to the DB.</li>
+<li><b>Bucket the stock.</b> Split 100 units across 10 rows of 10 (like the sharded counter). Buyers pick a random bucket with stock left.</li>
+<li><b>Queue the orders.</b> Accept a "reservation" quickly, process orders from a queue one by one, and reply "you got it" or "sold out" after.</li>
+</ul>
+<p>Also add a reservation timeout (cart holds stock for 10 minutes), and an idempotency key on checkout so a double-click doesn't buy twice. More on races in <a href="#s20">Isolation &amp; Race Conditions</a>.</p>
+
+<!-- ============ Scenario 5 ============ -->
+<h4>Scenario 5 — Order history page with 9 joins is slow</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>"My Orders" joins orders, items, products, images, sellers, shipments, payments, returns and addresses. p99 latency is 2 seconds. Do you denormalize?</p></div>
+<p><b>Not yet.</b> Nine joins is not slow by itself. Postgres handles that fine when each join uses an index. First run <code>EXPLAIN (ANALYZE, BUFFERS)</code> and look for:</p>
+<ul>
+<li>A <code>Seq Scan</code> on a big table → usually a missing index on a foreign key, such as <code>order_items(order_id)</code>.</li>
+<li>Fetching all orders, then paginating in code → add <code>WHERE user_id = $1 ORDER BY created_at DESC LIMIT 20</code> with an index on <code>(user_id, created_at DESC)</code>.</li>
+<li>Joining things the list view doesn't show (returns, payments) → load those only on the detail page.</li>
+</ul>
+<p><b>If it's still slow after that</b>, build an <code>order_summaries</code> read model: one row per order, with item names, thumbnail and status already flattened into it. Write it at checkout and update it from order events. The normalized tables remain the truth; the summary can be rebuilt any time.</p>
+<p>Notice what's already correct: <code>unit_price</code> and the shipping address on the order are <b>snapshots</b>, not duplicates (see the table in section 6).</p>
+
+<!-- ============ Scenario 6 ============ -->
+<h4>Scenario 6 — The admin dashboard query takes 40 seconds</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>"Revenue per category per day for the last year" scans 200M order items. The same query also slows down checkout for real customers.</p></div>
+<p>The second sentence is the real problem: <b>analytics is running on the OLTP database</b>.</p>
+<ol>
+<li><b>Quick win:</b> run reports on a <b>read replica</b>, so checkout isn't affected.</li>
+<li><b>Precompute:</b> a rollup table, updated incrementally. The dashboard then reads ~365 × 50 = 18,000 rows instead of 200M.
+<pre><code>CREATE TABLE daily_category_sales (
+  day DATE, category_id INT, revenue NUMERIC, orders INT,
+  PRIMARY KEY (day, category_id)
+);
+-- Each hour, recompute only today's rows
+INSERT INTO daily_category_sales
+SELECT o.created_at::date, p.category_id, SUM(oi.qty * oi.unit_price), COUNT(DISTINCT o.id)
+FROM orders o JOIN order_items oi ON oi.order_id = o.id
+JOIN products p ON p.id = oi.product_id
+WHERE o.created_at &gt;= current_date
+GROUP BY 1, 2
+ON CONFLICT (day, category_id) DO UPDATE
+SET revenue = EXCLUDED.revenue, orders = EXCLUDED.orders;</code></pre></li>
+<li><b>At real scale:</b> stream changes (CDC) into a warehouse such as BigQuery or ClickHouse, with a star schema. That's denormalized by design, and built for exactly this kind of query.</li>
+</ol>
+
+<!-- ============ Scenario 7 ============ -->
+<h4>Scenario 7 — Home feed for 100 million users</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>Show each user the latest posts from the accounts they follow. The normalized query is a join of <code>follows</code> and <code>posts</code>, sorted by time.</p></div>
+<pre><code>SELECT p.* FROM posts p
+JOIN follows f ON f.followee_id = p.author_id
+WHERE f.follower_id = $me
+ORDER BY p.created_at DESC LIMIT 50;</code></pre>
+<p>If I follow 2,000 accounts, this merges 2,000 timelines on every app open. At 100M users that's far too much read work.</p>
+<div class="table-wrap"><table>
+<tr><th>Approach</th><th>How</th><th>Good for</th><th>Breaks when</th></tr>
+<tr><td><b>Fan-out on read</b></td><td>Run the join above when the feed opens</td><td>Few followers, rare reads</td><td>Users follow many accounts</td></tr>
+<tr><td><b>Fan-out on write</b></td><td>When someone posts, insert the post id into every follower's <code>timeline</code> list (Redis or a wide-column store)</td><td>Fast reads: the feed is one list read</td><td>A celebrity with 50M followers posts: 50M writes</td></tr>
+<tr><td><b>Hybrid</b> (what big platforms do)</td><td>Fan-out on write for normal users. Celebrity posts are pulled at read time and merged in.</td><td>Everything</td><td>More complex</td></tr>
+</table></div>
+<p>The <code>timeline</code> is a pure denormalized copy, holding only post ids, with posts fetched by id (and cached). If it's lost, you rebuild it from <code>follows</code> + <code>posts</code>.</p>
+
+<!-- ============ Scenario 8 ============ -->
+<h4>Scenario 8 — Sharding a normalized schema</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>One Postgres server can't hold the data any more. You split users across 16 shards by <code>user_id</code>. What happens to your joins and foreign keys?</p></div>
+<ul>
+<li><b>Joins across shards don't exist.</b> Either do the join in the app or avoid needing it. So <b>co-locate</b>: put a user's orders, order items and addresses on the same shard as the user. Everything under one user is then a local join.</li>
+<li><b>Copy the shard key down.</b> Add <code>user_id</code> to <code>order_items</code>, even though it's derivable from <code>orders</code>. This is a deliberate denormalization: every query and every row can be routed to the right shard without a lookup. Multi-tenant SaaS apps do the same with <code>tenant_id</code> on every table (it also powers row-level security).</li>
+<li><b>Replicate small reference tables</b> (countries, currencies, categories) to every shard. They rarely change, so the copies are cheap to keep in sync.</li>
+<li><b>Cross-shard foreign keys</b> can't be enforced by the DB. The app or a periodic integrity check has to do it.</li>
+<li><b>Global uniqueness</b> (e.g. a unique email across all shards) needs a separate lookup table or service, such as <code>email → user_id</code>, itself keyed by email.</li>
+</ul>
+<p>Before sharding, try in this order: indexes → bigger machine → read replicas → caching → <b>partitioning</b> large tables by time inside one server (<code>PARTITION BY RANGE (created_at)</code>). Sharding is the last step, not the first.</p>
+
+<!-- ============ Scenario 9 ============ -->
+<h4>Scenario 9 — Normalizing a live 500M-row table without downtime</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>An old <code>orders</code> table stores <code>customer_email</code> and <code>customer_phone</code> on every row. You want to move them into <code>customers</code>. The app can't go down.</p></div>
+<p>Use <b>expand → migrate → contract</b>. Every step is safe to deploy on its own:</p>
+<ol>
+<li><b>Expand:</b> create <code>customers</code>, and add a nullable <code>orders.customer_id</code>. (Adding a nullable column is instant in modern Postgres.)</li>
+<li><b>Dual write:</b> deploy code that writes to both the old columns and the new table.</li>
+<li><b>Backfill</b> old rows in batches of a few thousand, pausing between batches so replication lag stays low.</li>
+<li><b>Switch reads</b> to the new table, behind a feature flag. Compare the results for a while.</li>
+<li><b>Contract:</b> stop writing the old columns, add the foreign key (<code>NOT VALID</code> first, then <code>VALIDATE CONSTRAINT</code>, so it doesn't lock the table), and finally drop the old columns.</li>
+</ol>
+<p>More in <a href="#s27">Migrations &amp; ORMs</a>.</p>
+
+<!-- ============ Scenario 10 ============ -->
+<h4>Scenario 10 — Search across products, sellers and categories is slow</h4>
+<div class="lc-box lc-problem"><span class="lc-label">The question</span><p>Users type "red nike shoes under 3000". The SQL joins 4 tables with <code>LIKE '%red%'</code> and takes seconds.</p></div>
+<p>Leading-wildcard <code>LIKE</code> can't use a B-tree index, and relevance ranking across joined tables is awkward in SQL. Build a <b>search index</b> (Elasticsearch or OpenSearch). Each product becomes one flat document with the seller name, category path, colour and price embedded. That's denormalized by design. Feed it from the DB via CDC or the outbox (the diagram in section 6). The index may lag by a second or two, which is fine for search. Never use it for stock or price at checkout; read those from the DB.</p>
+<p>For smaller apps, Postgres full-text search (<code>tsvector</code> + a GIN index) or <code>pg_trgm</code> for fuzzy matching may be enough, without a second system.</p>
+
+<h4>Decision checklist: should I denormalize this?</h4>
+<div class="table-wrap"><table>
+<tr><th>Ask</th><th>If yes →</th></tr>
+<tr><td>Did I measure a real problem with <code>EXPLAIN ANALYZE</code> or metrics?</td><td>Continue. If no, stop and measure.</td></tr>
+<tr><td>Did indexes, query shape, pooling and batching fail to fix it?</td><td>Continue.</td></tr>
+<tr><td>Is the read-to-write ratio high (e.g. 100:1)?</td><td>Denormalizing pays off.</td></tr>
+<tr><td>Does the source value change often, with high fan-out?</td><td>Prefer a cache or reference over a copy.</td></tr>
+<tr><td>Can the copy be stale for seconds without harm?</td><td>Async sync (CDC, outbox) is fine.</td></tr>
+<tr><td>Is it money, stock, permissions or auth?</td><td>Keep a single source of truth, read it directly, and sync strongly.</td></tr>
+<tr><td>Can I rebuild the copy from the source?</td><td>Required. If not, you've created a second source of truth.</td></tr>
+</table></div>
+
+<h4>Practice — say these out loud</h4>
+<details class="qa"><summary><span class="lvl b">Basic</span>Name the three anomalies normalization prevents, with one example each.</summary>
+<div class="answer"><p><b>Update:</b> a teacher's name is stored on 300 enrolment rows, and one update misses some. <b>Insert:</b> you can't add a course until a student enrols. <b>Delete:</b> deleting the last student in a course also deletes the course's teacher.</p></div></details>
+<details class="qa"><summary><span class="lvl b">Basic</span>Is storing <code>unit_price</code> on <code>order_items</code> a normalization violation?</summary>
+<div class="answer"><p>No. It's the price <i>at the time of purchase</i>, a different fact from the current price. Normalizing it away would be a bug: past invoices would change when prices change.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Intermediate</span>What is the difference between 3NF and BCNF? Why do teams usually stop at 3NF?</summary>
+<div class="answer"><p>3NF allows <code>X → A</code> where X isn't a key, as long as A is part of some candidate key. BCNF doesn't allow it at all. Going to BCNF can split a dependency across two tables, so it can no longer be enforced by one constraint. 3NF can always be reached while preserving dependencies, and the remaining redundancy is rare in practice.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Intermediate</span>A counter column on a popular row becomes a bottleneck. Why, and what are your options?</summary>
+<div class="answer"><p>Every increment needs the same row lock, so writes are serialized. Options: a sharded counter (N slots, sum on read), Redis <code>INCR</code> with periodic flush to the DB, or batching increments in a queue. Keep uniqueness (one like per user) in the normalized table's primary key.</p></div></details>
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Why is "write to Postgres, then update Redis" risky, and what's the fix?</summary>
+<div class="answer"><p>It's a dual write. If the process crashes between the two, or the Redis call fails, they disagree with nothing to repair them. The fix: delete the cache key instead of writing it (the next read refills from the DB), plus a TTL as a safety net. For other systems, use the transactional outbox or CDC so the event is committed atomically with the data.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Advanced</span>10,000 users log in within one minute. Walk me through your design.</summary>
+<div class="answer"><p>About 170/sec average, ~2,000/sec at peak. Login is one indexed lookup on a narrow <code>user_credentials</code> table (unique index on <code>LOWER(email)</code>, no joins), through PgBouncer so connections don't run out. bcrypt is the real cost (~200 cores at peak), so app servers scale horizontally, ideally autoscaled before a known spike. After login, a short-lived JWT or Redis session carries roles, so later requests don't touch the DB. <code>last_login_at</code> is batched off the hot path. Rate limiting, backoff with jitter, and a waiting room protect against retry storms. Auth reads go to the primary, not a lagging replica.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Advanced</span>You're sharding by <code>user_id</code>. Which normalization rules do you deliberately bend?</summary>
+<div class="answer"><p>Copy <code>user_id</code> (or <code>tenant_id</code>) onto every child table so rows route without a lookup. Co-locate a user's data on one shard so joins stay local. Replicate small reference tables to every shard. Move cross-shard foreign keys and global uniqueness (such as email) into the app or a separate lookup table.</p></div></details>
+<details class="qa"><summary><span class="lvl a">Advanced</span>How do you make sure a denormalized copy never becomes the source of truth by accident?</summary>
+<div class="answer"><p>Only one place accepts writes for each fact. Copies are fed one way (transaction, trigger, outbox/CDC). A reconciliation job recomputes from the source and alerts on drift. And you can delete and rebuild the copy at any time. If you can't rebuild it, it has become a second source of truth.</p></div></details>
 </section>
 
 <section id="s7">
@@ -347,6 +756,60 @@ UPDATE users SET name = 'Ada L' WHERE id = 1;
 
 DELETE FROM users WHERE id = 1;</code></pre>
 <div class="note"><b>Always write the <code>WHERE</code> first.</b> <code>UPDATE users SET name = 'x'</code> with no WHERE renames every user in the table. Run a <code>SELECT</code> with the same WHERE first to see exactly which rows you're about to change.</div>
+
+<h4 id="sql-categories">The five command categories — DDL, DML, DQL, DCL, TCL</h4>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>Every SQL command falls into one of five groups, depending on <b>what it touches</b>:</p>
+<ul>
+<li><b>Creation (DDL)</b> builds or changes the <i>structure</i>: tables, columns, indexes.</li>
+<li><b>Manipulation (DML)</b> changes the <i>data</i> inside the tables: rows go in, change or come out.</li>
+<li><b>Query (DQL)</b> only <i>reads</i> data and never changes anything.</li>
+<li><b>Control (DCL)</b> decides <i>who is allowed</i> to do what.</li>
+<li><b>Transaction (TCL)</b> decides whether a group of changes is <i>saved or undone</i>.</li>
+</ul>
+<p class="analogy">Think of a library. DDL builds the shelves. DML puts books on, swaps them and takes them off. DQL is a reader browsing. DCL is the membership card that says who may borrow. TCL is the librarian saying "confirm this checkout" or "cancel, put everything back".</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Category</th><th>Full form</th><th>Works on</th><th>Commands</th><th>Can you roll it back?</th></tr>
+<tr><td><b>DDL</b> — creation</td><td>Data Definition Language</td><td>Structure (schema)</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>, <code>RENAME</code>, <code>COMMENT</code></td><td>Usually <b>no</b>: auto-commits in MySQL and Oracle. PostgreSQL and SQL Server allow it inside a transaction.</td></tr>
+<tr><td><b>DML</b> — manipulation</td><td>Data Manipulation Language</td><td>Rows (data)</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code></td><td><b>Yes</b>, until you COMMIT.</td></tr>
+<tr><td><b>DQL</b> — query</td><td>Data Query Language</td><td>Reads rows</td><td><code>SELECT</code></td><td>Nothing to undo.</td></tr>
+<tr><td><b>DCL</b> — control</td><td>Data Control Language</td><td>Permissions</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>Usually auto-commits.</td></tr>
+<tr><td><b>TCL</b> — transaction</td><td>Transaction Control Language</td><td>Groups of DML changes</td><td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>, <code>SET TRANSACTION</code></td><td>It <i>is</i> the save/undo button.</td></tr>
+</table></div>
+
+<pre><code>-- DDL: creation / structure
+CREATE TABLE emp (id INT PRIMARY KEY, name VARCHAR(50) NOT NULL);
+ALTER  TABLE emp ADD salary DECIMAL(10,2);
+TRUNCATE TABLE emp;              -- empties it, keeps the table
+DROP   TABLE emp;                -- table gone, structure and all
+
+-- DML: manipulation / data
+INSERT INTO emp (id, name) VALUES (1, 'Asha');
+UPDATE emp SET salary = 50000 WHERE id = 1;
+DELETE FROM emp WHERE id = 1;
+
+-- DQL: query
+SELECT name, salary FROM emp WHERE salary &gt; 40000;
+
+-- DCL: control / permissions
+GRANT  SELECT, INSERT ON emp TO analyst;
+REVOKE INSERT ON emp FROM analyst;
+
+-- TCL: transaction
+BEGIN;
+UPDATE accounts SET bal = bal - 500 WHERE id = 1;
+SAVEPOINT after_debit;
+UPDATE accounts SET bal = bal + 500 WHERE id = 2;
+ROLLBACK TO after_debit;         -- undo only the credit
+COMMIT;                          -- make the rest permanent</code></pre>
+
+<div class="lc-box trap"><span class="lc-label">Exam and interview traps</span>
+<p><b>TRUNCATE is DDL</b>, not DML, even though it removes rows: it deallocates the table's pages instead of deleting row by row, fires no triggers and resets auto-increment.</p>
+<p><b>SELECT</b> is DQL in most modern lists, but older textbooks (and some exams) put it under DML. If DQL isn't an option, pick DML.</p>
+<p><b>DDL causes an implicit COMMIT</b> in MySQL and Oracle, so any pending DML before it is saved too and can't be rolled back.</p>
+<p><b>MERGE</b> (upsert) is DML. <b>RENAME</b> and <b>COMMENT</b> are DDL.</p></div>
+
 <h4>Filtering</h4>
 <pre><code>WHERE age BETWEEN 18 AND 65
 WHERE city IN ('London', 'Pune')
@@ -1529,6 +1992,7 @@ if (typeof password !== "string") return res.status(400).json({ error: "Invalid"
 <tr><td>DCL (Data Control)</td><td>GRANT, REVOKE</td></tr>
 <tr><td>TCL (Transaction Control)</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
 </table></div>
+<p>Full explanation with examples of each: <a href="#sql-categories">7 · The five command categories</a>.</p>
 <div class="lc-box trap"><span class="lc-label">Common traps</span><p><b>TRUNCATE is DDL</b>, not DML, even though it removes rows. <b>Codd's rules</b> are numbered 0 to 12, so there are <b>13</b> rules even though they are called "12 rules".</p></div>
 
 <h4>Why not just files? (problems a DBMS solves)</h4>

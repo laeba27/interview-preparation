@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Log</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<link rel="stylesheet" href="../assets/timemgr.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="tm-top"><div class="in">
+  <a class="back-link" href="../index.html">← All topics</a>
+  <nav class="tm-tabs"><a href="planner.html" id="taskTab">Tasks</a><a href="time-log.html" class="on">Time Log</a></nav>
+  <span class="grow"></span>
+  <button class="btn sm" id="exportBtn" title="Download a backup file">Export</button>
+  <button class="btn sm" id="importBtn" title="Load a backup file">Import</button>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <button class="btn sm" id="theme">Dark mode</button>
+</div></header>
+
+<div class="wrap">
+
+  <div class="datebar">
+    <button class="btn icon" id="prev" aria-label="Previous day">‹</button>
+    <input type="date" id="dateIn" aria-label="Pick a date">
+    <button class="btn icon" id="next" aria-label="Next day">›</button>
+    <button class="btn sm" id="todayBtn">Today</button>
+    <h1 id="dateTitle"></h1>
+  </div>
+
+  <section class="box now" id="nowBox" hidden>
+    <span class="pulse"></span>
+    <span>Doing now: <span id="nowTag"></span> <span id="nowText"></span></span>
+    <span class="el" id="nowEl">0:00:00</span>
+    <span class="hint" style="margin:0" id="nowSince"></span>
+    <span class="grow"></span>
+    <button class="btn primary" id="nowStop">Stop &amp; save</button>
+    <button class="btn danger" id="nowDiscard">Discard</button>
+  </section>
+
+  <section class="box">
+    <h2 id="formTitle">What did you do?</h2>
+    <div class="tagpick" id="tagPick"></div>
+    <div class="addrow">
+      <input type="text" id="eText" placeholder="Details (optional), e.g. Arrays: 5 questions">
+      <label>From <input type="time" id="eStart"></label>
+      <label>To <input type="time" id="eEnd"></label>
+      <button class="btn primary" id="eAdd">Add</button>
+      <button class="btn" id="eTimer" title="Start the clock now and stop it when you finish">▶ Start timer</button>
+      <button class="btn" id="eCancel" hidden>Cancel</button>
+    </div>
+    <p class="hint" id="eMsg">Pick a tag, then either fill in From / To and press <b>Add</b>, or press <b>Start timer</b> as you begin.
+      If “To” is earlier than “From” (like sleep 11 pm → 7 am), it is split across the two days for you.</p>
+  </section>
+
+  <section class="box">
+    <h2>Your day <small id="dayNote"></small></h2>
+    <div class="tl" id="timeline"></div>
+    <div class="ticks"><span>12 am</span><span style="left:25%">6 am</span><span style="left:50%">12 pm</span><span style="left:75%">6 pm</span><span style="left:100%">12 am</span></div>
+    <div class="stats" id="sum" style="margin:0"></div>
+  </section>
+
+  <section class="box">
+    <h2>Productivity heatmap <span class="seg" id="hmMode"><button data-m="g" class="on">Productive hours</button><button data-m="r">Wasted hours</button></span></h2>
+    <div id="hm"></div>
+    <p class="hint" id="hmKey"></p>
+  </section>
+
+  <div class="cols">
+    <div>
+      <section class="box">
+        <h2>Entries <small>tap ✎ to edit · dashed rows are time you haven't logged</small></h2>
+        <div id="entryList"></div>
+      </section>
+      <section class="box">
+        <h2>Last 7 days</h2>
+        <div class="week" id="week"></div>
+        <div class="tm-key"><span style="--c:var(--g)">Productive</span><span style="--c:var(--y)">Needed</span>
+          <span style="--c:var(--r)">Wasted</span><span style="--c:var(--code-bg)">Not logged</span></div>
+      </section>
+    </div>
+    <div>
+      <section class="box">
+        <h2>Where the time went</h2>
+        <div id="byTag"></div>
+      </section>
+      <section class="box">
+        <h2 id="todoTitle">To do today</h2>
+        <div id="todo"></div>
+      </section>
+      <section class="box">
+        <h2>Tags</h2>
+        <p class="hint" style="margin:0 0 8px">Tap the dot to switch colour (green → yellow → red), tap the name to rename.</p>
+        <div class="taglist" id="tagList"></div>
+        <div class="addrow">
+          <input type="text" id="tName" placeholder="New tag">
+          <select id="tColor" aria-label="Colour">
+            <option value="g">Green · productive</option>
+            <option value="y">Yellow · needed</option>
+            <option value="r">Red · wasted</option>
+          </select>
+          <button class="btn primary" id="tAdd">Add</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+</div>
+
+<script src="../assets/timemgr.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = TM.esc, COLORS = { g: "Productive", y: "Needed", r: "Wasted" };
+  let sel = TM.hashDate(), pick = null, editing = null, hmMode = "g";
+  const showDate = TM.dateBar(() => sel, k => { sel = k; endEdit(); render(); setDefaults(); });
+  const chip = t => '<span class="chip ' + t.color + '">' + esc(t.name) + "</span>";
+  const msg = (text, bad) => { $("eMsg").innerHTML = text; $("eMsg").style.color = bad ? "var(--r)" : ""; };
+
+  /* ---------- form ---------- */
+  function setDefaults() {
+    if (editing) return;
+    const es = TM.entries(sel), last = es.length ? Math.max.apply(null, es.map(e => e.e)) : null;
+    const now = Math.floor(TM.nowMin() / 5) * 5;
+    let s, e;
+    if (sel === TM.today()) {
+      s = last != null && last < now ? last : Math.max(0, now - 60);
+      e = now > s ? now : Math.min(s + 30, 1435);
+    } else {
+      s = last != null ? Math.min(last, 1380) : 420;
+      e = Math.min(s + 60, 1439);
+    }
+    $("eStart").value = TM.hhmm(s);
+    $("eEnd").value = TM.hhmm(e);
+  }
+  function renderPick() {
+    const groups = { g: [], y: [], r: [] };
+    TM.visibleTags().forEach(t => groups[t.color].push(t));
+    $("tagPick").innerHTML = Object.keys(groups).map(c => groups[c].length ?
+      '<div class="row"><b>' + COLORS[c] + "</b>" + groups[c].map(t =>
+        '<button type="button" class="chip ' + c + (t.id === pick ? " on" : "") + '" data-id="' + t.id + '">' +
+        esc(t.name) + "</button>").join("") + "</div>" : "").join("");
+  }
+  $("tagPick").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    pick = b.dataset.id; renderPick(); $("eText").focus();
+  });
+
+  function readForm() {
+    if (!pick) { msg("Pick a tag first.", true); return null; }
+    if (!$("eStart").value || !$("eEnd").value) { msg("Fill in both times.", true); return null; }
+    const s = TM.toMin($("eStart").value), e = TM.toMin($("eEnd").value);
+    if (s === e) { msg("From and To are the same time.", true); return null; }
+    return { s, e, text: $("eText").value.trim() };
+  }
+  function submit() {
+    const f = readForm();
+    if (!f) return;
+    if (editing) TM.removeEntry(editing.k, editing.id);
+    TM.addEntry(sel, f.s, f.e, pick, f.text);
+    TM.save();
+    msg((editing ? "Saved: " : "Added: ") + esc(TM.tag(pick).name) + ", " + TM.dur(f.e > f.s ? f.e - f.s : f.e + 1440 - f.s) +
+      (f.e <= f.s ? " (split across midnight)" : "") + ".");
+    endEdit(); render(); setDefaults();
+  }
+  function endEdit() {
+    editing = null; $("eText").value = "";
+    $("formTitle").textContent = "What did you do?";
+    $("eAdd").textContent = "Add"; $("eCancel").hidden = true; $("eTimer").hidden = false;
+  }
+  function startEdit(id) {
+    const en = (TM.state.log[sel] || []).find(x => x.id === id);
+    if (!en) return;
+    editing = { k: sel, id };
+    pick = en.tag; renderPick();
+    $("eText").value = en.text || "";
+    $("eStart").value = TM.hhmm(en.s); $("eEnd").value = TM.hhmm(en.e);
+    $("formTitle").textContent = "Edit entry";
+    $("eAdd").textContent = "Save"; $("eCancel").hidden = false; $("eTimer").hidden = true;
+    msg("Change anything, then Save.");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("eAdd").onclick = submit;
+  $("eText").addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+  $("eCancel").onclick = () => { endEdit(); msg(""); render(); setDefaults(); };
+
+  /* ---------- timer ---------- */
+  function stopTimer(save) {
+    const run = TM.state.running;
+    if (!run) return true;
+    const mins = (Date.now() - run.start) / 6e4;
+    if (save && mins > 16 * 60 && !confirm("The timer has run for " + TM.dur(mins) + ". Save all of it?")) return false;
+    TM.state.running = null;
+    if (save && mins >= 1) {
+      TM.addSpan(run.start, Date.now(), run.tag, run.text);
+      msg("Saved: " + esc(TM.tag(run.tag).name) + ", " + TM.dur(mins) + ".");
+    } else if (save) msg("Under a minute, so nothing was saved.");
+    TM.save();
+    return true;
+  }
+  $("eTimer").onclick = () => {
+    if (!pick) return msg("Pick a tag first, then start the timer.", true);
+    if (!stopTimer(true)) return;
+    TM.state.running = { start: Date.now(), tag: pick, text: $("eText").value.trim() };
+    TM.save();
+    $("eText").value = "";
+    sel = TM.today(); render(); setDefaults();
+  };
+  $("nowStop").onclick = () => { stopTimer(true); render(); setDefaults(); };
+  $("nowDiscard").onclick = () => { if (confirm("Throw this timer away without saving?")) { stopTimer(false); render(); } };
+  function tick() {
+    const run = TM.state.running;
+    $("nowBox").hidden = !run;
+    $("eTimer").textContent = run ? "⇄ Switch timer to this" : "▶ Start timer";
+    if (!run) return;
+    const sec = Math.floor((Date.now() - run.start) / 1000);
+    $("nowEl").textContent = Math.floor(sec / 3600) + ":" + TM.pad(Math.floor(sec / 60) % 60) + ":" + TM.pad(sec % 60);
+    $("nowTag").innerHTML = chip(TM.tag(run.tag));
+    $("nowText").textContent = run.text || "";
+    const st = new Date(run.start);
+    $("nowSince").textContent = "since " + TM.clock(st.getHours() * 60 + st.getMinutes());
+  }
+
+  /* ---------- views ---------- */
+  function renderTimeline() {
+    const es = TM.entries(sel);
+    let html = es.map(e => {
+      const t = TM.tag(e.tag);
+      return '<b class="' + t.color + '" data-id="' + e.id + '" style="left:' + (e.s / 14.4) + "%;width:" +
+        ((e.e - e.s) / 14.4) + '%" title="' + esc(TM.clock(e.s) + "–" + TM.clock(e.e) + " · " + t.name +
+        (e.text ? " · " + e.text : "")) + '"></b>';
+    }).join("");
+    const run = TM.state.running;
+    if (run && sel === TM.today()) {
+      const st = new Date(run.start), s = TM.key(st) === sel ? st.getHours() * 60 + st.getMinutes() : 0;
+      html += '<b class="' + TM.tag(run.tag).color + '" style="opacity:.5;left:' + (s / 14.4) + "%;width:" +
+        (Math.max(0, TM.nowMin() - s) / 14.4) + '%" title="Timer running"></b>';
+    }
+    if (sel === TM.today()) html += '<span class="nowline" style="left:' + (TM.nowMin() / 14.4) + '%" title="Now"></span>';
+    $("timeline").innerHTML = html;
+  }
+  function renderSum() {
+    const ls = TM.logStats(sel), choice = ls.g + ls.r;
+    const box = (c, k, v, s) => '<div class="stat ' + c + '"><div class="k">' + k + '</div><div class="v">' + v +
+      '</div><div class="s">' + s + "</div></div>";
+    const share = m => ls.logged ? Math.round(m / ls.logged * 100) + "% of logged time" : "—";
+    $("sum").innerHTML =
+      box("g", "Productive", TM.dur(ls.g), share(ls.g)) +
+      box("y", "Needed", TM.dur(ls.y), share(ls.y)) +
+      box("r", "Wasted", TM.dur(ls.r), share(ls.r)) +
+      box("", "Not logged", TM.dur(ls.unlogged), sel > TM.today() ? "this day hasn't come yet" : "of the day so far") +
+      box("", "Focus score", choice ? Math.round(ls.g / choice * 100) + "%" : "—", "productive ÷ (productive + wasted)");
+    $("dayNote").textContent = ls.logged ? TM.dur(ls.logged) + " logged" : "";
+  }
+  function renderEntries() {
+    const es = TM.entries(sel), span = TM.span(sel), rows = [];
+    let reach = 0;
+    const gap = (a, b) => { if (b - a >= 15) rows.push('<div class="entry gap"><span class="tm">' + TM.clock(a) + " – " +
+      TM.clock(b) + '</span><span class="du">' + TM.dur(b - a) + '</span><span class="tx">Not logged</span>' +
+      '<button class="btn sm" data-gap="' + a + "-" + b + '">+ Log this</button></div>'); };
+    es.forEach(e => {
+      if (e.s > reach && reach < span) gap(reach, Math.min(e.s, span));
+      const t = TM.tag(e.tag);
+      rows.push('<div class="entry' + (editing && editing.id === e.id ? " editing" : "") + '" data-id="' + e.id + '">' +
+        '<span class="tm">' + TM.clock(e.s) + " – " + TM.clock(e.e) + '</span><span class="du">' + TM.dur(e.e - e.s) +
+        "</span>" + chip(t) + '<span class="tx">' + esc(e.text || "") + "</span>" +
+        '<button class="btn sm" data-act="edit" aria-label="Edit">✎</button>' +
+        '<button class="btn sm danger" data-act="del" aria-label="Delete">✕</button></div>');
+      reach = Math.max(reach, e.e);
+    });
+    if (span > reach) gap(reach, span);
+    $("entryList").innerHTML = rows.length ? rows.join("") : '<div class="empty">' +
+      (sel > TM.today() ? "This day hasn't started yet." : "Nothing logged yet.") + "</div>";
+  }
+  $("entryList").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.gap) {
+      const p = b.dataset.gap.split("-").map(Number);
+      endEdit();
+      $("eStart").value = TM.hhmm(p[0]); $("eEnd").value = TM.hhmm(p[1]);
+      msg("Times filled in. Pick a tag and press Add.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      $("eText").focus({ preventScroll: true });
+      return;
+    }
+    const id = b.closest(".entry").dataset.id;
+    if (b.dataset.act === "edit") startEdit(id);
+    if (b.dataset.act === "del" && confirm("Delete this entry?")) {
+      TM.removeEntry(sel, id); TM.save();
+      if (editing && editing.id === id) endEdit();
+      render(); setDefaults();
+    }
+  });
+  $("timeline").addEventListener("click", e => { if (e.target.dataset.id) startEdit(e.target.dataset.id); });
+
+  function renderByTag() {
+    const ls = TM.logStats(sel), ids = Object.keys(ls.byTag).sort((a, b) => ls.byTag[b] - ls.byTag[a]);
+    const max = ids.length ? ls.byTag[ids[0]] : 1;
+    $("byTag").innerHTML = ids.length ? '<div class="brk">' + ids.map(id => {
+      const t = TM.tag(id);
+      return chip(t) + '<div class="bar"><i class="' + t.color + '" style="width:' + (ls.byTag[id] / max * 100) +
+        '%"></i></div><span class="v">' + TM.dur(ls.byTag[id]) + "</span>";
+    }).join("") + "</div>" : '<div class="empty">Log something to see the breakdown.</div>';
+  }
+  function renderWeek() {
+    const rows = [];
+    for (let i = 6; i >= 0; i--) {
+      const k = TM.addDays(sel, -i), ls = TM.logStats(k);
+      const seg = c => ls[c] ? '<i class="' + c + '" style="width:' + (ls[c] / 14.4) + '%"></i>' : "";
+      rows.push('<span class="d' + (k === sel ? " sel" : "") + '" data-k="' + k + '">' +
+        TM.fmtDate(k, { weekday: "short", day: "numeric" }) + "</span>" +
+        '<div class="stack" data-k="' + k + '" title="' + esc("Productive " + TM.dur(ls.g) + " · Needed " + TM.dur(ls.y) +
+        " · Wasted " + TM.dur(ls.r)) + '">' + seg("g") + seg("y") + seg("r") + seg("n") + "</div>" +
+        '<span class="v">' + (ls.g ? TM.dur(ls.g) : "") + "</span>");
+    }
+    $("week").innerHTML = rows.join("");
+  }
+  $("week").addEventListener("click", e => {
+    const k = e.target.closest("[data-k]");
+    if (k) { sel = k.dataset.k; endEdit(); render(); setDefaults(); }
+  });
+
+  function renderTodo() {
+    const t = TM.tasksFor(sel), all = t.routine.concat(t.extras);
+    $("todoTitle").innerHTML = (sel === TM.today() ? "To do today" : "To do this day") +
+      ' <small>' + all.filter(x => x.done).length + " / " + all.length + "</small>" +
+      '<span class="grow"></span><a class="btn sm" href="planner.html' + (sel === TM.today() ? "" : "#" + sel) + '">Tasks →</a>';
+    $("todo").innerHTML = all.length ? all.map(x =>
+      '<div class="task' + (x.done ? " done" : "") + '" data-kind="' + x.kind + '" data-id="' + x.id + '">' +
+      '<input type="checkbox" aria-label="Done"' + (x.done ? " checked" : "") + '><span class="t">' + esc(x.title) + "</span>" +
+      (x.time ? '<span class="when">' + TM.clock(TM.toMin(x.time)) + "</span>" : "") + "</div>").join("") :
+      '<div class="empty">No tasks for this day. Add them on the Tasks page.</div>';
+  }
+  $("todo").addEventListener("click", e => {
+    const row = e.target.closest(".task");
+    if (row && e.target.matches("input,.t")) { TM.toggle(sel, row.dataset.kind, row.dataset.id); renderTodo(); }
+  });
+
+  function renderTags() {
+    $("tagList").innerHTML = TM.visibleTags().map(t =>
+      '<div class="row" data-id="' + t.id + '"><button class="dot ' + t.color + '" data-act="color" title="' + COLORS[t.color] +
+      ' — tap to change" aria-label="Change colour"></button><span class="nm" data-act="rename">' + esc(t.name) + "</span>" +
+      '<button class="btn sm danger" data-act="del" aria-label="Delete tag">✕</button></div>').join("");
+  }
+  $("tagList").addEventListener("click", e => {
+    const row = e.target.closest(".row"), act = e.target.dataset.act;
+    if (!row || !act) return;
+    const t = TM.state.tags.find(x => x.id === row.dataset.id);
+    if (act === "color") t.color = { g: "y", y: "r", r: "g" }[t.color];
+    if (act === "rename") {
+      const v = prompt("Rename tag", t.name);
+      if (!v || !v.trim()) return;
+      t.name = v.trim();
+    }
+    if (act === "del") {
+      if (!confirm("Delete the tag “" + t.name + "”? Entries already logged with it stay as they are.")) return;
+      const used = Object.keys(TM.state.log).some(k => TM.state.log[k].some(en => en.tag === t.id));
+      if (used || (TM.state.running && TM.state.running.tag === t.id)) t.hidden = true;  // keep it so old entries still show
+      else TM.state.tags.splice(TM.state.tags.indexOf(t), 1);
+      if (pick === t.id) pick = null;
+    }
+    TM.save(); render();
+  });
+  function addTag() {
+    const name = $("tName").value.trim();
+    if (!name) return $("tName").focus();
+    const old = TM.state.tags.find(t => t.name.toLowerCase() === name.toLowerCase());
+    if (old && !old.hidden) return alert("You already have a tag called “" + old.name + "”.");
+    if (old) { old.hidden = false; old.color = $("tColor").value; }
+    else TM.state.tags.push({ id: TM.uid(), name, color: $("tColor").value });
+    TM.save(); $("tName").value = ""; render();
+  }
+  $("tAdd").onclick = addTag;
+  $("tName").addEventListener("keydown", e => { if (e.key === "Enter") addTag(); });
+
+  function level(k) {
+    const ls = TM.logStats(k), h = (hmMode === "g" ? ls.g : ls.r) / 60;
+    const cut = hmMode === "g" ? [2, 4, 6] : [1, 2, 3];
+    const lv = !h ? 0 : h < cut[0] ? 1 : h < cut[1] ? 2 : h < cut[2] ? 3 : 4;
+    return [lv, TM.fmtDate(k, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ": " +
+      (ls.logged ? TM.dur(ls.g) + " productive, " + TM.dur(ls.r) + " wasted" : "nothing logged")];
+  }
+  function renderHeatmap() {
+    TM.heatmap($("hm"), { level, sel, red: hmMode === "r",
+      onPick: k => { sel = k; endEdit(); render(); setDefaults(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("hmKey").textContent = hmMode === "g"
+      ? "Green squares: under 2 h productive is lightest, 2–4 h, 4–6 h, and 6 h or more is darkest."
+      : "Red squares: under 1 h wasted is lightest, 1–2 h, 2–3 h, and 3 h or more is darkest. Aim for pale.";
+  }
+  $("hmMode").addEventListener("click", e => {
+    const m = e.target.dataset.m;
+    if (!m) return;
+    hmMode = m;
+    $("hmMode").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+    renderHeatmap();
+  });
+
+  function render() {
+    showDate(sel);
+    history.replaceState(null, "", sel === TM.today() ? location.pathname : "#" + sel);
+    $("taskTab").href = "planner.html" + (sel === TM.today() ? "" : "#" + sel);
+    if (pick && TM.tag(pick).hidden) pick = null;
+    renderPick(); renderTimeline(); renderSum(); renderEntries();
+    renderByTag(); renderWeek(); renderTodo(); renderTags(); renderHeatmap(); tick();
+  }
+
+  TM.onChange = () => { render(); setDefaults(); };
+  render(); setDefaults();
+  setInterval(tick, 1000);
+  setInterval(() => { renderTimeline(); renderSum(); if (!editing) renderEntries(); }, 60000);
+})();
+</script>
+</body>
+</html>

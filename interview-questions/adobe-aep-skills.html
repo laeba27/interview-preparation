@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe AEP — Skills Deep Dive</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>1 · HTML &amp; CSS (Must)</h2>
+  <nav>
+    <a href="#s1">1 · Document Structure &amp; the DOM</a>
+    <a href="#s2">2 · Elements, Attributes &amp; Properties</a>
+    <a href="#s3">3 · Forms</a>
+    <a href="#s4">4 · CSS Selectors &amp; Specificity</a>
+    <a href="#s5">5 · Box Model, Display &amp; Layout</a>
+    <a href="#s6">6 · Debug This: HTML &amp; CSS</a>
+  </nav>
+
+  <h2>2 · JavaScript (Must)</h2>
+  <nav>
+    <a href="#s7">7 · Variables, Types &amp; Functions</a>
+    <a href="#s8">8 · DOM Manipulation &amp; Events</a>
+    <a href="#s9">9 · AJAX, fetch &amp; JSON</a>
+    <a href="#s10">10 · Explain It in Your Own Words</a>
+  </nav>
+
+  <h2>3 · REST API &amp; HTTP (Must)</h2>
+  <nav>
+    <a href="#s11">11 · Request &amp; Response Anatomy</a>
+    <a href="#s12">12 · Methods &amp; Status Codes</a>
+    <a href="#s13">13 · Headers, Tokens &amp; Adobe Auth</a>
+    <a href="#s14">14 · Debugging an API Request</a>
+  </nav>
+
+  <h2>4 · Browser DevTools (Must)</h2>
+  <nav>
+    <a href="#s15">15 · Elements &amp; Console</a>
+    <a href="#s16">16 · Network Tab</a>
+    <a href="#s17">17 · Application, Sources &amp; a Full Walkthrough</a>
+  </nav>
+
+  <h2>5 · Communication (Must)</h2>
+  <nav>
+    <a href="#s18">18 · Explaining Issues to Customers</a>
+    <a href="#s19">19 · Practise Out Loud</a>
+  </nav>
+
+  <h2>6 · Adobe Experience Platform</h2>
+  <nav>
+    <a href="#s20">20 · Data Flow, XDM &amp; Datasets</a>
+    <a href="#s21">21 · Ingestion &amp; Datastreams</a>
+    <a href="#s22">22 · Identity Service &amp; Profile</a>
+    <a href="#s23">23 · Audiences (Segmentation)</a>
+  </nav>
+
+  <h2>7 · RT-CDP &amp; Journey Optimizer</h2>
+  <nav>
+    <a href="#s24">24 · Real-Time CDP</a>
+    <a href="#s25">25 · Journey Optimizer</a>
+  </nav>
+
+  <h2>8 · Analytics, Target &amp; Tags</h2>
+  <nav>
+    <a href="#s26">26 · The Three Products</a>
+  </nav>
+
+  <h2>9 · Ticketing &amp; CRM Tools</h2>
+  <nav>
+    <a href="#s27">27 · Ticket Lifecycle &amp; Priorities</a>
+    <a href="#s28">28 · Salesforce, Zendesk, Jira, ServiceNow</a>
+  </nav>
+
+  <h2>10 · SQL (Nice to Have)</h2>
+  <nav>
+    <a href="#s29">29 · SELECT, WHERE &amp; GROUP BY</a>
+    <a href="#s30">30 · JOINs</a>
+    <a href="#s31">31 · SQL in AEP Query Service</a>
+  </nav>
+
+  <h2>Revision</h2>
+  <nav>
+    <a href="#s32">32 · Rapid-Fire Round</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><a href="adobe-tpc.html">Adobe — Technical Product Consultant</a></li><li><span aria-current="page">AEP Skills Deep Dive</span></li></ol></nav>
+<header class="top">
+  <h1>Adobe AEP — Skills Deep Dive</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">Every row of the skills table from the <b>Technical Support Consultant — Adobe Experience Platform</b> preparation kit, covered in detail and in the same order: what it means, what the interviewer checks, worked examples, and questions with spoken answers. Use it together with the <a href="adobe-aep-kit.html">AEP Interview Kit</a> (the kit's 8 questions, STAR stories, checklist) and <a href="adobe-hands-on.html">Hands-On HTML &amp; JS</a> (typing drills).</p>
+
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Skill</th><th>Priority</th><th>What they expect</th><th>Sections</th></tr>
+<tr><td>1</td><td>HTML &amp; CSS</td><td><b>Must</b></td><td>DOM, elements, attributes, forms, selectors; write or debug snippets</td><td><a href="#s1">1–6</a></td></tr>
+<tr><td>2</td><td>JavaScript</td><td><b>Must</b></td><td>Variables, functions, events, DOM, fetch, JSON, in your own words</td><td><a href="#s7">7–10</a></td></tr>
+<tr><td>3</td><td>REST API &amp; HTTP</td><td><b>Must</b></td><td>Methods, status codes, headers, tokens, debugging</td><td><a href="#s11">11–14</a></td></tr>
+<tr><td>4</td><td>Browser DevTools</td><td><b>Must</b></td><td>Console, Network, Elements; troubleshoot front-end issues</td><td><a href="#s15">15–17</a></td></tr>
+<tr><td>5</td><td>Communication</td><td><b>Must</b></td><td>Clear English; explain technical issues to enterprise customers</td><td><a href="#s18">18–19</a></td></tr>
+<tr><td>6</td><td>Adobe Experience Platform</td><td>Good to have</td><td>XDM, datasets, batch/streaming, identity, audiences, datastreams</td><td><a href="#s20">20–23</a></td></tr>
+<tr><td>7</td><td>RT-CDP / Journey Optimizer</td><td>Good to have</td><td>Audience activation, journey orchestration</td><td><a href="#s24">24–25</a></td></tr>
+<tr><td>8</td><td>Analytics / Target / Tags</td><td>Good to have</td><td>Familiarity with the Adobe DX ecosystem</td><td><a href="#s26">26</a></td></tr>
+<tr><td>9</td><td>Ticketing &amp; CRM tools</td><td>Good to have</td><td>Salesforce, Zendesk, Jira, ServiceNow; escalation workflows</td><td><a href="#s27">27–28</a></td></tr>
+<tr><td>10</td><td>SQL</td><td>Nice to have</td><td>SELECT, WHERE, JOINs to investigate data issues</td><td><a href="#s29">29–31</a></td></tr>
+</table></div>
+
+<div class="lc-box key"><span class="lc-label">How to study this page</span><p>The five <b>Must</b> rows decide the interview, so spend about 70% of your time on sections 1–19. For every code block, <b>type it yourself</b> in the browser Console (F12) and explain each line out loud. For every question, cover the answer, say yours, then compare.</p></div>
+
+<!-- ================= 1. HTML & CSS ================= -->
+<div class="part">Skill 1 — HTML &amp; CSS Fundamentals <span class="lvl b">Must</span></div>
+
+<section id="s1">
+<h3>1. Document Structure &amp; the DOM</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>HTML</b> is the text file the server sends. The browser reads it and builds the <b>DOM</b> (Document Object Model): a tree of objects in memory, one object per element. JavaScript and CSS work on the DOM, not on the HTML file.</p>
+<p class="analogy">HTML is the architect's drawing. The DOM is the actual building. You can repaint a room (change the DOM) without touching the drawing, which is why "View Source" and the Elements panel can show different things.</p></div>
+
+<pre><code>&lt;!DOCTYPE html&gt;                      &lt;!-- use modern standards mode --&gt;
+&lt;html lang="en"&gt;                     &lt;!-- root; lang helps screen readers and SEO --&gt;
+&lt;head&gt;                               &lt;!-- information ABOUT the page, not shown --&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Shop — Home&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;script src="https://assets.adobedtm.com/.../launch-abc.min.js" async&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;                               &lt;!-- everything the user sees --&gt;
+  &lt;header&gt;&lt;nav&gt;...&lt;/nav&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Summer Sale&lt;/h1&gt;
+    &lt;button id="buy" class="cta" data-track="hero-buy"&gt;Buy now&lt;/button&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;      &lt;!-- at the end: the elements above exist --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h4>The DOM tree for that page</h4>
+<pre><code>document
+ └─ html
+     ├─ head ── meta, title, link, script
+     └─ body
+         ├─ header ── nav
+         ├─ main ──── h1, button#buy.cta
+         ├─ footer
+         └─ script</code></pre>
+<p>Words to use: <b>parent</b> (<code>main</code> is the parent of <code>h1</code>), <b>children</b>, <b>siblings</b> (<code>h1</code> and <code>button</code>), <b>node</b> (any item in the tree, including text).</p>
+
+<h4>Semantic elements</h4>
+<div class="table-wrap"><table>
+<tr><th>Element</th><th>Use it for</th></tr>
+<tr><td><code>header</code>, <code>footer</code></td><td>Top and bottom areas of the page or of a section</td></tr>
+<tr><td><code>nav</code></td><td>The main navigation links</td></tr>
+<tr><td><code>main</code></td><td>The unique main content (only one per page)</td></tr>
+<tr><td><code>section</code>, <code>article</code></td><td>A themed group with a heading / a standalone piece like a blog post or product card</td></tr>
+<tr><td><code>aside</code></td><td>Side content: filters, related links</td></tr>
+<tr><td><code>button</code> vs <code>a</code></td><td><code>button</code> does an action; <code>a href</code> goes to another page</td></tr>
+</table></div>
+<p>Why it matters: screen readers use them to navigate (accessibility), search engines understand the page better (SEO), and for tracking, stable semantic structure makes CSS selectors in tag rules less fragile.</p>
+
+<h4>Where scripts go, and why it matters for tracking</h4>
+<div class="table-wrap"><table>
+<tr><th>How it's written</th><th>What the browser does</th></tr>
+<tr><td><code>&lt;script src&gt;</code> in head</td><td>Stops building the page, downloads and runs the script, then continues. The body does not exist yet.</td></tr>
+<tr><td><code>&lt;script async&gt;</code></td><td>Downloads in parallel and runs <b>as soon as it arrives</b>, in any order. Adobe's Tags embed code is often loaded this way.</td></tr>
+<tr><td><code>&lt;script defer&gt;</code></td><td>Downloads in parallel, runs <b>after the HTML is fully parsed</b>, in order.</td></tr>
+<tr><td>At the end of body</td><td>Runs after everything above it is in the DOM.</td></tr>
+</table></div>
+<div class="lc-box trap"><span class="lc-label">Classic ticket</span><p>A script in the <code>head</code> runs <code>document.querySelector("#buy")</code> and gets <code>null</code>, because the button has not been parsed yet. Fixes: move the script to the end of the body, use <code>defer</code>, or wait for <code>DOMContentLoaded</code>.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>Explain the structure of an HTML document.</summary>
+<div class="answer"><p>"An HTML document starts with <code>&lt;!DOCTYPE html&gt;</code>, which tells the browser to use modern standards mode. Everything sits inside the <code>html</code> root element, which has two children. The <code>head</code> holds information about the page: the character set, the viewport for mobile, the title, stylesheets and scripts. The <code>body</code> holds everything the user sees, ideally organised with semantic elements like <code>header</code>, <code>nav</code>, <code>main</code> and <code>footer</code>, which help accessibility and SEO.</p>
+<p>The browser parses this into the DOM, a tree of objects that JavaScript can read and change. In support, this matters because where a script sits decides what it can see. If a tracking script runs in the head before the button exists, a selector for that button returns null and the tag never fires."</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Follow-up</span>Why might the Elements panel show something different from View Source?</summary>
+<div class="answer"><p>View Source shows the original HTML the server sent. The Elements panel shows the <b>live DOM</b>, after JavaScript has added, removed or changed elements. In single-page apps like React, View Source is almost empty and the whole page is built by JavaScript, so you must always inspect the live DOM.</p></div></details>
+</section>
+
+<section id="s2">
+<h3>2. Elements, Attributes &amp; Properties</h3>
+<pre><code>&lt;a  href="/sale"  class="cta big"  id="promo"  data-track="hero"  target="_blank"&gt;Shop the sale&lt;/a&gt;
+ │      └───────────────────── attributes (name="value") ─────────────────┘    └─ content ─┘
+ └─ tag name</code></pre>
+<ul>
+<li>An <b>element</b> = opening tag + content + closing tag. Some are <b>void</b> (no closing tag): <code>img</code>, <code>input</code>, <code>br</code>, <code>meta</code>, <code>link</code>.</li>
+<li><code>id</code> must be <b>unique</b> on the page. <code>class</code> can repeat and can hold several names separated by spaces.</li>
+<li><code>data-*</code> attributes store your own information. JavaScript reads them with <code>el.dataset.track</code>. Analytics teams love them because they don't change when designers restyle the page.</li>
+<li><b>Boolean</b> attributes are on just by being there: <code>disabled</code>, <code>required</code>, <code>checked</code>, <code>hidden</code>. <code>disabled="false"</code> still disables!</li>
+</ul>
+
+<h4>Attribute vs property (a favourite follow-up)</h4>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>The <b>attribute</b> is what is written in the HTML. The <b>property</b> is the current value on the DOM object. They start the same, but the property changes when the user types, while the attribute keeps the original.</p></div>
+<pre><code>// HTML: &lt;input id="email" value="old@x.com"&gt;   then the user types new@x.com
+const input = document.querySelector("#email");
+input.getAttribute("value");  // "old@x.com"  — what the HTML said
+input.value;                  // "new@x.com"  — what is in the box right now</code></pre>
+<p>So when a tag rule reads a form value, it must read the <b>property</b> (<code>.value</code>), not the attribute.</p>
+
+<h4>Elements that come up in tracking tickets</h4>
+<div class="table-wrap"><table>
+<tr><th>Element</th><th>Why support cares</th></tr>
+<tr><td><code>&lt;a href&gt;</code></td><td>Clicking navigates away. A tracking call fired on click can be cancelled by the page unload, unless it uses <code>sendBeacon</code> or the SDK's built-in link handling.</td></tr>
+<tr><td><code>&lt;iframe&gt;</code></td><td>A page inside a page. Its DOM is separate: <code>document.querySelector</code> in the parent can't see inside it, and its cookies may be third-party.</td></tr>
+<tr><td><code>&lt;img&gt;</code></td><td>Old-style tracking pixels: an image request that sends data in the URL.</td></tr>
+<tr><td><code>&lt;meta&gt;</code></td><td>Page info a data layer may read, e.g. <code>&lt;meta name="pageType" content="product"&gt;</code>.</td></tr>
+<tr><td><code>&lt;noscript&gt;</code></td><td>Shown only when JavaScript is off. Sometimes holds a fallback pixel.</td></tr>
+</table></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>What is the difference between id and class? When would you use a data attribute?</summary>
+<div class="answer"><p>"An <code>id</code> identifies exactly one element, so it must be unique; a <code>class</code> labels a group of elements and one element can have many classes. I use classes for styling and ids for one specific element, like a form I need to grab in JavaScript. A <code>data-</code> attribute is for my own information, such as <code>data-track="add-to-cart"</code>. It's the best hook for tracking, because designers often change classes during a redesign but leave data attributes alone, so the tracking doesn't silently break."</p></div></details>
+</section>
+
+<section id="s3">
+<h3>3. Forms</h3>
+<pre><code>&lt;form id="signup" action="/api/signup" method="POST"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required placeholder="you@example.com"&gt;
+
+  &lt;label for="plan"&gt;Plan&lt;/label&gt;
+  &lt;select id="plan" name="plan"&gt;
+    &lt;option value="free"&gt;Free&lt;/option&gt;
+    &lt;option value="pro" selected&gt;Pro&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label&gt;&lt;input type="checkbox" name="consent" value="yes"&gt; Email me offers&lt;/label&gt;
+  &lt;input type="hidden" name="campaign" value="summer24"&gt;
+
+  &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<div class="table-wrap"><table>
+<tr><th>Piece</th><th>What it does</th></tr>
+<tr><td><code>action</code></td><td>Where the data is sent. Empty = the same URL.</td></tr>
+<tr><td><code>method</code></td><td><code>GET</code> puts the data in the URL (<code>?email=..</code>), good for searches. <code>POST</code> puts it in the request body, used for anything private or that changes data.</td></tr>
+<tr><td><code>name</code></td><td><b>The key that gets sent.</b> An input without <code>name</code> is not submitted at all. A very common bug.</td></tr>
+<tr><td><code>label for="id"</code></td><td>Links the label to the input: clicking the label focuses the box, and screen readers read it.</td></tr>
+<tr><td>Input types</td><td><code>text, email, password, number, tel, date, checkbox, radio, file, hidden</code>. <code>email</code> and <code>number</code> give free validation and the right mobile keyboard.</td></tr>
+<tr><td><code>required</code>, <code>minlength</code>, <code>pattern</code></td><td>Built-in validation: the browser blocks submission and shows a message.</td></tr>
+<tr><td>Radio buttons</td><td>Same <code>name</code> = one group, only one can be chosen.</td></tr>
+<tr><td><code>type="hidden"</code></td><td>Sent with the form but not shown. Often holds campaign codes or IDs.</td></tr>
+<tr><td><code>button</code> default</td><td>A <code>button</code> inside a form is <code>type="submit"</code> by default. Use <code>type="button"</code> for buttons that shouldn't submit.</td></tr>
+</table></div>
+
+<h4>Submitting with JavaScript instead of a page reload</h4>
+<pre><code>const form = document.querySelector("#signup");
+form.addEventListener("submit", async (event) =&gt; {
+  event.preventDefault();                         // stop the page reload
+  const data = Object.fromEntries(new FormData(form));   // { email, plan, campaign, ... }
+  const res = await fetch(form.action, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  console.log(res.status);
+});</code></pre>
+<div class="lc-box trap"><span class="lc-label">Form tracking traps</span><p>1. Listen to the form's <b>submit</b> event, not the button's click: users also submit by pressing Enter. 2. If the form reloads the page, a tracking call fired at the same moment can be cancelled. 3. Never send passwords or raw personal data (like email) to analytics; hash it or leave it out, depending on the customer's policy.</p></div>
+
+<details class="qa"><summary><span class="lvl b">Must</span>A customer says the form submits but the "plan" value never reaches the server. What do you check?</summary>
+<div class="answer"><p>"First the HTML: does the select have a <code>name</code> attribute? Without a name, the browser doesn't send it. Then I'd submit the form with the Network tab open, click the request, and look at the <b>Payload</b> tab to see exactly which fields were sent. If <code>plan</code> is in the payload, the problem is on the server side. If it's missing, it's the HTML or the JavaScript that builds the request, for example a disabled field, because disabled inputs are not submitted either."</p></div></details>
+</section>
+
+<section id="s4">
+<h3>4. CSS Selectors &amp; Specificity</h3>
+<div class="plain"><span class="plain-label">Why a support consultant needs this</span>
+<p>Selectors are not just for styling. Adobe Tags rules ("fire when an element matching <code>.add-to-cart</code> is clicked"), <code>document.querySelector</code>, and Target's visual editor all use CSS selectors. When a customer redesigns their site and tracking stops, a broken selector is usually the reason.</p></div>
+
+<div class="table-wrap"><table>
+<tr><th>Selector</th><th>Matches</th></tr>
+<tr><td><code>button</code></td><td>Every <code>button</code> element</td></tr>
+<tr><td><code>.cta</code></td><td>Elements with class <code>cta</code></td></tr>
+<tr><td><code>#buy</code></td><td>The element with id <code>buy</code></td></tr>
+<tr><td><code>button.cta</code></td><td>Buttons that have class <code>cta</code> (no space = same element)</td></tr>
+<tr><td><code>.card .price</code></td><td><code>.price</code> anywhere <b>inside</b> <code>.card</code> (descendant, the space matters)</td></tr>
+<tr><td><code>.card &gt; .price</code></td><td><code>.price</code> that is a <b>direct child</b> of <code>.card</code></td></tr>
+<tr><td><code>h2 + p</code> / <code>h2 ~ p</code></td><td>The <code>p</code> right after an <code>h2</code> / every <code>p</code> sibling after it</td></tr>
+<tr><td><code>[data-track]</code></td><td>Has the attribute</td></tr>
+<tr><td><code>[data-track="buy"]</code></td><td>Attribute equals exactly</td></tr>
+<tr><td><code>a[href^="https"]</code>, <code>a[href$=".pdf"]</code>, <code>a[href*="sale"]</code></td><td>Starts with / ends with / contains</td></tr>
+<tr><td><code>li:first-child</code>, <code>li:nth-child(2)</code>, <code>li:last-child</code></td><td>Position among siblings</td></tr>
+<tr><td><code>a:hover</code>, <code>input:focus</code>, <code>input:checked</code>, <code>:disabled</code></td><td>State (pseudo-classes)</td></tr>
+<tr><td><code>p::first-line</code>, <code>.x::before</code></td><td>Part of an element (pseudo-elements, two colons)</td></tr>
+<tr><td><code>h1, h2</code></td><td>Either one (group)</td></tr>
+</table></div>
+
+<h4>Specificity: which rule wins</h4>
+<p>When two rules set the same property, the more <b>specific</b> selector wins. Count it as three numbers (ids, classes, elements):</p>
+<div class="table-wrap"><table>
+<tr><th>Selector</th><th>(id, class, element)</th></tr>
+<tr><td><code>p</code></td><td>(0, 0, 1)</td></tr>
+<tr><td><code>.note</code></td><td>(0, 1, 0)</td></tr>
+<tr><td><code>p.note</code></td><td>(0, 1, 1)</td></tr>
+<tr><td><code>#main .note</code></td><td>(1, 1, 0)</td></tr>
+<tr><td><code>style="..."</code> inline</td><td>beats all selectors</td></tr>
+<tr><td><code>!important</code></td><td>beats everything else (avoid it)</td></tr>
+</table></div>
+<p>Compare left to right: one id beats any number of classes. If specificity is equal, the rule written <b>later</b> wins (the "cascade"). Attribute selectors and pseudo-classes count as classes.</p>
+
+<h4>Fragile vs robust selectors</h4>
+<pre><code>/* Fragile: breaks as soon as the layout changes */
+body &gt; div:nth-child(3) &gt; div &gt; button
+/* Fragile: auto-generated class names (React/CSS modules) change on every build */
+.Button_primary__x7Fq2
+/* Robust: stable, meaningful hooks */
+[data-track="add-to-cart"]
+#checkout-form button[type="submit"]</code></pre>
+<p>Test any selector in the Console: <code>document.querySelectorAll('[data-track="add-to-cart"]').length</code>. 0 means it matches nothing; more than expected means it is too broad.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>Tracking on the "Add to cart" button stopped after the customer's site redesign. How do you investigate?</summary>
+<div class="answer"><p>"I'd open the Tags rule and note the CSS selector it uses. Then on the live page I'd run that selector in the Console with <code>querySelectorAll</code>. If it returns zero, the redesign changed the class or structure, so the rule never matches. I'd inspect the new button in the Elements panel, suggest a stable selector, ideally a <code>data-track</code> attribute the developers agree not to change, and test it in the Console before the rule is updated. If the selector does match, I'd check the next things: is the button added later by JavaScript, or is something stopping the click event?"</p></div></details>
+<details class="qa"><summary><span class="lvl i">Follow-up</span>What's the difference between <code>.a .b</code> and <code>.a.b</code>?</summary>
+<div class="answer"><p><code>.a .b</code> (with a space) is an element with class <code>b</code> somewhere inside an element with class <code>a</code>: two different elements. <code>.a.b</code> (no space) is one element that has both classes.</p></div></details>
+</section>
+
+<section id="s5">
+<h3>5. Box Model, Display &amp; Layout</h3>
+<h4>The box model</h4>
+<pre><code>┌───────────── margin (space outside, transparent) ─────────────┐
+│ ┌─────────── border ───────────────────────────────────────┐ │
+│ │ ┌───────── padding (space inside, has background) ────┐ │ │
+│ │ │              content (width × height)               │ │ │
+│ │ └─────────────────────────────────────────────────────┘ │ │
+│ └─────────────────────────────────────────────────────────┘ │
+└───────────────────────────────────────────────────────────────┘</code></pre>
+<p>By default, <code>width</code> is only the content, so padding and border make the box bigger. <code>box-sizing: border-box</code> makes <code>width</code> include padding and border, which is easier, so most sites set it on everything.</p>
+
+<h4>display, visibility and hiding things</h4>
+<div class="table-wrap"><table>
+<tr><th>Value</th><th>Effect</th></tr>
+<tr><td><code>display: block</code></td><td>New line, full width (<code>div, p, h1, section</code>)</td></tr>
+<tr><td><code>display: inline</code></td><td>Sits in the text line, width/height ignored (<code>span, a, strong</code>)</td></tr>
+<tr><td><code>display: inline-block</code></td><td>In the line, but accepts width/height</td></tr>
+<tr><td><code>display: none</code></td><td>Gone: takes no space, can't be clicked, still in the DOM</td></tr>
+<tr><td><code>visibility: hidden</code></td><td>Invisible but still takes up space</td></tr>
+<tr><td><code>opacity: 0</code></td><td>Invisible, takes space, <b>can still be clicked</b></td></tr>
+</table></div>
+
+<h4>Position and stacking</h4>
+<ul>
+<li><code>static</code> (default) · <code>relative</code> (moved from its normal place; becomes the anchor for absolute children) · <code>absolute</code> (placed relative to the nearest positioned parent) · <code>fixed</code> (stuck to the screen) · <code>sticky</code> (scrolls, then sticks).</li>
+<li><code>z-index</code> decides which overlapping element is on top (only works on positioned elements).</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Real ticket</span><p>"Clicks on the banner button aren't tracked." In the Elements panel you find a transparent cookie-consent layer with a higher <code>z-index</code> covering the button. The user clicks the overlay, not the button, so the click rule never fires.</p></div>
+
+<h4>Flexbox in 6 lines</h4>
+<pre><code>.toolbar {
+  display: flex;               /* children sit in a row */
+  justify-content: space-between;  /* spread along the row */
+  align-items: center;         /* centre vertically */
+  gap: 12px;                   /* space between children */
+  flex-wrap: wrap;             /* wrap onto new lines on small screens */
+}</code></pre>
+<p><code>flex-direction: column</code> stacks them instead. <b>Grid</b> (<code>display: grid; grid-template-columns: repeat(3, 1fr)</code>) is for two-dimensional layouts like product tiles.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>What's the difference between <code>display: none</code> and <code>visibility: hidden</code>?</summary>
+<div class="answer"><p>"Both hide the element. <code>display: none</code> removes it from the layout completely, so the space closes up and it can't be clicked. <code>visibility: hidden</code> keeps its space, just invisible. Either way, the element is still in the DOM, so <code>querySelector</code> still finds it. That matters for tracking: if a tag checks whether an element exists to decide something like 'promo shown', it may count hidden elements too, so it should check visibility instead."</p></div></details>
+</section>
+
+<section id="s6">
+<h3>6. Debug This: HTML &amp; CSS</h3>
+<p>Say what's wrong, why, and the fix. Out loud, before opening the answer.</p>
+
+<details class="qa"><summary><span class="lvl b">Fix</span><code>&lt;label&gt;Email&lt;/label&gt;&lt;input type="text" id="mail"&gt;</code> — the label doesn't focus the box, and the value isn't submitted.</summary>
+<div class="answer"><p>Two bugs. The label needs <code>for="mail"</code> to be linked to the input. The input has no <code>name</code>, so it isn't submitted. Also <code>type="email"</code> would give free validation.</p>
+<pre><code>&lt;label for="mail"&gt;Email&lt;/label&gt;
+&lt;input type="email" id="mail" name="email" required&gt;</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl b">Fix</span><code>&lt;ul&gt;&lt;li&gt;One&lt;li&gt;Two&lt;/ul&gt;&lt;p&gt;&lt;div&gt;Box&lt;/div&gt;&lt;/p&gt;</code></summary>
+<div class="answer"><p>The <code>li</code> elements aren't closed (browsers forgive it, but close them). A <code>div</code> is not allowed inside a <code>p</code>: the browser closes the <code>p</code> automatically before the <code>div</code>, so the DOM is not what the developer wrote, and selectors like <code>p &gt; div</code> match nothing.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Fix</span>Two elements have <code>id="price"</code>. JavaScript always reads the wrong price.</summary>
+<div class="answer"><p>Ids must be unique. <code>getElementById</code> / <code>querySelector("#price")</code> return only the <b>first</b> match. Use a class (<code>class="price"</code>) with <code>querySelectorAll</code>, or a more specific selector like <code>#cart .price</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Fix</span><code>.btn-primary { color: white }</code> is ignored; the button text stays blue.</summary>
+<div class="answer"><p>A more specific rule wins, e.g. <code>#header a.btn-primary { color: blue }</code> (1,1,1) beats (0,1,0). Find the winning rule in Elements → <b>Styles</b> (the losing one is crossed out) and the final value in <b>Computed</b>. Fix by matching the specificity, not by adding <code>!important</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Fix</span>A "Delete" button inside a form reloads the page every time it's clicked.</summary>
+<div class="answer"><p>A <code>button</code> inside a form defaults to <code>type="submit"</code>. Add <code>type="button"</code>, or call <code>event.preventDefault()</code> in the handler.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Fix</span><code>&lt;img src="logo.png"&gt;</code> — what's missing?</summary>
+<div class="answer"><p><code>alt</code> text, for screen readers and when the image fails to load (<code>alt=""</code> if it's purely decorative). Adding <code>width</code> and <code>height</code> also stops the page jumping while it loads.</p></div></details>
+</section>
+
+<!-- ================= 2. JAVASCRIPT ================= -->
+<div class="part">Skill 2 — JavaScript Fundamentals <span class="lvl b">Must</span></div>
+
+<section id="s7">
+<h3>7. Variables, Types &amp; Functions</h3>
+<h4>var, let, const</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th><code>var</code></th><th><code>let</code></th><th><code>const</code></th></tr>
+<tr><td>Scope</td><td>Function</td><td>Block <code>{ }</code></td><td>Block <code>{ }</code></td></tr>
+<tr><td>Reassign?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Before its line</td><td><code>undefined</code> (hoisted)</td><td>Error (temporal dead zone)</td><td>Error (temporal dead zone)</td></tr>
+<tr><td>Redeclare in same scope</td><td>Allowed (dangerous)</td><td>Error</td><td>Error</td></tr>
+</table></div>
+<pre><code>const user = { name: "Ada" };
+user.name = "Grace";      // allowed: the object changes, the variable still points to it
+user = {};                // TypeError: Assignment to constant variable
+
+for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i));  // 3 3 3  (one shared i)
+for (let j = 0; j &lt; 3; j++) setTimeout(() =&gt; console.log(j));  // 0 1 2  (a new j each loop)</code></pre>
+<p>Rule to say: "I use <code>const</code> by default, <code>let</code> when the value must change, and avoid <code>var</code>."</p>
+
+<h4>Types</h4>
+<p><b>Primitives</b> (copied by value): <code>string, number, boolean, undefined, null, bigint, symbol</code>. <b>Objects</b> (copied by reference): objects, arrays, functions, dates.</p>
+<pre><code>typeof "hi"        // "string"
+typeof 42          // "number"
+typeof undefined   // "undefined"
+typeof null        // "object"   ← a famous old bug
+typeof []          // "object"   → use Array.isArray([])
+typeof function(){} // "function"
+
+"5" + 1     // "51"  (+ with a string joins text)
+"5" - 1     // 4     (- converts to number)
+0.1 + 0.2   // 0.30000000000000004 (floating point)
+"5" == 5    // true  (converts types first)
+"5" === 5   // false (strict: type AND value) → always use ===</code></pre>
+<p><b>Falsy</b> values (everything else is truthy): <code>false, 0, "", null, undefined, NaN</code>. Note <code>"0"</code>, <code>[]</code> and <code>{}</code> are truthy.</p>
+<p><code>undefined</code> = "no value was given yet". <code>null</code> = "deliberately empty". In tickets: a data element returning <code>undefined</code> usually means the path is wrong or the data loaded too late.</p>
+
+<h4>Functions</h4>
+<pre><code>function add(a, b) { return a + b; }        // declaration: hoisted, callable before its line
+const sub = function (a, b) { return a - b; };  // expression
+const mul = (a, b) =&gt; a * b;                 // arrow: short, no own `this`
+
+function greet(name = "guest") {             // default parameter
+  return `Hello, ${name}!`;                  // template literal
+}
+const total = (...nums) =&gt; nums.reduce((s, n) =&gt; s + n, 0);  // rest parameters
+total(1, 2, 3); // 6</code></pre>
+<ul>
+<li><b>Callback</b>: a function you pass to another function to be called later: <code>button.addEventListener("click", handleClick)</code>.</li>
+<li><b>Closure</b>: an inner function remembers the variables of the function it was created in, even after that function finished.</li>
+<li><b>Arrow functions</b> don't have their own <code>this</code>; they use the <code>this</code> of the surrounding code.</li>
+</ul>
+
+<h4>Objects and arrays you will read daily (a data layer)</h4>
+<pre><code>window.digitalData = {
+  page: { name: "home", type: "landing" },
+  user: { loggedIn: true, tier: "gold" },
+  cart: { items: [ { sku: "A1", price: 499 }, { sku: "B2", price: 999 } ] }
+};
+
+digitalData.page.name                         // "home"
+digitalData.cart.items.length                 // 2
+digitalData.cart.items.map(i =&gt; i.sku)        // ["A1", "B2"]
+digitalData.cart.items.reduce((s, i) =&gt; s + i.price, 0)  // 1498
+digitalData.user?.address?.city               // undefined, no crash (optional chaining)
+const { name, type } = digitalData.page;      // destructuring</code></pre>
+<div class="lc-box trap"><span class="lc-label">The #1 data-layer error</span><p><code>Cannot read properties of undefined (reading 'name')</code> means something <b>before</b> <code>.name</code> is undefined, for example <code>digitalData.page</code> doesn't exist yet. Either the path is misspelt or the script ran before the data layer was set. Optional chaining <code>?.</code> stops the crash, but you still need to find out why it's missing.</p></div>
+</section>
+
+<section id="s8">
+<h3>8. DOM Manipulation &amp; Events</h3>
+<h4>Find elements</h4>
+<pre><code>document.getElementById("buy");                // one element, by id
+document.querySelector(".card .price");         // first match of any CSS selector, or null
+document.querySelectorAll("[data-track]");      // all matches (a NodeList; use forEach or [...list])
+el.closest(".card");                            // nearest ancestor that matches
+el.parentElement; el.children; el.nextElementSibling;</code></pre>
+
+<h4>Change them</h4>
+<pre><code>const title = document.querySelector("h1");
+title.textContent = "Winter Sale";              // safe: plain text
+title.innerHTML = "&lt;em&gt;Winter&lt;/em&gt; Sale";      // parses HTML (never with user input: XSS risk)
+title.style.color = "crimson";
+title.classList.add("big");    title.classList.remove("big");
+title.classList.toggle("open"); title.classList.contains("open");
+title.setAttribute("data-track", "hero-title");
+title.dataset.track;                            // "hero-title"
+
+const li = document.createElement("li");
+li.textContent = "New item";
+document.querySelector("ul").append(li);        // add at the end
+li.remove();                                    // delete</code></pre>
+
+<h4>Events</h4>
+<pre><code>const btn = document.querySelector("#buy");
+btn.addEventListener("click", function (event) {
+  console.log(event.type);           // "click"
+  console.log(event.target);         // the exact element clicked
+  console.log(event.currentTarget);  // the element the listener is on (btn)
+});</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Event</th><th>When</th></tr>
+<tr><td><code>click</code>, <code>submit</code>, <code>input</code>, <code>change</code></td><td>User actions (<code>input</code> = every keystroke, <code>change</code> = after leaving the field)</td></tr>
+<tr><td><code>keydown</code>, <code>focus</code>, <code>blur</code>, <code>scroll</code></td><td>Keyboard, focus, scrolling</td></tr>
+<tr><td><code>DOMContentLoaded</code></td><td>HTML parsed, DOM ready (images may still be loading)</td></tr>
+<tr><td><code>load</code></td><td>Everything loaded, including images</td></tr>
+<tr><td><code>visibilitychange</code> / <code>pagehide</code></td><td>User switches tab or leaves: the safest moment to send final data</td></tr>
+</table></div>
+
+<h4>Bubbling and event delegation</h4>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A click on a button also "bubbles up" to its parent, grandparent, up to <code>document</code>. So one listener on a parent can handle clicks for all its children, <b>even children added later</b>. That is event delegation.</p>
+<p class="analogy">Instead of giving every student a bell, the teacher listens at the classroom door and asks "who rang?" (<code>event.target</code>).</p></div>
+<pre><code>// Works for product cards that are loaded later by JavaScript
+document.querySelector("#products").addEventListener("click", (e) =&gt; {
+  const btn = e.target.closest("[data-track='add-to-cart']");
+  if (!btn) return;                       // the click wasn't on an add-to-cart button
+  console.log("Added:", btn.dataset.sku);
+});</code></pre>
+<ul>
+<li><code>event.preventDefault()</code> stops the browser's default action (following a link, submitting a form).</li>
+<li><code>event.stopPropagation()</code> stops bubbling. If a site's code calls it, a delegated tracking listener higher up <b>never hears the click</b>. A real cause of "click tracking stopped".</li>
+</ul>
+<details class="qa"><summary><span class="lvl b">Must</span>Click tracking works for the first 12 products but not for products loaded by "Load more". Why?</summary>
+<div class="answer"><p>"The listeners were attached directly to the buttons that existed when the page loaded. The 'Load more' products were added to the DOM afterwards, so they never got a listener. The fix is event delegation: one listener on the product list container that checks <code>event.target.closest(...)</code>, which also covers elements added later. Adobe Tags click rules already work this way, so if a Tags rule has this problem, I'd check whether the site stops propagation."</p></div></details>
+</section>
+
+<section id="s9">
+<h3>9. AJAX, fetch &amp; JSON</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>AJAX</b> means talking to the server in the background and updating part of the page, without reloading it. Today it's done with <code>fetch()</code> (older code uses <code>XMLHttpRequest</code>). The "X" was XML, but almost everything now uses <b>JSON</b>.</p>
+<p class="analogy">Ordering food at your table: you keep chatting (the page keeps working) while the waiter goes to the kitchen (the server) and brings back just your dish (data), not a whole new restaurant.</p></div>
+
+<h4>Synchronous vs asynchronous</h4>
+<p>JavaScript runs one thing at a time. Slow work like network calls is handed off to the browser, and JavaScript keeps going. When the response arrives, your callback runs. A <b>promise</b> is the object that represents "a value that will arrive later": it is <b>pending</b>, then <b>fulfilled</b> or <b>rejected</b>.</p>
+<pre><code>console.log("1");
+setTimeout(() =&gt; console.log("2"), 0);
+Promise.resolve().then(() =&gt; console.log("3"));
+console.log("4");
+// Prints 1 4 3 2: normal code first, then promise callbacks, then timers</code></pre>
+
+<h4>GET with fetch, done properly</h4>
+<pre><code>async function getUser(id) {
+  try {
+    const res = await fetch(`https://api.example.com/users/${id}`, {
+      headers: { "Accept": "application/json", "Authorization": "Bearer " + token }
+    });
+    if (!res.ok) {                         // fetch does NOT throw on 404 or 500!
+      throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+    }
+    const user = await res.json();         // read the body and parse JSON
+    document.querySelector("#name").textContent = user.name;
+  } catch (err) {
+    console.error("Request failed:", err.message);  // network down, CORS, or our thrown error
+  }
+}</code></pre>
+
+<h4>POST with a JSON body</h4>
+<pre><code>const res = await fetch("https://api.example.com/events", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ event: "purchase", value: 1498 })
+});</code></pre>
+
+<h4>The same GET with XMLHttpRequest (in case they ask about "classic AJAX")</h4>
+<pre><code>const xhr = new XMLHttpRequest();
+xhr.open("GET", "/api/users/7");
+xhr.onload = () =&gt; {
+  if (xhr.status === 200) console.log(JSON.parse(xhr.responseText));
+};
+xhr.onerror = () =&gt; console.log("network error");
+xhr.send();</code></pre>
+
+<h4>JSON</h4>
+<pre><code>const text = '{"name":"Ada","tags":["vip"],"age":36,"active":true,"manager":null}';
+const obj = JSON.parse(text);       // text → object
+obj.tags[0];                        // "vip"
+JSON.stringify(obj);                // object → text
+JSON.stringify(obj, null, 2);       // pretty-printed, easy to read in a ticket
+
+JSON.parse("{'name':'Ada'}");       // SyntaxError: JSON needs double quotes
+JSON.parse('{"a":1,}');             // SyntaxError: no trailing commas</code></pre>
+<p>JSON rules: keys in <b>double quotes</b>, no trailing commas, no comments, no functions or <code>undefined</code>. Values: string, number, boolean, null, object, array.</p>
+
+<div class="lc-box trap"><span class="lc-label">Three fetch traps interviewers love</span><p><b>1.</b> <code>fetch</code> only rejects on network failure; a 404 or 500 still "succeeds", so check <code>res.ok</code>. <b>2.</b> <code>res.json()</code> also returns a promise, so it needs <code>await</code>. <b>3.</b> <code>Unexpected token &lt; in JSON</code> means the server sent HTML (often an error or login page) instead of JSON. Look at the Response tab.</p></div>
+
+<h4>CORS in one paragraph</h4>
+<p>A page on <code>shop.com</code> calling <code>api.other.com</code> is a <b>cross-origin</b> request. The browser only lets the page read the response if the server replies with <code>Access-Control-Allow-Origin</code> allowing <code>shop.com</code>. For non-simple requests (custom headers, JSON POST) the browser first sends an <code>OPTIONS</code> <b>preflight</b>. A CORS error is enforced by the <b>browser</b>, so the same call works fine in Postman or curl. The fix is on the <b>server</b>'s headers, not in the page's JavaScript.</p>
+
+<details class="qa"><summary><span class="lvl b">Must</span>What is AJAX and how does it work?</summary>
+<div class="answer"><p>"AJAX is a way for a web page to send and receive data from a server in the background, without reloading the page. JavaScript creates a request, today usually with <code>fetch</code>, the browser sends it asynchronously so the page stays usable, and when the response arrives, usually JSON, the code parses it and updates just the part of the DOM that changed. A search box that shows suggestions as you type is a typical example.</p>
+<p>In AEP, the Web SDK works the same way: it sends event data as asynchronous calls to Adobe's Edge Network. So if a customer reports missing data, I open the Network tab, filter for the <code>interact</code> calls, and check whether they fire, what payload they send, and what status and response they get."</p></div></details>
+</section>
+
+<section id="s10">
+<h3>10. Explain It in Your Own Words</h3>
+<p>The kit says you must explain concepts <b>without external references</b>. Practise each one out loud in about 30 seconds: definition → everyday example → why it matters in support.</p>
+<details class="qa"><summary><span class="lvl b">Must</span>What is the DOM?</summary>
+<div class="answer"><p>"The DOM is the browser's live model of the page: a tree of objects built from the HTML, one object per element. JavaScript uses it to read and change the page, for example to update a price without reloading. It matters in support because tracking reads from the live DOM, which can differ from the original HTML after JavaScript has changed it."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What is an event listener?</summary>
+<div class="answer"><p>"It's a function you register to run when something happens on an element, like a click or a form submit. You attach it with <code>addEventListener</code>, and the browser calls it with an event object that says what happened and where. Click-tracking rules are just event listeners, so if one doesn't fire, I check whether the element existed when the listener was attached and whether something stopped the event."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What is a promise? What do async and await do?</summary>
+<div class="answer"><p>"A promise is an object that stands for a result that isn't ready yet, like an order receipt. It ends up either fulfilled with a value or rejected with an error. <code>async</code> marks a function that works with promises, and <code>await</code> pauses that function until the promise settles, so asynchronous code reads like normal top-to-bottom code. Errors are handled with <code>try/catch</code>."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What is hoisting?</summary>
+<div class="answer"><p>"Before running code, JavaScript registers all declarations in a scope. Function declarations are fully available early; <code>var</code> variables exist but are <code>undefined</code> until their line; <code>let</code> and <code>const</code> exist but throw an error if used before their line. In practice: declare before use, and prefer <code>let</code>/<code>const</code> so mistakes show up as errors instead of silent <code>undefined</code> values."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What is a closure?</summary>
+<div class="answer"><p>"A closure is when an inner function remembers the variables from where it was created, even after the outer function has finished. For example, a counter function that keeps its count private. Tracking libraries use closures to keep internal state, like whether a page view was already sent, without polluting global variables."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What is JSON and why is it used for APIs?</summary>
+<div class="answer"><p>"JSON is a text format for structured data: key-value pairs and lists, with keys in double quotes. It's used for APIs because it's lightweight, easy for humans to read, and every language can parse it. In JavaScript, <code>JSON.parse</code> turns the text into an object and <code>JSON.stringify</code> turns an object back into text. Most AEP API requests and responses are JSON, and XDM payloads are JSON too."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What's the difference between == and ===?</summary>
+<div class="answer"><p>"<code>===</code> compares type and value with no conversion, so <code>"5" === 5</code> is false. <code>==</code> converts types first, so <code>"5" == 5</code> is true, which hides bugs. I always use <code>===</code>. In tracking it matters because values from the DOM and URLs are always strings, so comparisons like <code>"0" == false</code> (which is true) can silently flip a condition."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What's the difference between localStorage, sessionStorage and cookies?</summary>
+<div class="answer"><p>"All three store data in the browser. Cookies are small, can have an expiry date, and are <b>sent to the server with every request</b> to that domain, which is why identity cookies like Adobe's ECID cookie live there. <code>localStorage</code> keeps data until it's cleared and is never sent automatically. <code>sessionStorage</code> is similar but is cleared when the tab closes. Neither storage is shared across domains."</p></div></details>
+</section>
+
+<!-- ================= 3. REST & HTTP ================= -->
+<div class="part">Skill 3 — REST API &amp; HTTP <span class="lvl b">Must</span></div>
+
+<section id="s11">
+<h3>11. Request &amp; Response Anatomy</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>HTTP</b> is the language browsers and servers use: the client sends a <b>request</b>, the server sends back a <b>response</b>. A <b>REST API</b> is a set of URLs (endpoints) where each URL is a "thing" (a resource: a schema, a dataset, a user), and the HTTP method says what to do with it.</p>
+<p class="analogy">A letter: the address is the URL, the stamp type is the method, the envelope notes are the headers, and the letter inside is the body.</p></div>
+
+<h4>A request</h4>
+<pre><code>POST /data/foundation/catalog/dataSets HTTP/1.1          ← method, path, version
+Host: platform.adobe.io                                 ← headers start
+Authorization: Bearer eyJhbGciOi...
+x-api-key: 3f9a1c...
+x-gw-ims-org-id: 12AB34CD@AdobeOrg
+x-sandbox-name: prod
+Content-Type: application/json
+Accept: application/json
+                                                         ← blank line
+{ "name": "Web events", "schemaRef": { "id": "https://ns.adobe.com/acme/schemas/123", ... } }   ← body</code></pre>
+
+<h4>A response</h4>
+<pre><code>HTTP/1.1 201 Created                                     ← status line
+Content-Type: application/json
+x-request-id: 7d1f0c2e-...                               ← quote this when escalating
+                                                         
+["@/dataSets/5f8e1a..."]                                 ← body</code></pre>
+
+<h4>Parts of a URL</h4>
+<pre><code>https://shop.example.com:443/products/shoes?color=red&amp;size=9#reviews
+└─┬─┘   └──────┬───────┘ └┬┘└──────┬──────┘ └───────┬───────┘ └──┬──┘
+scheme       host        port     path           query string   fragment (never sent to the server)</code></pre>
+<p><b>Path parameter</b>: <code>/users/42</code> identifies one resource. <b>Query parameter</b>: <code>?limit=10&amp;start=0</code> filters, sorts or pages through a list.</p>
+
+<h4>What happens when you type a URL and press Enter</h4>
+<ol>
+<li><b>DNS</b>: the browser finds the server's IP address for the host name.</li>
+<li><b>TCP connection</b> to that IP (the three-way handshake), then a <b>TLS handshake</b> for HTTPS (certificates, encryption).</li>
+<li><b>HTTP request</b> sent: method, path, headers, cookies.</li>
+<li><b>Server</b> processes it and returns a <b>response</b>: status code, headers, body (HTML).</li>
+<li><b>Browser renders</b>: parses HTML into the DOM, CSS into the CSSOM, downloads and runs scripts, lays out and paints the page. Each extra CSS, JS, image and tracking call is another request.</li>
+</ol>
+<p>Support angle: each step is a different place for a failure. DNS or firewall (the request never leaves), 4xx (the request is wrong), 5xx (the server failed), or the page loaded but JavaScript broke (Console errors).</p>
+</section>
+
+<section id="s12">
+<h3>12. Methods &amp; Status Codes</h3>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Does</th><th>Body?</th><th>Idempotent?</th><th>AEP example</th></tr>
+<tr><td><code>GET</code></td><td>Read</td><td>No</td><td>Yes</td><td>List datasets, look up a batch status</td></tr>
+<tr><td><code>POST</code></td><td>Create / run an action</td><td>Yes</td><td><b>No</b></td><td>Create a dataset, start a batch, run a query</td></tr>
+<tr><td><code>PUT</code></td><td>Replace the whole resource</td><td>Yes</td><td>Yes</td><td>Replace a schema definition</td></tr>
+<tr><td><code>PATCH</code></td><td>Change part of it</td><td>Yes</td><td>Usually</td><td>Add one field group to a schema</td></tr>
+<tr><td><code>DELETE</code></td><td>Remove</td><td>Rarely</td><td>Yes</td><td>Delete a dataset</td></tr>
+<tr><td><code>OPTIONS</code></td><td>Ask what's allowed (CORS preflight)</td><td>No</td><td>Yes</td><td>Sent automatically by browsers</td></tr>
+</table></div>
+<p><b>Idempotent</b> = doing it twice has the same effect as doing it once. Retrying a <code>DELETE</code> is safe; retrying a <code>POST</code> may create a duplicate. That's why a customer who "clicked twice" may have two datasets.</p>
+
+<h4>Status codes by family</h4>
+<div class="table-wrap"><table>
+<tr><th>Family</th><th>Meaning</th><th>Who should act</th></tr>
+<tr><td>1xx</td><td>Informational (rare)</td><td>—</td></tr>
+<tr><td>2xx</td><td>Success</td><td>Nobody (but "accepted" isn't "processed")</td></tr>
+<tr><td>3xx</td><td>Redirect: go somewhere else</td><td>The browser follows it automatically</td></tr>
+<tr><td>4xx</td><td>The <b>client's</b> request is wrong</td><td>The customer fixes the request, token or permission</td></tr>
+<tr><td>5xx</td><td>The <b>server</b> failed</td><td>Retry; escalate to engineering if it persists</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Name</th><th>Say it like this</th></tr>
+<tr><td>200</td><td>OK</td><td>Worked, here is the result</td></tr>
+<tr><td>201</td><td>Created</td><td>A new resource was made</td></tr>
+<tr><td>202</td><td>Accepted</td><td>Received, will be processed later: check the job status</td></tr>
+<tr><td>204</td><td>No Content</td><td>Worked, nothing to return (common for DELETE; Web SDK <code>collect</code> calls return it)</td></tr>
+<tr><td>301 / 302</td><td>Moved permanently / temporarily</td><td>Redirect. A redirect on a POST can drop the body</td></tr>
+<tr><td>304</td><td>Not Modified</td><td>Use your cached copy</td></tr>
+<tr><td>400</td><td>Bad Request</td><td>Malformed JSON, missing field, wrong data type, schema mismatch</td></tr>
+<tr><td>401</td><td>Unauthorized</td><td>Who are you? Token missing, invalid or <b>expired</b></td></tr>
+<tr><td>403</td><td>Forbidden</td><td>I know who you are, but you may not do this: <b>permissions</b>, sandbox</td></tr>
+<tr><td>404</td><td>Not Found</td><td>Wrong URL or ID, or it's in another sandbox</td></tr>
+<tr><td>405</td><td>Method Not Allowed</td><td>Right URL, wrong method (POST where only GET works)</td></tr>
+<tr><td>409</td><td>Conflict</td><td>Already exists / clashes with current state</td></tr>
+<tr><td>413</td><td>Payload Too Large</td><td>Body over the size limit</td></tr>
+<tr><td>415</td><td>Unsupported Media Type</td><td>Wrong <code>Content-Type</code></td></tr>
+<tr><td>422</td><td>Unprocessable</td><td>Valid JSON, but the values break the rules</td></tr>
+<tr><td>429</td><td>Too Many Requests</td><td>Rate-limited: slow down and retry with backoff (see <code>Retry-After</code>)</td></tr>
+<tr><td>500</td><td>Internal Server Error</td><td>The server crashed on this request</td></tr>
+<tr><td>502 / 504</td><td>Bad Gateway / Gateway Timeout</td><td>A server in the middle got a bad or no answer from the one behind it</td></tr>
+<tr><td>503</td><td>Service Unavailable</td><td>Down or overloaded; check status.adobe.com</td></tr>
+</table></div>
+</section>
+
+<section id="s13">
+<h3>13. Headers, Tokens &amp; Adobe Auth</h3>
+<h4>Headers you must know</h4>
+<div class="table-wrap"><table>
+<tr><th>Header</th><th>Direction</th><th>Purpose</th></tr>
+<tr><td><code>Content-Type</code></td><td>Request &amp; response</td><td>Format of the body I'm sending: <code>application/json</code></td></tr>
+<tr><td><code>Accept</code></td><td>Request</td><td>Format I want back. Some Adobe APIs need a specific one, e.g. the Schema Registry's <code>application/vnd.adobe.xed+json</code></td></tr>
+<tr><td><code>Authorization</code></td><td>Request</td><td><code>Bearer &lt;access token&gt;</code>: who I am</td></tr>
+<tr><td><code>Cookie</code> / <code>Set-Cookie</code></td><td>Request / response</td><td>Browser cookies sent / set by the server</td></tr>
+<tr><td><code>Cache-Control</code></td><td>Both</td><td>Can this be cached, and for how long</td></tr>
+<tr><td><code>Origin</code>, <code>Access-Control-Allow-Origin</code></td><td>Request / response</td><td>CORS: which site is asking / which sites may read the answer</td></tr>
+<tr><td><code>User-Agent</code>, <code>Referer</code></td><td>Request</td><td>Browser/device, and the page the request came from</td></tr>
+<tr><td><code>Location</code></td><td>Response</td><td>Where a redirect points</td></tr>
+<tr><td><code>x-request-id</code> (or similar)</td><td>Response</td><td>Unique ID engineering can trace in logs</td></tr>
+</table></div>
+
+<h4>The four Adobe Experience Platform API headers</h4>
+<pre><code>curl -X GET "https://platform.adobe.io/data/foundation/catalog/dataSets?limit=5" \
+  -H "Authorization: Bearer {ACCESS_TOKEN}" \
+  -H "x-api-key: {CLIENT_ID}" \
+  -H "x-gw-ims-org-id: {ORG_ID}@AdobeOrg" \
+  -H "x-sandbox-name: prod"</code></pre>
+<ol>
+<li><code>Authorization</code>: the access token.</li>
+<li><code>x-api-key</code>: the client ID of the credential in Adobe Developer Console.</li>
+<li><code>x-gw-ims-org-id</code>: the customer's organisation ID (ends in <code>@AdobeOrg</code>).</li>
+<li><code>x-sandbox-name</code>: which sandbox (e.g. <code>prod</code>, <code>dev</code>). Missing → default production sandbox; wrong → 403 or 404.</li>
+</ol>
+
+<h4>How the token is obtained (OAuth Server-to-Server)</h4>
+<pre><code>1. Admin creates a project in Adobe Developer Console, adds the AEP API,
+   and assigns it to product profiles (this decides the PERMISSIONS)
+2. The project gives a client_id + client_secret
+3. The integration exchanges them for an access token:
+   POST https://ims-na1.adobelogin.com/ims/token/v3
+        grant_type=client_credentials &amp; client_id=... &amp; client_secret=... &amp; scope=...
+4. The token is sent as "Authorization: Bearer ..." on every call
+5. The token expires (typically after 24 hours) → request a new one; don't hard-code it</code></pre>
+<p>The older JWT (service account) credential has been retired in favour of OAuth Server-to-Server, so an integration that still uses JWT will fail and must be migrated.</p>
+
+<h4>Tokens in general</h4>
+<ul>
+<li><b>API key</b>: identifies the application. Not proof of a user; easy to leak.</li>
+<li><b>Access token</b>: short-lived proof that the caller is authenticated, with certain scopes. Sent as a Bearer token.</li>
+<li><b>Refresh token</b>: long-lived, used to get a new access token without logging in again (user-based OAuth).</li>
+<li><b>JWT</b> (JSON Web Token): a token format with three Base64 parts, <code>header.payload.signature</code>. The payload holds claims such as who it's for and when it expires (<code>exp</code>). Anyone can decode it, but nobody can change it without breaking the signature.</li>
+</ul>
+<div class="lc-box trap"><span class="lc-label">Security habit</span><p>Never ask a customer to paste a token or client secret into a ticket or email. Ask for the request ID, timestamp and error body instead, and if a secret was shared, advise them to rotate it.</p></div>
+</section>
+
+<section id="s14">
+<h3>14. Debugging an API Request</h3>
+<h4>The checklist (in this order)</h4>
+<ol>
+<li><b>Read the full error response body</b>, not just the status code. Adobe errors include an error code and a message that usually names the exact problem.</li>
+<li><b>Reproduce</b> with the customer's exact request in Postman or curl. Same result = the request is the problem, not their app.</li>
+<li><b>URL and method</b>: right endpoint, region, path, IDs? GET vs POST?</li>
+<li><b>Headers</b>: all four AEP headers present, no typos, token not expired, <code>Bearer </code> with the space, right <code>Content-Type</code>/<code>Accept</code>?</li>
+<li><b>Body</b>: valid JSON? Matches the schema (field names, types, required fields, date format)?</li>
+<li><b>Permissions and sandbox</b>: product profile, sandbox access, org match.</li>
+<li><b>Compare</b> with a call that works: what's different?</li>
+<li><b>Limits and platform health</b>: 429 rate limits, status.adobe.com for incidents.</li>
+<li><b>Escalate with evidence</b> if it's still failing (template in <a href="#s18">section 18</a>).</li>
+</ol>
+
+<h4>Five scenarios</h4>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"Our ingestion script returns 401 every morning."</summary>
+<div class="answer"><p>"The token is expiring overnight. Access tokens are short-lived, so the script must request a fresh token from IMS before calling the API, or whenever it gets a 401, instead of storing one token in a config file. I'd confirm by decoding the token's expiry time and comparing it with when the failures start."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"Creating a dataset returns 403, but listing datasets works."</summary>
+<div class="answer"><p>"Authentication is fine, so it's authorisation. The credential's product profile can view datasets but not manage them. An admin needs to add the 'Manage Datasets' permission for the right sandbox in the Admin Console. I'd also check the <code>x-sandbox-name</code> is the sandbox the profile covers."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"Streaming ingestion returns 400."</summary>
+<div class="answer"><p>"400 means the payload is wrong. I'd read the error message, then compare the JSON with the dataset's XDM schema: a misspelt field, a string where the schema expects a number, a missing required field like <code>_id</code> or <code>timestamp</code>, a timestamp not in ISO 8601 format, or custom fields not placed under the tenant namespace. I'd send a corrected single record to prove the fix."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"The call works in Postman but fails in our web page with a CORS error."</summary>
+<div class="answer"><p>"That's a browser rule, not an API problem: the browser blocks the response because the server doesn't allow the page's origin. Server-to-server APIs with secrets should not be called from a browser at all, because that would expose the credentials. The call belongs on their backend, and the page should call their backend."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"The API returns 200 but the data never shows up in the profile."</summary>
+<div class="answer"><p>"200 or 202 means the platform received it, not that it was processed. I'd check the dataset's batch or monitoring status for failed records, then whether the schema and dataset are both enabled for Profile, whether the record has a primary identity, and whether I'm looking at the right sandbox and merge policy."</p></div></details>
+
+<h4>Reading curl output</h4>
+<pre><code>curl -i https://api.example.com/users/42      # -i shows status + headers
+curl -v https://api.example.com/users/42      # -v shows the full conversation (DNS, TLS, headers)
+curl -X POST https://api.example.com/events \
+  -H "Content-Type: application/json" \
+  -d '{"event":"test"}'</code></pre>
+<p>Tip: in the Network tab, right-click a request → <b>Copy → Copy as cURL</b> to reproduce exactly what the browser sent.</p>
+</section>
+
+<!-- ================= 4. DEVTOOLS ================= -->
+<div class="part">Skill 4 — Browser Developer Tools <span class="lvl b">Must</span></div>
+
+<section id="s15">
+<h3>15. Elements &amp; Console</h3>
+<p>Open with <b>F12</b> or <b>Ctrl+Shift+I</b> (Mac: Cmd+Option+I). Right-click any element → <b>Inspect</b> to jump straight to it.</p>
+<h4>Elements panel</h4>
+<ul>
+<li><b>Live DOM tree</b>: double-click to edit text or attributes, drag to move, Delete to remove. Changes are temporary (gone on reload), which makes it perfect for testing a fix.</li>
+<li><b>Ctrl+F</b> inside the tree searches by text <b>or CSS selector</b>: a quick way to test a selector.</li>
+<li><b>Styles</b>: every rule that applies, with losing rules crossed out and the file and line it came from. Tick boxes to switch rules off.</li>
+<li><b>Computed</b>: the final value of every property, and the box model diagram.</li>
+<li><b>Event Listeners</b>: which listeners are attached to an element (a fast way to see if a click handler exists).</li>
+<li><b>Break on → attribute / subtree modification</b>: pause when JavaScript changes an element, to find which script did it.</li>
+<li>The selected element is available in the Console as <b><code>$0</code></b>.</li>
+</ul>
+
+<h4>Console</h4>
+<pre><code>$0                                     // the element selected in Elements
+$("button.cta")                        // = document.querySelector (when the page has no jQuery)
+$$("a[href$='.pdf']").length           // = querySelectorAll, as a real array
+copy(JSON.stringify(digitalData, null, 2))   // copy an object to the clipboard
+console.table(digitalData.cart.items)  // array of objects as a table
+monitorEvents($0, "click")             // log every click on that element
+
+// Adobe checks
+typeof alloy                           // "function" → Web SDK loaded
+typeof _satellite                      // "object"   → Adobe Tags loaded
+_satellite.setDebug(true)              // Tags explains which rules fire (reload after)
+_satellite.getVar("Page Name")         // read a Tags data element
+_satellite.property.name               // which Tags property is on this page
+_satellite.buildInfo                   // when the library was built: is it the latest publish?</code></pre>
+
+<h4>Reading Console errors</h4>
+<div class="table-wrap"><table>
+<tr><th>Error</th><th>Meaning</th><th>Usual cause</th></tr>
+<tr><td><code>Uncaught ReferenceError: alloy is not defined</code></td><td>The name doesn't exist</td><td>Script not loaded yet, blocked, or typo</td></tr>
+<tr><td><code>TypeError: Cannot read properties of undefined (reading 'x')</code></td><td>Something before <code>.x</code> is undefined</td><td>Wrong path, data not ready yet</td></tr>
+<tr><td><code>TypeError: x is not a function</code></td><td>Calling something that isn't a function</td><td>Wrong name, library version, or a variable overwrote it</td></tr>
+<tr><td><code>SyntaxError: Unexpected token</code></td><td>Broken code or JSON</td><td>Missing bracket, bad JSON, HTML returned instead of JSON</td></tr>
+<tr><td><code>blocked by CORS policy</code></td><td>Browser refused to share the response</td><td>Server's CORS headers</td></tr>
+<tr><td><code>Mixed Content</code></td><td>HTTP resource on an HTTPS page</td><td>Hard-coded <code>http://</code> URL</td></tr>
+<tr><td><code>Refused to load ... Content Security Policy</code></td><td>The site's CSP blocks that domain</td><td>The customer must allow Adobe domains in their CSP</td></tr>
+<tr><td><code>net::ERR_BLOCKED_BY_CLIENT</code></td><td>Blocked by a browser extension</td><td>Ad blocker or privacy extension</td></tr>
+</table></div>
+<p>Click the file link on the right of an error to jump to the exact line in Sources.</p>
+</section>
+
+<section id="s16">
+<h3>16. Network Tab</h3>
+<h4>Set up before you reproduce</h4>
+<ul>
+<li><b>Preserve log</b>: keep requests when the page navigates (essential for link clicks and form submits).</li>
+<li><b>Disable cache</b>: see the real loading behaviour.</li>
+<li>Open DevTools <b>before</b> reloading, so every request is captured.</li>
+</ul>
+<h4>Find the request</h4>
+<ul>
+<li><b>Filter box</b>: type part of the URL, e.g. <code>interact</code> (Web SDK), <code>b/ss</code> (Analytics), <code>delivery</code> (Target), <code>adobedtm</code> (the Tags library). <code>-domain:google.com</code> hides matches. <code>status-code:403</code> and <code>method:POST</code> also work.</li>
+<li><b>Type buttons</b>: Fetch/XHR, JS, CSS, Img, Doc.</li>
+<li>Columns: Status, Type, <b>Initiator</b> (which script started it), Size, Time.</li>
+</ul>
+<h4>Inside one request</h4>
+<div class="table-wrap"><table>
+<tr><th>Tab</th><th>Look for</th></tr>
+<tr><td><b>Headers</b></td><td>URL, method, status; request headers (auth, content-type, cookies); response headers (CORS, cache)</td></tr>
+<tr><td><b>Payload</b></td><td>The data sent: query parameters and the request body. For the Web SDK: the XDM <code>events</code> array.</td></tr>
+<tr><td><b>Preview / Response</b></td><td>What came back: JSON, errors, warnings</td></tr>
+<tr><td><b>Timing</b></td><td>Where the time went: queueing, DNS, connection, waiting for the server (TTFB), download</td></tr>
+<tr><td><b>Initiator</b></td><td>The call stack that sent it: which file and line</td></tr>
+</table></div>
+<h4>What a Web SDK call looks like</h4>
+<pre><code>POST https://edge.adobedc.net/ee/v2/interact?configId=&lt;datastream ID&gt;
+{
+  "events": [{
+    "xdm": {
+      "eventType": "web.webpagedetails.pageViews",
+      "web": { "webPageDetails": { "name": "home", "URL": "https://shop.com/" } },
+      "identityMap": { "ECID": [{ "id": "4512...", "primary": true }] },
+      "timestamp": "2026-11-14T09:30:00.000Z"
+    }
+  }]
+}</code></pre>
+<p>Check: the call fired; the <code>configId</code> is the right datastream for this environment; the XDM fields are present and spelt as in the schema; the response is 200 with no warnings or errors in its body. <code>collect</code> calls (sent when no response is needed) return 204.</p>
+<h4>Other power features</h4>
+<ul>
+<li><b>Throttling</b> (Fast 4G, Slow 4G, Offline): reproduce "only fails on slow mobile".</li>
+<li>Right-click → <b>Block request URL / domain</b>: test what happens when a script fails to load.</li>
+<li>Right-click → <b>Copy as cURL / Copy as fetch</b>: replay the exact call.</li>
+<li><b>Export HAR</b> (download icon): a file of every request, to attach to a ticket. Warn the customer that HAR files can contain cookies and tokens, so share them carefully.</li>
+<li>A request shown as <b>(canceled)</b> was stopped, often because the page navigated away before it finished.</li>
+<li>A <b>red</b> request with no status usually means blocked: CORS, ad blocker, CSP or network.</li>
+</ul>
+</section>
+
+<section id="s17">
+<h3>17. Application, Sources &amp; a Full Walkthrough</h3>
+<h4>Application panel</h4>
+<ul>
+<li><b>Cookies</b>: name, value, domain, expiry, Secure, HttpOnly, SameSite. Adobe ones to recognise: <code>kndctr_&lt;orgId&gt;_AdobeOrg_identity</code> (Web SDK identity, holds the ECID), <code>AMCV_&lt;orgId&gt;</code> (older Visitor ID service), <code>kndctr_..._consent</code> (consent), <code>mbox</code> (Target).</li>
+<li><b>Local / Session Storage</b>: values sites and libraries keep in the browser.</li>
+<li>Right-click → <b>Clear</b> / "Clear site data" to test as a brand-new visitor (or use an Incognito window).</li>
+</ul>
+<h4>Sources panel</h4>
+<ul>
+<li>Open any loaded file (Ctrl+P to search by name); click <code>{ }</code> to pretty-print minified code.</li>
+<li><b>Breakpoints</b>: click a line number; the page pauses there and you can inspect variables, then step through line by line.</li>
+<li><b>Event listener breakpoints</b> (e.g. Mouse → click): pause on the next click, to see which code handles it.</li>
+<li><b>XHR/fetch breakpoints</b>: pause when a request to a URL containing some text is sent.</li>
+<li><b>Overrides</b>: replace a live file with your edited version to test a fix without deploying.</li>
+</ul>
+
+<h4>Full walkthrough: "Page-view data from our product pages is missing in AEP"</h4>
+<ol>
+<li><b>Reproduce</b>: open a product page in Incognito, DevTools open, Preserve log on, ad blockers off.</li>
+<li><b>Console</b>: any red errors? Is <code>typeof alloy</code> "function"? Is <code>_satellite</code> defined, and is <code>_satellite.buildInfo</code> recent?</li>
+<li><b>Network</b>: filter <code>interact</code>. No call → the rule didn't fire or the SDK didn't load (go to Tags debug). Call present → open it.</li>
+<li><b>Payload</b>: right datastream <code>configId</code>? XDM fields present, correct names, correct types? Identity present?</li>
+<li><b>Response</b>: status 200? Any warnings in the response body (e.g. fields that don't match the schema)?</li>
+<li><b>Compare</b> with a page where it works: what's different (template, rule condition, timing)?</li>
+<li><b>Platform side</b>: is the datastream mapped to the right dataset, and does the dataset show incoming batches or errors? AEP Assurance or the Adobe Experience Platform Debugger extension can show the event end to end.</li>
+<li><b>Conclude</b>: name the exact break point and evidence, fix the configuration or guide the customer's developers, or escalate.</li>
+</ol>
+<details class="qa"><summary><span class="lvl b">Must</span>How do you use DevTools to troubleshoot a front-end issue?</summary>
+<div class="answer"><p>"I reproduce the issue with DevTools open. I start with the <b>Console</b> for JavaScript errors, because one error can stop all later code, including tracking. Then the <b>Network</b> tab with Preserve log on: I filter for the request that should happen and check if it fired, its status, what it sent in the payload and what came back. If the problem is visual or about a selector, I use <b>Elements</b> to check the live DOM, the styles that apply and the listeners attached. And <b>Application</b> for cookies and storage, for example to confirm the identity cookie exists. Then I compare with a working page to isolate the difference."</p></div></details>
+</section>
+
+<!-- ================= 5. COMMUNICATION ================= -->
+<div class="part">Skill 5 — Communication <span class="lvl b">Must</span></div>
+
+<section id="s18">
+<h3>18. Explaining Issues to Customers</h3>
+<div class="plain"><span class="plain-label">What "clear communication" means here</span>
+<p>The customer is a marketer or developer at a large brand, often under pressure. Good support communication is: <b>short</b>, <b>specific</b>, <b>honest about what you know and don't know</b>, and it always ends with a <b>next step and a time</b>.</p></div>
+
+<h4>A structure for every answer: PREP</h4>
+<ul>
+<li><b>P</b>oint: the answer in one sentence.</li>
+<li><b>R</b>eason: why.</li>
+<li><b>E</b>xample: evidence or an illustration.</li>
+<li><b>P</b>oint again: what happens next.</li>
+</ul>
+<p>Use it in the interview too: it stops rambling and makes every answer sound confident.</p>
+
+<h4>Adjust to the listener</h4>
+<div class="table-wrap"><table>
+<tr><th>To a marketer</th><th>To a developer</th></tr>
+<tr><td>"Your website is sending the visit data, but one field is in the wrong format, so the platform rejects those records."</td><td>"The <code>commerce.order.priceTotal</code> field is sent as a string, but the schema expects a number, so ingestion drops those events with a validation error."</td></tr>
+<tr><td>"Your API connection's permission doesn't include creating datasets."</td><td>"The credential's product profile lacks the Manage Datasets permission in the prod sandbox, hence the 403."</td></tr>
+</table></div>
+
+<h4>Ticket reply template</h4>
+<pre><code>Hi Priya,
+
+Thank you for the details and the screenshots. I understand the cart-abandonment
+audience has shown 0 profiles since yesterday, and your campaign is due on Friday.
+
+What I found: the "Add to cart" events are reaching AEP, but since 12 Nov they
+arrive without an email identity, so they can't be linked to known customers.
+This matches the date of your website release.
+
+Next steps:
+1. Could your developers check whether the release changed how the email
+   identity is sent in the Web SDK call? I've attached an example payload.
+2. Once it's fixed, new events will qualify within minutes for streaming audiences.
+
+I'll check the incoming data again at 4 pm today and update you either way.
+
+Best regards,
+Laeba</code></pre>
+<p>Notice: it restates the problem and the business impact, gives the finding with evidence, makes the ask precise, and commits to a time.</p>
+
+<h4>Escalation summary to engineering</h4>
+<pre><code>Title:     Streaming ingestion 500 errors for org 12AB34CD@AdobeOrg, sandbox prod
+Impact:    P2 — ~30% of web events failing since 14 Nov 08:10 UTC; campaign launch Friday
+Steps:     POST to streaming inlet with attached sample payload (valid against schema)
+Expected:  200 and record visible in dataset
+Actual:    500 Internal Server Error, intermittent
+Evidence:  request IDs (3 examples), UTC timestamps, dataset ID, HAR file, error body
+Checked:   payload validates; same payload succeeds in dev sandbox; no status.adobe.com
+           incident; customer's token and permissions OK
+Ask:       investigate server-side failures on this inlet</code></pre>
+<p>An engineer should be able to act on it without asking you a single question.</p>
+
+<h4>Phrases that sound professional</h4>
+<ul>
+<li>Instead of "I don't know": "Let me confirm that and come back to you by 3 pm."</li>
+<li>Instead of "That's your fault": "It looks like the change on 12 Nov affected how the identity is sent."</li>
+<li>Instead of "That's not possible": "That isn't supported today. Here's an approach that gets you close."</li>
+<li>Delay: "I don't have a resolution yet. Engineering is investigating, and I'll update you at 5 pm even if there's no change."</li>
+<li>Calming an upset customer: "I understand this is blocking your launch, and I'm treating it as a priority."</li>
+</ul>
+
+<h4>Speaking in the interview</h4>
+<ul>
+<li>Answer first, then explain. Keep most answers to 30–60 seconds; let them ask follow-ups.</li>
+<li>Pause instead of "umm". A two-second silence sounds thoughtful.</li>
+<li>When writing code, think aloud: "I'll select the form, listen for submit, prevent the reload, then send the data with fetch."</li>
+<li>If you don't know: "I haven't used that yet. My understanding is X, and I'd confirm it in the documentation."</li>
+</ul>
+</section>
+
+<section id="s19">
+<h3>19. Practise Out Loud</h3>
+<p>Say each answer before you open it. Time yourself: under 45 seconds.</p>
+<details class="qa"><summary><span class="lvl b">Practise</span>Explain 401 vs 403 to a non-technical marketer.</summary>
+<div class="answer"><p>"Think of entering an office building. A 401 is when security doesn't accept your ID card at all, so we need a valid, up-to-date card, which in your case is the access token. A 403 is when security knows who you are, but your pass doesn't open this floor, so an admin needs to add that permission to your integration."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Practise</span>Explain identity stitching in 20 seconds.</summary>
+<div class="answer"><p>"The same person shows up with different IDs: a cookie on the website, a device ID in the app, an email in the CRM. When two IDs appear together, for example when someone logs in on the website, AEP records that they belong to the same person. Over time it builds a map of all their IDs, so all their activity lands in one profile."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Practise</span>The customer asks why their data is "delayed". Explain batch vs streaming.</summary>
+<div class="answer"><p>"There are two ways data arrives. Streaming is like a conversation: each event is sent as it happens and is usually available in seconds to minutes. Batch is like a daily delivery truck: files are uploaded on a schedule and processed together, so they can take longer. Your CRM data comes as a daily batch, which is why it appears later than your website data."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Practise</span>Tell the customer you need to escalate, without sounding helpless.</summary>
+<div class="answer"><p>"I've confirmed your configuration is correct and the problem is on the platform side: the same request succeeds in another sandbox and fails only here. I've escalated it to our engineering team with the request IDs and timestamps, marked as high priority given your launch. I'll update you by 6 pm today."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Practise</span>"Why should we hire you for this role?" (30 seconds)</summary>
+<div class="answer"><p>"I've built websites and APIs for enterprise clients, so I understand how the data collection side works from the inside: HTML, JavaScript, network calls and API errors. I debug methodically with DevTools and Postman, and I'm used to explaining technical issues to clients clearly. I've also studied AEP's data flow, from XDM and ingestion to identity and audiences, and I learn new platforms quickly."</p></div></details>
+</section>
+
+<!-- ================= 6. AEP ================= -->
+<div class="part">Skill 6 — Adobe Experience Platform <span class="lvl i">Good to have</span></div>
+
+<section id="s20">
+<h3>20. Data Flow, XDM &amp; Datasets</h3>
+<pre><code>COLLECT            SHAPE              STORE           LINK & MERGE                 USE
+Web/App SDK ─┐
+Sources ─────┼──► XDM schema ──► Dataset ──► Identity Service ──► Real-Time ──► Audiences ──► Destinations,
+APIs, files ─┘    (+ Data Prep)  (data lake)  (identity graph)      Customer       (segments)    Journey Optimizer,
+                                                                    Profile                      Target, CJA</code></pre>
+<p>For every ticket, first ask: <b>which box is broken?</b> Collection, shape/validation, storage, identity, profile, audience or activation.</p>
+
+<h4>XDM (Experience Data Model)</h4>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>XDM is Adobe's standard shape for customer data, written as JSON Schema. Because every source uses the same shape, data from the website, the app and the CRM can be combined.</p>
+<p class="analogy">Like a standard form at a bank: every branch fills in the same boxes in the same format, so head office can combine them.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Schema</b></td><td>The blueprint for one kind of data</td><td>"Web Events Schema"</td></tr>
+<tr><td><b>Class</b></td><td>The base type: decides whether it describes a person or something that happened</td><td><b>XDM Individual Profile</b> (who someone is: name, email, loyalty tier — "record" data) · <b>XDM ExperienceEvent</b> (what someone did, with a timestamp: page view, purchase — "time-series" data)</td></tr>
+<tr><td><b>Field group</b></td><td>A reusable set of fields added to a schema</td><td>"Commerce Details", "Web Details", "Consent and Preferences", or the customer's own</td></tr>
+<tr><td><b>Data type</b></td><td>A reusable object structure used inside fields</td><td>Address, Phone number</td></tr>
+<tr><td><b>Identity field</b></td><td>A field marked as an ID, with a namespace</td><td><code>personalEmail.address</code> marked as Email, primary</td></tr>
+<tr><td><b>Tenant namespace</b></td><td>Custom fields live under <code>_&lt;tenantId&gt;</code></td><td><code>_acme.loyaltyTier</code></td></tr>
+</table></div>
+<p>ExperienceEvent records need an <code>_id</code> (unique per event) and a <code>timestamp</code>. Schemas can only be extended in non-breaking ways once data is in them and they are enabled for Profile: you can add fields, but not delete or rename them.</p>
+
+<h4>Datasets</h4>
+<ul>
+<li>A <b>dataset</b> is a storage table in the data lake, based on exactly one schema. Data is ingested into datasets in <b>batches</b> (streaming data is also grouped into batches behind the scenes).</li>
+<li>Both the <b>schema</b> and the <b>dataset</b> must be <b>enabled for Profile</b> for the data to reach Real-Time Customer Profile. Data still lands in the data lake if they are not, which is a very common reason for "the data is in AEP but not in the profile".</li>
+<li><b>Sandboxes</b> separate environments (prod, dev). Schemas, datasets and data in one sandbox are invisible from another.</li>
+</ul>
+<details class="qa"><summary><span class="lvl b">Must</span>What is the difference between the Individual Profile and ExperienceEvent classes?</summary>
+<div class="answer"><p>"Individual Profile describes <b>who</b> a person is: attributes like name, email, loyalty tier, which change slowly and get overwritten with the latest value. ExperienceEvent describes <b>what</b> a person did at a point in time: page views, purchases, app opens, each with a timestamp, and they accumulate. A CRM export usually goes into a Profile schema, and website behaviour into an ExperienceEvent schema."</p></div></details>
+</section>
+
+<section id="s21">
+<h3>21. Ingestion &amp; Datastreams</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>Batch</th><th>Streaming</th></tr>
+<tr><td>How</td><td>Files (CSV, JSON, Parquet) uploaded via a source connector or the Batch Ingestion API</td><td>Records sent one by one: Web/Mobile SDK through the Edge Network, or the HTTP API</td></tr>
+<tr><td>Latency</td><td>Minutes to hours, often on a schedule</td><td>Seconds to minutes</td></tr>
+<tr><td>Typical data</td><td>CRM exports, loyalty data, offline purchases, data warehouse tables</td><td>Website and app behaviour, real-time events</td></tr>
+<tr><td>Monitoring</td><td>Batch status: success / failed, with error details per batch</td><td>Monitoring dashboards; failed records are also visible</td></tr>
+</table></div>
+
+<h4>Sources</h4>
+<p><b>Source connectors</b> pull data from other systems on a schedule: cloud storage (Amazon S3, Azure Blob, SFTP), CRM (Salesforce, Microsoft Dynamics), databases and warehouses (Snowflake, BigQuery), marketing tools. A <b>dataflow</b> runs the connection on schedule. <b>Data Prep</b> maps source columns to XDM fields and can transform values (rename, convert types, combine, calculate).</p>
+
+<h4>Batch Ingestion API flow</h4>
+<pre><code>1. POST   /data/foundation/import/batches                 → create a batch for a dataset (get batch ID)
+2. PUT    /batches/{batchId}/datasets/{datasetId}/files/{file}   → upload the file(s)
+3. POST   /batches/{batchId}?action=COMPLETE              → signal that upload is finished
+4. GET    Catalog batch status → "success" or "failed" (download the error diagnostics if failed)</code></pre>
+
+<h4>Datastreams and the Edge Network (web data)</h4>
+<pre><code>Website: Web SDK (alloy.js), usually deployed via the Tags "Adobe Experience Platform Web SDK" extension
+   │  alloy("sendEvent", { xdm: { eventType: "commerce.productViews", ... } })
+   ▼
+Edge Network (edge.adobedc.net)  ──  looks up the DATASTREAM by its ID (configId)
+   │
+   ├──► Adobe Experience Platform → the event dataset chosen in the datastream
+   ├──► Adobe Analytics → report suite
+   ├──► Adobe Target → personalisation decisions returned in the same response
+   └──► Journey Optimizer / Edge destinations</code></pre>
+<ul>
+<li>A <b>datastream</b> is a server-side configuration in the Data Collection UI that says where the data from one SDK setup goes. Usually there's one per environment (dev, stage, prod).</li>
+<li>One Web SDK call can feed several Adobe products at once, so the page doesn't need separate tags for each.</li>
+<li><b>Data mapping</b> in the datastream can map a plain data-layer object to XDM, if the site doesn't send XDM directly.</li>
+</ul>
+
+<h4>Common ingestion problems</h4>
+<div class="table-wrap"><table>
+<tr><th>Symptom</th><th>Likely cause</th></tr>
+<tr><td>Batch failed</td><td>File doesn't match the schema: wrong type, bad date format, missing required field, wrong delimiter or encoding</td></tr>
+<tr><td>Web data not in dataset</td><td>Wrong datastream / environment, AEP service not enabled in the datastream, event dataset not selected, call blocked</td></tr>
+<tr><td>Data in data lake, not in Profile</td><td>Schema or dataset not enabled for Profile, no primary identity</td></tr>
+<tr><td>Some fields always empty</td><td>Field name or path differs from the schema, or Data Prep mapping is missing</td></tr>
+<tr><td>Duplicate events</td><td>Same <code>_id</code> sent twice, or the rule fires twice on the page</td></tr>
+</table></div>
+</section>
+
+<section id="s22">
+<h3>22. Identity Service &amp; Profile</h3>
+<h4>Identity namespaces</h4>
+<p>A <b>namespace</b> says what kind of ID a value is, so that <code>12345</code> as a CRM ID is not confused with <code>12345</code> as a loyalty number.</p>
+<div class="table-wrap"><table>
+<tr><th>Namespace</th><th>What it is</th><th>Type</th></tr>
+<tr><td><b>ECID</b></td><td>Experience Cloud ID: Adobe's browser/device ID, stored in a first-party cookie</td><td>Cookie / device</td></tr>
+<tr><td>Email, Phone</td><td>Personal identifiers (often hashed)</td><td>Cross-device</td></tr>
+<tr><td>CRM ID / Customer ID</td><td>The brand's own customer number (custom namespace)</td><td>Cross-device</td></tr>
+<tr><td>IDFA, GAID</td><td>Mobile advertising IDs</td><td>Device</td></tr>
+</table></div>
+
+<h4>The identity graph</h4>
+<pre><code>Visit 1 (laptop, anonymous):   ECID-A                       → profile with only browsing data
+Visit 2 (laptop, logs in):     ECID-A + Email: ada@x.com    → graph links ECID-A ↔ Email
+Visit 3 (phone, logs in):      ECID-B + Email: ada@x.com    → graph links ECID-B ↔ Email
+CRM batch:                     CRM-778 + Email: ada@x.com   → graph links CRM-778 ↔ Email
+
+Identity graph:  ECID-A ── Email: ada@x.com ── ECID-B
+                                  │
+                               CRM-778         → ONE merged profile with laptop, phone and CRM data</code></pre>
+<p>Identities are linked when they appear <b>together in the same record or event</b>. This is <b>deterministic</b> linking, based on real evidence such as a login. (The HR kit also mentions probabilistic matching; AEP's identity graph is built from these deterministic links, so it's safest to say "deterministic, from IDs seen together" and only mention probabilistic matching as a general industry idea.)</p>
+<ul>
+<li><b>Primary identity</b>: the main ID of a record or event, used to attach it to a profile. A Profile-enabled record without one cannot be added to Profile.</li>
+<li><code>identityMap</code>: a standard field to send several identities in one event, each marked with its namespace and whether it's primary.</li>
+<li><b>Graph collapse</b> (over-merging): if a shared value links unrelated people, such as a shared family tablet, a call-centre login, or a placeholder email like <code>test@test.com</code> or <code>null</code> sent as an identity, many people merge into one huge profile. Identity graph linking rules exist to limit this.</li>
+</ul>
+
+<h4>Real-Time Customer Profile</h4>
+<ul>
+<li>One merged view per person: attributes from Profile-class data + events from ExperienceEvent data, joined through the identity graph.</li>
+<li>A <b>merge policy</b> decides how conflicts are settled: e.g. "most recent value wins" (timestamp ordered) or "this dataset beats that one" (dataset precedence), and whether the identity graph is used to stitch.</li>
+<li>Look up a profile in the UI: Customer → Profiles, search by namespace + value, and see its attributes, events, linked identities and audiences.</li>
+</ul>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"The customer's profile shows thousands of emails and millions of events."</summary>
+<div class="answer"><p>"That's a collapsed identity graph. Some identity value is shared across many people, so everyone got linked together. I'd look at the profile's linked identities for the suspicious one, often a placeholder like <code>null</code>, an empty string, a test email, or a shared device ID, find which source sends it, ask the customer to stop sending that value as an identity, and review their identity configuration and linking rules. Then the affected data may need cleaning."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"A customer logged in, but their web activity isn't joined with their CRM profile."</summary>
+<div class="answer"><p>"The link happens only if the login event carries both the ECID and the CRM ID or email in the same event, and the CRM record uses the same namespace and value format. I'd check the Web SDK payload's <code>identityMap</code> after login, the namespace names, and whether one side is hashed or lower-cased differently, for example <code>Ada@X.com</code> vs <code>ada@x.com</code>."</p></div></details>
+</section>
+
+<section id="s23">
+<h3>23. Audiences (Segmentation)</h3>
+<p>An <b>audience</b> (formerly "segment") is a group of profiles that match rules, built in the Segment Builder or with PQL (Profile Query Language).</p>
+<pre><code>Example: "Cart abandoners"
+  People who had an  Add to cart  event in the last 7 days
+  AND did NOT have a  Purchase  event in the last 7 days
+  AND loyalty tier is Gold</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Evaluation</th><th>When it updates</th><th>Use for</th></tr>
+<tr><td><b>Batch</b></td><td>Once a day (on a schedule), over all profiles</td><td>Complex rules, large audiences, daily emails</td></tr>
+<tr><td><b>Streaming</b></td><td>Within minutes, as new data arrives</td><td>Real-time triggers (e.g. cart abandon), simpler rules</td></tr>
+<tr><td><b>Edge</b></td><td>Instantly on the Edge Network, during the visit</td><td>Same-page or next-page personalisation with Target/AJO</td></tr>
+</table></div>
+<p>Not every rule can be streaming or edge: complex rules (long time windows, some multi-entity conditions) fall back to batch. Audiences can also be <b>uploaded</b> (a CSV of IDs) or come from other Adobe apps.</p>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"Our audience shows 0 profiles." What do you check?</summary>
+<div class="answer"><ol>
+<li><b>Evaluation timing</b>: is it a batch audience created today? It may not have been evaluated yet.</li>
+<li><b>The data</b>: do the events and attributes it uses actually exist in Profile-enabled datasets? Look up one person who should qualify.</li>
+<li><b>The rule</b>: exact values and case (<code>"Gold"</code> vs <code>"gold"</code>), the right event type, time window, AND vs OR.</li>
+<li><b>Merge policy and sandbox</b>: does it use the merge policy and sandbox where the data lives?</li>
+<li><b>Identity</b>: are events stitched to the profiles that have the attributes?</li>
+</ol></div></details>
+</section>
+
+<!-- ================= 7. RT-CDP & AJO ================= -->
+<div class="part">Skill 7 — Real-Time CDP &amp; Journey Optimizer <span class="lvl i">Good to have</span></div>
+
+<section id="s24">
+<h3>24. Real-Time CDP</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Real-Time CDP (Customer Data Platform)</b> is the AEP application that marketers use to build profiles and audiences and <b>activate</b> them: send them to the places where marketing happens, like Google Ads, Meta, email tools or the brand's own website personalisation.</p></div>
+<h4>Destinations</h4>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>How data leaves</th><th>Examples</th></tr>
+<tr><td>Streaming</td><td>API calls as people qualify</td><td>Google Customer Match, Meta Custom Audiences, The Trade Desk</td></tr>
+<tr><td>Batch / file-based</td><td>Files exported on a schedule</td><td>Amazon S3, SFTP, Azure Blob, email platforms</td></tr>
+<tr><td>Edge / same-page personalisation</td><td>Audience info returned on the Edge</td><td>Adobe Target, custom personalisation</td></tr>
+</table></div>
+<p>Activation flow: connect the destination (credentials) → choose audiences → map identities and attributes (e.g. hashed email) → set schedule → monitor the dataflow.</p>
+<h4>Governance and consent</h4>
+<ul>
+<li><b>Data usage labels</b> on fields and datasets (e.g. <b>C</b> contract, <b>I</b> identity, <b>S</b> sensitive) and <b>marketing actions</b> on destinations. A policy can block activation when labels and actions conflict, e.g. "Don't export sensitive data to third-party ad platforms".</li>
+<li><b>Consent</b>: profiles carry consent values (e.g. the Consent and Preferences field group); destinations can respect them, so people who opted out are not exported.</li>
+</ul>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"The audience has 50,000 profiles but only 12,000 reached Google."</summary>
+<div class="answer"><p>"A drop is normal and expected for a few reasons, and I'd check each: only profiles that have the identity the destination needs are sent, here hashed email, so people known only by a cookie are skipped; consent filters remove people who didn't agree to advertising; governance policies can block some; and Google itself only matches emails that belong to its users, so the match rate in Google is lower again. The dataflow monitoring in AEP shows how many were exported versus skipped and why."</p></div></details>
+</section>
+
+<section id="s25">
+<h3>25. Journey Optimizer</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Adobe Journey Optimizer (AJO)</b> builds automated customer journeys on top of AEP profiles: "When someone abandons a cart, wait 1 hour; if they still haven't bought, send an email; if they open it but don't buy, send a push notification next day."</p></div>
+<div class="table-wrap"><table>
+<tr><th>Concept</th><th>Meaning</th></tr>
+<tr><td><b>Journey</b></td><td>A flow diagram that each person moves through individually</td></tr>
+<tr><td><b>Entry</b></td><td>What starts it: an <b>event</b> (e.g. cart abandoned), <b>audience qualification</b> (someone enters an audience), <b>read audience</b> (everyone in an audience at a scheduled time), or a business event</td></tr>
+<tr><td><b>Conditions &amp; waits</b></td><td>Branches ("did they purchase?") and delays ("wait 1 day")</td></tr>
+<tr><td><b>Actions</b></td><td>Email, SMS, push, in-app, or custom actions that call an external API</td></tr>
+<tr><td><b>Campaigns</b></td><td>One-off or scheduled sends to an audience, without a multi-step journey</td></tr>
+<tr><td><b>Journey status</b></td><td>Draft → Live → Finished / Stopped. Only <b>live</b> (published) journeys take in people</td></tr>
+<tr><td><b>Re-entry</b></td><td>Whether, and after how long, the same person can enter again</td></tr>
+</table></div>
+<details class="qa"><summary><span class="lvl b">Scenario</span>"Customers aren't entering our cart-abandonment journey."</summary>
+<div class="answer"><ol>
+<li>Is the journey <b>published (live)</b>, and was the person's event after it went live?</li>
+<li>Is the triggering <b>event arriving</b> with the exact event type and fields the journey's event definition expects, and with the identity the journey uses?</li>
+<li>Do <b>entry conditions</b> or re-entry rules exclude them (already in the journey, re-entry not allowed)?</li>
+<li>For email: does the profile have a valid email and <b>consent</b>, and is it not on a suppression list (bounced or unsubscribed)?</li>
+<li>Check the journey's reporting / step events to see where people dropped out.</li>
+</ol></div></details>
+</section>
+
+<!-- ================= 8. ANALYTICS / TARGET / TAGS ================= -->
+<div class="part">Skill 8 — Adobe Analytics, Target &amp; Tags <span class="lvl i">Good to have</span></div>
+
+<section id="s26">
+<h3>26. The Three Products</h3>
+<p>The kit only asks for familiarity. Know what each does, the key words, and one common issue. Full detail is on the <a href="adobe-tpc-experience-cloud.html">Experience Cloud page</a>.</p>
+
+<h4>Adobe Tags (formerly Launch) — the tag manager</h4>
+<ul>
+<li>One JavaScript library (embed code from <code>assets.adobedtm.com</code>) loads all of a site's tracking and marketing tags, managed in a UI instead of in the site code.</li>
+<li><b>Property</b>: the container for one website or app. <b>Extensions</b>: add-ons, e.g. the Web SDK extension, Core.</li>
+<li><b>Data elements</b>: named variables that read values (from the data layer, a cookie, a CSS selector, a URL parameter), e.g. "Page Name".</li>
+<li><b>Rules</b>: <b>Events</b> (when: page load, click on a selector, custom event) → <b>Conditions</b> (only if: URL contains /product) → <b>Actions</b> (do: send a Web SDK event).</li>
+<li><b>Publishing flow</b>: changes go into a <b>library</b> → built to <b>Development</b> → <b>Staging</b> → approved and published to <b>Production</b>. Each environment has its own embed code.</li>
+<li>Common issue: "I changed the rule but nothing changed on the live site" → the library was only built to development or staging, not published to production, or the page uses the wrong environment's embed code. Check <code>_satellite.buildInfo</code>.</li>
+</ul>
+
+<h4>Adobe Analytics — reporting on behaviour</h4>
+<ul>
+<li>Data goes into a <b>report suite</b>. Reports are built in <b>Analysis Workspace</b>.</li>
+<li><b>Dimensions</b> (descriptions): <b>props</b> (traffic variables, apply to one hit) and <b>eVars</b> (conversion variables, persist and get credit for later success events). <b>Metrics</b>: page views, visits, visitors, and custom <b>success events</b> (e.g. sign-up).</li>
+<li>Older implementations send <code>s.t()</code> (page view) and <code>s.tl()</code> (link click, not a page view) calls to <code>/b/ss/</code>; Web SDK implementations send the data through the datastream instead.</li>
+<li><b>Customer Journey Analytics (CJA)</b>: the newer analysis tool that reports on AEP datasets, across channels.</li>
+<li>Common issue: "Page views doubled" → two tags sending page views (old AppMeasurement + new Web SDK both live), or a rule firing twice.</li>
+</ul>
+
+<h4>Adobe Target — testing and personalisation</h4>
+<ul>
+<li><b>Activities</b>: <b>A/B Test</b> (compare versions), <b>Experience Targeting</b> (show content to an audience), <b>Automated Personalization / Auto-Target</b> (machine learning picks the best experience), <b>Multivariate Test</b>.</li>
+<li>Delivered with <code>at.js</code> (older) or through the Web SDK and datastream; content is requested on page load and applied to the page.</li>
+<li><b>Flicker</b>: the default content shows for a moment before Target's change appears. Fixed with pre-hiding snippets and loading the library synchronously early in the head.</li>
+<li>Common issue: "I don't see my test" → not in the audience, activity not live, QA link not used, or the visitor already got the other experience (it's sticky per visitor).</li>
+</ul>
+<details class="qa"><summary><span class="lvl b">Must</span>I haven't used these products. How should I answer "Do you have Adobe Analytics experience?"</summary>
+<div class="answer"><p>Honestly, with what you did do: "Not in a production account yet. I've worked hands-on with Google Tag Manager and GA4, which use the same ideas as Adobe Tags and Analytics: rules, triggers, data layers, event tracking. I've studied how Tags rules, data elements and the Web SDK send data into AEP, and I've used the Experience Platform Debugger on public sites to see real calls. I can ramp up quickly because the concepts carry over."</p></div></details>
+</section>
+
+<!-- ================= 9. TICKETING ================= -->
+<div class="part">Skill 9 — Ticketing &amp; CRM Tools <span class="lvl i">Good to have</span></div>
+
+<section id="s27">
+<h3>27. Ticket Lifecycle &amp; Priorities</h3>
+<pre><code>New ──► Assigned ──► In Progress ──► Pending Customer ──► Resolved ──► Closed
+                         │    ▲             (waiting for info;          (customer confirms
+                         ▼    │              SLA clock often paused)     or auto-closes)
+                    Escalated to engineering (bug) ──► fix / workaround</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Priority</th><th>Meaning</th><th>Example</th><th>Typical response</th></tr>
+<tr><td><b>P1 / Critical</b></td><td>Production down, major business impact, no workaround</td><td>No web data ingesting for any customer page; a live campaign sending to the wrong people</td><td>Minutes to an hour, continuous work, frequent updates</td></tr>
+<tr><td><b>P2 / High</b></td><td>Major feature broken, workaround hard</td><td>One key audience not updating before a launch</td><td>A few hours</td></tr>
+<tr><td><b>P3 / Medium</b></td><td>Partial issue, workaround exists</td><td>One field missing from some events</td><td>One business day</td></tr>
+<tr><td><b>P4 / Low</b></td><td>Question, how-to, cosmetic</td><td>"How do I add a field group?"</td><td>Few days</td></tr>
+</table></div>
+<p>Priority = <b>impact</b> (how many users, how much money, production or not) × <b>urgency</b> (how soon it hurts). Exact SLA times differ by contract, so in the interview describe the logic rather than quoting fixed numbers.</p>
+<ul>
+<li><b>SLA</b> (Service Level Agreement): the promised time to first response and to resolution.</li>
+<li><b>Escalation</b>: <i>functional</i> (to a more specialised team, e.g. engineering) or <i>hierarchical</i> (to a manager, for a high-impact or unhappy customer).</li>
+<li><b>Good case notes</b>: what the customer reported, what you checked and found, evidence (IDs, timestamps, screenshots), next step and owner. Someone picking up the case at 3 am should not need to ask anything.</li>
+<li><b>Knowledge base</b>: after solving a new issue, write it up so the next person solves it faster.</li>
+</ul>
+</section>
+
+<section id="s28">
+<h3>28. Salesforce, Zendesk, Jira, ServiceNow</h3>
+<p>They all do the same core job: record each issue as a ticket, assign it, track its status and SLA, and keep the full history. Know what each is mainly used for and its words.</p>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>Mainly used for</th><th>Its words</th></tr>
+<tr><td><b>Salesforce Service Cloud</b></td><td>Customer support linked to the CRM: the support agent sees the customer's account, contracts and history in one place</td><td><b>Case</b> (the ticket), Account, Contact, Case Comments, <b>Queues</b>, assignment rules, escalation rules, entitlements (SLA), Knowledge articles</td></tr>
+<tr><td><b>Zendesk</b></td><td>Customer-facing helpdesk: email, chat, web forms into one inbox</td><td><b>Ticket</b>, Requester, <b>Views</b> (filtered lists), <b>Macros</b> (saved replies and actions), <b>Triggers</b> and Automations, SLA policies, public reply vs <b>internal note</b></td></tr>
+<tr><td><b>Jira</b> (Atlassian)</td><td>Engineering work tracking: bugs and tasks for developers. Support often escalates bugs into Jira</td><td>Project, <b>Issue</b> (Bug, Task, Story, Epic), Workflow (To Do → In Progress → Done), Assignee, Priority, Sprint, Jira Service Management for IT/support desks</td></tr>
+<tr><td><b>ServiceNow</b></td><td>Enterprise IT service management (ITSM), built on ITIL</td><td><b>Incident</b> (something broke), <b>Problem</b> (the root cause behind repeated incidents), <b>Change</b> request, Service Request, <b>Assignment group</b>, CMDB (inventory of systems)</td></tr>
+</table></div>
+
+<h4>A typical escalation workflow</h4>
+<pre><code>Customer opens a case (portal / email / phone) in the support tool
+   → Support consultant triages: priority, reproduce, investigate
+   → Can fix? Reply with the fix + explanation → Resolved
+   → Product bug? Create an engineering ticket (often Jira) with repro steps + evidence,
+     link it to the customer case, set case to "Pending engineering"
+   → Update the customer on the agreed schedule, even with no news
+   → Fix released → confirm with customer → close both tickets → write KB article</code></pre>
+
+<h4>Bug ticket template (for Jira)</h4>
+<pre><code>Summary:      [Edge] Audience membership missing from interact response for org XYZ
+Environment:  Org ID, sandbox, datastream ID, browser/version
+Steps:        1. ... 2. ... 3. ...
+Expected:     ...
+Actual:       ...
+Frequency:    always / intermittent (x out of y)
+Evidence:     request IDs, UTC timestamps, HAR, screenshots, logs
+Impact:       customers affected, business deadline
+Workaround:   none / ...</code></pre>
+<details class="qa"><summary><span class="lvl b">Must</span>Have you worked with a ticketing tool?</summary>
+<div class="answer"><p>Use your real experience (on your resume: Jira at RDX). For example: "Yes, Jira. I logged issues with clear reproduction steps, assigned them to the right developers, set priorities and tracked each to closure. I haven't used Salesforce Service Cloud or ServiceNow yet, but they work on the same principles: cases or incidents, queues, priorities, SLAs and escalation. Switching tools is quick; the discipline of clear notes and updates is what matters."</p></div></details>
+<details class="qa"><summary><span class="lvl b">Must</span>What's the difference between an incident and a problem?</summary>
+<div class="answer"><p>"An incident is one occurrence of something broken that needs restoring fast, like 'events failing for customer A'. A problem is the underlying root cause behind one or many incidents, investigated so it doesn't happen again. You can resolve an incident with a workaround while the problem stays open until the permanent fix ships."</p></div></details>
+</section>
+
+<!-- ================= 10. SQL ================= -->
+<div class="part">Skill 10 — SQL / Data Querying <span class="lvl a">Nice to have</span></div>
+
+<section id="s29">
+<h3>29. SELECT, WHERE &amp; GROUP BY</h3>
+<p>We'll use two small tables for every example in sections 29–30.</p>
+<div class="table-wrap"><table>
+<tr><th colspan="4"><code>customers</code></th></tr>
+<tr><th>id</th><th>name</th><th>city</th><th>tier</th></tr>
+<tr><td>1</td><td>Asha</td><td>Delhi</td><td>gold</td></tr>
+<tr><td>2</td><td>Ravi</td><td>Pune</td><td>silver</td></tr>
+<tr><td>3</td><td>Meena</td><td>Delhi</td><td>NULL</td></tr>
+<tr><td>4</td><td>John</td><td>Mumbai</td><td>gold</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th colspan="4"><code>orders</code></th></tr>
+<tr><th>order_id</th><th>customer_id</th><th>amount</th><th>order_date</th></tr>
+<tr><td>101</td><td>1</td><td>500</td><td>2026-11-01</td></tr>
+<tr><td>102</td><td>1</td><td>1200</td><td>2026-11-05</td></tr>
+<tr><td>103</td><td>2</td><td>300</td><td>2026-11-06</td></tr>
+<tr><td>104</td><td>5</td><td>800</td><td>2026-11-07</td></tr>
+</table></div>
+<p>(Customer 4 has no orders; order 104 belongs to customer 5, who isn't in <code>customers</code>.)</p>
+
+<h4>Reading data</h4>
+<pre><code>SELECT name, city FROM customers;                         -- some columns
+SELECT * FROM customers WHERE city = 'Delhi';             -- Asha, Meena
+SELECT * FROM customers WHERE city = 'Delhi' AND tier = 'gold';   -- Asha
+SELECT * FROM customers WHERE city IN ('Pune', 'Mumbai'); -- Ravi, John
+SELECT * FROM customers WHERE name LIKE 'M%';             -- starts with M: Meena
+SELECT * FROM orders WHERE amount BETWEEN 300 AND 800;    -- 101, 103, 104 (inclusive)
+SELECT * FROM customers WHERE tier IS NULL;               -- Meena  (never "= NULL")
+SELECT DISTINCT city FROM customers;                      -- Delhi, Pune, Mumbai
+SELECT * FROM orders ORDER BY amount DESC LIMIT 2;        -- 102, 104</code></pre>
+
+<h4>Counting and summarising</h4>
+<pre><code>SELECT COUNT(*) FROM customers;                  -- 4 rows
+SELECT COUNT(tier) FROM customers;               -- 3   (COUNT(column) skips NULLs)
+SELECT SUM(amount), AVG(amount), MAX(amount) FROM orders;   -- 2800, 700, 1200
+
+SELECT city, COUNT(*) AS people                  -- one row per city
+FROM customers
+GROUP BY city;                                   -- Delhi 2, Pune 1, Mumbai 1
+
+SELECT customer_id, SUM(amount) AS total
+FROM orders
+GROUP BY customer_id
+HAVING SUM(amount) &gt; 500;                        -- 1 → 1700, 5 → 800</code></pre>
+<p><b>WHERE</b> filters rows <b>before</b> grouping; <b>HAVING</b> filters groups <b>after</b>. Every column in SELECT must be either in GROUP BY or inside an aggregate like COUNT or SUM.</p>
+<p>Order the clauses are written: <code>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</code>.</p>
+</section>
+
+<section id="s30">
+<h3>30. JOINs</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>A JOIN combines rows from two tables that share a value, here <code>customers.id = orders.customer_id</code>. The type of join decides what happens to rows that have <b>no match</b>.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Join</th><th>Keeps</th></tr>
+<tr><td><code>INNER JOIN</code></td><td>Only rows that match in both tables</td></tr>
+<tr><td><code>LEFT JOIN</code></td><td>All rows from the left table; NULLs where the right has no match</td></tr>
+<tr><td><code>RIGHT JOIN</code></td><td>All rows from the right table (same as a LEFT JOIN with the tables swapped)</td></tr>
+<tr><td><code>FULL OUTER JOIN</code></td><td>Everything from both, NULLs where either side is missing</td></tr>
+</table></div>
+
+<h4>INNER JOIN</h4>
+<pre><code>SELECT c.name, o.order_id, o.amount
+FROM customers c
+INNER JOIN orders o ON c.id = o.customer_id;
+
+name  | order_id | amount
+Asha  | 101      | 500
+Asha  | 102      | 1200
+Ravi  | 103      | 300        ← Meena and John (no orders) and order 104 (no customer) are dropped</code></pre>
+
+<h4>LEFT JOIN</h4>
+<pre><code>SELECT c.name, o.order_id
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id;
+
+Asha  | 101
+Asha  | 102
+Ravi  | 103
+Meena | NULL      ← kept, no match
+John  | NULL</code></pre>
+
+<h4>The most useful investigation pattern: "find what's missing"</h4>
+<pre><code>-- Customers who never ordered
+SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE o.order_id IS NULL;                      -- Meena, John
+
+-- Orphan orders: orders whose customer doesn't exist (a data-quality bug)
+SELECT o.*
+FROM orders o
+LEFT JOIN customers c ON c.id = o.customer_id
+WHERE c.id IS NULL;                            -- order 104
+
+-- Total spent per customer, including people with 0
+SELECT c.name, COALESCE(SUM(o.amount), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.name;                               -- Asha 1700, Ravi 300, Meena 0, John 0</code></pre>
+<div class="lc-box trap"><span class="lc-label">JOIN traps</span><p><b>1. Duplicate rows:</b> Asha appears twice because she has two orders; counting customers after a join needs <code>COUNT(DISTINCT c.id)</code>. <b>2.</b> Putting a condition on the right table in <code>WHERE</code> turns a LEFT JOIN into an INNER JOIN; put it in the <code>ON</code> clause instead if you want to keep unmatched rows. <b>3.</b> Joining on columns with different formats (<code>'ADA@X.COM'</code> vs <code>'ada@x.com'</code>) silently matches nothing: use <code>LOWER()</code>.</p></div>
+
+<h4>Practice (answers below each)</h4>
+<details class="qa"><summary><span class="lvl b">SQL</span>Number of orders per city.</summary>
+<div class="answer"><pre><code>SELECT c.city, COUNT(o.order_id) AS orders
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.city;          -- Delhi 2, Pune 1, Mumbai 0</code></pre></div></details>
+<details class="qa"><summary><span class="lvl b">SQL</span>Find duplicate emails in a users table.</summary>
+<div class="answer"><pre><code>SELECT LOWER(email) AS email, COUNT(*) AS copies
+FROM users
+GROUP BY LOWER(email)
+HAVING COUNT(*) &gt; 1;</code></pre></div></details>
+<details class="qa"><summary><span class="lvl b">SQL</span>The highest order amount for each customer, with their name.</summary>
+<div class="answer"><pre><code>SELECT c.name, MAX(o.amount) AS biggest
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+GROUP BY c.name;          -- Asha 1200, Ravi 300</code></pre></div></details>
+</section>
+
+<section id="s31">
+<h3>31. SQL in AEP Query Service</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p><b>Query Service</b> lets you run SQL directly on AEP datasets in the data lake, in the UI's query editor or from any PostgreSQL client. Each dataset appears as a table. It is the support consultant's fastest way to answer "did the data actually arrive, and what does it look like?"</p></div>
+<ul>
+<li>XDM data is <b>nested</b>, so you reach fields with dots: <code>web.webPageDetails.name</code>, <code>commerce.order.priceTotal</code>, custom fields under <code>_tenantid.fieldName</code>.</li>
+<li>Every ExperienceEvent has <code>_id</code> and <code>timestamp</code>: always filter by time to keep queries fast.</li>
+<li>Results in the UI are capped, so use aggregates and <code>LIMIT</code>. Queries can also be scheduled and can write results into a new dataset.</li>
+</ul>
+<h4>Investigation queries</h4>
+<pre><code>-- 1. Did events arrive? Count per day for the last week
+SELECT DATE(timestamp) AS day, COUNT(*) AS events
+FROM web_events_dataset
+WHERE timestamp &gt;= NOW() - INTERVAL '7' DAY
+GROUP BY DATE(timestamp)
+ORDER BY day;
+
+-- 2. Which event types, and how many?
+SELECT eventType, COUNT(*) AS n
+FROM web_events_dataset
+WHERE timestamp &gt;= '2026-11-13'
+GROUP BY eventType
+ORDER BY n DESC;
+
+-- 3. Are page names missing?
+SELECT COUNT(*) AS total,
+       COUNT(web.webPageDetails.name) AS with_page_name
+FROM web_events_dataset
+WHERE timestamp &gt;= '2026-11-13';
+
+-- 4. Duplicate events (same _id sent more than once)
+SELECT _id, COUNT(*) AS copies
+FROM web_events_dataset
+WHERE timestamp &gt;= '2026-11-13'
+GROUP BY _id
+HAVING COUNT(*) &gt; 1
+LIMIT 20;
+
+-- 5. Look at a few raw rows for one page
+SELECT timestamp, eventType, web.webPageDetails.URL
+FROM web_events_dataset
+WHERE web.webPageDetails.URL LIKE '%/checkout%'
+ORDER BY timestamp DESC
+LIMIT 10;</code></pre>
+<p>Table and field names here are examples; a real customer's dataset name and tenant fields will differ. In the UI you can browse the datasets and their columns while writing the query.</p>
+<details class="qa"><summary><span class="lvl b">Must</span>How would you use SQL to investigate a data issue?</summary>
+<div class="answer"><p>"I'd use Query Service to check the data in the dataset directly instead of relying on reports. First a count of events per day, to see exactly when the volume dropped. Then group by event type or page to see what's missing. I'd check how many rows have the field the customer cares about filled in, look for duplicates by grouping on <code>_id</code>, and pull a few raw rows to compare with what the website sends. That turns a vague 'data looks wrong' into a precise statement like 'since 12 November, purchase events have no order total'."</p></div></details>
+</section>
+
+<!-- ================= REVISION ================= -->
+<div class="part">Revision</div>
+
+<section id="s32">
+<h3>32. Rapid-Fire Round</h3>
+<p>Answer each in one or two sentences, out loud, before opening.</p>
+<details class="qa"><summary>What does <code>&lt;!DOCTYPE html&gt;</code> do?</summary><div class="answer"><p>Tells the browser to render in standards mode, using modern HTML rules.</p></div></details>
+<details class="qa"><summary>Attribute vs property?</summary><div class="answer"><p>The attribute is what the HTML says; the property is the live value on the DOM object (e.g. <code>input.value</code> after typing).</p></div></details>
+<details class="qa"><summary><code>async</code> vs <code>defer</code>?</summary><div class="answer"><p>Both download in parallel. <code>async</code> runs as soon as it arrives, in any order; <code>defer</code> runs after the HTML is parsed, in order.</p></div></details>
+<details class="qa"><summary>Why might an input's value not be submitted?</summary><div class="answer"><p>It has no <code>name</code>, or it's <code>disabled</code>.</p></div></details>
+<details class="qa"><summary>Specificity of <code>#nav .item a</code>?</summary><div class="answer"><p>(1, 1, 1): one id, one class, one element.</p></div></details>
+<details class="qa"><summary><code>textContent</code> vs <code>innerHTML</code>?</summary><div class="answer"><p><code>textContent</code> sets plain text (safe); <code>innerHTML</code> parses HTML (XSS risk with user input).</p></div></details>
+<details class="qa"><summary>What is event delegation?</summary><div class="answer"><p>One listener on a parent handles events from its children via bubbling and <code>event.target</code>, including children added later.</p></div></details>
+<details class="qa"><summary>Does fetch throw on a 404?</summary><div class="answer"><p>No. It only rejects on network failure; check <code>response.ok</code> or <code>response.status</code>.</p></div></details>
+<details class="qa"><summary>"Unexpected token &lt; in JSON" means?</summary><div class="answer"><p>The response was HTML (often an error or login page), not JSON.</p></div></details>
+<details class="qa"><summary>PUT vs PATCH?</summary><div class="answer"><p>PUT replaces the whole resource; PATCH changes only the fields you send.</p></div></details>
+<details class="qa"><summary>Which methods are idempotent?</summary><div class="answer"><p>GET, PUT, DELETE (and HEAD, OPTIONS). POST is not.</p></div></details>
+<details class="qa"><summary>401 vs 403?</summary><div class="answer"><p>401: not authenticated (token missing/expired). 403: authenticated but not allowed (permissions, sandbox).</p></div></details>
+<details class="qa"><summary>What does 429 mean and what do you do?</summary><div class="answer"><p>Rate-limited. Slow down and retry with exponential backoff, respecting <code>Retry-After</code>.</p></div></details>
+<details class="qa"><summary>The four AEP API headers?</summary><div class="answer"><p><code>Authorization: Bearer</code>, <code>x-api-key</code>, <code>x-gw-ims-org-id</code>, <code>x-sandbox-name</code>.</p></div></details>
+<details class="qa"><summary>Why does a call work in Postman but not in the browser?</summary><div class="answer"><p>Usually CORS, which is enforced only by browsers. Or cookies, CSP or an ad blocker in the browser.</p></div></details>
+<details class="qa"><summary>Why turn on Preserve log?</summary><div class="answer"><p>So requests aren't cleared when the page navigates, e.g. a tracking call fired on a link click.</p></div></details>
+<details class="qa"><summary>How do you check the Web SDK is on a page?</summary><div class="answer"><p><code>typeof alloy</code> in the Console, and <code>interact</code> / <code>collect</code> calls in the Network tab.</p></div></details>
+<details class="qa"><summary>How do you see which Tags rules fired?</summary><div class="answer"><p><code>_satellite.setDebug(true)</code>, reload, and read the Console log (or use the Experience Platform Debugger).</p></div></details>
+<details class="qa"><summary>What's a HAR file and a caution about it?</summary><div class="answer"><p>An export of all network requests for a session. It can contain cookies and tokens, so share it securely.</p></div></details>
+<details class="qa"><summary>Profile class vs ExperienceEvent class?</summary><div class="answer"><p>Profile = who someone is (attributes). ExperienceEvent = what they did, with a timestamp.</p></div></details>
+<details class="qa"><summary>Data is in the dataset but not in Profile. First check?</summary><div class="answer"><p>Schema and dataset both enabled for Profile, and the records have a primary identity.</p></div></details>
+<details class="qa"><summary>What is a datastream?</summary><div class="answer"><p>The Edge Network configuration, identified by an ID, that decides which Adobe services and datasets receive the SDK's data.</p></div></details>
+<details class="qa"><summary>What is ECID?</summary><div class="answer"><p>The Experience Cloud ID: Adobe's identifier for a browser or device, kept in a first-party cookie.</p></div></details>
+<details class="qa"><summary>What causes graph collapse?</summary><div class="answer"><p>A shared or placeholder identity value (shared device, <code>null</code>, test email) linking many people into one profile.</p></div></details>
+<details class="qa"><summary>Batch vs streaming vs edge audiences?</summary><div class="answer"><p>Batch: daily over everyone. Streaming: within minutes as data arrives. Edge: instantly during the visit, for same-page personalisation.</p></div></details>
+<details class="qa"><summary>RT-CDP in one sentence?</summary><div class="answer"><p>AEP's application for building unified profiles and audiences and activating them to marketing destinations in near real time.</p></div></details>
+<details class="qa"><summary>AJO in one sentence?</summary><div class="answer"><p>Adobe's tool for building automated, multi-step, cross-channel customer journeys and campaigns on AEP profiles.</p></div></details>
+<details class="qa"><summary>Prop vs eVar?</summary><div class="answer"><p>A prop describes one hit; an eVar persists and gets credit for later success events.</p></div></details>
+<details class="qa"><summary>Incident vs problem?</summary><div class="answer"><p>Incident: one occurrence to restore quickly. Problem: the root cause behind incidents, fixed permanently.</p></div></details>
+<details class="qa"><summary>WHERE vs HAVING?</summary><div class="answer"><p>WHERE filters rows before grouping; HAVING filters groups after.</p></div></details>
+<details class="qa"><summary>Find customers with no orders?</summary><div class="answer"><p><code>LEFT JOIN orders</code> and <code>WHERE orders.id IS NULL</code>.</p></div></details>
+<details class="qa"><summary>Why <code>COUNT(DISTINCT c.id)</code> after a join?</summary><div class="answer"><p>A join repeats a customer once per matching order, so plain COUNT over-counts.</p></div></details>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+</body>
+</html>

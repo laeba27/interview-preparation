@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Planner</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<link rel="stylesheet" href="../assets/timemgr.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="tm-top"><div class="in">
+  <a class="back-link" href="../index.html">← All topics</a>
+  <nav class="tm-tabs"><a href="planner.html" class="on">Tasks</a><a href="time-log.html" id="logTab">Time Log</a></nav>
+  <span class="grow"></span>
+  <button class="btn sm" id="exportBtn" title="Download a backup file">Export</button>
+  <button class="btn sm" id="importBtn" title="Load a backup file">Import</button>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <button class="btn sm" id="theme">Dark mode</button>
+</div></header>
+
+<div class="wrap">
+
+  <div class="datebar">
+    <button class="btn icon" id="prev" aria-label="Previous day">‹</button>
+    <input type="date" id="dateIn" aria-label="Pick a date">
+    <button class="btn icon" id="next" aria-label="Next day">›</button>
+    <button class="btn sm" id="todayBtn">Today</button>
+    <h1 id="dateTitle"></h1>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="box">
+    <h2>Task heatmap <small>each square is one day · darker green = more tasks done · tap a square to open that day</small></h2>
+    <div id="hm"></div>
+  </section>
+
+  <div class="cols">
+    <div>
+      <section class="box">
+        <h2>Daily routine <small id="rCount"></small><span class="grow"></span>
+          <button class="btn sm" id="editRoutine">Edit routine</button></h2>
+        <div id="routineList"></div>
+        <div id="routineEdit" hidden>
+          <p class="hint">Change a name or time and it saves on its own. The round letters are the days a task repeats on.
+            Deleting a task removes it from today onwards; past days keep their record.</p>
+          <div id="routineRows"></div>
+          <div class="addrow">
+            <input type="text" id="rTitle" placeholder="New routine task, e.g. Read 20 pages">
+            <input type="time" id="rTime" aria-label="Time (optional)">
+            <button class="btn primary" id="rAdd">Add to routine</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>Extra tasks <small>only for this day</small></h2>
+        <div id="extraList"></div>
+        <div class="addrow">
+          <input type="text" id="xTitle" placeholder="Add a one-time task, e.g. Pay electricity bill">
+          <input type="time" id="xTime" aria-label="Time (optional)">
+          <button class="btn primary" id="xAdd">Add</button>
+        </div>
+      </section>
+
+      <section class="box" id="pendingBox" hidden>
+        <h2>Left undone on earlier days <small>move them here or drop them</small></h2>
+        <div id="pendingList"></div>
+      </section>
+    </div>
+
+    <div>
+      <section class="box">
+        <h2>Time spent this day<span class="grow"></span><a class="btn sm" id="logLink" href="time-log.html">Open time log →</a></h2>
+        <div id="logMini"></div>
+      </section>
+      <section class="box">
+        <h2>How it works</h2>
+        <p class="hint" style="margin-top:0"><b>Daily routine</b> repeats by itself on the days you choose.
+          <b>Extra tasks</b> belong to one day only; anything you don't finish shows up today under
+          “Left undone”.</p>
+        <p class="hint">Heatmap shades: <b>light</b> = under 40% done, <b>medium</b> = 40–69%,
+          <b>dark</b> = 70–99%, <b>darkest</b> = every task done.</p>
+        <p class="hint">A <b>streak</b> is the number of days in a row with at least 70% done.
+          Today only counts once you reach 70%, so an unfinished today never breaks it.</p>
+        <p class="hint">Everything is saved in this browser. Use <b>Export</b> now and then to keep a backup file.</p>
+      </section>
+    </div>
+  </div>
+
+</div>
+
+<script src="../assets/timemgr.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = TM.esc, DAYS = ["S", "M", "T", "W", "T", "F", "S"],
+    DAYNAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  let sel = TM.hashDate(), editing = false;
+  const showDate = TM.dateBar(() => sel, k => { sel = k; render(); });
+
+  function level(k) {
+    const st = TM.taskStats(k);
+    const lv = !st.total || !st.done ? 0 : st.pct < .4 ? 1 : st.pct < .7 ? 2 : st.pct < 1 ? 3 : 4;
+    const tip = TM.fmtDate(k, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ": " +
+      (st.total ? st.done + " of " + st.total + " tasks done (" + Math.round(st.pct * 100) + "%)" : "no tasks");
+    return [lv, tip];
+  }
+  const good = k => { const st = TM.taskStats(k); return st.total > 0 && st.pct >= .7; };
+  function streaks() {
+    const t = TM.today();
+    let k = good(t) ? t : TM.addDays(t, -1), cur = 0;
+    while (good(k) && cur < 3650) { cur++; k = TM.addDays(k, -1); }
+    let best = 0, run = 0, perfect = 0;
+    for (let i = 364; i >= 0; i--) {
+      const d = TM.addDays(t, -i);
+      if (good(d)) { run++; best = Math.max(best, run); } else run = 0;
+      if (i < 30) { const st = TM.taskStats(d); if (st.total && st.done === st.total) perfect++; }
+    }
+    return { cur, best, perfect };
+  }
+
+  function taskRow(x) {
+    return '<div class="task' + (x.done ? " done" : "") + '" data-kind="' + x.kind + '" data-id="' + x.id + '">' +
+      '<input type="checkbox" aria-label="Done"' + (x.done ? " checked" : "") + '>' +
+      '<span class="t">' + esc(x.title) + "</span>" +
+      (x.time ? '<span class="when">' + TM.clock(TM.toMin(x.time)) + "</span>" : "") +
+      (x.kind === "x" ? '<button class="btn sm danger" data-act="del" aria-label="Delete">✕</button>' : "") +
+      "</div>";
+  }
+
+  function renderStats() {
+    const st = TM.taskStats(sel), s = streaks(), isToday = sel === TM.today();
+    $("stats").innerHTML =
+      '<div class="stat g"><div class="k">' + (isToday ? "Today" : "This day") + '</div><div class="v">' +
+        st.done + " / " + st.total + '</div><div class="tm-bar"><i style="width:' + Math.round(st.pct * 100) +
+        '%"></i></div><div class="s">' + Math.round(st.pct * 100) + "% done</div></div>" +
+      '<div class="stat"><div class="k">Current streak</div><div class="v">' + s.cur + (s.cur === 1 ? " day" : " days") +
+        '</div><div class="s">in a row at 70%+</div></div>' +
+      '<div class="stat"><div class="k">Best streak</div><div class="v">' + s.best + (s.best === 1 ? " day" : " days") +
+        '</div><div class="s">in the last year</div></div>' +
+      '<div class="stat"><div class="k">Perfect days</div><div class="v">' + s.perfect +
+        '</div><div class="s">all tasks done, last 30 days</div></div>';
+  }
+
+  function renderRoutineEdit() {
+    const t = TM.today();
+    const live = TM.state.routine.filter(r => !r.archived || r.archived > t);
+    $("routineRows").innerHTML = live.length ? live.map(r =>
+      '<div class="redit" data-id="' + r.id + '">' +
+        '<input type="text" class="rt" value="' + esc(r.title) + '" aria-label="Task name">' +
+        '<input type="time" class="rtm" value="' + esc(r.time || "") + '" aria-label="Time">' +
+        '<div class="dchips">' + DAYS.map((d, i) => '<button data-day="' + i + '" title="' + DAYNAMES[i] + '"' +
+          (r.days.indexOf(i) >= 0 ? ' class="on"' : "") + ">" + d + "</button>").join("") + "</div>" +
+        '<button class="btn sm danger" data-act="rdel" aria-label="Delete">✕</button></div>'
+    ).join("") : '<div class="empty">No routine tasks yet. Add your first one below.</div>';
+  }
+
+  function renderPending() {
+    const t = TM.today(), rows = [];
+    if (sel === t) Object.keys(TM.state.days).filter(k => k < t).sort().reverse().forEach(k =>
+      (TM.state.days[k].extras || []).forEach(x => { if (!x.done) rows.push([k, x]); }));
+    $("pendingBox").hidden = !rows.length;
+    $("pendingList").innerHTML = rows.slice(0, 30).map(([k, x]) =>
+      '<div class="task" data-from="' + k + '" data-id="' + x.id + '"><span class="t">' + esc(x.title) + "</span>" +
+      '<span class="when">' + TM.fmtDate(k) + "</span>" +
+      '<button class="btn sm" data-act="move">Move to today</button>' +
+      '<button class="btn sm danger" data-act="drop" aria-label="Drop">✕</button></div>').join("");
+  }
+
+  function renderLogMini() {
+    const ls = TM.logStats(sel);
+    $("logLink").href = "time-log.html#" + sel;
+    $("logMini").innerHTML = ls.logged ?
+      '<div class="brk">' + [["g", "Productive"], ["y", "Needed"], ["r", "Wasted"]].map(([c, n]) =>
+        '<span class="chip ' + c + '">' + n + '</span><div class="bar"><i class="' + c + '" style="width:' +
+        (ls[c] / ls.logged * 100) + '%"></i></div><span class="v">' + TM.dur(ls[c]) + "</span>").join("") + "</div>" :
+      '<div class="empty">Nothing logged for this day yet.</div>';
+  }
+
+  // keepEdit: leave the routine edit rows alone (so a click right after typing isn't lost)
+  function render(keepEdit) {
+    showDate(sel);
+    history.replaceState(null, "", sel === TM.today() ? location.pathname : "#" + sel);
+    $("logTab").href = "time-log.html" + (sel === TM.today() ? "" : "#" + sel);
+    const t = TM.tasksFor(sel);
+    const rd = t.routine.filter(x => x.done).length;
+    $("rCount").textContent = t.routine.length ? rd + " of " + t.routine.length + " done" : "";
+    $("routineList").innerHTML = t.routine.length ? t.routine.map(taskRow).join("") :
+      '<div class="empty">' + (TM.state.routine.length ? "No routine tasks fall on this day." :
+        "Click “Edit routine” to add the tasks you do every day.") + "</div>";
+    $("routineList").hidden = editing;
+    $("routineEdit").hidden = !editing;
+    $("editRoutine").textContent = editing ? "Done editing" : "Edit routine";
+    if (editing && keepEdit !== true) renderRoutineEdit();
+    $("extraList").innerHTML = t.extras.length ? t.extras.map(taskRow).join("") :
+      '<div class="empty">No extra tasks for this day.</div>';
+    renderStats();
+    renderPending();
+    renderLogMini();
+    TM.heatmap($("hm"), { level, sel, onPick: k => { sel = k; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+  }
+
+  /* ---------- events ---------- */
+  function onTaskClick(e) {
+    const row = e.target.closest(".task");
+    if (!row) return;
+    if (e.target.dataset.act === "del") {
+      const d = TM.day(sel, true);
+      d.extras = d.extras.filter(x => x.id !== row.dataset.id);
+      TM.save(); render(); return;
+    }
+    if (e.target.matches("input,.t")) { TM.toggle(sel, row.dataset.kind, row.dataset.id); render(); }
+  }
+  $("routineList").addEventListener("click", onTaskClick);
+  $("extraList").addEventListener("click", onTaskClick);
+
+  function addExtra() {
+    const title = $("xTitle").value.trim();
+    if (!title) { $("xTitle").focus(); return; }
+    TM.day(sel, true).extras.push({ id: TM.uid(), title, time: $("xTime").value, done: false });
+    TM.save();
+    $("xTitle").value = ""; $("xTime").value = "";
+    render(); $("xTitle").focus();
+  }
+  $("xAdd").onclick = addExtra;
+  $("xTitle").addEventListener("keydown", e => { if (e.key === "Enter") addExtra(); });
+
+  $("editRoutine").onclick = () => { editing = !editing; render(); };
+  function addRoutine() {
+    const title = $("rTitle").value.trim();
+    if (!title) { $("rTitle").focus(); return; }
+    TM.state.routine.push({ id: TM.uid(), title, time: $("rTime").value, days: [0, 1, 2, 3, 4, 5, 6],
+      created: TM.today(), archived: null });
+    TM.save();
+    $("rTitle").value = ""; $("rTime").value = "";
+    render(); $("rTitle").focus();
+  }
+  $("rAdd").onclick = addRoutine;
+  $("rTitle").addEventListener("keydown", e => { if (e.key === "Enter") addRoutine(); });
+
+  const routineById = id => TM.state.routine.find(r => r.id === id);
+  $("routineRows").addEventListener("change", e => {
+    const row = e.target.closest(".redit"), r = row && routineById(row.dataset.id);
+    if (!r) return;
+    if (e.target.classList.contains("rt")) {
+      const v = e.target.value.trim();
+      if (v) r.title = v; else e.target.value = r.title;
+    }
+    if (e.target.classList.contains("rtm")) r.time = e.target.value;
+    TM.save(); render(true);
+  });
+  $("routineRows").addEventListener("click", e => {
+    const row = e.target.closest(".redit"), r = row && routineById(row.dataset.id);
+    if (!r) return;
+    if (e.target.dataset.day) {
+      const d = +e.target.dataset.day, i = r.days.indexOf(d);
+      if (i >= 0 && r.days.length === 1) return alert("A routine task needs at least one day.");
+      if (i >= 0) r.days.splice(i, 1); else r.days.push(d);
+      r.days.sort();
+      TM.save(); render();
+    }
+    if (e.target.dataset.act === "rdel") {
+      if (!confirm("Remove “" + r.title + "” from your routine?")) return;
+      const t = TM.today(), used = Object.keys(TM.state.days).some(k => TM.state.days[k].done && TM.state.days[k].done[r.id]);
+      // never ticked off and added today: nothing to keep, so delete it outright
+      if (!used && r.created >= t) TM.state.routine.splice(TM.state.routine.indexOf(r), 1);
+      else r.archived = t;
+      TM.save(); render();
+    }
+  });
+
+  $("pendingList").addEventListener("click", e => {
+    const row = e.target.closest(".task"), act = e.target.dataset.act;
+    if (!row || !act) return;
+    const from = TM.day(row.dataset.from), i = from.extras.findIndex(x => x.id === row.dataset.id);
+    if (i < 0) return;
+    const x = from.extras.splice(i, 1)[0];
+    if (!from.extras.length && !Object.keys(from.done).length) delete TM.state.days[row.dataset.from];
+    if (act === "move") TM.day(TM.today(), true).extras.push(x);
+    TM.save(); render();
+  });
+
+  TM.onChange = () => render();
+  render();
+})();
+</script>
+</body>
+</html>

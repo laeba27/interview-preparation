@@ -85,7 +85,7 @@ dialog.picker[open]{animation:pop .16s ease;}
       <h3>Frontend Development</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card" href="notes/javascript.html" data-easy="notes/javascript-fun.html" data-qa="interview-questions/javascript.html" data-lastmin="notes/javascript-last-minute.html">
+    <a class="card" href="notes/javascript.html" data-easy="notes/javascript-fun.html" data-qa="interview-questions/javascript.html" data-lastmin="notes/javascript-last-minute.html" data-problems="practice/javascript-problems.html" data-problems-note="40 common interview problems with answers, from strings to closures and promises">
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg></span>
       <h3>JavaScript</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -110,7 +110,7 @@ dialog.picker[open]{animation:pop .16s ease;}
       <h3>Node.js &amp; Express</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card" href="notes/databases.html" data-qa="interview-questions/databases.html" data-sql="notes/relational-databases.html" data-nosql="notes/nosql-databases.html">
+    <a class="card" href="notes/databases.html" data-qa="interview-questions/databases.html" data-sql="notes/relational-databases.html" data-nosql="notes/nosql-databases.html" data-cheat="cheat-sheets/databases.html" data-cheat-title="Cheat Sheet" data-cheat-note="Every topic on one page: definitions, comparisons and formulas for last-hour revision">
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
       <h3>Databases</h3>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -328,6 +328,12 @@ dialog.picker[open]{animation:pop .16s ease;}
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
+    <a class="card" href="notes/planner.html" data-direct>
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+      <h3>Daily Planner &amp; Time Log</h3>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
   </div>
 
   <p class="foot">Tip: each track prints cleanly — use your browser's Print to save a PDF.</p>
@@ -344,6 +350,11 @@ dialog.picker[open]{animation:pop .16s ease;}
     <a class="opt" href="notes/fullstack-roadmap.html">
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 5h11l-2 3.5L15 12H4"/><path d="M9 16.5l1.6 1.6L14 14.6"/></svg></span>
       <span class="txt"><b>Roadmap (any language)</b><small>Every concept, phase by phase, from day 1 to a million users</small></span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="opt" href="notes/fullstack-lifecycle.html">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/><path d="M12 8v4l2.5 2"/></svg></span>
+      <span class="txt"><b>Life Cycles &amp; How the Web Works</b><small>URL to page, HTML/JS/Node/React life cycles, search, scaling, optimization, production issues, tickets — interview Q&amp;A</small></span>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <a class="opt" href="notes/fullstack-javascript-build.html">
@@ -471,6 +482,8 @@ dialog.picker[open]{animation:pop .16s ease;}
     const pr = card.dataset.problems;                                      // practice problems, where written
     probs.hidden = !pr;
     if (pr) probs.setAttribute("href", pr);
+    probs.querySelector("small").textContent = card.dataset.problemsNote
+      || "250 practice problems, level by level, with answers and explanations";
     const f = card.dataset.fw;                                             // frameworks; empty value = coming soon
     fw.hidden = f === undefined;
     fw.classList.toggle("off", !f);
@@ -479,6 +492,9 @@ dialog.picker[open]{animation:pop .16s ease;}
     const c = card.dataset.cheat;                                          // only some topics have one
     cheat.hidden = !c;
     if (c) cheat.setAttribute("href", c);
+    cheat.querySelector("b").textContent = card.dataset.cheatTitle || "LeetCode Cheat Sheet";
+    cheat.querySelector("small").textContent = card.dataset.cheatNote
+      || "Which problems to solve, in order, with brute force and optimal";
     dlg.showModal();
     (byLang ? langOpts.querySelector(".opt:not(.off)") : notes).focus();
   }));
