@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manhatta Backend Intern — Interview Questions</title>
+<link rel="stylesheet" href="../assets/notes.css">
+<script>
+  try { document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("notes-theme") || "light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="layout">
+
+<button class="icon-btn" id="reopen" title="Show sidebar ([)" aria-label="Show sidebar">☰</button>
+<aside>
+  <div class="sidebar-head">
+    <a class="back-link" href="../index.html">← All topics</a>
+    <button class="icon-btn" id="collapseBtn" title="Hide sidebar ([)" aria-label="Hide sidebar">‹</button>
+  </div>
+  <input id="search" type="text" placeholder="Filter topics…" autocomplete="off">
+
+  <h2>You &amp; the Role</h2>
+  <nav>
+    <a href="#s1">1 · About You and This Role <span class="rm-n">Q1–6</span></a>
+  </nav>
+
+  <h2>Node.js &amp; TypeScript</h2>
+  <nav>
+    <a href="#s2">2 · Node.js <span class="rm-n">Q7–13</span></a>
+    <a href="#s3">3 · TypeScript <span class="rm-n">Q14–19</span></a>
+  </nav>
+
+  <h2>SQL (MySQL / MariaDB)</h2>
+  <nav>
+    <a href="#s4">4 · Design, Joins and Indexes <span class="rm-n">Q20–27</span></a>
+    <a href="#s5">5 · Transactions and Locking <span class="rm-n">Q28–30</span></a>
+  </nav>
+
+  <h2>Prisma &amp; Migrations</h2>
+  <nav>
+    <a href="#s6">6 · Prisma and Safe Database Changes <span class="rm-n">Q31–39</span></a>
+  </nav>
+
+  <h2>REST APIs &amp; Auth</h2>
+  <nav>
+    <a href="#s7">7 · REST API Design <span class="rm-n">Q40–45</span></a>
+    <a href="#s8">8 · Login with JWT <span class="rm-n">Q46–51</span></a>
+  </nav>
+
+  <h2>Data Scripts</h2>
+  <nav>
+    <a href="#s9">9 · Import, Clean and Update Large Data <span class="rm-n">Q52–57</span></a>
+  </nav>
+
+  <h2>Git, Linux &amp; SSH</h2>
+  <nav>
+    <a href="#s10">10 · Git, Linux and SSH Basics <span class="rm-n">Q58–62</span></a>
+  </nav>
+
+  <h2>Good-to-Have Skills</h2>
+  <nav>
+    <a href="#s11">11 · NestJS, Redis, Video, CDN, Firebase, RESO <span class="rm-n">Q63–70</span></a>
+  </nav>
+
+  <h2>Design Scenarios</h2>
+  <nav>
+    <a href="#s12">12 · Designing Manhatta's Backend <span class="rm-n">Q71–75</span></a>
+  </nav>
+
+  <h2>Live Coding Warm-ups</h2>
+  <nav>
+    <a href="#s13">13 · Likely Live-Coding Tasks <span class="rm-n">Q76–80</span></a>
+  </nav>
+
+  <h2>Wrap-up</h2>
+  <nav>
+    <a href="#s14">14 · Questions to Ask Them</a>
+  </nav>
+</aside>
+
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../index.html#companies">Company Prep</a></li><li><span>Manhatta (SystemStar Infotech)</span></li><li><span aria-current="page">Backend Developer Intern</span></li></ol></nav>
+<header class="top">
+  <h1>Manhatta — Backend Intern Interview Prep</h1>
+  <div class="top-actions">
+    <button class="ghost" id="menuBtn">☰ Topics</button>
+    <a class="ghost-link" href="nodejs-developer-jd.html">Node JD Q&amp;A</a>
+    <button class="ghost" id="theme">Dark mode</button>
+  </div>
+</header>
+<p class="sub">80 likely questions for the <b>Backend Developer Internship</b> on Manhatta, a short-video real-estate app for Manhattan, built from the job description: Node.js + TypeScript, MySQL/MariaDB, Prisma and safe migrations, REST APIs with JWT, data-import scripts, Git/Linux/SSH, and the good-to-have list (NestJS, Redis, ffmpeg/HLS, Bunny CDN, Firebase, RESO). Answers are in first person, the way you'd say them in the room. Tap a question to reveal the answer.</p>
+<div class="note"><b>Short on time?</b> Do the JD's must-haves first: <b>indexes and slow queries (Q22–26)</b>, <b>safe Prisma migrations (Q33–35)</b>, <b>validation and errors (Q42–43)</b>, <b>JWT login (Q46–48)</b> and <b>data scripts (Q52–53)</b>. Then Q1–6 (about you) and the design scenarios (Q71–75).</div>
+<div class="qa-tools">
+  <button class="ghost" id="toggleAll">Expand all</button>
+  <span class="count" id="qaCount"></span>
+</div>
+
+<div class="part">Part 1 — You &amp; the Role</div>
+<section id="s1">
+<h3>1. About You and This Role</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>1. Tell me about yourself.</summary>
+<div class="answer">
+<p>I'm a full-stack engineer with about 1.5 years of hands-on work, mostly on the backend side with Node.js and SQL databases.</p><p>Right now I'm a Software Engineer at RDX Digital Solutions, where I've shipped 10+ production apps for enterprise clients like TCS, Adani and SBI, with CI/CD deploying to AWS.</p><p>Before that I was a Backend Developer Intern at Xellerate AI. I built 95+ REST endpoints on Node.js and PostgreSQL, cut average API response time by about 35% by fixing N+1 queries and adding composite indexes, and built role-based access for 10+ roles with row-level security in the database.</p><p>Earlier, at Smile Returns, I worked on a multi-tenant healthcare SaaS with Next.js and PostgreSQL, where I built file storage with time-limited signed URLs.</p><p>So the things this role asks for — APIs, database design, slow queries, auth, scripts — are what I've been doing day to day.</p><p class="tip"><b>Keep it to about 90 seconds.</b> Present → past → why this role. End on the match with the JD.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>2. Why do you want this internship? Why Manhatta?</summary>
+<div class="answer">
+<p>Two reasons. First, the work is exactly what I enjoy: backend APIs, database design and data scripts, with a senior developer to learn from. Second, the product is interesting technically — short-video reels for real estate means video processing, CDN delivery, a fast feed and real listing data feeds. That's a mix I haven't worked on yet and want to learn.</p><p>Also, a small product team means I can own real pieces of the backend instead of small tickets.</p><p class="tip"><b>Interviewers look for:</b> Show you read the JD: <b>reels + real-estate data + backend ownership</b>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>3. What do you understand about the product?</summary>
+<div class="answer">
+<p>Manhatta is a luxury Manhattan real-estate app where people discover homes through short vertical videos, like reels, instead of only photos and filters. On the backend that means: listings data (probably from real-estate feeds using RESO standards), agents and users, video upload and processing into streamable formats, a CDN to serve the videos fast, a feed API that decides what to show, plus likes, saves and push notifications.</p><p class="tip"><b>Interviewers look for:</b> Mentioning <b>listings feed → video pipeline → CDN → feed API → push</b> shows you've thought about it.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>4. You're working full-time. How will you manage at least 20 hours a week?</summary>
+<div class="answer">
+<p>I'll be honest about my hours and plan them. I can give a fixed number of hours on weekday evenings and more on weekends, and I'll keep my availability visible on the team calendar. Since the role is remote and async, I'll write clear updates — what I did, what's next, any blockers — so the senior developer never has to chase me.</p><p class="tip"><b>Give a real number you can keep</b> (e.g., "X hours on weekdays, Y on weekends"). Don't over-promise.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>5. Your experience is mostly PostgreSQL. The JD says MySQL/MariaDB. Is that a problem?</summary>
+<div class="answer">
+<p>No. The core skills are the same: table design, joins, indexes, reading query plans, transactions. I've also used MySQL in projects. The differences I'd watch for: MySQL uses <code>AUTO_INCREMENT</code> instead of sequences, <code>EXPLAIN</code> output looks different, MySQL's default isolation is <b>REPEATABLE READ</b> (Postgres is READ COMMITTED), and MySQL doesn't have Postgres features like partial indexes or <code>RETURNING</code> (MariaDB does support <code>RETURNING</code> on INSERT/DELETE).</p><p class="tip"><b>Interviewers look for:</b> Turn a gap into a strength: same concepts, and you know the specific differences.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>6. What are your stipend expectations?</summary>
+<div class="answer">
+<p>The posting says 4 to 8 LPA based on experience. Given my 1.5 years with Node, SQL and APIs in production, I'd expect to be in the upper part of that range, but I'm flexible — the learning and the chance of a full-time offer matter to me too.</p><p class="tip"><b>Interviewers look for:</b> Anchor with your experience, stay flexible.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 2 — Node.js &amp; TypeScript</div>
+<section id="s2">
+<h3>2. Node.js</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>7. How does the event loop work, and why does it matter for an API?</summary>
+<div class="answer">
+<p>Node runs my JavaScript on one main thread. Slow I/O (DB queries, HTTP calls, file reads) is handed off to the system or libuv's thread pool, and when it finishes, its callback is queued. The event loop runs queued callbacks whenever the main thread is free. Promise callbacks (microtasks) run before timers and I/O callbacks.</p><p>For an API it means one process can serve thousands of requests as long as I never <b>block</b> the thread. A heavy loop, big <code>JSON.parse</code>, sync file reads or CPU work like image or video processing will freeze every request.</p><p class="tip"><b>Interviewers look for:</b> Bonus: name a blocking example and the fix (worker threads, a queue, or a separate service).</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>8. How do you handle CPU-heavy work, like processing a video?</summary>
+<div class="answer">
+<p>Not in the API process. The API saves the upload and puts a job on a queue (e.g., BullMQ on Redis). A separate worker — a Node worker or a Python service with ffmpeg — picks it up, processes it, uploads the output to storage/CDN and updates the database status (<code>processing → ready</code> or <code>failed</code>). The app polls or gets a push when it's ready.</p><p>For small CPU tasks inside Node I can use <code>worker_threads</code>.</p><p class="tip"><b>Interviewers look for:</b> The key idea: <b>API stays fast, heavy work goes to a queue + worker</b>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>9. How do you handle errors in async code so the server doesn't crash?</summary>
+<div class="answer">
+<p>Use <code>async/await</code> with <code>try/catch</code>, or let errors bubble to one central error middleware. In Express 4, async route errors must be passed to <code>next(err)</code> (or wrapped); Express 5 and NestJS catch rejected promises for you.</p><p>As a last line of defence I log <code>unhandledRejection</code> and <code>uncaughtException</code> — since Node 15 an unhandled rejection crashes the process by default — and let a process manager (PM2, systemd, Docker) restart it. After an uncaught exception the safest thing is to exit and restart, not continue.</p><pre><code>const asyncHandler = (fn) =&gt; (req, res, next) =&gt;
+  Promise.resolve(fn(req, res, next)).catch(next);
+
+app.get(&quot;/listings/:id&quot;, asyncHandler(async (req, res) =&gt; {
+  const listing = await service.getListing(req.params.id);
+  res.json(listing);
+}));</code></pre><p class="tip"><b>Interviewers look for:</b> Mention a <b>central error handler</b> + a <b>process manager</b>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>10. What are streams, and when would you use them?</summary>
+<div class="answer">
+<p>Streams process data piece by piece instead of loading it all into memory. I'd use them to import a 2 GB CSV of listings, to download a large file, or to pipe a file upload straight to storage. <code>pipeline()</code> handles <b>backpressure</b> (pausing the reader when the writer is slow) and errors.</p><pre><code>import { createReadStream } from &quot;node:fs&quot;;
+import { parse } from &quot;csv-parse&quot;;
+
+const parser = createReadStream(&quot;listings.csv&quot;).pipe(parse({ columns: true }));
+for await (const row of parser) {
+  // one row at a time, memory stays flat
+}</code></pre><p class="tip"><b>Interviewers look for:</b> Key words: <b>memory stays flat</b>, <b>backpressure</b>, <code>pipeline</code>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>11. How would you run several async calls with a limit, e.g., 5 at a time?</summary>
+<div class="answer">
+<p><code>Promise.all</code> on 10,000 items would fire everything at once and overload the DB or a third-party API. I'd use a concurrency limit — the <code>p-limit</code> package, or process in chunks.</p><pre><code>import pLimit from &quot;p-limit&quot;;
+const limit = pLimit(5);
+await Promise.all(ids.map((id) =&gt; limit(() =&gt; syncListing(id))));</code></pre><p><code>Promise.allSettled</code> is better when I want every result even if some fail.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>12. How do you manage config and secrets?</summary>
+<div class="answer">
+<p>Environment variables loaded from a <code>.env</code> file in development (never committed) and from the server or secret manager in production. I validate them at startup (e.g., with zod) so the app fails fast if <code>DATABASE_URL</code> or <code>JWT_SECRET</code> is missing.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>13. How would you find why a Node API is slow?</summary>
+<div class="answer">
+<p>First measure: log the duration of each request and each DB query, with a request ID. Find the slow endpoint, then check whether time goes to the DB (slow query log, <code>EXPLAIN</code>), to an external API, or to CPU in Node (<code>--inspect</code> / clinic.js flame graph). Fix the biggest cause first and measure again.</p><p>That's what I did at Xellerate: profiling showed N+1 queries, not missing caching, and fixing them with joins plus composite indexes cut average response time by about 35%.</p><p class="tip"><b>Interviewers look for:</b> Use your real story: <b>measure → root cause → fix → measure</b>.</p>
+</div>
+</details>
+</section>
+<section id="s3">
+<h3>3. TypeScript</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>14. Why TypeScript on the backend?</summary>
+<div class="answer">
+<p>It catches mistakes before running the code — wrong field names, missing nulls, wrong argument types — and makes refactors safe. With Prisma the DB types are generated, so if a column changes, the compiler shows every place that breaks.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>15. <code>type</code> vs <code>interface</code>?</summary>
+<div class="answer">
+<p>Both describe object shapes. <code>interface</code> can be extended and merged (handy for extending library types, like adding <code>user</code> to Express's <code>Request</code>). <code>type</code> can also do unions, intersections and mapped types. I use interfaces for object shapes and types for unions and utilities — and I keep it consistent across the codebase.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>16. <code>any</code> vs <code>unknown</code>?</summary>
+<div class="answer">
+<p><code>any</code> turns off type checking. <code>unknown</code> means "I don't know yet" — I must check the type before using it. For request bodies, JSON from feeds or caught errors, I use <code>unknown</code> and validate it (e.g., with zod) to get a real type.</p><pre><code>const ListingInput = z.object({
+  address: z.string().min(1),
+  price: z.number().int().positive(),
+  beds: z.number().int().min(0),
+});
+type ListingInput = z.infer&lt;typeof ListingInput&gt;;
+
+const data: ListingInput = ListingInput.parse(req.body as unknown);</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>17. Which utility types and features do you use often?</summary>
+<div class="answer">
+<p><code>Partial&lt;T&gt;</code> for update payloads, <code>Pick</code>/<code>Omit</code> to build DTOs (e.g., a user without <code>passwordHash</code>), <code>Record&lt;K, V&gt;</code> for maps, <code>ReturnType</code>, union types with type guards for narrowing, <code>readonly</code>, and <code>as const</code> for fixed lists like listing statuses. <code>satisfies</code> checks an object against a type without widening it.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>18. How do you add the logged-in user to the Express request type?</summary>
+<div class="answer">
+<p>With declaration merging:</p><pre><code>// types/express.d.ts
+declare global {
+  namespace Express {
+    interface Request {
+      user?: { id: string; role: &quot;user&quot; | &quot;agent&quot; | &quot;admin&quot; };
+    }
+  }
+}
+export {};</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>19. What does <code>strict</code> mode give you?</summary>
+<div class="answer">
+<p>Mainly <code>strictNullChecks</code> (so I must handle <code>null</code>/<code>undefined</code>), <code>noImplicitAny</code>, and stricter function checks. It's the setting that actually makes TypeScript catch bugs. I'd also turn on <code>noUncheckedIndexedAccess</code> for data-heavy scripts.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 3 — SQL (MySQL / MariaDB)</div>
+<section id="s4">
+<h3>4. Design, Joins and Indexes</h3>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>20. Design tables for listings, agents, reels and user saves.</summary>
+<div class="answer">
+<p>I'd start like this, then adjust to the real data:</p><pre><code>CREATE TABLE agents (
+  id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name       VARCHAR(120) NOT NULL,
+  email      VARCHAR(190) NOT NULL UNIQUE,
+  brokerage  VARCHAR(120)
+);
+
+CREATE TABLE listings (
+  id             BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  listing_key    VARCHAR(64) NOT NULL UNIQUE,      -- id from the feed (RESO ListingKey)
+  agent_id       BIGINT UNSIGNED,
+  status         ENUM(&#x27;active&#x27;,&#x27;pending&#x27;,&#x27;closed&#x27;,&#x27;withdrawn&#x27;) NOT NULL,
+  price          BIGINT UNSIGNED NOT NULL,          -- whole dollars, never FLOAT
+  beds           TINYINT UNSIGNED, baths DECIMAL(3,1),
+  neighborhood   VARCHAR(80),
+  lat DECIMAL(9,6), lng DECIMAL(9,6),
+  modified_at    DATETIME NOT NULL,                 -- from the feed, for incremental sync
+  created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (agent_id) REFERENCES agents(id),
+  INDEX idx_search (status, neighborhood, price),
+  INDEX idx_modified (modified_at)
+);
+
+CREATE TABLE reels (
+  id          BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  listing_id  BIGINT UNSIGNED NOT NULL,
+  hls_url     VARCHAR(500), thumb_url VARCHAR(500),
+  duration_s  SMALLINT UNSIGNED,
+  status      ENUM(&#x27;uploaded&#x27;,&#x27;processing&#x27;,&#x27;ready&#x27;,&#x27;failed&#x27;) NOT NULL DEFAULT &#x27;uploaded&#x27;,
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (listing_id) REFERENCES listings(id),
+  INDEX idx_feed (status, created_at)
+);
+
+CREATE TABLE saves (
+  user_id     BIGINT UNSIGNED NOT NULL,
+  listing_id  BIGINT UNSIGNED NOT NULL,
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, listing_id),       -- one save per user per listing
+  INDEX idx_listing (listing_id)
+);</code></pre><p>Points to say out loud: money as integers, not FLOAT; a unique key on the feed's ID so re-imports update instead of duplicating; a composite primary key on the join table; indexes chosen from the queries the app will run.</p><p class="tip"><b>Interviewers look for:</b> Always say <b>why</b> each index exists — tie it to a query.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>21. Explain the types of joins.</summary>
+<div class="answer">
+<p><b>INNER JOIN</b>: only rows that match in both tables. <b>LEFT JOIN</b>: all rows from the left table, NULLs where the right has no match — e.g., all listings with their reels, including listings without reels. <b>RIGHT JOIN</b> is the mirror. MySQL has no FULL OUTER JOIN; you emulate it with a UNION of a left and a right join. A <b>self join</b> joins a table to itself.</p><pre><code>-- listings that have NO reel yet
+SELECT l.id, l.listing_key
+FROM listings l
+LEFT JOIN reels r ON r.listing_id = l.id
+WHERE r.id IS NULL;</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>22. How do indexes work, and what is a composite index?</summary>
+<div class="answer">
+<p>InnoDB indexes are B+ trees: sorted, so the DB can jump to a value instead of scanning every row. The table itself is stored in primary-key order (clustered index); secondary indexes store the indexed columns plus the primary key.</p><p>A composite index like <code>(status, neighborhood, price)</code> is sorted by status, then neighborhood, then price. It follows the <b>leftmost-prefix rule</b>: it helps queries filtering on <code>status</code>, or <code>status + neighborhood</code>, or all three — but not on <code>neighborhood</code> alone. Put equality columns first and the range column (<code>price BETWEEN</code>) last.</p><p>A <b>covering index</b> contains every column the query needs, so MySQL never reads the table row ("Using index" in EXPLAIN).</p><p class="tip"><b>Interviewers look for:</b> Leftmost prefix + equality-first, range-last is what they want to hear.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>23. When do indexes NOT help, or hurt?</summary>
+<div class="answer">
+<p>When a function wraps the column (<code>WHERE YEAR(created_at) = 2026</code> — rewrite as a range), a leading wildcard (<code>LIKE '%park%'</code>), mismatched types or charsets in a join, or low-selectivity columns alone (a boolean). Indexes also slow writes and use space, so I don't index every column — only what real queries need.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>24. A query is slow in production. Walk me through fixing it.</summary>
+<div class="answer">
+<p>1. Find it: MySQL's <b>slow query log</b> (<code>long_query_time</code>) or the APM, plus how often it runs.</p><p>2. Run <code>EXPLAIN</code> (or <code>EXPLAIN ANALYZE</code> in MySQL 8 / <code>ANALYZE</code> in MariaDB). Look at <code>type</code> (ALL = full scan is bad; ref/range/const are good), <code>key</code> (which index was used), <code>rows</code> (estimated rows read) and <code>Extra</code> ("Using filesort", "Using temporary" are warning signs).</p><p>3. Fix the cause: add or reorder a composite index, rewrite the query so it can use the index, remove <code>SELECT *</code>, replace N+1 queries with one join, switch OFFSET pagination to keyset.</p><p>4. Measure again, and check the new index doesn't slow important writes.</p><pre><code>EXPLAIN SELECT id, price, beds
+FROM listings
+WHERE status = &#x27;active&#x27; AND neighborhood = &#x27;Tribeca&#x27;
+  AND price BETWEEN 2000000 AND 5000000
+ORDER BY price
+LIMIT 20;
+-- want: key = idx_search, type = range, no &quot;Using filesort&quot;</code></pre><p class="tip"><b>Interviewers look for:</b> This is likely the most important question for this JD. Practise saying the 4 steps.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>25. What is the N+1 problem?</summary>
+<div class="answer">
+<p>Fetching a list with 1 query, then running 1 more query per item — 20 listings → 21 queries. Fix it with a join or one <code>WHERE id IN (...)</code> query, or in Prisma with <code>include</code>. I fixed exactly this at Xellerate as part of the 35% speed-up.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>26. OFFSET pagination vs keyset (cursor) pagination?</summary>
+<div class="answer">
+<p><code>LIMIT 20 OFFSET 10000</code> still reads and throws away 10,000 rows, so deep pages get slow, and rows shift if new data arrives. <b>Keyset</b> pagination remembers the last row and continues after it — fast at any depth, and stable. It's the right choice for an infinite reels feed.</p><pre><code>SELECT id, created_at FROM reels
+WHERE status = &#x27;ready&#x27;
+  AND (created_at &lt; ? OR (created_at = ? AND id &lt; ?))
+ORDER BY created_at DESC, id DESC
+LIMIT 20;
+-- index: (status, created_at, id); return the last (created_at, id) as the next cursor</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>27. How would you search listings on a map (inside the visible area)?</summary>
+<div class="answer">
+<p>Simplest: a bounding-box query <code>WHERE lat BETWEEN ? AND ? AND lng BETWEEN ? AND ?</code> with an index, plus the other filters. For radius search or bigger data, store a <code>POINT</code> column with a <b>SPATIAL INDEX</b> and use <code>MBRContains</code> or <code>ST_Distance_Sphere</code> (both MySQL and MariaDB support spatial indexes on InnoDB). At large scale a search engine (Elasticsearch/OpenSearch, Typesense) handles geo + text + filters better.</p>
+</div>
+</details>
+</section>
+<section id="s5">
+<h3>5. Transactions and Locking</h3>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>28. What is a transaction? What are ACID and isolation levels?</summary>
+<div class="answer">
+<p>A transaction groups statements so they all succeed or all roll back. <b>ACID</b>: atomic, consistent, isolated, durable.</p><p>Isolation levels: READ UNCOMMITTED, READ COMMITTED, <b>REPEATABLE READ</b> (the InnoDB default in MySQL and MariaDB), SERIALIZABLE. Higher levels prevent more anomalies (dirty reads, non-repeatable reads, phantoms) but lock more.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>29. How do you avoid deadlocks and race conditions?</summary>
+<div class="answer">
+<p>Keep transactions short, touch rows in the same order everywhere, index the columns used in <code>WHERE</code> of updates (otherwise InnoDB locks many more rows), and retry on deadlock error 1213. For counters use atomic updates (<code>UPDATE ... SET likes = likes + 1</code>), not read-then-write. For "only one" rules (one save per user per listing) rely on a <b>unique constraint</b> and handle the duplicate error, rather than checking first.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>30. MySQL vs MariaDB — anything to watch?</summary>
+<div class="answer">
+<p>MariaDB started as a fork of MySQL, so SQL is mostly the same, but they've drifted: JSON is a real binary type in MySQL but an alias for LONGTEXT in MariaDB; some functions and optimizer features differ; MariaDB has <code>RETURNING</code> on INSERT/DELETE and sequences. I'd check the exact server version and test migrations against the same engine as production.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 4 — Prisma &amp; Migrations</div>
+<section id="s6">
+<h3>6. Prisma and Safe Database Changes</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>31. How does Prisma work?</summary>
+<div class="answer">
+<p>I describe models in <code>schema.prisma</code>. Prisma Migrate turns schema changes into SQL migration files, and Prisma Client is a generated, fully typed query builder. So <code>prisma.listing.findMany({ where: { status: 'active' } })</code> is type-checked against the real schema.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>32. <code>migrate dev</code> vs <code>migrate deploy</code> vs <code>db push</code>?</summary>
+<div class="answer">
+<p><b>migrate dev</b>: development only — creates a migration from schema changes, applies it, may reset the dev DB. <b>migrate deploy</b>: production/CI — applies already-committed pending migrations, never creates or resets. <b>db push</b>: syncs the schema without migration files; good for prototypes, not for a live database.</p><p>I use <code>migrate dev --create-only</code> to generate the SQL, <b>review and edit it</b>, then apply it.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>33. How do you change the database without breaking live data?</summary>
+<div class="answer">
+<p>I use <b>expand → migrate → contract</b>, so old and new code both work during deploy:</p><p>1. <b>Expand</b>: add new things only — a nullable column, a new table. No renames or drops.</p><p>2. Deploy code that writes to both old and new (or reads new with a fallback).</p><p>3. <b>Backfill</b> old rows with a script in small batches.</p><p>4. Switch reads to the new column; add <code>NOT NULL</code> / constraints once data is complete.</p><p>5. <b>Contract</b>: drop the old column in a later release.</p><p>Plus: take a backup first, test the migration on a copy of production data, and have a rollback plan.</p><p class="tip"><b>Interviewers look for:</b> This is a <b>named requirement</b> in the JD. Say "expand and contract" and the 5 steps.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>34. What happens if you rename a field in <code>schema.prisma</code>?</summary>
+<div class="answer">
+<p>Prisma can't tell a rename from a drop + add, so the generated migration <b>drops the column and its data</b>. Two safe options: keep the database column name and rename only in code with <code>@map("old_name")</code>, or create the migration with <code>--create-only</code> and edit the SQL to <code>ALTER TABLE ... RENAME COLUMN</code>. Same care for changing types.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>35. How do you add a NOT NULL column to a big table?</summary>
+<div class="answer">
+<p>Add it as nullable (or with a default) first, backfill in batches, then make it NOT NULL. On MySQL 8 / MariaDB 10.3+ adding a column can be instant, but other changes rebuild the table and can lock it; for very large tables use online DDL (<code>ALGORITHM=INPLACE, LOCK=NONE</code>) or tools like gh-ost / pt-online-schema-change, and run it at low traffic.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>36. How do you do transactions in Prisma?</summary>
+<div class="answer">
+<p>Batch form for independent writes, interactive form when later steps depend on earlier results:</p><pre><code>await prisma.$transaction(async (tx) =&gt; {
+  const listing = await tx.listing.update({
+    where: { id }, data: { status: &quot;pending&quot; },
+  });
+  await tx.statusHistory.create({
+    data: { listingId: id, status: &quot;pending&quot; },
+  });
+});</code></pre><p>Keep interactive transactions short — no slow API calls inside them.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>37. How do you avoid N+1 and over-fetching with Prisma?</summary>
+<div class="answer">
+<p>Use <code>include</code> to load relations in the same call (Prisma batches them), and <code>select</code> to fetch only needed fields. Watch out for queries inside loops. For heavy reports, use <code>$queryRaw</code> with a hand-written SQL join — it's a tagged template, so values are still parameterised (avoid <code>$queryRawUnsafe</code> with user input).</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>38. Bulk insert/update with Prisma?</summary>
+<div class="answer">
+<p><code>createMany({ data, skipDuplicates: true })</code> for inserts in chunks of a few thousand. Prisma has no bulk upsert, so for big syncs I either run <code>upsert</code> per row with a concurrency limit, or use raw SQL <code>INSERT ... ON DUPLICATE KEY UPDATE</code> in batches, which is much faster in MySQL.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>39. Connection pooling with Prisma?</summary>
+<div class="answer">
+<p>Prisma keeps a pool per client instance (size set by <code>connection_limit</code> in the URL). Create <b>one</b> PrismaClient for the app — not one per request — and keep total connections across all instances below MySQL's <code>max_connections</code>.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 5 — REST APIs &amp; Auth</div>
+<section id="s7">
+<h3>7. REST API Design</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>40. Design REST endpoints for listings and reels.</summary>
+<div class="answer">
+<pre><code>GET    /v1/listings?status=active&amp;neighborhood=Tribeca&amp;minPrice=..&amp;beds=2&amp;cursor=..&amp;limit=20
+GET    /v1/listings/:id
+POST   /v1/listings                 (agent/admin)
+PATCH  /v1/listings/:id             (agent who owns it, or admin)
+GET    /v1/feed?cursor=..           (reels feed)
+POST   /v1/listings/:id/reels       (get an upload URL / register an upload)
+PUT    /v1/me/saves/:listingId      (idempotent save)
+DELETE /v1/me/saves/:listingId</code></pre><p>Nouns not verbs, plural resources, filters and cursor in the query string, versioned path, consistent JSON shape, and correct status codes.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>41. Which status codes do you use?</summary>
+<div class="answer">
+<p>200 OK, 201 Created (with the new resource), 204 No Content (delete), 400 bad input, 401 not logged in / bad token, 403 logged in but not allowed, 404 not found, 409 conflict (duplicate), 422 validation failed (some teams use 400), 429 too many requests, 500 server bug, 503 dependency down.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>42. How do you validate input?</summary>
+<div class="answer">
+<p>At the edge of every route, before touching the database: a schema (zod, or class-validator DTOs in NestJS) checks types, required fields, ranges and formats, and strips unknown fields. Invalid input gets a 400/422 with a clear list of which field failed. The database constraints (NOT NULL, UNIQUE, FK) are a second safety net.</p><pre><code>const validate = (schema) =&gt; (req, res, next) =&gt; {
+  const result = schema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(400).json({
+      error: { code: &quot;VALIDATION_ERROR&quot;, details: result.error.flatten().fieldErrors },
+    });
+  }
+  req.body = result.data;
+  next();
+};</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>43. What does clear error handling look like?</summary>
+<div class="answer">
+<p>One error format everywhere, e.g. <code>{ error: { code, message, details, requestId } }</code>. Custom error classes (<code>NotFoundError</code>, <code>ForbiddenError</code>) carry the status; one central middleware turns them into responses, logs unexpected errors with the stack and request ID, and returns a generic 500 message — never stack traces or SQL errors to the client.</p><pre><code>class AppError extends Error {
+  constructor(public status: number, public code: string, message: string) { super(message); }
+}
+
+app.use((err, req, res, _next) =&gt; {
+  if (err instanceof AppError) {
+    return res.status(err.status).json({ error: { code: err.code, message: err.message } });
+  }
+  logger.error({ err, requestId: req.id });
+  res.status(500).json({ error: { code: &quot;INTERNAL&quot;, message: &quot;Something went wrong&quot; } });
+});</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>44. What is idempotency, and where does it matter?</summary>
+<div class="answer">
+<p>An idempotent request gives the same result if repeated. GET, PUT, DELETE should be idempotent; POST usually isn't. Mobile apps retry on bad networks, so for things like "save listing" I use <code>PUT /me/saves/:id</code> (repeat = no duplicate), and for creates I can accept an <code>Idempotency-Key</code> header.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>45. How do you protect an API?</summary>
+<div class="answer">
+<p>Parameterised queries / ORM (no SQL injection), validation, auth on every route by default, authorization checks on ownership (agent can edit only their listings), rate limiting (per IP and per user, e.g., Redis-backed), Helmet headers, CORS limited to known origins, HTTPS only, secrets in env, no sensitive data in logs, dependency updates.</p>
+</div>
+</details>
+</section>
+<section id="s8">
+<h3>8. Login with JWT</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>46. What is a JWT?</summary>
+<div class="answer">
+<p>A signed token: <code>header.payload.signature</code>, each part base64url-encoded. The payload holds claims like <code>sub</code> (user ID), <code>role</code>, <code>exp</code>. It's <b>signed, not encrypted</b> — anyone can read it, so no secrets inside. The server verifies the signature with its key, so it doesn't need a DB lookup per request.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>47. Walk me through the login flow.</summary>
+<div class="answer">
+<p>1. User sends email + password over HTTPS. 2. I find the user and compare the password with the stored <b>bcrypt/argon2 hash</b>. 3. Issue a short-lived <b>access token</b> (~15 min) and a long-lived <b>refresh token</b> (e.g., 30 days). 4. The client sends <code>Authorization: Bearer &lt;access&gt;</code> on each request; middleware verifies signature + expiry and sets <code>req.user</code>. 5. When it expires, the client calls <code>/auth/refresh</code> to get a new pair.</p><pre><code>export function requireAuth(req, res, next) {
+  const header = req.headers.authorization ?? &quot;&quot;;
+  const token = header.startsWith(&quot;Bearer &quot;) ? header.slice(7) : null;
+  if (!token) return res.status(401).json({ error: { code: &quot;NO_TOKEN&quot; } });
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: [&quot;HS256&quot;] });
+    req.user = { id: payload.sub, role: payload.role };
+    next();
+  } catch {
+    res.status(401).json({ error: { code: &quot;INVALID_TOKEN&quot; } });
+  }
+}</code></pre><p class="tip"><b>Interviewers look for:</b> Mention <b>hash passwords</b>, <b>short access + refresh</b>, and <b>pin the algorithm</b> in verify.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>48. How do you log someone out or revoke a JWT?</summary>
+<div class="answer">
+<p>Access tokens can't be cancelled before they expire, which is why they're short. I store refresh tokens (hashed) in the DB with the device; logout deletes it. I <b>rotate</b> refresh tokens on every use — if an old one is reused, that's theft, so I revoke the whole family. For instant revocation (password change, ban) keep a <code>tokenVersion</code> on the user and check it, or a short Redis denylist.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>49. Where should the app store tokens?</summary>
+<div class="answer">
+<p>In a mobile app: the secure store — iOS Keychain / Android Keystore — not plain storage. On web: refresh token in an <b>httpOnly, Secure, SameSite</b> cookie (JavaScript can't read it, so XSS can't steal it), access token in memory.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>50. Authentication vs authorization? How would you do roles?</summary>
+<div class="answer">
+<p>Authentication = who you are (login). Authorization = what you may do. I'd put the role in the token and check it in middleware/guards, plus <b>ownership checks</b> in the service (an agent can edit only their own listings). At Xellerate I built RBAC across 10+ roles with row-level security enforced in the database, so even a missed check in code couldn't leak another tenant's records.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>51. HS256 vs RS256?</summary>
+<div class="answer">
+<p>HS256 uses one shared secret to sign and verify — simple when one service does both. RS256 uses a private key to sign and a public key to verify, so other services can verify tokens without being able to create them.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 6 — Data Scripts</div>
+<section id="s9">
+<h3>9. Import, Clean and Update Large Data</h3>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>52. Write a plan for importing 500,000 listings from a CSV/JSON feed.</summary>
+<div class="answer">
+<p>1. <b>Stream</b> the file (never load it all). 2. <b>Validate and clean</b> each row with a schema: trim, normalise case, parse prices and dates, standardise addresses and neighborhood names, map feed statuses to ours. 3. <b>Batch</b> 500–2,000 rows and write with <code>INSERT ... ON DUPLICATE KEY UPDATE</code> keyed on the feed's unique ID, so the script is <b>idempotent</b> — re-running it updates instead of duplicating. 4. Log bad rows to a reject file with the reason instead of crashing. 5. Save progress (last line or last ID) so it can <b>resume</b> after a failure. 6. Support <code>--dry-run</code> and print a summary: inserted, updated, skipped, failed.</p><pre><code>const BATCH = 1000;
+let batch = [];
+for await (const raw of parser) {
+  const row = ListingRow.safeParse(clean(raw));
+  if (!row.success) { rejects.write(JSON.stringify({ raw, err: row.error.issues }) + &quot;\n&quot;); continue; }
+  batch.push(row.data);
+  if (batch.length === BATCH) { await upsertBatch(batch); batch = []; }
+}
+if (batch.length) await upsertBatch(batch);</code></pre><p class="tip"><b>Interviewers look for:</b> Key words: <b>stream, validate, batch, upsert (idempotent), reject log, resume, dry run</b>.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>53. How do you update millions of existing rows safely?</summary>
+<div class="answer">
+<p>Never one giant <code>UPDATE</code> — it locks lots of rows, fills the undo log and causes replication lag. Update in <b>small batches by primary key</b> (e.g., 1,000–5,000 ids at a time), commit each batch, sleep briefly between batches, and log progress so it can resume. Test on a copy first and take a backup.</p><pre><code>UPDATE listings
+SET neighborhood = TRIM(neighborhood)
+WHERE id BETWEEN ? AND ?;          -- loop ? from min(id) to max(id) in steps</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>54. How do you find and remove duplicates?</summary>
+<div class="answer">
+<pre><code>-- find
+SELECT listing_key, COUNT(*) c FROM listings GROUP BY listing_key HAVING c &gt; 1;
+
+-- delete, keeping the lowest id
+DELETE l1 FROM listings l1
+JOIN listings l2 ON l1.listing_key = l2.listing_key AND l1.id &gt; l2.id;</code></pre><p>Then add a UNIQUE constraint so it can't happen again.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>55. The import job runs on a server. How do you run and monitor it?</summary>
+<div class="answer">
+<p>SSH in, run it inside <code>tmux</code> or <code>screen</code> (or <code>nohup ... &amp;</code>) so it survives disconnects, write logs to a file, watch with <code>tail -f</code>. For a recurring job: cron or a scheduled worker, with alerts on failure and a lock so two runs never overlap.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>56. Data cleaning examples for real-estate data?</summary>
+<div class="answer">
+<p>Prices as text ("$2,450,000") → integer; mixed units ("2BR", "2 beds") → number; addresses with different abbreviations ("St", "Street") → one form; unit numbers split out; neighborhoods mapped to one official list; lat/lng range checks; dates to UTC; duplicate listings across feeds matched on address + unit.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>57. Node or Python for scripts?</summary>
+<div class="answer">
+<p>Node + TypeScript when the script shares code and types with the API (Prisma models, validation). Python (pandas) is great for one-off heavy data cleaning and analysis. I'd follow what the team already uses.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 7 — Git, Linux &amp; SSH</div>
+<section id="s10">
+<h3>10. Git, Linux and SSH Basics</h3>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>58. Your usual Git workflow?</summary>
+<div class="answer">
+<p>Pull the latest <code>main</code>, create a feature branch, make small commits with clear messages, push, open a PR, address review, squash or rebase, merge. Never push straight to main or commit secrets.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>59. <code>merge</code> vs <code>rebase</code>? <code>reset</code> vs <code>revert</code>?</summary>
+<div class="answer">
+<p>Merge keeps history as it happened with a merge commit; rebase replays my commits on top of main for a straight history — fine on my own branch, never on a shared branch. <code>revert</code> makes a new commit that undoes one — safe on shared history. <code>reset</code> moves the branch pointer and rewrites history — only for local, unpushed work.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>60. How do you resolve a merge conflict?</summary>
+<div class="answer">
+<p>Pull/rebase on the latest main, open the conflicted files, understand both changes (talk to the other developer if needed), keep the right combination, remove the markers, run tests, then continue the rebase or commit.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl b">Basic</span>61. Linux commands you use on a server?</summary>
+<div class="answer">
+<pre><code>ssh user@server               # log in
+tail -f /var/log/app.log      # follow logs
+grep -i &quot;error&quot; app.log | tail -50
+ps aux | grep node            # find processes
+top / htop                    # CPU and memory
+df -h / du -sh *              # disk space
+free -h                       # memory
+systemctl status app / pm2 logs
+chmod / chown                 # permissions
+scp file user@server:/path    # copy a file (rsync for folders)</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>62. How do SSH keys work? How would you reach a database that isn't public?</summary>
+<div class="answer">
+<p>I generate a key pair (<code>ssh-keygen -t ed25519</code>), put the <b>public</b> key in the server's <code>~/.ssh/authorized_keys</code>, and keep the private key on my machine. Login proves I hold the private key without sending it. Disable password login on servers.</p><p>For a private DB I use an <b>SSH tunnel</b>: <code>ssh -L 3307:localhost:3306 user@server</code>, then connect my DB tool to <code>localhost:3307</code>.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 8 — Good-to-Have Skills</div>
+<section id="s11">
+<h3>11. NestJS, Redis, Video, CDN, Firebase, RESO</h3>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>63. What is NestJS, and how is it different from Express?</summary>
+<div class="answer">
+<p>NestJS is a TypeScript framework on top of Express (or Fastify) with a fixed structure: <b>modules</b> group features, <b>controllers</b> handle routes, <b>providers/services</b> hold logic and are injected via <b>dependency injection</b>. Cross-cutting pieces have clear homes: <b>guards</b> (auth/roles), <b>pipes</b> (validation with DTOs), <b>interceptors</b> (logging, response shaping), <b>exception filters</b> (errors). Express gives freedom; Nest gives consistency for bigger teams.</p><pre><code>@Controller(&quot;listings&quot;)
+export class ListingsController {
+  constructor(private readonly listings: ListingsService) {}
+
+  @UseGuards(JwtAuthGuard)
+  @Patch(&quot;:id&quot;)
+  update(@Param(&quot;id&quot;) id: string, @Body() dto: UpdateListingDto, @Req() req) {
+    return this.listings.update(id, dto, req.user);
+  }
+}</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>64. Where would you use Redis here?</summary>
+<div class="answer">
+<p>Caching hot reads (listing details, the first page of the feed) with a TTL; rate limiting; a job queue (BullMQ) for video processing and imports; storing refresh-token denylists or sessions; counters like views. Cache invalidation: delete or update the key when the listing changes, and keep TTLs short for data that changes often.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>65. What is HLS, and why use it for reels?</summary>
+<div class="answer">
+<p>HLS (HTTP Live Streaming) cuts a video into small segments (2–6 seconds) and lists them in an <code>.m3u8</code> playlist. With several quality levels (e.g., 1080p, 720p, 480p) and a master playlist, the player switches quality to match the network — <b>adaptive bitrate</b>. The first segment starts playing quickly, which matters for a swipe-through reels feed, and segments are plain files that a CDN caches well.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>66. How would you process an uploaded reel with ffmpeg?</summary>
+<div class="answer">
+<p>A worker downloads the original, then: transcode to H.264/AAC at a few vertical resolutions, package as HLS, grab a thumbnail, read duration/metadata with ffprobe, upload outputs to storage, update the reel row to <code>ready</code>.</p><pre><code># one rendition as HLS (repeat or use -var_stream_map for several)
+ffmpeg -i input.mp4 -vf &quot;scale=720:1280&quot; -c:v libx264 -preset veryfast -crf 23 \
+  -c:a aac -b:a 128k -f hls -hls_time 4 -hls_playlist_type vod \
+  -hls_segment_filename &quot;720p_%03d.ts&quot; 720p.m3u8
+
+# thumbnail at 1 second
+ffmpeg -ss 1 -i input.mp4 -frames:v 1 thumb.jpg</code></pre><p>I haven't run a video pipeline in production yet, but this is the standard approach, and it fits the Python/Flask + ffmpeg service mentioned in the JD.</p><p class="tip"><b>Interviewers look for:</b> Be honest about what's new for you, and show you know the shape of the solution.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>67. How should video uploads reach storage?</summary>
+<div class="answer">
+<p>Not through the API server. The API checks the user and returns a <b>short-lived signed upload URL</b>; the app uploads straight to storage; the API is told when it's done and queues processing. I built the same pattern at Smile Returns with time-limited signed URLs for private records.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>68. What do you know about Bunny CDN?</summary>
+<div class="answer">
+<p>Bunny.net offers <b>Storage zones</b> (file storage), <b>Pull zones</b> (CDN that caches and serves files from edge locations near users) and <b>Bunny Stream</b> (a video service that can do the HLS encoding for you). For private content you use <b>token authentication</b> — signed URLs with an expiry. I'd set long cache headers on immutable files (segments, thumbnails with versioned names) and purge the cache when something must change.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>69. How do push notifications work with Firebase?</summary>
+<div class="answer">
+<p>The app gets an <b>FCM registration token</b> and sends it to our API, which stores it per user/device. To notify ("price drop on a saved listing"), the backend sends via the Firebase Admin SDK to those tokens or to a <b>topic</b>. Remove tokens that come back as invalid/unregistered. <b>Cloud Functions</b> can run code on triggers (Firestore writes, HTTP calls, schedules) without managing a server.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>70. What are RESO Web API and MLS feeds?</summary>
+<div class="answer">
+<p>An <b>MLS</b> (Multiple Listing Service) is a shared database of listings run by brokers. <b>RESO</b> sets the standards: the <b>Data Dictionary</b> (standard field names like <code>ListingKey</code>, <code>ListPrice</code>, <code>StandardStatus</code>, <code>BedroomsTotal</code>, <code>ModificationTimestamp</code>) and the <b>Web API</b>, a REST API built on OData. In Manhattan, listings are shared mainly through REBNY's RLS rather than a typical MLS.</p><p>To sync, I'd do a full load once, then <b>incremental replication</b>: ask for records with <code>ModificationTimestamp</code> greater than my last sync, page through with <code>@odata.nextLink</code>, upsert by <code>ListingKey</code>, and handle deletions/off-market statuses. Media (photos) come from the Media resource.</p><pre><code>GET /Property?$filter=ModificationTimestamp gt 2026-11-23T00:00:00Z
+             &amp;$orderby=ModificationTimestamp
+             &amp;$top=200
+             &amp;$select=ListingKey,ListPrice,StandardStatus,BedroomsTotal,ModificationTimestamp
+Authorization: Bearer &lt;token&gt;</code></pre><p>I haven't integrated a RESO feed before; this is how I understand it from the standard.</p><p class="tip"><b>Interviewers look for:</b> Even a basic, correct answer here stands out — most candidates won't know RESO.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 9 — Design Scenarios</div>
+<section id="s12">
+<h3>12. Designing Manhatta's Backend</h3>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>71. Design the reels feed API.</summary>
+<div class="answer">
+<p><code>GET /v1/feed?cursor=...</code> returns 10–20 items: reel ID, HLS URL, thumbnail, listing summary (price, beds, neighborhood), agent, and whether the user saved it. Use <b>keyset pagination</b> on <code>(created_at, id)</code> for a simple feed. For ranking (newest, then personalised by saved neighborhoods and price range), precompute candidates and cache the first page per user in Redis. Keep the response small, and let the CDN serve videos — the API only returns URLs. The app can prefetch the next 2–3 videos' first segments for instant swipes.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>72. Design the video upload pipeline end to end.</summary>
+<div class="answer">
+<p>1. App asks API for an upload URL → API creates a reel row (<code>uploaded</code>) and returns a signed URL. 2. App uploads straight to storage. 3. App (or a storage webhook) tells the API it's done → job on a queue, status <code>processing</code>. 4. Worker runs ffmpeg: renditions, HLS, thumbnail, duration. 5. Outputs to storage behind the CDN. 6. Row updated to <code>ready</code> with URLs; push notification to the agent. 7. On failure: retry a few times with backoff, then <code>failed</code> with the reason.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl a">Advanced</span>73. Listings come from a feed every few minutes. How do you keep them in sync?</summary>
+<div class="answer">
+<p>A scheduled job pulls changes since the last <code>ModificationTimestamp</code>, upserts by <code>listing_key</code>, records the new high-water mark only after a successful batch, and uses a lock so runs don't overlap. Status changes (sold, withdrawn) hide the listing and its reels from the feed. Keep a raw copy of each record for debugging, and alert if no updates arrive for too long.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>74. Users report the app is slow when filtering listings. What do you check?</summary>
+<div class="answer">
+<p>Which endpoint and filters (logs with timings) → the SQL it generates → <code>EXPLAIN</code> → missing or wrong-order composite index, a function on an indexed column, OFFSET pagination, N+1 for agent/reel data, or returning too many columns. Then cache popular filter results briefly, and consider a search engine if filters keep growing.</p>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>75. How would you count views and likes at high volume?</summary>
+<div class="answer">
+<p>Writing a row per view would hammer the DB. Increment counters in Redis and flush to MySQL every minute in one batched update, or write events to a queue and aggregate. Likes are per user, so store them in a table with a unique (user, reel) key for correctness and keep a cached count.</p>
+</div>
+</details>
+</section>
+
+<div class="part">Part 10 — Live Coding Warm-ups</div>
+<section id="s13">
+<h3>13. Likely Live-Coding Tasks</h3>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>76. Write a TypeScript Express route that creates a listing with validation and auth.</summary>
+<div class="answer">
+<pre><code>import { Router } from &quot;express&quot;;
+import { z } from &quot;zod&quot;;
+
+const CreateListing = z.object({
+  listingKey: z.string().min(1),
+  price: z.number().int().positive(),
+  beds: z.number().int().min(0),
+  neighborhood: z.string().min(1),
+});
+
+export const router = Router();
+
+router.post(&quot;/listings&quot;, requireAuth, requireRole(&quot;agent&quot;, &quot;admin&quot;), async (req, res, next) =&gt; {
+  try {
+    const parsed = CreateListing.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: { code: &quot;VALIDATION_ERROR&quot;, details: parsed.error.flatten().fieldErrors } });
+    }
+    const listing = await prisma.listing.create({
+      data: { ...parsed.data, agentId: req.user!.id, status: &quot;active&quot; },
+    });
+    res.status(201).json(listing);
+  } catch (err: any) {
+    if (err.code === &quot;P2002&quot;) {                       // Prisma unique-constraint error
+      return res.status(409).json({ error: { code: &quot;DUPLICATE&quot;, message: &quot;Listing already exists&quot; } });
+    }
+    next(err);
+  }
+});</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>77. SQL: the 5 neighborhoods with the highest average price of active listings (at least 10 listings).</summary>
+<div class="answer">
+<pre><code>SELECT neighborhood, ROUND(AVG(price)) AS avg_price, COUNT(*) AS n
+FROM listings
+WHERE status = &#x27;active&#x27;
+GROUP BY neighborhood
+HAVING COUNT(*) &gt;= 10
+ORDER BY avg_price DESC
+LIMIT 5;</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>78. SQL: each agent's most expensive active listing.</summary>
+<div class="answer">
+<pre><code>SELECT agent_id, id, price
+FROM (
+  SELECT agent_id, id, price,
+         ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY price DESC) AS rn
+  FROM listings
+  WHERE status = &#x27;active&#x27;
+) t
+WHERE rn = 1;            -- window functions: MySQL 8+, MariaDB 10.2+</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>79. Write a retry helper with exponential backoff.</summary>
+<div class="answer">
+<pre><code>async function retry&lt;T&gt;(fn: () =&gt; Promise&lt;T&gt;, tries = 3, baseMs = 300): Promise&lt;T&gt; {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (attempt &gt;= tries) throw err;
+      const wait = baseMs * 2 ** (attempt - 1) + Math.random() * 100;  // jitter
+      await new Promise((r) =&gt; setTimeout(r, wait));
+    }
+  }
+}</code></pre>
+</div>
+</details>
+<details class="qa">
+<summary><span class="lvl i">Intermediate</span>80. Prisma: upsert a batch of feed records.</summary>
+<div class="answer">
+<pre><code>const limit = pLimit(10);
+await Promise.all(records.map((r) =&gt; limit(() =&gt;
+  prisma.listing.upsert({
+    where: { listingKey: r.ListingKey },
+    create: { listingKey: r.ListingKey, price: r.ListPrice, status: mapStatus(r.StandardStatus), modifiedAt: new Date(r.ModificationTimestamp) },
+    update: { price: r.ListPrice, status: mapStatus(r.StandardStatus), modifiedAt: new Date(r.ModificationTimestamp) },
+  })
+)));</code></pre><p>For very large batches I'd switch to raw <code>INSERT ... ON DUPLICATE KEY UPDATE</code> in chunks.</p>
+</div>
+</details>
+</section>
+
+<section id="s14">
+<h3>14. Questions to Ask Them</h3>
+<ul>
+<li>What does the backend stack look like today — Express or NestJS, MySQL or MariaDB, and where does the Python/ffmpeg service fit?</li>
+<li>Where do listings come from right now — a RESO Web API feed, REBNY RLS, or manual entry?</li>
+<li>What would my first project be with the senior developer?</li>
+<li>How do you deploy, and how are database migrations reviewed?</li>
+<li>How do you measure success for an intern in the first 3 months, and what leads to the full-time offer?</li>
+<li>How does the team work across time zones — overlap hours, stand-ups, async updates?</li>
+</ul>
+</section>
+
+</main>
+</div>
+
+<script src="../assets/notes.js"></script>
+<script src="../assets/annotate.js"></script>
+<script src="../assets/code-tools.js"></script>
+</body>
+</html>

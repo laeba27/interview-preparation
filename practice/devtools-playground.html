@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEasy — DevTools Practice Store</title>
+<meta name="description" content="A practice store with planted bugs for learning Chrome DevTools.">
+<link rel="canonical" href="https://shop-easy.example/">
+<link rel="prefetch" href="playground-products.json">
+<!--
+  PRACTICE PAGE. Bugs planted on purpose (don't fix them, they are the exercise):
+   1. Bag shows "₹14,990" but data-price is 1499 (price mismatch)
+   2. Bag image is broken and has no alt text
+   3. Watch "Add to cart" does nothing (class typo: add-to-card)
+   4. Cap button is disabled in the HTML
+   5. Checkout button is covered by an invisible overlay
+   6. Two elements share id="price"
+   7. Reviews request returns 404 (console warning)
+   8. Recommendations script throws a TypeError (console error)
+   9. Newsletter POST returns 404 (console error)
+  10. dataLayer sends price as a string
+  11. "Offers" link has href="#"
+  12. Promo banner is hidden with display:none
+-->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#1d2330}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;background:#fff;border-bottom:1px solid #e3e6eb;position:sticky;top:0;z-index:5}
+  .logo{font-weight:800;font-size:20px;color:#5b3cc4;text-decoration:none}
+  nav a{margin-right:16px;color:#1d2330;text-decoration:none}
+  .cart-link{position:relative;padding:6px 12px;border:1px solid #d6dae1;border-radius:8px;background:#fff}
+  #cartCount{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:#5b3cc4;color:#fff;font-size:12px;text-align:center}
+  .promo{display:none;background:#ffe9a8;padding:10px 24px;text-align:center;font-weight:600}
+  .practice-note{max-width:980px;margin:16px auto 0;padding:10px 14px;border:1px dashed #b9a6f5;border-radius:8px;background:#f4f0ff;font-size:13.5px}
+  .practice-note a{color:#5b3cc4}
+  main{max-width:980px;margin:0 auto;padding:24px}
+  h1{font-size:26px;margin:8px 0 4px}
+  .user{color:#6b7280;font-size:13.5px;margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .product{background:#fff;border:1px solid #e3e6eb;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .product .pic{height:120px;border-radius:8px;background:#eef0f4;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden}
+  .product .pic img{width:100%;height:100%;object-fit:cover}
+  .product h3{margin:4px 0 0;font-size:16px}
+  .price{font-weight:700;font-size:18px}
+  .product button{margin-top:auto;padding:9px 12px;border:0;border-radius:8px;background:#5b3cc4;color:#fff;font-weight:600;cursor:pointer}
+  .product button:hover{background:#4a2fa6}
+  .product button:disabled{background:#c9c3dd;cursor:not-allowed}
+  .checkout-row{position:relative;margin:28px 0;display:flex;align-items:center;gap:16px}
+  #checkout{padding:12px 22px;border:0;border-radius:10px;background:#0f9d58;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+  .chat-overlay{position:absolute;left:0;top:-10px;width:260px;height:70px;opacity:0;z-index:3}
+  #status{font-size:14px;color:#0f9d58}
+  form{background:#fff;border:1px solid #e3e6eb;border-radius:12px;padding:16px;max-width:460px}
+  form label{display:block;font-weight:600;margin-bottom:6px}
+  form input{width:100%;padding:9px 10px;border:1px solid #cfd4dc;border-radius:8px;font:inherit}
+  form button{margin-top:10px;padding:9px 14px;border:0;border-radius:8px;background:#1d2330;color:#fff;cursor:pointer}
+  #formMsg{margin:8px 0 0;font-size:13.5px}
+  footer{max-width:980px;margin:30px auto;padding:0 24px;color:#6b7280;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="devtools-playground.html">ShopEasy</a>
+  <nav>
+    <a href="devtools-playground.html">Home</a>
+    <a href="#" id="offersLink">Offers</a>
+    <a href="../interview-questions/javascript-question-bank.html#d1">Help</a>
+  </nav>
+  <a class="cart-link" href="#cart" id="cartLink">Cart<span id="cartCount">0</span></a>
+</header>
+
+<div class="promo" id="promo">Flat 20% off with code SAVE20</div>
+
+<div class="practice-note">This is a <b>practice store</b> for the <a href="../interview-questions/javascript-question-bank.html#d1">DevTools &amp; QA section</a> of the question bank. Some things on it are broken on purpose. Open DevTools (<b>F12</b> or <b>Cmd + Option + I</b>) and find them.</div>
+
+<main>
+  <h1>Today's picks</h1>
+  <p class="user" id="userLine">Loading…</p>
+
+  <div class="grid" id="products">
+    <div class="product" data-sku="SH-42" data-price="2999" data-category="footwear">
+      <div class="pic">👟</div>
+      <h3>Running Shoes</h3>
+      <span class="price" id="price">₹2,999</span>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+    <div class="product" data-sku="BG-07" data-price="1499" data-category="bags">
+      <div class="pic"><img src="img/missing-bag.png"></div>
+      <h3>Canvas Bag</h3>
+      <span class="price" id="price">₹14,990</span>
+      <button class="add-to-cart" type="button">Add to cart</button>
+    </div>
+    <div class="product" data-sku="WT-11" data-price="4599" data-category="watches">
+      <div class="pic">⌚</div>
+      <h3>Smart Watch</h3>
+      <span class="price">₹4,599</span>
+      <button class="add-to-card" type="button">Add to cart</button>
+    </div>
+    <div class="product" data-sku="CP-03" data-price="499" data-category="accessories">
+      <div class="pic">🧢</div>
+      <h3>Cotton Cap</h3>
+      <span class="price">₹499</span>
+      <button class="add-to-cart" type="button" disabled>Add to cart</button>
+    </div>
+  </div>
+
+  <div class="checkout-row">
+    <button id="checkout" type="button">Checkout</button>
+    <div class="chat-overlay" aria-hidden="true"></div>
+    <span id="status"></span>
+  </div>
+
+  <form id="newsletter" novalidate>
+    <label for="email">Get deals by email</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+    <p id="formMsg"></p>
+  </form>
+</main>
+
+<footer>ShopEasy is a made-up store for practice. Prices are not real.</footer>
+
+<script>
+  // ---- analytics data layer (bug: price is sent as a string) ----
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({ event: "page_view", page: "home", user_tier: "guest" });
+
+  // ---- cookies and storage, so there's something to inspect ----
+  document.cookie = "session_id=abc123; path=/; SameSite=Lax";
+  document.cookie = "user_tier=guest; path=/; SameSite=Lax";
+  sessionStorage.setItem("visit_started", new Date().toISOString());
+
+  const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  const cartCount = document.getElementById("cartCount");
+  const status = document.getElementById("status");
+  cartCount.textContent = cart.length;
+
+  const tier = (document.cookie.match(/user_tier=(\w+)/) || [])[1] || "unknown";
+  document.getElementById("userLine").textContent = "Signed in as: " + tier;
+
+  function addToCart(e) {
+    const card = e.currentTarget.closest(".product");
+    const item = { sku: card.dataset.sku, price: card.dataset.price, qty: 1 };
+    cart.push(item);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    cartCount.textContent = cart.length;
+    dataLayer.push({ event: "add_to_cart", sku: item.sku, price: item.price });
+    status.textContent = card.querySelector("h3").textContent + " added";
+  }
+  document.querySelectorAll(".add-to-cart").forEach(btn => btn.addEventListener("click", addToCart));
+
+  document.getElementById("checkout").addEventListener("click", () => {
+    dataLayer.push({ event: "begin_checkout", items: cart.length });
+    status.textContent = "Going to checkout…";
+  });
+
+  // ---- data from the "API" ----
+  fetch("playground-products.json")
+    .then(res => res.json())
+    .then(data => console.info("Products loaded:", data.length));
+
+  fetch("playground-reviews.json")
+    .then(res => {
+      if (!res.ok) console.warn("Reviews failed to load:", res.status);
+    });
+
+  // ---- newsletter (bug: the endpoint doesn't exist) ----
+  document.getElementById("newsletter").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = document.getElementById("email");
+    const msg = document.getElementById("formMsg");
+    if (!email.checkValidity()) {
+      msg.textContent = "Please enter a valid email.";
+      return;
+    }
+    const res = await fetch("subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.value })
+    });
+    if (!res.ok) {
+      console.error("Subscribe failed:", res.status);
+      msg.textContent = "Something went wrong. Try again.";
+    }
+  });
+</script>
+<script>
+  // ---- recommendations widget (bug: its container doesn't exist) ----
+  document.querySelector("#recommendations").innerHTML = "<p>You may also like…</p>";
+</script>
+</body>
+</html>

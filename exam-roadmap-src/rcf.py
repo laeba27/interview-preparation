@@ -21,11 +21,11 @@ WEEKS = [
      "Reasoning: inequalities + coding-decoding (20 Q)", "aptitude-reasoning.html", "Predict the output of 20 SQL queries"),
     ("Normalisation & transactions", "1NF→BCNF, functional dependencies, ACID, concurrency, locking, indexing", "#s5",
      "English: error spotting + fillers (20 Q)", "aptitude-verbal.html", "Normalise 5 tables on paper"),
-    ("OSI, TCP/IP & devices", "7 layers and what each does, TCP vs UDP, hub/switch/router/gateway", "#s6",
+    ("OSI, TCP/IP & devices", "7 layers and what each does, TCP vs UDP, hub/switch/router/gateway", "cn-competitive.html#n-osi",
      "Quant: profit-loss + SI/CI (20 Q)", "aptitude-quant.html", "Draw the OSI model from memory"),
-    ("IP addressing & subnetting", "IPv4 classes, private ranges, CIDR, subnet mask, hosts per subnet, IPv6 basics", "#s7",
+    ("IP addressing & subnetting", "IPv4 classes, private ranges, CIDR, subnet mask, hosts per subnet, IPv6 basics", "cn-competitive.html#n-subnet",
      "Reasoning: syllogism (20 Q)", "aptitude-reasoning.html", "Solve 15 subnetting questions in 15 min"),
-    ("Protocols, ports + week test", "HTTP/HTTPS, DNS, DHCP, FTP, SMTP/POP/IMAP, SSH, ARP; standard port numbers", "#s8",
+    ("Protocols, ports + week test", "HTTP/HTTPS, DNS, DHCP, FTP, SMTP/POP/IMAP, SSH, ARP; standard port numbers", "cn-competitive.html#n-ports",
      "Weekly test: 50 aptitude questions in 30 min", "", "One 50-question DBMS + CN test; log every mistake"),
    ]),
   ("Week 2 — OS, DSA, Programming & SE", "Days 8–14",
@@ -104,7 +104,7 @@ WEEKS = [
 GA = """<details class="lc rm" id="rm-ga">
 <summary><span class="lc-num">GA</span><span class="lc-title">General awareness: RCF & fertiliser sector (do once, revise weekly)</span></summary>
 <div class="lc-body">
-<p>Look these up on <a href="https://www.rcfltd.com" target="_blank" rel="noopener">rcfltd.com</a> and the Department of Fertilizers site, and make a one-page note:</p>
+<p><b>Full notes:</b> <a href="rcf-ga.html">RCF MT — General Awareness</a> (company, fertilizer sector, PSUs, current affairs, IT awareness). They cover:</p>
 <ul>
 <li>RCF basics: ministry (Chemicals &amp; Fertilizers, Department of Fertilizers), CMD, headquarters (Chembur, Mumbai), PSU status, the two plants (Trombay and Thal) and main brands</li>
 <li>Fertiliser sector: urea vs DAP vs NPK, nutrient-based subsidy, neem-coated urea, nano fertilisers, PM-PRANAM, One Nation One Fertiliser</li>

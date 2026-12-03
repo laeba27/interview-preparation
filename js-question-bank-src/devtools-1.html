@@ -1,0 +1,415 @@
+<!-- ================= DEVTOOLS: PANELS, ELEMENTS, CONSOLE ================= -->
+<div class="part">Part 3 — DevTools &amp; the Console (QA / Support)</div>
+
+<div class="lc-box key"><span class="lc-label">Practise as you read</span><p>Every task below works on the <a href="../practice/devtools-playground.html" target="_blank">ShopEasy practice store</a>, a fake shop with <b>12 bugs planted on purpose</b>: a wrong price, a broken image, a dead button, a covered button, failing requests and more. Open it in a new tab, press <b>F12</b>, and type the commands yourself. Reading isn't enough; your hands need to know where things are.</p></div>
+
+<section id="d1">
+<h3>D1. Opening DevTools &amp; What Each Panel Is For</h3>
+<div class="plain"><span class="plain-label">In plain words</span>
+<p>DevTools is the browser's built-in toolbox for looking <b>inside</b> a web page: its HTML (Elements), the messages and errors from its code (Console), every file and request it loaded (Network), and what it saved on your computer (Application). As QA or support, it's how you prove <b>what</b> is broken and <b>where</b>, before anyone writes a fix.</p>
+<p class="analogy">A mechanic doesn't guess from the sound of the engine; they plug in the diagnostic computer. DevTools is that computer for websites.</p></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 330" role="img" aria-label="Chrome DevTools layout: page on the left, DevTools on the right with the Elements panel open">
+  <rect class="d-box" x="8" y="8" width="704" height="314" rx="8"/>
+  <!-- page side -->
+  <rect class="d-box" x="18" y="18" width="262" height="24" rx="12"/>
+  <text class="d-mono" x="32" y="34">shop-easy.example</text>
+  <rect class="d-box" x="18" y="52" width="262" height="26" rx="3"/>
+  <text class="d-label" x="28" y="70">ShopEasy</text>
+  <text class="d-sub" x="196" y="70">Cart 0</text>
+  <rect class="d-box" x="18" y="88" width="124" height="150" rx="6"/>
+  <rect class="d-box" x="156" y="88" width="124" height="150" rx="6"/>
+  <text class="d-sub" x="30" y="150">Running Shoes</text>
+  <text class="d-label" x="30" y="170">₹2,999</text>
+  <text class="d-sub" x="168" y="150">Canvas Bag</text>
+  <text class="d-label" x="168" y="170">₹14,990</text>
+  <rect class="d-fill-accent" x="28" y="196" width="104" height="28" rx="5"/>
+  <rect class="d-box-accent" x="28" y="196" width="104" height="28" rx="5"/>
+  <text class="d-sub" x="44" y="214">Add to cart</text>
+  <rect class="d-box" x="40" y="250" width="200" height="24" rx="4"/>
+  <text class="d-mono" x="48" y="266">button.add-to-cart 104×28</text>
+  <path class="d-line-accent" d="M80 250 V226"/>
+  <!-- devtools side -->
+  <path class="d-line" d="M290 8 V322"/>
+  <rect class="d-box" x="300" y="18" width="404" height="26" rx="3"/>
+  <rect class="d-box-accent" x="306" y="22" width="18" height="18" rx="3"/>
+  <path class="d-line-accent" d="M311 27 l8 8 M311 27 h5 M311 27 v5"/>
+  <rect class="d-box" x="330" y="22" width="12" height="18" rx="2"/>
+  <text class="d-accent-text" x="352" y="36">Elements</text>
+  <path class="d-line-accent" d="M350 43 h58"/>
+  <text class="d-sub" x="418" y="36">Console</text>
+  <text class="d-sub" x="470" y="36">Sources</text>
+  <text class="d-sub" x="522" y="36">Network</text>
+  <text class="d-sub" x="578" y="36">Application</text>
+  <text class="d-sub" x="660" y="36">»  ⋮</text>
+  <!-- DOM tree -->
+  <text class="d-mono" x="306" y="68">&lt;body&gt;</text>
+  <text class="d-mono" x="318" y="88">&lt;header&gt;…&lt;/header&gt;</text>
+  <text class="d-mono" x="318" y="108">&lt;div class="grid"&gt;</text>
+  <text class="d-mono" x="330" y="128">&lt;div class="product"&gt;</text>
+  <rect class="d-fill-accent" x="300" y="135" width="226" height="20"/>
+  <text class="d-mono" x="342" y="149">&lt;button class=…&gt;</text>
+  <text class="d-accent-text" x="472" y="149">== $0</text>
+  <text class="d-mono" x="330" y="170">&lt;/div&gt;</text>
+  <text class="d-mono" x="318" y="190">&lt;/div&gt;</text>
+  <path class="d-line" d="M300 206 H526"/>
+  <text class="d-sub" x="306" y="224">html  body  div.grid  div.product  button</text>
+  <!-- styles pane -->
+  <path class="d-line" d="M532 50 V318"/>
+  <text class="d-accent-text" x="540" y="66">Styles</text>
+  <text class="d-sub" x="590" y="66">Computed</text>
+  <text class="d-sub" x="648" y="66">Event…</text>
+  <rect class="d-box" x="540" y="74" width="160" height="20" rx="3"/>
+  <text class="d-sub" x="546" y="88">Filter       :hov .cls +</text>
+  <text class="d-mono" x="540" y="114">.product button {</text>
+  <text class="d-mono" x="552" y="132">background: #5b3cc4;</text>
+  <text class="d-mono" x="552" y="150">padding: 9px 12px;</text>
+  <text class="d-mono" x="552" y="168">cursor: pointer;</text>
+  <path class="d-line" d="M552 164 H668"/>
+  <text class="d-mono" x="540" y="186">}</text>
+  <rect class="d-box" x="560" y="204" width="124" height="96" rx="2"/>
+  <rect class="d-box" x="576" y="218" width="92" height="68" rx="2"/>
+  <rect class="d-fill-accent" x="592" y="232" width="60" height="40"/>
+  <text class="d-sub" x="563" y="215">margin</text>
+  <text class="d-sub" x="579" y="229">padding</text>
+  <text class="d-mono" x="597" y="256">104×28</text>
+  <!-- numbered markers -->
+  <g>
+    <circle class="d-arrow-accent" cx="315" cy="10" r="8"/><text x="315" y="14" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">1</text>
+    <circle class="d-arrow-accent" cx="336" cy="10" r="8"/><text x="336" y="14" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">2</text>
+    <circle class="d-arrow-accent" cx="430" cy="10" r="8"/><text x="430" y="14" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">3</text>
+    <circle class="d-arrow-accent" cx="296" cy="145" r="8"/><text x="296" y="149" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">4</text>
+    <circle class="d-arrow-accent" cx="296" cy="224" r="8"/><text x="296" y="228" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">5</text>
+    <circle class="d-arrow-accent" cx="704" cy="92" r="8"/><text x="704" y="96" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">6</text>
+    <circle class="d-arrow-accent" cx="690" cy="164" r="8"/><text x="690" y="168" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">7</text>
+    <circle class="d-arrow-accent" cx="692" cy="252" r="8"/><text x="692" y="256" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">8</text>
+  </g>
+</svg>
+<figcaption>What you see after right-click → Inspect on the "Add to cart" button. <b>1</b> Inspect tool (pick an element on the page). <b>2</b> Device toolbar (phone sizes). <b>3</b> Panel tabs. <b>4</b> The selected element, which the Console calls <code>$0</code>. <b>5</b> Breadcrumb path of the element. <b>6</b> <code>:hov</code> forces hover/focus states; <code>.cls</code> adds or removes classes. <b>7</b> A crossed-out rule means it's overridden by another one. <b>8</b> Box model: size, padding, border, margin.</figcaption>
+</figure>
+
+<h4>Shortcuts to know by heart</h4>
+<div class="table-wrap"><table>
+<tr><th>Action</th><th>Mac</th><th>Windows / Linux</th></tr>
+<tr><td>Open / close DevTools</td><td><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd></td><td><kbd>F12</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td></tr>
+<tr><td>Inspect an element (pick on page)</td><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td></tr>
+<tr><td>Open straight into the Console</td><td><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>J</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd></td></tr>
+<tr><td>Command menu (run any DevTools feature)</td><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td></tr>
+<tr><td>Search across all loaded files</td><td><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>F</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td></tr>
+<tr><td>Open a file by name (Sources)</td><td><kbd>Cmd</kbd>+<kbd>P</kbd></td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td></tr>
+<tr><td>Hard reload (skip cache), DevTools open</td><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td></tr>
+<tr><td>Show the console under any panel</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+</table></div>
+
+<h4>Which panel answers which question</h4>
+<div class="table-wrap"><table>
+<tr><th>Panel</th><th>Question it answers</th><th>Typical QA use</th></tr>
+<tr><td><b>Elements</b></td><td>What is on the page, and how is it styled?</td><td>Wrong text, hidden or covered element, layout broken, wrong class</td></tr>
+<tr><td><b>Console</b></td><td>What errors happened? Let me ask the page questions.</td><td>Red errors, checking values, changing the page to test an idea</td></tr>
+<tr><td><b>Network</b></td><td>What did the page download and send?</td><td>Failed API (4xx/5xx), slow requests, analytics hits, payloads</td></tr>
+<tr><td><b>Application</b></td><td>What did the site save on this computer?</td><td>Cookies, localStorage, login state, clearing data, service worker</td></tr>
+<tr><td><b>Sources</b></td><td>Which code ran, line by line?</td><td>Breakpoints, stepping, testing a fix with Overrides</td></tr>
+<tr><td><b>Performance / Lighthouse</b></td><td>Why is it slow? Is it accessible?</td><td>Page-speed reports, Core Web Vitals, audit scores</td></tr>
+</table></div>
+</section>
+
+<section id="d2">
+<h3>D2. Elements Panel: Reading &amp; Changing the Page</h3>
+<p>Everything you change in Elements is <b>temporary and only on your screen</b>. A reload undoes it. That makes it perfect for answering "what would it look like if…" without touching the real site.</p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you find the HTML of a specific thing on the page?</summary><div class="answer">
+<p>Right-click it → <b>Inspect</b>, or press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and click it. The Elements panel jumps to that element and highlights it. To search instead, click inside the DOM tree and press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>F</kbd>: you can type plain text, a CSS selector (<code>.add-to-cart</code>) or an XPath.</p>
+<p><b>Try it:</b> on ShopEasy, search <code>#price</code>. The search shows <b>1 of 2</b>: two elements share the same id, which is invalid HTML (bug 6).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you change text or an attribute to test something?</summary><div class="answer">
+<ul>
+<li><b>Text:</b> double-click the text in the DOM tree, type, press Enter.</li>
+<li><b>Attribute:</b> double-click the attribute (for example <code>class="price"</code>) and edit it. To add one, right-click the element → <b>Add attribute</b>.</li>
+<li><b>Whole block:</b> right-click → <b>Edit as HTML</b> (or press <kbd>F2</kbd>).</li>
+<li><b>Remove:</b> select it and press <kbd>Delete</kbd>. <b>Hide</b> without removing: press <kbd>H</kbd> (adds <code>visibility: hidden</code>).</li>
+</ul>
+<p><b>Use case:</b> the client asks "how would the banner look with the shorter headline?" Change the text live and take a screenshot. No developer needed.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>The live DOM vs View Page Source: what's the difference?</summary><div class="answer">
+<p><b>View Page Source</b> (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>U</kbd>) shows the HTML exactly as the server sent it. <b>Elements</b> shows the <b>live DOM</b> after JavaScript has run and changed it. If something is in Elements but not in the source, JavaScript added it. That matters for SEO and for tags that check the raw HTML.</p>
+<p><b>Try it:</b> on ShopEasy, the source says "Loading…" under the heading, but Elements shows "Signed in as: guest". JavaScript filled it in from a cookie.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>A style isn't applying. How do you find out why?</summary><div class="answer">
+<p>Select the element and look at the <b>Styles</b> pane:</p>
+<ul>
+<li><b>Crossed-out</b> property: another rule with higher specificity, or one written later, wins. It's listed above it.</li>
+<li><b>Yellow warning triangle</b>: an invalid value (a typo like <code>colr</code> or <code>12 px</code>).</li>
+<li><b>Greyed-out</b> property: it doesn't apply to this element (for example, <code>width</code> on an inline <code>span</code>).</li>
+<li>Rule not listed at all: the selector doesn't match. Check the class name and the stylesheet's load in Network.</li>
+</ul>
+<p>The <b>Computed</b> tab shows the final value of every property. Click the arrow next to one to jump to the rule that set it.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you check a hover, focus or active style without the mouse?</summary><div class="answer">
+<p>In Styles, click <b>:hov</b> and tick <code>:hover</code>, <code>:focus</code>, <code>:active</code> or <code>:visited</code>. The element stays in that state while you inspect it. A dropdown menu that disappears when you move the mouse can be frozen this way. Another trick: in the Console, run <code>setTimeout(() =&gt; { debugger; }, 3000)</code>, open the menu, and the page freezes after 3 seconds.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you copy a selector for an element, to use in the console or in a ticket?</summary><div class="answer">
+<p>Right-click the element in the DOM tree → <b>Copy</b> → <b>Copy selector</b> (a CSS selector), <b>Copy JS path</b> (a complete <code>document.querySelector(...)</code>), <b>Copy XPath</b>, or <b>Copy element</b> (its HTML). Copied selectors can be long and fragile (<code>#products &gt; div:nth-child(2) &gt; span</code>); for a ticket, a readable one is better: <code>.product[data-sku="BG-07"] .price</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you see which JavaScript runs when a button is clicked?</summary><div class="answer">
+<p>Select the button → the <b>Event Listeners</b> tab (next to Styles) → expand <code>click</code>. It lists each handler and the file and line it's in; click the link to open it in Sources. Untick <b>Ancestors</b> to see only listeners on the button itself; otherwise you also see delegated ones on parents.</p>
+<p><b>Try it:</b> the Smart Watch button has <b>no</b> click listener. Compare its class (<code>add-to-card</code>) with the others (<code>add-to-cart</code>) and you've found bug 3.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Something changes the page and you don't know what. How do you catch it?</summary><div class="answer">
+<p>Right-click the element → <b>Break on</b> → <b>subtree modifications</b> (children change), <b>attribute modifications</b> (class or style changes) or <b>node removal</b>. The next time any script makes that change, the debugger pauses on the exact line, and the Call Stack shows who did it. Useful for "the price flickers and changes after a second" or "the banner disappears".</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you check accessibility basics from Elements?</summary><div class="answer">
+<p>Select an element → the <b>Accessibility</b> tab shows its role, its accessible name (what a screen reader says) and ARIA attributes. In Styles, click a colour square to see the <b>contrast ratio</b> (a ✓ for AA/AAA). For a full scan, run Lighthouse → Accessibility. Common findings: images without <code>alt</code>, buttons with no text, form fields with no label, and low contrast.</p></div></details>
+</section>
+
+<section id="d3">
+<h3>D3. The Console: Asking the Page Questions</h3>
+<p>The Console runs JavaScript <b>inside</b> the page you're on, with access to everything the page's own code can see: the DOM, variables, cookies, storage. It also shows the page's errors and logs.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 290" role="img" aria-label="The Chrome Console panel with commands, an error and a warning">
+  <rect class="d-box" x="8" y="8" width="704" height="274" rx="8"/>
+  <!-- toolbar -->
+  <path class="d-line" d="M8 40 H712"/>
+  <circle class="d-line" cx="26" cy="24" r="7"/><path class="d-line" d="M21 29 l10-10"/>
+  <rect class="d-box" x="44" y="14" width="66" height="20" rx="3"/>
+  <text class="d-sub" x="52" y="28">top  ▾</text>
+  <rect class="d-box" x="118" y="14" width="34" height="20" rx="3"/>
+  <circle class="d-line" cx="135" cy="24" r="4"/><path class="d-line" d="M126 24 q9 -8 18 0 q-9 8 -18 0"/>
+  <rect class="d-box" x="160" y="14" width="300" height="20" rx="3"/>
+  <text class="d-sub" x="168" y="28">Filter</text>
+  <text class="d-sub" x="472" y="28">Default levels  ▾</text>
+  <text class="d-sub" x="600" y="28">2 Issues: ⚠ 2</text>
+  <!-- lines -->
+  <text class="d-accent-text" x="18" y="62">&gt;</text>
+  <text class="d-mono" x="34" y="62">$$(".product").length</text>
+  <text class="d-sub" x="18" y="80">←</text>
+  <text class="d-mono" x="34" y="80" style="fill:var(--accent)">4</text>
+  <path class="d-line" d="M8 88 H712" style="opacity:.4"/>
+  <text class="d-accent-text" x="18" y="106">&gt;</text>
+  <text class="d-mono" x="34" y="106">$0.textContent</text>
+  <text class="d-sub" x="18" y="124">←</text>
+  <text class="d-mono" x="34" y="124">'Add to cart'</text>
+  <path class="d-line" d="M8 132 H712" style="opacity:.4"/>
+  <rect x="8" y="133" width="704" height="40" style="fill:#e5484d;opacity:.12"/>
+  <text x="18" y="151" style="fill:#e5484d;font:700 12px sans-serif">✖</text>
+  <text x="34" y="151" style="fill:#e5484d;font:12px ui-monospace,Menlo,monospace">Uncaught TypeError: Cannot set properties of null (setting 'innerHTML')</text>
+    <text class="d-sub" x="540" y="167" style="text-decoration:underline">devtools-playground.html:189</text>
+  <rect x="8" y="174" width="704" height="22" style="fill:#f5a623;opacity:.14"/>
+  <text x="18" y="190" style="fill:#b7791f;font:700 12px sans-serif">⚠</text>
+  <text x="34" y="190" style="fill:#b7791f;font:12px ui-monospace,Menlo,monospace">Reviews failed to load: 404</text>
+  <text class="d-sub" x="540" y="190" style="text-decoration:underline">devtools-playground.html:164</text>
+  <text class="d-accent-text" x="18" y="216">&gt;</text>
+  <text class="d-mono" x="34" y="216">dataLayer.at(-1)</text>
+  <text class="d-sub" x="18" y="234">←</text>
+  <text class="d-mono" x="34" y="234">▸ {event: 'add_to_cart', sku: 'BG-07', price: '1499'}</text>
+  <text class="d-accent-text" x="18" y="264">&gt;</text>
+  <rect class="d-arrow-accent" x="34" y="253" width="2" height="15"/>
+  <!-- markers -->
+  <circle class="d-arrow-accent" cx="77" cy="8" r="8"/><text x="77" y="12" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">1</text>
+  <circle class="d-arrow-accent" cx="135" cy="8" r="8"/><text x="135" y="12" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">2</text>
+  <circle class="d-arrow-accent" cx="520" cy="8" r="8"/><text x="520" y="12" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">3</text>
+  <circle class="d-arrow-accent" cx="700" cy="151" r="8"/><text x="700" y="155" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">4</text>
+  <circle class="d-arrow-accent" cx="470" cy="234" r="8"/><text x="470" y="238" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">5</text>
+</svg>
+<figcaption><b>1</b> Context: which frame your commands run in. Switch it to reach code inside an <b>iframe</b> (payment widgets, chat, embedded forms). <b>2</b> Live expression: pin a value that updates as you click around. <b>3</b> Log levels: tick Verbose, Info, Warnings and Errors to show or hide each. <b>4</b> Each error links to the exact file and line; click it to open Sources. <b>5</b> Objects can be expanded. Price arrives as the <b>string</b> <code>'1499'</code>, not a number (bug 10).</figcaption>
+</figure>
+
+<h4>Console-only helpers (they work only in DevTools, not in page code)</h4>
+<div class="table-wrap"><table>
+<tr><th>Helper</th><th>What it does</th><th>Example</th></tr>
+<tr><td><code>$0</code></td><td>The element selected in Elements (<code>$1</code>–<code>$4</code> are the previous ones)</td><td><code>$0.dataset</code></td></tr>
+<tr><td><code>$(sel)</code></td><td>Short for <code>document.querySelector</code> (first match)</td><td><code>$("#checkout")</code></td></tr>
+<tr><td><code>$$(sel)</code></td><td><code>querySelectorAll</code>, but returns a <b>real array</b> (has <code>map</code>, <code>filter</code>)</td><td><code>$$("img").length</code></td></tr>
+<tr><td><code>$x(xpath)</code></td><td>Find by XPath, for example by visible text</td><td><code>$x('//button[text()="Checkout"]')</code></td></tr>
+<tr><td><code>$_</code></td><td>The result of the last command</td><td><code>$_.length</code></td></tr>
+<tr><td><code>copy(value)</code></td><td>Copies to the clipboard (objects as JSON)</td><td><code>copy(dataLayer)</code></td></tr>
+<tr><td><code>inspect(el)</code></td><td>Jumps to that element in the Elements panel</td><td><code>inspect($("#promo"))</code></td></tr>
+<tr><td><code>getEventListeners(el)</code></td><td>Lists the listeners on an element</td><td><code>getEventListeners($("#checkout"))</code></td></tr>
+<tr><td><code>monitorEvents(el, type)</code></td><td>Logs every event of that type on the element</td><td><code>monitorEvents(window, "resize")</code></td></tr>
+<tr><td><code>monitor(fn)</code> / <code>debug(fn)</code></td><td>Log every call to a function / pause when it's called</td><td><code>debug(addToCart)</code></td></tr>
+<tr><td><code>table(data)</code></td><td>Same as <code>console.table</code></td><td><code>table(dataLayer)</code></td></tr>
+<tr><td><code>keys(obj)</code> / <code>values(obj)</code></td><td>Object keys / values</td><td><code>keys(localStorage)</code></td></tr>
+<tr><td><code>clear()</code></td><td>Clears the console (<kbd>Cmd</kbd>+<kbd>K</kbd> / <kbd>Ctrl</kbd>+<kbd>L</kbd>)</td><td></td></tr>
+</table></div>
+<p class="note">On sites that use jQuery, <code>$</code> is jQuery's own function, not the DevTools helper. It still finds elements, but returns a jQuery object. <code>document.querySelector</code> always works.</p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>The Console is full of messages from other scripts. How do you see only what matters?</summary><div class="answer">
+<ul>
+<li>Type in <b>Filter</b>: plain text, <code>-text</code> to hide matches, <code>url:checkout</code> for one file, or a <code>/regex/</code>.</li>
+<li>Use <b>Default levels</b> to show only Errors.</li>
+<li>Settings ⚙ → <b>Preserve log</b> keeps messages across page loads. You need it when the bug happens just before a redirect.</li>
+<li>Settings → <b>Selected context only</b> hides messages from iframes.</li>
+<li>The sidebar icon (☰ at the far left) groups messages by type and by source file.</li>
+</ul></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>What does a red error with "(anonymous)" and a file:line link tell you?</summary><div class="answer">
+<p>The <b>first line</b> is the error type and message: what went wrong. The <b>link</b> is where: file and line number. Expand the error to see the <b>stack trace</b>: the chain of function calls that led there, newest first. "(anonymous)" means a function without a name, often an arrow function or the top level of a script.</p>
+<p><b>Try it:</b> on ShopEasy, <code>Cannot set properties of null (setting 'innerHTML')</code> means <code>querySelector("#recommendations")</code> found nothing, so there was no element to put the HTML into. ("Cannot <b>read</b> … (reading …)" is the same mistake when code reads from <code>null</code>.) Search the Elements panel for <code>recommendations</code>: no such element (bug 8).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you watch a value change while clicking around?</summary><div class="answer">
+<p>Click the <b>eye icon</b> (Create live expression) and type, for example, <code>$("#cartCount").textContent</code> or <code>dataLayer.length</code>. It sits pinned at the top of the Console and refreshes about every 250 ms. Click "Add to cart" and watch it change, without typing anything again.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>The bug is inside an embedded form or payment widget (an iframe). Why doesn't $(...) find it?</summary><div class="answer">
+<p>Each iframe is a separate document. The Console runs in the <b>top</b> page by default, so <code>document.querySelector</code> can't see inside the frame. Switch the <b>context dropdown</b> ("top ▾") to the iframe, or right-click inside the iframe → Inspect, which switches it automatically. If the iframe is from another domain, page code can't reach in either (same-origin policy), but DevTools can once you switch the context.</p></div></details>
+</section>
+
+<section id="d4">
+<h3>D4. querySelector: Selecting Exactly What You Want</h3>
+<p><code>querySelector</code> and <code>$$</code> take any <b>CSS selector</b>. Learn these patterns and you can grab any element on any page.</p>
+<div class="table-wrap"><table>
+<tr><th>Selector</th><th>Matches</th><th>ShopEasy example</th></tr>
+<tr><td><code>#id</code></td><td>Element with that id</td><td><code>$("#checkout")</code></td></tr>
+<tr><td><code>.class</code></td><td>Elements with that class</td><td><code>$$(".product")</code></td></tr>
+<tr><td><code>tag</code></td><td>Elements of that type</td><td><code>$$("img")</code></td></tr>
+<tr><td><code>.a.b</code></td><td>Has <b>both</b> classes (no space)</td><td><code>$$("button.add-to-cart")</code></td></tr>
+<tr><td><code>A B</code></td><td>B anywhere inside A</td><td><code>$$(".product .price")</code></td></tr>
+<tr><td><code>A &gt; B</code></td><td>B as a direct child of A</td><td><code>$$("#products &gt; div")</code></td></tr>
+<tr><td><code>[attr]</code></td><td>Has the attribute</td><td><code>$$("button[disabled]")</code></td></tr>
+<tr><td><code>[attr="v"]</code></td><td>Attribute equals v</td><td><code>$('[data-sku="BG-07"]')</code></td></tr>
+<tr><td><code>[attr^="v"]</code> / <code>[attr$="v"]</code> / <code>[attr*="v"]</code></td><td>Starts with / ends with / contains</td><td><code>$$('a[href^="http"]')</code>, <code>$$('img[src$=".png"]')</code></td></tr>
+<tr><td><code>:not(sel)</code></td><td>Doesn't match</td><td><code>$$("img:not([alt])")</code></td></tr>
+<tr><td><code>:nth-child(n)</code></td><td>The nth child (from 1)</td><td><code>$(".product:nth-child(2) .price")</code></td></tr>
+<tr><td><code>:first-child</code> / <code>:last-child</code></td><td>First / last child</td><td><code>$(".product:last-child h3")</code></td></tr>
+<tr><td><code>:checked</code>, <code>:disabled</code>, <code>:invalid</code></td><td>Form states</td><td><code>$$("input:invalid")</code></td></tr>
+<tr><td><code>:has(sel)</code></td><td>Contains a match</td><td><code>$$(".product:has(button[disabled])")</code></td></tr>
+<tr><td><code>A, B</code></td><td>Either</td><td><code>$$("h1, h2, h3")</code></td></tr>
+</table></div>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Get the price of the second product.</summary><div class="answer">
+<pre><code>$(".product:nth-child(2) .price").textContent
+// '₹14,990'
+// or by its SKU, which is more reliable than position:
+$('.product[data-sku="BG-07"] .price').textContent</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Find a button by its visible text.</summary><div class="answer">
+<p>CSS can't match text, so filter in JavaScript, or use XPath:</p>
+<pre><code>$$("button").find(b =&gt; b.textContent.trim() === "Checkout")
+$x('//button[normalize-space()="Checkout"]')[0]</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>List every product as a table: name, SKU, data price and shown price.</summary><div class="answer">
+<pre><code>console.table($$(".product").map(p =&gt; ({
+  name:  p.querySelector("h3").textContent,
+  sku:   p.dataset.sku,
+  data:  p.dataset.price,
+  shown: p.querySelector(".price").textContent
+})));</code></pre>
+<p>A table makes mismatches jump out. Here the Canvas Bag's data says 1499 but the page shows ₹14,990 (bug 1). Run <code>copy($_)</code> straight after to put the rows on the clipboard, ready to paste into a ticket or a spreadsheet.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>querySelector vs getElementById vs getElementsByClassName: which do you use in the console?</summary><div class="answer">
+<p><code>$</code>/<code>$$</code> (or <code>querySelector</code>/<code>querySelectorAll</code>) for almost everything: one syntax, any selector. <code>getElementById</code> is slightly faster, and needs no <code>#</code>. <code>getElementsByClassName</code> returns a <b>live</b> HTMLCollection with no <code>forEach</code> or <code>map</code>; wrap it in <code>[...]</code> first. Remember: <code>querySelector</code> returns <code>null</code> when nothing matches, and <code>querySelectorAll</code> returns an <b>empty list</b>, never null.</p></div></details>
+</section>
+
+<section id="d5">
+<h3>D5. Changing the Page from the Console (QA Tasks)</h3>
+<p>Each task is something a client or a test case might ask. Type it on the practice store. Like Elements edits, everything resets on reload.</p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Change a product's price on screen, to show the client how it would look.</summary><div class="answer">
+<pre><code>$('.product[data-sku="BG-07"] .price').textContent = "₹1,499";</code></pre>
+<p>Use <code>textContent</code> for plain text; use <code>innerHTML</code> only when you need tags, like <code>"&lt;s&gt;₹1,999&lt;/s&gt; ₹1,499"</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Show a hidden element (or hide one).</summary><div class="answer">
+<pre><code>$("#promo").style.display = "block";     // show the hidden promo banner (bug 12)
+$(".practice-note").style.display = "none"; // hide something
+$("#promo").hidden = false;                // for elements hidden with the hidden attribute</code></pre>
+<p>If it still doesn't show, check Computed for <code>visibility</code>, <code>opacity: 0</code>, a zero height, or a parent that is hidden.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Click a button from the console.</summary><div class="answer">
+<pre><code>$("#checkout").click();
+$$(".add-to-cart")[0].click();</code></pre>
+<p><code>.click()</code> runs the button's listeners even if something covers it on screen. So if the console click works but the real click doesn't, something is on top of it (see the next question).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>"The Checkout button doesn't respond to clicks." How do you prove what's wrong?</summary><div class="answer">
+<pre><code>const btn = $("#checkout");
+const r = btn.getBoundingClientRect();
+document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+// &lt;div class="chat-overlay"&gt;  ← not the button!</code></pre>
+<p><code>elementFromPoint</code> returns whatever is really on top at that spot. Here it's an invisible overlay (<code>opacity: 0</code>, higher <code>z-index</code>) eating the clicks (bug 5). Confirm with <code>getEventListeners(btn)</code> (the listener exists) and <code>btn.click()</code> (it works from code). Then prove the fix: <code>$(".chat-overlay").style.pointerEvents = "none"</code>, and the real click works.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Enable a disabled button, or disable an enabled one.</summary><div class="answer">
+<pre><code>$(".product:last-child button").disabled = false;   // the Cotton Cap (bug 4)
+// same as removing the attribute:
+$(".product:last-child button").removeAttribute("disabled");</code></pre>
+<p>QA use: check that the <b>server</b> also refuses an action the UI disables. A disabled button is not security.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Fill a form field so the page's code notices.</summary><div class="answer">
+<pre><code>const email = $("#email");
+email.value = "qa@test.com";
+email.dispatchEvent(new Event("input", { bubbles: true }));
+email.dispatchEvent(new Event("change", { bubbles: true }));</code></pre>
+<p>Setting <code>.value</code> alone doesn't fire events, so frameworks (React, Vue) and validation code may not notice. Dispatching <code>input</code>/<code>change</code> does. (For React inputs this sometimes still isn't enough; typing for real is the safest test.)</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Check whether a form field is valid, and what message the user would see.</summary><div class="answer">
+<pre><code>$("#email").value = "not-an-email";
+$("#email").checkValidity();        // false
+$("#email").validationMessage;      // "Please include an '@' in the email address…"
+$("#newsletter").checkValidity();   // is the whole form valid?
+$$("input:invalid");                // every invalid field right now</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Find every broken image on the page.</summary><div class="answer">
+<pre><code>$$("img").filter(img =&gt; img.complete &amp;&amp; img.naturalWidth === 0)
+         .map(img =&gt; img.src);
+// ['…/practice/img/missing-bag.png']</code></pre>
+<p>A loaded image has a real <code>naturalWidth</code>; a failed one has 0. The Network tab (filter <b>Img</b>) shows the same thing as red 404 rows (bug 2).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Find images with no alt text (an accessibility check).</summary><div class="answer">
+<pre><code>$$("img:not([alt])").length
+$$("img:not([alt]), img[alt='']").map(i =&gt; i.src)</code></pre>
+<p>Note: <code>alt=""</code> is correct for purely decorative images, so review the list rather than flagging all of them.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Find links that go nowhere.</summary><div class="answer">
+<pre><code>$$("a").filter(a =&gt; !a.getAttribute("href") || a.getAttribute("href") === "#")
+       .map(a =&gt; a.textContent.trim());
+// ['Offers']   (bug 11)</code></pre>
+<p>Use <code>getAttribute("href")</code> to get what's written in the HTML. The <code>.href</code> property returns the full resolved URL, so <code>"#"</code> becomes <code>https://site/page#</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Find duplicate ids on the page.</summary><div class="answer">
+<pre><code>const ids = $$("[id]").map(el =&gt; el.id);
+ids.filter((id, i) =&gt; ids.indexOf(id) !== i);
+// ['price']   (bug 6)</code></pre>
+<p>Duplicate ids break <code>getElementById</code> (it returns only the first), label-to-input links and analytics selectors.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Outline every element to see the layout boxes.</summary><div class="answer">
+<pre><code>$$("*").forEach(el =&gt; el.style.outline = "1px solid red");</code></pre>
+<p>Shows exactly where each box is, which element is overflowing, or what is causing a horizontal scroll. <code>outline</code> doesn't change sizes the way <code>border</code> would. To find what is wider than the screen:</p>
+<pre><code>$$("*").filter(el =&gt; el.getBoundingClientRect().right &gt; innerWidth)</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Make the whole page editable, for a quick text mock-up.</summary><div class="answer">
+<pre><code>document.designMode = "on";    // click anywhere and type
+document.designMode = "off";</code></pre>
+<p>Great for showing a client a wording change in seconds, then taking a screenshot. For one element only: <code>$0.contentEditable = true</code>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Read a computed style, size or position.</summary><div class="answer">
+<pre><code>getComputedStyle($("#checkout")).backgroundColor   // 'rgb(15, 157, 88)'
+getComputedStyle($("#promo")).display              // 'none'
+$("#checkout").getBoundingClientRect()             // x, y, width, height on screen
+$("#checkout").scrollIntoView({ behavior: "smooth", block: "center" })</code></pre>
+<p><code>element.style</code> only shows <b>inline</b> styles; <code>getComputedStyle</code> shows the final value from all stylesheets.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Check the page's title, meta tags and SEO basics.</summary><div class="answer">
+<pre><code>document.title
+$('meta[name="description"]')?.content
+$('link[rel="canonical"]')?.href
+$$("h1").length                         // should usually be exactly 1
+$$("h1, h2, h3").map(h =&gt; h.tagName + " " + h.textContent.trim())
+document.documentElement.lang           // 'en'</code></pre></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Count things, for a quick sanity check.</summary><div class="answer">
+<pre><code>$$(".product").length                          // products shown
+$$(".product button[disabled]").length         // out-of-stock buttons
+[$$("a").length, $$("img").length, $$("script").length]   // several at once
+new Set($$("[data-category]").map(e =&gt; e.dataset.category))  // unique categories</code></pre>
+<p>Example: "the client says 4 products should show but customers see 3". Count, then compare with what the API returned in Network.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Find which elements have no click handler but look clickable.</summary><div class="answer">
+<pre><code>$$("button").filter(b =&gt; !getEventListeners(b).click)
+            .map(b =&gt; b.closest(".product")?.querySelector("h3")?.textContent || b.textContent)
+// ['Smart Watch', 'Subscribe']</code></pre>
+<p>This lists buttons with no listener <b>of their own</b>. Some still work through delegation (a listener on a parent) or a form: <b>Subscribe</b> is handled by the form's <code>submit</code> listener, so it's fine. The <b>Smart Watch</b> button is truly dead (bug 3).</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Advanced</span>Log every click on the page, with what was clicked.</summary><div class="answer">
+<pre><code>document.addEventListener("click", e =&gt; {
+  console.log("clicked:", e.target, e.target.closest("[data-sku]")?.dataset.sku);
+}, true);   // true = capturing, so it runs even if the page stops propagation</code></pre>
+<p>Or the built-in <code>monitorEvents(document, "click")</code>; <code>unmonitorEvents(document)</code> stops it. Useful for "the tracking says nobody clicks this button".</p></div></details>
+</section>

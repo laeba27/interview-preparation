@@ -1,0 +1,6 @@
+[
+  { "sku": "SH-42", "name": "Running Shoes", "price": 2999 },
+  { "sku": "BG-07", "name": "Canvas Bag", "price": 1499 },
+  { "sku": "WT-11", "name": "Smart Watch", "price": 4599 },
+  { "sku": "CP-03", "name": "Cotton Cap", "price": 499 }
+]

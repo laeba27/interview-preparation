@@ -256,3 +256,12 @@ const TM = (function () {
 
   return api;
 })();
+
+/* Offline support: load offline.js from the same folder as this file. */
+(function loadOffline(){
+  var me = document.currentScript;
+  if (!me || window.__offlineLoaded) return;
+  var s = document.createElement("script");
+  s.src = new URL("offline.js", me.src).href;
+  document.body.appendChild(s);
+})();

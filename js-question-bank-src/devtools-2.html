@@ -1,0 +1,532 @@
+<section id="d6">
+<h3>D6. Storage, Cookies &amp; the Application Panel</h3>
+<p>Many "it works for me but not for the customer" bugs come from <b>saved data</b>: an old cookie, a stale cart in localStorage, or a cached file. The Application panel shows all of it, and lets you edit or delete it.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 290" role="img" aria-label="The Application panel showing Local storage and Cookies">
+  <rect class="d-box" x="8" y="8" width="704" height="274" rx="8"/>
+  <path class="d-line" d="M190 8 V282"/>
+  <text class="d-label" x="18" y="30">Application</text>
+  <text class="d-sub" x="28" y="50">Manifest</text>
+  <text class="d-sub" x="28" y="68">Service workers</text>
+  <text class="d-sub" x="28" y="86">Storage</text>
+  <text class="d-label" x="18" y="112">Storage</text>
+  <text class="d-sub" x="28" y="132">▾ Local storage</text>
+  <rect class="d-fill-accent" x="12" y="138" width="176" height="20"/>
+  <text class="d-accent-text" x="42" y="152">https://shop-easy…</text>
+  <text class="d-sub" x="28" y="174">▸ Session storage</text>
+  <text class="d-sub" x="28" y="192">▸ IndexedDB</text>
+  <text class="d-sub" x="28" y="210">▾ Cookies</text>
+  <text class="d-sub" x="42" y="228">https://shop-easy…</text>
+  <text class="d-label" x="18" y="254">Cache</text>
+  <text class="d-sub" x="28" y="272">Cache storage</text>
+  <!-- local storage table -->
+  <rect class="d-box" x="200" y="18" width="160" height="20" rx="3"/>
+  <text class="d-sub" x="208" y="32">Filter</text>
+  <text class="d-sub" x="372" y="32">⟳   ⊘   ✕</text>
+  <rect class="d-box" x="200" y="46" width="502" height="22"/>
+  <text class="d-label" x="208" y="61">Key</text>
+  <text class="d-label" x="330" y="61">Value</text>
+  <path class="d-line" d="M322 46 V124"/>
+  <rect class="d-box" x="200" y="68" width="502" height="56"/>
+  <text class="d-mono" x="208" y="86">cart</text>
+  <text class="d-mono" x="330" y="86">[{"sku":"SH-42","price":"2999","qty":1}]</text>
+  <text class="d-mono" x="208" y="112">theme</text>
+  <text class="d-mono" x="330" y="112">dark</text>
+  <!-- cookies table -->
+  <text class="d-label" x="200" y="150">Cookies</text>
+  <rect class="d-box" x="200" y="158" width="502" height="22"/>
+  <text class="d-label" x="208" y="173">Name</text>
+  <text class="d-label" x="300" y="173">Value</text>
+  <text class="d-label" x="390" y="173">Expires</text>
+  <text class="d-label" x="490" y="173">HttpOnly</text>
+  <text class="d-label" x="560" y="173">Secure</text>
+  <text class="d-label" x="620" y="173">SameSite</text>
+  <rect class="d-box" x="200" y="180" width="502" height="78"/>
+  <text class="d-mono" x="208" y="198">session_id</text><text class="d-mono" x="300" y="198">abc123</text><text class="d-mono" x="390" y="198">Session</text><text class="d-mono" x="620" y="198">Lax</text>
+  <text class="d-mono" x="208" y="222">user_tier</text><text class="d-mono" x="300" y="222">guest</text><text class="d-mono" x="390" y="222">Session</text><text class="d-mono" x="620" y="222">Lax</text>
+  <text class="d-mono" x="208" y="246">auth_token</text><text class="d-mono" x="300" y="246">eyJhbGci…</text><text class="d-mono" x="390" y="246">2026-12-20</text>
+  <text class="d-accent-text" x="506" y="246">✓</text><text class="d-accent-text" x="574" y="246">✓</text><text class="d-mono" x="620" y="246">Strict</text>
+  <!-- markers -->
+  <circle class="d-arrow-accent" cx="420" cy="14" r="8"/><text x="420" y="18" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">1</text>
+  <circle class="d-arrow-accent" cx="690" cy="86" r="8"/><text x="690" y="90" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">2</text>
+  <circle class="d-arrow-accent" cx="530" cy="236" r="8"/><text x="530" y="240" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">3</text>
+  <circle class="d-arrow-accent" cx="100" cy="86" r="8"/><text x="100" y="90" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">4</text>
+</svg>
+<figcaption><b>1</b> Refresh, clear all, delete selected. <b>2</b> Double-click any value to edit it, for example to change the cart. <b>3</b> <b>HttpOnly</b> cookies (usually the login token) are visible here but <b>not</b> to <code>document.cookie</code>; that protects them from scripts. <b>4</b> Storage → <b>Clear site data</b> wipes cookies, storage, cache and service workers in one click: a "brand-new visitor" reset.</figcaption>
+</figure>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Read, change and remove localStorage from the console.</summary><div class="answer">
+<pre><code>localStorage.getItem("cart")                    // a STRING of JSON
+JSON.parse(localStorage.getItem("cart"))        // as a real array
+localStorage.setItem("cart", JSON.stringify([])) // empty the cart
+localStorage.removeItem("cart")
+localStorage.clear()                            // everything for this site
+Object.entries(localStorage)                    // see all keys and values</code></pre>
+<p>Storage only holds <b>strings</b>. Saving an object without <code>JSON.stringify</code> saves the text <code>"[object Object]"</code>, a common bug you can spot right here. <code>sessionStorage</code> works the same way, but is cleared when the tab closes.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Read and set cookies from the console.</summary><div class="answer">
+<pre><code>document.cookie
+// 'session_id=abc123; user_tier=guest'   ← one string, not an object
+
+// as an object:
+Object.fromEntries(document.cookie.split("; ").map(c =&gt; c.split("=")))
+
+// set or overwrite one (others are untouched):
+document.cookie = "user_tier=gold; path=/";
+// delete one: set it to expire in the past
+document.cookie = "user_tier=; path=/; max-age=0";</code></pre>
+<p><b>Try it:</b> set <code>user_tier=gold</code> and reload ShopEasy. The page now says "Signed in as: gold". That's how you test what different user types see, <b>if</b> the site trusts the cookie (a security point worth raising in a review).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you test as a brand-new visitor or a logged-out user?</summary><div class="answer">
+<ul>
+<li>Fastest: open an <b>Incognito / private window</b> (no cookies, no storage, separate cache).</li>
+<li>Same tab: Application → Storage → <b>Clear site data</b>, then reload.</li>
+<li>Just log out: delete the session/auth cookie in Application → Cookies, then reload.</li>
+<li>First-visit popup or consent banner not showing again? It's usually remembered in a cookie or in localStorage. Delete that one key.</li>
+</ul></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>The client still sees the old version after a release. What do you check?</summary><div class="answer">
+<ol>
+<li><b>Hard reload</b> (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>). If that fixes it, it's browser cache.</li>
+<li>Network → tick <b>Disable cache</b> and reload. Check the file's <code>Cache-Control</code> response header and whether the file name has a version hash (<code>app.3f9a1.js</code>).</li>
+<li>Application → <b>Service workers</b>: an old service worker can keep serving cached files. Tick "Update on reload" or click Unregister. Also check <b>Cache storage</b>.</li>
+<li>Look at the response headers for a CDN cache hit (<code>x-cache: HIT</code>, <code>age: 3600</code>). Then the CDN needs purging, which is not something the user can fix.</li>
+</ol></div></details>
+</section>
+
+<section id="d7">
+<h3>D7. Network Panel: What the Page Downloads &amp; Sends</h3>
+<p>Every request the page makes (HTML, CSS, JS, images, API calls, analytics hits) shows here with its status, size and time. <b>Open DevTools before reloading</b>: the Network panel only records while it's open.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 320" role="img" aria-label="The Network panel with a failed request selected and its headers shown">
+  <rect class="d-box" x="8" y="8" width="704" height="304" rx="8"/>
+  <!-- toolbar -->
+  <circle cx="24" cy="24" r="6" style="fill:#e5484d"/>
+  <circle class="d-line" cx="46" cy="24" r="6"/><path class="d-line" d="M42 28 l8-8"/>
+  <rect class="d-box" x="64" y="16" width="12" height="12" rx="2"/><path class="d-line-accent" d="M66 22 l3 3 l5-6"/>
+  <text class="d-sub" x="82" y="28">Preserve log</text>
+  <rect class="d-box" x="166" y="16" width="12" height="12" rx="2"/><path class="d-line-accent" d="M168 22 l3 3 l5-6"/>
+  <text class="d-sub" x="184" y="28">Disable cache</text>
+  <rect class="d-box" x="276" y="15" width="104" height="18" rx="3"/>
+  <text class="d-sub" x="284" y="28">No throttling ▾</text>
+  <path class="d-line" d="M8 40 H712"/>
+  <!-- filter row -->
+  <rect class="d-box" x="16" y="46" width="120" height="18" rx="3"/>
+  <text class="d-sub" x="22" y="59">Filter</text>
+  <text class="d-sub" x="146" y="59">All</text>
+  <rect class="d-fill-accent" x="170" y="47" width="70" height="17" rx="3"/>
+  <text class="d-accent-text" x="176" y="60">Fetch/XHR</text>
+  <text class="d-sub" x="248" y="59">Doc  CSS  JS  Img  Media</text>
+  <path class="d-line" d="M8 70 H712"/>
+  <!-- table -->
+  <text class="d-label" x="16" y="88">Name</text>
+  <text class="d-label" x="200" y="88">Status</text>
+  <text class="d-label" x="256" y="88">Type</text>
+  <path class="d-line" d="M8 96 H340"/>
+  <text class="d-mono" x="16" y="114">devtools-playground.html</text><text class="d-mono" x="200" y="114">200</text><text class="d-mono" x="256" y="114">document</text>
+  <text class="d-mono" x="16" y="138">playground-products.json</text><text class="d-mono" x="200" y="138">200</text><text class="d-mono" x="256" y="138">fetch</text>
+  <text x="16" y="162" style="fill:#e5484d;font:12px ui-monospace,Menlo,monospace">missing-bag.png</text><text x="200" y="162" style="fill:#e5484d;font:12px ui-monospace,Menlo,monospace">404</text><text x="256" y="162" style="fill:#e5484d;font:12px ui-monospace,Menlo,monospace">png</text>
+  <text x="16" y="186" style="fill:#e5484d;font:12px ui-monospace,Menlo,monospace">playground-reviews.json</text><text x="200" y="186" style="fill:#e5484d;font:12px ui-monospace,Menlo,monospace">404</text><text x="256" y="186" style="fill:#e5484d;font:12px ui-monospace,Menlo,monospace">fetch</text>
+  <rect class="d-fill-accent" x="8" y="194" width="332" height="22"/>
+  <text x="16" y="210" style="fill:#e5484d;font:600 12px ui-monospace,Menlo,monospace">subscribe</text><text x="200" y="210" style="fill:#e5484d;font:600 12px ui-monospace,Menlo,monospace">404</text><text x="256" y="210" style="fill:#e5484d;font:600 12px ui-monospace,Menlo,monospace">fetch</text>
+  <path class="d-line" d="M8 284 H712"/>
+  <text class="d-sub" x="16" y="301">6 requests   ·   41.2 kB transferred   ·   Finish: 412 ms   ·   DOMContentLoaded: 118 ms</text>
+  <!-- details -->
+  <path class="d-line" d="M340 70 V284"/>
+  <text class="d-sub" x="350" y="88">✕</text>
+  <text class="d-accent-text" x="368" y="88">Headers</text>
+  <path class="d-line-accent" d="M366 94 h50"/>
+  <text class="d-sub" x="426" y="88">Payload</text>
+  <text class="d-sub" x="480" y="88">Preview</text>
+  <text class="d-sub" x="534" y="88">Response</text>
+  <text class="d-sub" x="594" y="88">Initiator</text>
+  <text class="d-sub" x="652" y="88">Timing</text>
+  <path class="d-line" d="M340 96 H712"/>
+  <text class="d-label" x="350" y="116">▾ General</text>
+  <text class="d-sub" x="362" y="136">Request URL</text><text class="d-mono" x="470" y="136">…/practice/subscribe</text>
+  <text class="d-sub" x="362" y="156">Request Method</text><text class="d-mono" x="470" y="156">POST</text>
+  <text class="d-sub" x="362" y="176">Status Code</text><circle cx="476" cy="172" r="4" style="fill:#e5484d"/><text class="d-mono" x="486" y="176">404 Not Found</text>
+  <text class="d-label" x="350" y="204">▾ Request Headers</text>
+  <text class="d-sub" x="362" y="224">Content-Type</text><text class="d-mono" x="470" y="224">application/json</text>
+  <text class="d-label" x="350" y="252">Payload</text>
+  <text class="d-mono" x="362" y="272">{"email":"qa@test.com"}</text>
+  <!-- markers -->
+  <circle class="d-arrow-accent" cx="140" cy="12" r="8"/><text x="140" y="16" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">1</text>
+  <circle class="d-arrow-accent" cx="388" cy="12" r="8"/><text x="388" y="16" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">2</text>
+  <circle class="d-arrow-accent" cx="160" cy="76" r="8"/><text x="160" y="80" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">3</text>
+  <circle class="d-arrow-accent" cx="326" cy="186" r="8"/><text x="326" y="190" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">4</text>
+  <circle class="d-arrow-accent" cx="700" cy="76" r="8"/><text x="700" y="80" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">5</text>
+  <circle class="d-arrow-accent" cx="700" cy="298" r="8"/><text x="700" y="302" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">6</text>
+</svg>
+<figcaption><b>1</b> <b>Preserve log</b> keeps requests across page loads and redirects; <b>Disable cache</b> always downloads fresh files while DevTools is open. <b>2</b> Throttling: test on "Slow 4G" or "Offline". <b>3</b> Type filters: <b>Fetch/XHR</b> shows only API calls. <b>4</b> Failed requests are red. <b>5</b> Click a request to see its Headers, the <b>Payload</b> sent, the <b>Response</b> received, who triggered it (<b>Initiator</b>) and <b>Timing</b>. <b>6</b> Summary: request count, size, load time.</figcaption>
+</figure>
+
+<h4>Status codes you must recognise</h4>
+<div class="table-wrap"><table>
+<tr><th>Code</th><th>Means</th><th>Usually whose problem</th></tr>
+<tr><td><b>200</b> OK / <b>201</b> Created / <b>204</b> No Content</td><td>Worked</td><td>If the page is still wrong, check the response <b>body</b></td></tr>
+<tr><td><b>301 / 302 / 307 / 308</b></td><td>Redirect to another URL</td><td>Too many = a redirect loop</td></tr>
+<tr><td><b>304</b> Not Modified</td><td>Use your cached copy</td><td>Normal; can explain "old version" bugs</td></tr>
+<tr><td><b>400</b> Bad Request</td><td>The data sent is wrong</td><td>Front end: check the Payload</td></tr>
+<tr><td><b>401</b> Unauthorized</td><td>Not logged in / token missing or expired</td><td>Login, cookie or token</td></tr>
+<tr><td><b>403</b> Forbidden</td><td>Logged in, but not allowed</td><td>Permissions / role</td></tr>
+<tr><td><b>404</b> Not Found</td><td>Wrong URL, or the thing doesn't exist</td><td>Typo, deleted file, wrong environment</td></tr>
+<tr><td><b>405</b> Method Not Allowed</td><td>GET sent where POST was expected (or similar)</td><td>Front end</td></tr>
+<tr><td><b>409</b> / <b>422</b></td><td>Conflict / data failed validation</td><td>Read the response message</td></tr>
+<tr><td><b>429</b> Too Many Requests</td><td>Rate limit hit</td><td>Too many calls, retry later</td></tr>
+<tr><td><b>500</b> Internal Server Error</td><td>The server code crashed</td><td>Back end: send them the request ID and time</td></tr>
+<tr><td><b>502 / 503 / 504</b></td><td>Bad gateway / down / timed out</td><td>Server or infrastructure</td></tr>
+<tr><td><b>(failed)</b>, <b>(canceled)</b>, <b>(blocked:…)</b></td><td>Never got a response: network, CORS, an ad-blocker, or the page navigated away</td><td>Hover or check the Console for the reason</td></tr>
+</table></div>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>"The form says 'Something went wrong'." How do you find the real reason?</summary><div class="answer">
+<ol>
+<li>Open Network, filter <b>Fetch/XHR</b>, tick <b>Preserve log</b>, then submit the form again.</li>
+<li>Click the red request (<code>subscribe</code>, status 404; a local test server may show 501 instead, which also means "this endpoint can't take a POST").</li>
+<li><b>Headers</b>: the URL and method. Is it the right endpoint? <b>Payload</b>: what was sent (<code>{"email":"qa@test.com"}</code>). Is the data right? <b>Response</b>: the server's error message, often more useful than the UI text.</li>
+<li>Conclusion for ShopEasy: the form POSTs to an endpoint that doesn't exist (404), so it's a URL/back-end bug, not the user's fault (bug 9).</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>The API returns 200, but the page shows the wrong data. Front end or back end?</summary><div class="answer">
+<p>Click the request → <b>Preview</b> (a formatted view of the JSON) or <b>Response</b> (raw). Compare it with what's on screen:</p>
+<ul>
+<li>The <b>response is already wrong</b> → back end / data problem.</li>
+<li>The <b>response is right but the screen is wrong</b> → front end (display, formatting, rounding, wrong field used).</li>
+</ul>
+<p><b>Try it:</b> <code>playground-products.json</code> says the bag costs <code>1499</code>, but the page shows ₹14,990. The data is right, the display is wrong: a front-end bug (bug 1).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you check that an analytics or tracking call was sent?</summary><div class="answer">
+<ol>
+<li>Network, tick <b>Preserve log</b> (the click may navigate away), and filter by the vendor's domain or a keyword: <code>collect</code>, <code>b/ss</code> (Adobe), <code>google-analytics</code>, <code>interact</code> (Adobe Web SDK).</li>
+<li>Do the action (click, add to cart).</li>
+<li>No request at all: the tag didn't fire (rule, consent or JS error). A request with status <code>(blocked:other)</code> or <code>ERR_BLOCKED_BY_CLIENT</code>: an ad-blocker. A request with 200: open <b>Payload</b> and check each value.</li>
+<li>Also check the data layer itself: <code>dataLayer</code> / <code>adobeDataLayer</code> in the Console.</li>
+</ol>
+<p><b>Try it:</b> click "Add to cart", then run <code>dataLayer.at(-1)</code>. The price is the string <code>"1499"</code>: revenue reports may treat it as text or reject it (bug 10).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you test the page on a slow or broken connection?</summary><div class="answer">
+<p>Use the throttling dropdown: <b>Fast 4G</b>, <b>Slow 4G</b> or <b>Offline</b> (custom profiles too). Look for: spinners that never stop, buttons that can be clicked twice while waiting (double orders!), missing error messages, and layout jumping as images arrive. To make <b>one</b> request fail: right-click it → <b>Block request URL</b>, reload, and see how the page copes.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you give a developer a request they can rerun exactly?</summary><div class="answer">
+<p>Right-click the request → <b>Copy</b> → <b>Copy as cURL</b> (to run in a terminal or Postman) or <b>Copy as fetch</b> (to paste into a console). It includes the URL, method, headers and body. <b>Warning:</b> it also includes cookies and auth tokens. Remove them before pasting into a shared ticket.</p>
+<p>To resend an API call without redoing the steps: right-click → <b>Replay XHR</b>.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>What is a HAR file, and when do you ask a customer for one?</summary><div class="answer">
+<p>A HAR file is a recording of <b>everything</b> in the Network panel: every request, header, response and timing. When you can't reproduce a problem yourself, ask the customer to: open DevTools → Network → tick Preserve log → reproduce the problem → click the <b>download arrow</b> (Export HAR). You open it by dragging it into your own Network panel.</p>
+<p>HAR files can contain passwords, cookies and personal data. Ask the customer to use a test account if possible, and store the file securely.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>Which request made the page slow?</summary><div class="answer">
+<p>Sort by the <b>Time</b> or <b>Size</b> column, and look at the <b>Waterfall</b>: long bars are slow requests, and requests that start late may be waiting on another one. Click a request → <b>Timing</b>: a long "Waiting for server response (TTFB)" means a slow server; a long "Content Download" means a big file. Huge images and many small scripts are the usual culprits.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Advanced</span>How do you find which file contains some text, or which request sent a value?</summary><div class="answer">
+<p>In Network, press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>F</kbd>. This searches inside <b>all</b> request URLs, headers and responses, so you can type a product ID, an error message or a tracking parameter. <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> (Sources search) searches the code of every loaded file.</p></div></details>
+</section>
+
+<section id="d8">
+<h3>D8. Sources: Pausing the Code</h3>
+<p>Instead of guessing, <b>pause</b> the code at a line and look at every variable at that moment.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 720 290" role="img" aria-label="The Sources panel paused at a breakpoint, with Scope and Call Stack">
+  <rect class="d-box" x="8" y="8" width="704" height="274" rx="8"/>
+  <!-- banner -->
+  <rect x="8" y="8" width="704" height="26" rx="8" style="fill:#f5a623;opacity:.18"/>
+  <text x="18" y="25" style="fill:#b7791f;font:600 12px sans-serif">Paused on breakpoint</text>
+  <text class="d-label" x="520" y="26">▶   ⤼   ↓   ↑   →</text>
+  <!-- file tree -->
+  <path class="d-line" d="M150 34 V282"/>
+  <text class="d-sub" x="16" y="54">▾ top</text>
+  <text class="d-sub" x="26" y="72">▾ shop-easy.example</text>
+  <text class="d-sub" x="36" y="90">▾ practice</text>
+  <rect class="d-fill-accent" x="10" y="96" width="138" height="18"/>
+  <text class="d-accent-text" x="46" y="109">devtools-pl…html</text>
+  <text class="d-sub" x="46" y="127">playground…json</text>
+  <!-- code -->
+  <text class="d-sub" x="160" y="54">devtools-playground.html  ✕</text>
+  <path class="d-line" d="M150 62 H470"/>
+  <text class="d-sub" x="160" y="82">141</text><text class="d-mono" x="192" y="82">function addToCart(e) {</text>
+  <text class="d-sub" x="160" y="102">142</text><text class="d-mono" x="204" y="102">const card = e.currentTarget…</text>
+  <text class="d-sub" x="160" y="122">143</text><text class="d-mono" x="204" y="122">const item = { sku: card.dataset…</text>
+  <rect class="d-fill-accent" x="152" y="128" width="318" height="20"/>
+  <path d="M154 131 h22 l6 7 l-6 7 h-22 z" style="fill:#3b82f6"/>
+  <text x="158" y="142" style="fill:#fff;font:11px ui-monospace,Menlo,monospace">144</text>
+  <text class="d-mono" x="204" y="142">cart.push(item);</text>
+  <text class="d-sub" x="160" y="162">145</text><text class="d-mono" x="204" y="162">localStorage.setItem("cart", …);</text>
+  <text class="d-sub" x="160" y="182">146</text><text class="d-mono" x="204" y="182">cartCount.textContent = cart…</text>
+  <text class="d-sub" x="160" y="202">147</text><text class="d-mono" x="204" y="202">dataLayer.push({ event: … });</text>
+  <rect class="d-box" x="160" y="230" width="58" height="20" rx="3"/>
+  <text class="d-mono" x="168" y="244">{ }</text>
+  <text class="d-sub" x="240" y="244">pretty-print minified code</text>
+  <!-- right pane -->
+  <path class="d-line" d="M470 34 V282"/>
+  <text class="d-label" x="480" y="54">▸ Watch</text>
+  <text class="d-label" x="480" y="76">▾ Breakpoints</text>
+  <rect class="d-box" x="490" y="84" width="10" height="10" rx="2"/><path class="d-line-accent" d="M491 89 l3 3 l5-6"/>
+  <text class="d-mono" x="506" y="93">devtools-playground.html:144</text>
+  <text class="d-label" x="480" y="118">▾ Scope</text>
+  <text class="d-sub" x="490" y="136">Local</text>
+  <text class="d-mono" x="500" y="154">card: div.product</text>
+  <text class="d-mono" x="500" y="172">item: {sku: 'BG-07', …}</text>
+  <text class="d-mono" x="500" y="190">e: PointerEvent</text>
+  <text class="d-label" x="480" y="216">▾ Call Stack</text>
+  <text class="d-accent-text" x="490" y="236">➜ addToCart</text>
+  <text class="d-sub" x="600" y="236">:144</text>
+  <text class="d-sub" x="490" y="256">  (click event)</text>
+  <!-- markers -->
+  <circle class="d-arrow-accent" cx="626" cy="10" r="8"/><text x="626" y="14" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">1</text>
+  <circle class="d-arrow-accent" cx="190" cy="138" r="8"/><text x="190" y="142" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">2</text>
+  <circle class="d-arrow-accent" cx="700" cy="172" r="8"/><text x="700" y="176" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">3</text>
+  <circle class="d-arrow-accent" cx="700" cy="236" r="8"/><text x="700" y="240" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">4</text>
+  <circle class="d-arrow-accent" cx="222" cy="240" r="8"/><text x="222" y="244" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">5</text>
+</svg>
+<figcaption><b>1</b> Resume, step over (next line), step into (go inside a function), step out, step. <b>2</b> Click a line number to add a breakpoint (blue). The highlighted line hasn't run yet. <b>3</b> <b>Scope</b>: every variable's value right now. Hover over code to see values too. <b>4</b> <b>Call Stack</b>: how we got here. <b>5</b> <code>{ }</code> formats minified code so you can read it.</figcaption>
+</figure>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>What types of breakpoint are there, and when do you use each?</summary><div class="answer">
+<div class="table-wrap"><table>
+<tr><th>Breakpoint</th><th>How</th><th>Use when</th></tr>
+<tr><td>Line</td><td>Click a line number</td><td>You know roughly where the code is</td></tr>
+<tr><td>Conditional</td><td>Right-click line → Add conditional breakpoint</td><td>Pause only when, for example, <code>item.sku === "BG-07"</code></td></tr>
+<tr><td>Logpoint</td><td>Right-click line → Add logpoint</td><td>Log a value <b>without</b> pausing or editing code</td></tr>
+<tr><td>Event listener</td><td>Sources → Event Listener Breakpoints → Mouse → click</td><td>"What runs when I click this?" and you don't know the file</td></tr>
+<tr><td>XHR/fetch</td><td>Sources → XHR/fetch Breakpoints → URL contains <code>subscribe</code></td><td>Find the code that makes a request</td></tr>
+<tr><td>DOM change</td><td>Elements → right-click → Break on</td><td>Something changes or removes an element</td></tr>
+<tr><td>Exceptions</td><td>Sources → tick "Pause on uncaught / caught exceptions"</td><td>Stop exactly where an error is thrown</td></tr>
+<tr><td><code>debugger;</code></td><td>A statement in code (or the Console)</td><td>Your own code or snippets</td></tr>
+</table></div></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you test a fix on the live site without deploying anything?</summary><div class="answer">
+<p><b>Local Overrides:</b> Sources → <b>Overrides</b> → Select folder → allow access. Now edit any file in Sources (or right-click a request in Network → <b>Override content</b>) and save. Chrome serves <b>your</b> version on every reload, until you turn it off. You can override API responses too, to test "what if the API returns an empty list?".</p>
+<p>Use case: prove the fix (<code>add-to-card</code> → <code>add-to-cart</code>) works, then put the exact change in the ticket.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>What are Snippets?</summary><div class="answer">
+<p>Saved scripts you can run on any page: Sources → <b>Snippets</b> → New snippet, then <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run. Keep your QA checks there, such as "find broken images", "list duplicate ids" or "print the data layer as a table", and run them in one go on every page you test.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>The error points into a huge library file (jQuery, React). How do you find your own code?</summary><div class="answer">
+<p>Expand the error's stack trace and look for the first line from the <b>site's own</b> file. Right-click a library file → <b>Add script to ignore list</b>, and DevTools will skip it when stepping and in call stacks. With source maps, Sources shows the original files (under <code>webpack://</code> or <code>src/</code>) instead of the minified bundle.</p></div></details>
+</section>
+
+<section id="d9">
+<h3>D9. Devices, Screenshots &amp; Rendering</h3>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you test the mobile layout?</summary><div class="answer">
+<p>Click the <b>device toolbar</b> icon (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>). Pick a device (iPhone, Pixel, iPad) or "Responsive" and drag the width. It sets the screen size, pixel ratio, touch events and the mobile user agent. Check 320, 375, 768 and 1024 px wide; most layout bugs appear at the breakpoints. It's an <b>emulation</b>: Safari-only bugs still need a real iPhone or a device cloud (BrowserStack).</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you take a screenshot of the full page or one element?</summary><div class="answer">
+<p>Open the <b>Command menu</b> (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>), type <b>screenshot</b>, and choose:</p>
+<ul>
+<li><b>Capture full size screenshot</b>: the whole page, including below the fold.</li>
+<li><b>Capture node screenshot</b>: just the element selected in Elements.</li>
+<li><b>Capture area screenshot</b>: drag a box.</li>
+<li><b>Capture screenshot</b>: the visible part.</li>
+</ul>
+<p>In device mode, the ⋮ menu of the toolbar has the same options, at that device's size. Perfect evidence for a ticket.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you test dark mode, reduced motion or colour blindness?</summary><div class="answer">
+<p>Command menu → <b>Show Rendering</b>. It has: emulate <code>prefers-color-scheme: dark</code>, <code>prefers-reduced-motion</code>, print media, <b>vision deficiencies</b> (blurred vision, protanopia, deuteranopia, achromatopsia), <b>Paint flashing</b> (what repaints) and <b>Layout shift regions</b> (what jumps, which is what causes CLS).</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>How do you test a location-based feature or a different time zone?</summary><div class="answer">
+<p>Command menu → <b>Show Sensors</b>. Set a <b>location</b> (preset cities or custom latitude/longitude), a <b>time zone</b>, a <b>locale</b> (for date and currency formats) and device orientation. Example: check that a user in Mumbai sees ₹ and IST times, while a user in London sees £.</p></div></details>
+</section>
+
+<section id="d10">
+<h3>D10. Performance &amp; Lighthouse (the Basics)</h3>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you run a quick audit of a page?</summary><div class="answer">
+<p><b>Lighthouse</b> panel → choose Mobile or Desktop → tick the categories → <b>Analyze page load</b>. It scores 0–100 for <b>Performance</b>, <b>Accessibility</b>, <b>Best Practices</b> and <b>SEO</b>, and lists specific problems, such as large images, render-blocking scripts, missing alt text or low contrast. Run it in an Incognito window so extensions don't affect the score; scores vary a little between runs.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>What are Core Web Vitals?</summary><div class="answer">
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Measures</th><th>Good</th><th>Common cause when bad</th></tr>
+<tr><td><b>LCP</b> Largest Contentful Paint</td><td>When the main content appears</td><td>≤ 2.5 s</td><td>Huge hero image, slow server</td></tr>
+<tr><td><b>INP</b> Interaction to Next Paint</td><td>How quickly the page reacts to a click or tap</td><td>≤ 200 ms</td><td>Heavy JavaScript on the main thread</td></tr>
+<tr><td><b>CLS</b> Cumulative Layout Shift</td><td>How much content jumps around</td><td>≤ 0.1</td><td>Images without width/height, late banners</td></tr>
+</table></div>
+<p>The Performance panel shows them live as you use the page.</p></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>"The page freezes when I click Filter." How do you investigate?</summary><div class="answer">
+<p>Performance panel → <b>Record</b> → click Filter → Stop. Look at the <b>Main</b> track for long yellow (JavaScript) blocks with red corners: these are <b>long tasks</b> over 50 ms. Click one; the Bottom-Up tab shows which function took the time. Set CPU to "4× slowdown" to see what customers on cheaper phones experience.</p></div></details>
+
+<details class="qa"><summary><span class="lvl a">Advanced</span>How do you see how much of the CSS and JS is actually used?</summary><div class="answer">
+<p>Command menu → <b>Show Coverage</b> → reload. Each file shows a red/green bar: red bytes were never run or applied on this page. A 600 KB bundle that's 80% unused is a strong performance finding to report.</p></div></details>
+</section>
+
+<section id="d11">
+<h3>D11. Console Errors Decoded</h3>
+<p>Recognising an error message instantly is half the job. Here are the ones you'll see most on real sites.</p>
+<div class="table-wrap"><table>
+<tr><th>Message</th><th>Plain meaning</th><th>First thing to check</th></tr>
+<tr><td><code>Uncaught TypeError: Cannot read properties of null (reading 'x')</code>, or <code>Cannot set properties of null (setting 'x')</code></td><td>Code expected an element or object, got nothing</td><td>Does the element exist yet? Wrong selector, or the script ran before the HTML</td></tr>
+<tr><td><code>Cannot read properties of undefined (reading 'x')</code></td><td>A missing field in data</td><td>The API response in Network: is the field there?</td></tr>
+<tr><td><code>x is not a function</code></td><td>Calling something that isn't a function</td><td>Typo, a library not loaded, or a name clash</td></tr>
+<tr><td><code>ReferenceError: x is not defined</code></td><td>The name doesn't exist</td><td>A script failed to load (404 in Network), or a load-order problem</td></tr>
+<tr><td><code>SyntaxError: Unexpected token '&lt;'</code> … <code>is not valid JSON</code></td><td>Expected JSON, got HTML (usually an error or login page)</td><td>That request's Response in Network: wrong URL, 404/500, or a session expired</td></tr>
+<tr><td><code>Access to fetch … has been blocked by CORS policy</code></td><td>The other server didn't allow this site to read its response</td><td>The <b>API server's</b> CORS settings, not the page</td></tr>
+<tr><td><code>Mixed Content: … was loaded over HTTPS, but requested an insecure resource</code></td><td>An <code>http://</code> file on an <code>https://</code> page was blocked</td><td>Change the URL to <code>https://</code></td></tr>
+<tr><td><code>Refused to load the script … violates the Content Security Policy</code></td><td>The site's security policy doesn't allow that domain</td><td>Add the domain to the CSP header (common with new tracking tags)</td></tr>
+<tr><td><code>Failed to load resource: the server responded with a status of 404</code></td><td>A file or API is missing</td><td>The URL in Network</td></tr>
+<tr><td><code>net::ERR_BLOCKED_BY_CLIENT</code></td><td>Blocked by a browser extension (ad-blocker)</td><td>Retest in Incognito with extensions off</td></tr>
+<tr><td><code>Uncaught (in promise) …</code></td><td>A promise failed and nobody had a <code>.catch</code></td><td>The failed request, and missing error handling</td></tr>
+<tr><td><code>Maximum call stack size exceeded</code></td><td>Endless recursion</td><td>A function calling itself, or two calling each other</td></tr>
+<tr><td><code>QuotaExceededError</code></td><td>Storage full</td><td>Too much in localStorage (~5 MB)</td></tr>
+</table></div>
+</section>
+
+<section id="d12">
+<h3>D12. "The Client Says…": Real QA Scenarios</h3>
+<p>The interview version of DevTools: they describe a symptom and want your <b>steps</b>. Always go: <b>reproduce → Console → Network → Elements → Application</b>, and gather evidence as you go.</p>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>"The Add to cart button doesn't work."</summary><div class="answer">
+<ol>
+<li>Reproduce. Is it every product or one? Every browser, or one? (On ShopEasy: only the Smart Watch.)</li>
+<li><b>Console</b>: any red error when clicking? If there's an error on page load, scripts after it may never have attached their listeners.</li>
+<li><b>Elements → Event Listeners</b> on the button: is there a click handler? Compare its class with a working button's. (Watch: <code>add-to-card</code>, a typo.)</li>
+<li>Is it <code>disabled</code>? Covered by something? (<code>elementFromPoint</code>.)</li>
+<li><b>Network</b>: does clicking send a request? Did it fail?</li>
+<li>Report: the product, the steps, the console error or the missing listener, and the suspected cause.</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>"A product shows the wrong price."</summary><div class="answer">
+<ol>
+<li>Inspect the price element and check its <code>data-*</code> attributes or nearby data (<code>data-price="1499"</code>).</li>
+<li>Network → find the products API → Preview: what price does the server send?</li>
+<li>API wrong → back end / catalogue data. API right but display wrong → front-end formatting (an extra zero, wrong currency, paise shown as rupees).</li>
+<li>Check the cart and checkout too: is the <b>charged</b> price right? That decides severity.</li>
+<li>Evidence: a node screenshot of the price, plus the API response showing the real value.</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>"Images aren't loading."</summary><div class="answer">
+<ol>
+<li>Network → filter <b>Img</b> → red rows. Check the status: 404 (wrong path / deleted), 403 (permissions / hotlink protection), or blocked (mixed content, CSP).</li>
+<li>Copy the URL and open it in a new tab.</li>
+<li>Console: mixed-content or CSP warnings?</li>
+<li>Only on some devices? Check <code>srcset</code>/<code>&lt;picture&gt;</code>: a different file may be chosen by screen size, and that one is missing.</li>
+<li>Lazy-loaded images: scroll down. Are they never swapped in? Check for a JS error.</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>"The page is slow."</summary><div class="answer">
+<ol>
+<li>Ask: which page, which device, which network, always or sometimes?</li>
+<li>Network with "Disable cache" → the bottom bar: total size and finish time. Sort by Size and Time.</li>
+<li>Run <b>Lighthouse</b> → the Performance opportunities list (images, unused JS, render-blocking files).</li>
+<li>Slow on clicks rather than on load → Performance panel recording → long tasks.</li>
+<li>Slow server responses (high TTFB in Timing) → back end or CDN.</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>"It works for me but not for the customer."</summary><div class="answer">
+<p>Find what's <b>different</b> about the customer's setup:</p>
+<ul>
+<li><b>Browser and version, device, OS</b>: ask, or have them send <code>navigator.userAgent</code>.</li>
+<li><b>Logged in or not, user type, country, language</b>: test with the same account type, Sensors for location.</li>
+<li><b>Saved data</b>: old cookies or cache. Ask them to try Incognito. If that works, it's stored data.</li>
+<li><b>Extensions</b>: ad-blockers break scripts and tracking. Incognito disables most of them.</li>
+<li><b>Network</b>: a corporate firewall or VPN blocking a domain.</li>
+<li>Still stuck: ask for a <b>HAR file</b>, plus a screenshot of the Console.</li>
+</ul></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>"After logging in, the site still shows me as logged out."</summary><div class="answer">
+<ol>
+<li>Network, Preserve log on, then log in. Did the login request return 200? Does its response have a <code>Set-Cookie</code> header?</li>
+<li>Hover the cookie warning icon in the response headers. Chrome explains when a cookie was <b>blocked</b> (SameSite, Secure on http, wrong domain).</li>
+<li>Application → Cookies: is the session cookie there after login? Right domain and path? Already expired?</li>
+<li>Next request (for example <code>/api/me</code>): is the cookie sent in its request headers? Is the response 401?</li>
+<li>Common causes: a cookie set for the wrong domain (<code>www.</code> vs no <code>www.</code>), third-party cookie blocking, a cached logged-out page.</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>"The mobile layout is broken."</summary><div class="answer">
+<ol>
+<li>Device toolbar at the customer's device size, or the exact width they report.</li>
+<li>Horizontal scroll? Run the outline snippet, and find elements wider than the screen (D5).</li>
+<li>Inspect the broken element: which media query applies? (The Styles pane shows <code>@media</code> rules.)</li>
+<li>Check the viewport meta tag exists: <code>$('meta[name=viewport]')</code>.</li>
+<li>Safari-only? Reproduce on a real iPhone (Safari Web Inspector via a Mac) or BrowserStack.</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl i">Intermediate</span>"Our analytics shows zero clicks on the new banner."</summary><div class="answer">
+<ol>
+<li>Console: does clicking push to the data layer? Check <code>dataLayer</code> / <code>adobeDataLayer</code> before and after the click, or watch it with a live expression.</li>
+<li>Network, Preserve log on, filter by the analytics domain, then click. Is a hit sent? What's in the Payload?</li>
+<li>No hit: is the rule's selector matching? <code>$$(selector).length</code>. Was the banner added <b>after</b> the tag set up its listeners? Does the page call <code>stopPropagation</code>? Is consent missing?</li>
+<li>Hit sent but no data in reports: wrong values or types in the payload (price as a string, wrong event name), or the wrong report suite / property.</li>
+</ol></div></details>
+
+<details class="qa"><summary><span class="lvl a">Advanced</span>"Customers are being charged twice."</summary><div class="answer">
+<ol>
+<li>Treat it as top priority: money is involved. Collect order IDs and times first.</li>
+<li>Reproduce with Network open and throttling on "Slow 4G": can the Pay button be clicked twice while the first request is pending? Two POST requests in Network prove it.</li>
+<li>Check that the button disables after the first click, and that the server rejects duplicates (an idempotency key).</li>
+<li>Check the Console for an error after payment that might make users retry.</li>
+<li>Escalate with: the two requests (Copy as cURL, with tokens removed), timestamps and order IDs.</li>
+</ol></div></details>
+</section>
+
+<section id="d13">
+<h3>D13. Writing the Ticket: Evidence Checklist</h3>
+<p>A good ticket lets a developer reproduce the bug <b>without asking you anything</b>.</p>
+<div class="lc-box key"><span class="lc-label">Ticket template</span>
+<p><b>Title:</b> [Where] What is wrong. Example: "Product grid: Canvas Bag shows ₹14,990 instead of ₹1,499"<br>
+<b>Environment:</b> URL, browser and version, device/OS, logged in as (user type), date and time with time zone<br>
+<b>Steps to reproduce:</b> 1, 2, 3, numbered and exact<br>
+<b>Expected:</b> what should happen<br>
+<b>Actual:</b> what happens<br>
+<b>Evidence:</b> screenshot (node or full-page), console error text, failing request (URL, status, payload, response), HAR if needed<br>
+<b>Frequency &amp; impact:</b> always / sometimes, how many users, does it block buying?<br>
+<b>Notes:</b> what you already ruled out ("also happens in Incognito, so not cache")</p></div>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>Collect the environment details in one command.</summary><div class="answer">
+<pre><code>copy({
+  url: location.href,
+  userAgent: navigator.userAgent,
+  viewport: innerWidth + "x" + innerHeight,
+  screen: screen.width + "x" + screen.height,
+  pixelRatio: devicePixelRatio,
+  language: navigator.language,
+  online: navigator.onLine,
+  time: new Date().toString()
+});</code></pre>
+<p>It's now on your clipboard as JSON, ready to paste into the ticket.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you save the console output for a ticket?</summary><div class="answer">
+<p>Right-click inside the Console → <b>Save as…</b> to download everything as a text file. Or right-click one error → <b>Copy message</b> (the stack trace is included). Paste error <b>text</b>, not only a screenshot, so developers can search for it.</p></div></details>
+
+<details class="qa"><summary><span class="lvl b">Basic</span>How do you set the severity / priority of a bug?</summary><div class="answer">
+<div class="table-wrap"><table>
+<tr><th>Severity</th><th>Example</th></tr>
+<tr><td><b>Critical / Blocker</b></td><td>Checkout or login broken for everyone, double charging, a data leak</td></tr>
+<tr><td><b>High</b></td><td>A key feature broken for many users, or a wrong price shown</td></tr>
+<tr><td><b>Medium</b></td><td>A feature broken with a workaround, one browser only</td></tr>
+<tr><td><b>Low</b></td><td>Cosmetic: alignment, a typo, a missing hover style</td></tr>
+</table></div>
+<p>Severity is the <b>impact</b>; priority is <b>how soon</b> to fix. A typo in the company name on the home page is low severity but high priority.</p></div></details>
+</section>
+
+<section id="d14">
+<h3>D14. Console Cheat Sheet</h3>
+<div class="table-wrap"><table>
+<tr><th>I want to…</th><th>Type</th></tr>
+<tr><td>Grab one element / all</td><td><code>$(".x")</code> · <code>$$(".x")</code> · <code>$0</code></td></tr>
+<tr><td>Find by text</td><td><code>$$("button").find(b =&gt; b.textContent.includes("Pay"))</code></td></tr>
+<tr><td>Change text / HTML</td><td><code>el.textContent = "…"</code> · <code>el.innerHTML = "…"</code></td></tr>
+<tr><td>Show / hide</td><td><code>el.style.display = "block" / "none"</code></td></tr>
+<tr><td>Classes</td><td><code>el.classList.add / remove / toggle / contains("x")</code></td></tr>
+<tr><td>Attributes &amp; data</td><td><code>el.getAttribute("href")</code> · <code>el.dataset</code></td></tr>
+<tr><td>Click / type</td><td><code>el.click()</code> · <code>el.value = "…"; el.dispatchEvent(new Event("input", {bubbles:true}))</code></td></tr>
+<tr><td>What's on top of a spot</td><td><code>document.elementFromPoint(x, y)</code></td></tr>
+<tr><td>Final style / size</td><td><code>getComputedStyle(el).color</code> · <code>el.getBoundingClientRect()</code></td></tr>
+<tr><td>Listeners</td><td><code>getEventListeners(el)</code> · <code>monitorEvents(el, "click")</code></td></tr>
+<tr><td>Broken images</td><td><code>$$("img").filter(i =&gt; i.complete &amp;&amp; !i.naturalWidth)</code></td></tr>
+<tr><td>Missing alt</td><td><code>$$("img:not([alt])")</code></td></tr>
+<tr><td>Duplicate ids</td><td><code>(ids =&gt; ids.filter((d, i) =&gt; ids.indexOf(d) !== i))($$("[id]").map(e =&gt; e.id))</code></td></tr>
+<tr><td>Edit the whole page</td><td><code>document.designMode = "on"</code></td></tr>
+<tr><td>Storage</td><td><code>localStorage.getItem / setItem / removeItem / clear()</code></td></tr>
+<tr><td>Cookies</td><td><code>document.cookie</code> · <code>document.cookie = "k=v; path=/"</code></td></tr>
+<tr><td>Data layer</td><td><code>table(dataLayer)</code> · <code>dataLayer.at(-1)</code> · <code>copy(dataLayer)</code></td></tr>
+<tr><td>Test an API quickly</td><td><code>await (await fetch("/api/x")).json()</code></td></tr>
+<tr><td>Copy anything</td><td><code>copy(value)</code></td></tr>
+<tr><td>Freeze the page in 3 s</td><td><code>setTimeout(() =&gt; { debugger; }, 3000)</code></td></tr>
+<tr><td>Timing</td><td><code>console.time("x")</code> … <code>console.timeEnd("x")</code></td></tr>
+</table></div>
+<p class="note">The Console allows top-level <code>await</code>, so <code>await fetch(...)</code> works directly, without an async function.</p>
+</section>
